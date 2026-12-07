@@ -1,10 +1,6 @@
 # Performance Patterns
 
-Use these patterns when comparing or improving the user's shopping-share scripts. They are distilled from the current folder tiers:
-
-- `赞藏1000+`: strong samples.
-- `赞藏500-1000`: mid-high samples.
-- `<500`: comparison samples outside the tier folders.
+Use these patterns when comparing or improving the user's shopping-share scripts. They were distilled earlier from the user's past scripts grouped by engagement (赞藏 1000+ / 500–1000 / <500); the sample files are not part of this project, so treat the tiers below as summarized experience, not data you can re-check.
 
 ## Strong Sample Signals (`赞藏1000+`)
 
