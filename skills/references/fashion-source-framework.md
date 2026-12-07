@@ -19,18 +19,9 @@ Use two kinds of sources and keep them separate:
 4. Translate it into the user's voice.
 5. If giving advice to the user, include the reference link and a one-line explanation of what was borrowed from it.
 
-## Starter Reference Examples
+## Finding References
 
-Use these as examples of the kind of source to look for. Refresh links with web search when current sourcing matters.
-
-- Vogue, `What I Learned While Supersizing My Wardrobe`: useful for oversized/baggy proportions, large bags, and balancing volume.
-  - https://www.vogue.com/article/baggy-fashion-summer-trend-styling-tips
-- British Vogue, `4 Foolproof Ways To Style An Oversized Shirt This September`: useful for oversized shirts with jeans, tailored trousers, or other proportion-balancing bottoms.
-  - https://www.vogue.co.uk/fashion/article/how-to-style-oversized-shirt
-- GQ, `How to Style Wide-Leg Pants for Men`: useful for menswear wide-leg/straight-leg pants, shoe weight, top proportion, and practical styling language.
-  - https://www.gq.com/story/how-to-style-wide-leg-pants
-- Vogue, `The Best Linen Shirts for Effortless, Elevated Summer Style`: useful for linen shirts, summer texture, and warm-weather styling.
-  - https://www.vogue.com/article/linen-shirts
+Do not keep or reuse saved article links. When the user asks for sources, search for them in the current session, open each page, and cite only pages you actually read.
 
 ## Output Pattern For Advice
 
@@ -68,17 +59,17 @@ When writing the final recordable script, avoid footnote-like citations inside e
 
 ### Hobo Bag With Relaxed Outfit
 
-Source logic: Vogue discusses hobo bags and baggy/oversized styling as part of relaxed proportions.
+Styling logic: a soft, slouchy bag shape matches relaxed silhouettes better than strict tailoring.
 
 User-voice version:
 
 ```text
-它肩带可以调，所以背法会比较多。平时可以斜挎，想让造型更松一点的时候，就把肩带调短，当成偏 hobo 的感觉去背。因为包型比较软，所以它更适合搭宽松衬衫、直筒裤这类松弛一点的单品。
+它肩带可以调，所以背法会比较多。平时可以斜挎，想让造型更松一点的时候，就把肩带调短，当成偏 hobo 的感觉去背。因为包型比较软、会塌下来，所以更适合搭宽松衬衫、直筒裤这类版型本身就不挺的单品。
 ```
 
 ### Oversized Shirt
 
-Source logic: Vogue styling guides often pair oversized shirts with tanks, jeans, trousers, or proportion-balancing layers.
+Styling logic: an oversized shirt needs a slimmer inner layer or straighter bottom to balance its volume.
 
 User-voice version:
 
@@ -88,7 +79,7 @@ User-voice version:
 
 ### Wide-Leg Pants
 
-Source logic: GQ styling guidance for wide-leg pants focuses on proportion, cleaner tops, fabric structure/drape, and shoe weight.
+Styling logic: wide-leg pants carry the volume, so the top should be shorter or cleaner and the shoe should have enough weight.
 
 User-voice version:
 
