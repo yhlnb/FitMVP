@@ -6,7 +6,8 @@
 
 - 目标：从「内容审美」打通到「人货匹配与种草转化」。
 - 本项目**不写任何前后端业务代码**，完全基于本地 Markdown 文件系统 + 渐进式检索 + 模块化 Skill 跑通闭环。
-- 数据流：`raw_images/`（原图素材层：`_inbox/` 投放 → `assets/` 只读原图 + `sources.md` 登记表，规则见 `raw_images/README.md`）→ `skills/01` 拆解 → `looks_db/`（结构化卡片 + `index.md`）+ `items_db/index.md`（单品层汇总表，入库时同步抽取）→ `skills/02` 导购检索 → `skills/03` 文案润色 → `eval/eval-log.md` 评测复盘。
+- 唯一例外（V2）：`scripts/validate_ids.py`（仅标准库），只负责「必须由代码保证」的推荐 ID 存在性与 GUI 硬约束校验；颜色受控词表见 `schema/colors.md`。
+- 数据流：`raw_images/`（原图素材层：`_inbox/` 投放 → `assets/` 只读原图 + `sources.md` 登记表，规则见 `raw_images/README.md`）→ `skills/01` 拆解 → `looks_db/`（结构化卡片 + `index.md`）+ `items_db/index.md`（单品层汇总表，入库时同步抽取）→ `skills/02` 导购检索 → `scripts/validate_ids.py` 校验 → `skills/03` 文案润色 → `eval/eval-log.md` 评测复盘。
 
 ## 二、路由规则
 
@@ -30,6 +31,7 @@
      - 两条路径都基于索引字段初筛，**最多选 3 套**。
    - **第二步（精排）**：仅按索引中的「文件路径」打开这 2–3 个具体 Look 文件，做精排与方案生成。依然**严禁全量遍历 `looks_db/` 详情文件**。
 3. 只能引用库内真实存在的编号与路径；库内无匹配时如实说明“当前库内缺口”，严禁编造编号。
+4. 推荐结果必须先输出结构化结果块并通过 `scripts/validate_ids.py check`（见 `skills/02` Step 2.5），才能进入方案与文案；颜色按 `主色_色系` 精确匹配。
 
 ## 四、表达红线（禁用词）
 

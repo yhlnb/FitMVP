@@ -5,6 +5,24 @@ description: Diagnose and rewrite Chinese shopping-share spoken scripts for Xiao
 
 # Shopping Share Script Optimizer
 
+## 导购文案模式（V2 · 由 `skills/02` Step 3 调用时必须先执行本节）
+
+**输入**：`skills/02` Step 2.5 中**已通过** `scripts/validate_ids.py` 的结构化结果块（`look_ids`、`item_ids`、`gui`）。没有通过校验的结果块，不写推荐文案。
+
+**取数规则（按 ID 读原文，不凭记忆）**
+1. 每个 `look_id`：在 `looks_db/index.md` 找到该行的「文件路径」，**重新 Read 这张卡片**，只用卡片原文里的单品、颜色、面料、廓形、温区、痛点、避雷人群。
+2. 每个 `item_id`：在 `items_db/index.md` 找到该行，颜色用 `主色_具体`（必要时附 `主色_色系`），材质用「材质与厚度属性」原文。
+3. 文案里出现的每一个单品描述、颜色名、面料、温度数字，都必须能在第 1、2 步读到的原文里找到出处；卡片里标了 `[待人工确认]` 的属性，文案里不得写成确定结论（如「真皮」），要么不提，要么写「看起来像…」。
+4. 上文对话、粗排理由里出现过的描述不能直接复用，必须以本次 Read 到的原文为准；两者冲突时以原文为准。
+5. 不得提及结果块之外的 Look / Item 编号。
+
+**写法**
+- 80–150 字，像真人安利朋友：先痛点 / 上身体感，再单品细节。
+- 每个审美判断落到廓形、比例、面料或颜色面积；禁用词（`CLAUDE.md` 第四节）出现即重写。
+- 输出前自检两项：① 禁用词扫描；② 逐句对照卡片原文，确认没有「原文里没有的单品属性」。
+
+> 以下为口播稿优化原有流程，仅在用户要求优化口播 / 分享稿时使用。
+
 ## Core Workflow
 
 Use this skill to diagnose and rewrite shopping-share spoken scripts in the user's natural style. Keep the tone like a real friend sharing recent purchases, not a sales pitch.
