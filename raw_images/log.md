@@ -1,0 +1,26 @@
+# 素材层操作日志
+
+> 只追加，不改写。每条以 `## [YYYY-MM-DD] 动作 | 对象` 开头，便于 `grep "^## \[" raw_images/log.md | tail -5` 查看最近操作。
+
+## [2026-12-07] ingest | img_001–img_005 → 001–005
+首批 5 张原图拆图入库（补记）。
+
+## [2026-12-07] migrate | raw_images 重构为 LLM Wiki 素材层
+- 原图 `1.jpg / 2.jpg / 3.jpg / 4.png / 5.png` 移入 `assets/`，重命名为 `img_001`–`img_005`（原文件名记于 `sources.md`）。
+- 新增 `README.md`、`sources.md`、`log.md`、`_inbox/`。
+- 同步更新 `looks_db/001`–`005` 卡片顶部的原图路径、`skills/01-look-tagger.md`、`skills/02-guide-flow.md`、`CLAUDE.md`。
+
+## [2026-12-07] add | img_006–img_036 | image.png, image (1)–(30).png
+31 张新图被直接放进 assets/（未经 _inbox/），按文件名序号补登记并改名；md5 校验无重复。
+
+## [2026-12-07] ingest | img_006–img_036 → 006–036
+- 31 张逐张拆图，一图一卡；index.md 追加 31 行。
+- img_014 为四宫格开箱图，仅左下全身 look 入库；img_020 为社交平台截图。
+- 服装信息有限（近景 / 自拍 / 出框）：img_021、img_028、img_029、img_035，卡片中多处标 [待人工确认]。
+
+## [2026-12-07] add | img_037–img_060 | From instagram/pinterest/vogue/xiaohongshu.com + image.png
+24 张新图直接放进 assets/（未经 _inbox/），按来源分组、序号排序补登记改名；来源按原文件名填写；md5 校验无重复。
+
+## [2026-12-07] ingest | img_037–img_060 → 037–060
+- 24 张逐张拆图，一图一卡；index.md 追加 24 行。
+- 秀场图：img_046、049、050、052；品牌 lookbook：img_051、053、054、055，卡片场景标注「造型参考」，日常可穿性较低。
