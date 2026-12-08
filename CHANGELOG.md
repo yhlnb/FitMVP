@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-08 · skills/03 精简
+
+- `skills/03-copy-polish.md` 只保留「导购文案模式」（输入 → 取数 → 写法 → 自检），frontmatter 改为 `copy-polish`。
+- 删除与导购链路无关的「购物分享口播稿优化」流程及其配套文件：`skills/references/`（4 个）、`skills/agents/openai.yaml`。
+- `skills/02` 与 `CLAUDE.md` 对「导购文案模式」的引用不变。
+
 ## V2 · 2026-12-08
 
 ### 为什么改
