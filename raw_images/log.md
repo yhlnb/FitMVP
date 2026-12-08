@@ -29,3 +29,7 @@
 - 旧素材 img_001–img_060 含大量本人照片，连同 `assets/`、`_inbox/` 一并删除；派生卡片 looks_db 001–060、单品 ITM-001–ITM-203 一并移除，`review_pack.md`（含卡片副本）删除。
 - 原图改为引用同级 DATA 项目 `../DATA/data/images/`，不复制进本仓库；`sources.md` 改为新表头，以 sha256 为凭据应对 DATA 重建后的 ID 漂移。
 - 卡片编号从 061、单品从 ITM-204 起编，不复用旧号。
+
+## [2026-12-08] migrate | 取数改为调用 DATA 供数 CLI
+- DATA 已上线 LLM Wiki 与质检层，对接契约见 `../DATA/wiki/contracts/fitmvp-interface.md`。
+- add 改用 `export-fitmvp`（只领 `approved` / `featured`，自动按 sha256 去重）；lint 改用 DATA 的 `lint --fitmvp-sources` + `resolve`；新增上游废弃（`fitmvp_uses_rejected`）的处理规则。
