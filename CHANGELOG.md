@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-08 · 并掉 `raw_images/`
+
+- LLM Wiki 的素材层已迁到 `DATA/`（采集、质检、品牌档案、操作日志都在 `DATA/wiki/`），FitMVP 的 `raw_images/` 只剩一张登记表，目录不再需要。
+- `raw_images/sources.md` → `looks_db/sources.md`；领图 / 体检规则并入 `skills/01-look-tagger.md` 第 0 节；删除 `raw_images/README.md`、`raw_images/log.md`（领图记录由 DATA 的 `--mark-exported` 与 `DATA/wiki/log.md` 承担，入库记录在 `sources.md` 行内）。
+- 同步：`CLAUDE.md` 数据流与路由、`README.md`、`skills/02`；DATA 侧文档、CLI 帮助与测试中的 `--fitmvp-sources` 路径改为 `../looks_db/sources.md`。
+
 ## 2026-12-08 · 素材层切换到 DATA 快照
 
 ### 为什么改

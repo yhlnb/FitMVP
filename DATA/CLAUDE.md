@@ -24,10 +24,10 @@
 |---|---|
 | “质检 / 审图 / 筛图 / 标注素材” + 品牌或批次 | 读取 `wiki/schema/curation.md`；逐张**实际看图**后判断 `curation_status`、`shot_type`、`reject_reason`、`quality_score` 与客观 `curation_notes`，通过 `.venv/bin/python -m src.wiki.manager curate`（批量 JSON 默认自动过 `eval-check` 门禁）落盘并同步 `wiki/` |
 | “记 Badcase / 复盘 / 评测 / 跑 eval” | 参照 `eval/eval-log.md` 的 4 维度 true/false 标准判定，使用 `.venv/bin/python -m src.wiki.manager badcase` **只追加** `BC-DATA-NNN` 记录（不得改写历史），必要时同步固化复现 JSON 到 `eval/cases/` 并跑 `.venv/bin/python -m src.wiki.manager eval-suite` 回归 |
-| “给 FitMVP 供数 / 选图 / 导出素材” | 仅从 `approved` / `featured` 池抽取，执行 `.venv/bin/python -m src.wiki.manager export-fitmvp`（默认可配合 `--fitmvp-sources ../raw_images/sources.md` 自动去重），严禁将 `unreviewed` 或 `rejected` 素材交给 FitMVP |
+| “给 FitMVP 供数 / 选图 / 导出素材” | 仅从 `approved` / `featured` 池抽取，执行 `.venv/bin/python -m src.wiki.manager export-fitmvp`（默认可配合 `--fitmvp-sources ../looks_db/sources.md` 自动去重），严禁将 `unreviewed` 或 `rejected` 素材交给 FitMVP |
 | “增量采集 / 扩充品牌 / 导入本地图” | 官网增量采集使用 `.venv/bin/python -m src.pipeline.build_snapshot --mode incremental`；本地图片导入使用 `.venv/bin/python -m src.pipeline.import_local`；完成后执行 `sync` 与 `lint` |
 | “同步 Wiki / 更新索引” | 执行 `.venv/bin/python -m src.wiki.manager sync --log` |
-| “体检 / lint / 核对 FitMVP” | 执行 `.venv/bin/python -m src.wiki.manager lint`（需要跨项目核对时加 `--fitmvp-sources ../raw_images/sources.md`） |
+| “体检 / lint / 核对 FitMVP” | 执行 `.venv/bin/python -m src.wiki.manager lint`（需要跨项目核对时加 `--fitmvp-sources ../looks_db/sources.md`） |
 | “按 sha256 查图 / 反查 ID” | 执行 `.venv/bin/python -m src.wiki.manager resolve <sha256前12位>` |
 
 ## 三、核心铁律（禁止违反）

@@ -19,14 +19,14 @@
 
 ### 通道 B：调用 DATA 供数 CLI（推荐，自带品牌均衡与自动去重）
 ```bash
-# 从 DATA 可用池按品牌均衡抽取 15 张，自动跳过 FitMVP/raw_images/sources.md 已登记的 sha256
+# 从 DATA 可用池按品牌均衡抽取 15 张，自动跳过 FitMVP/looks_db/sources.md 已登记的 sha256
 .venv/bin/python -m src.wiki.manager export-fitmvp \
   --limit 15 \
-  --fitmvp-sources ../raw_images/sources.md \
+  --fitmvp-sources ../looks_db/sources.md \
   --format sources-md \
   --mark-exported
 ```
-支持输出格式：`sources-md`（直接贴入 `FitMVP/raw_images/sources.md`）、`json`、`table`。
+支持输出格式：`sources-md`（直接贴入 `FitMVP/looks_db/sources.md`）、`json`、`table`。
 
 ### 通道 C：SQLite 视图与 HTTP API
 - **SQLite 视图（推荐替代原 `FROM looks`）**：
@@ -51,6 +51,6 @@ DATA 严格保持以下字段与路径永不破坏性变更：
 3. 原图路径固定为 `data/images/{brand_slug}/{season}/{id}.jpg`（相对 FitMVP 根目录为 `DATA/data/images/...`）。
 4. 跨项目体检命令：
    ```bash
-   .venv/bin/python -m src.wiki.manager lint --fitmvp-sources ../raw_images/sources.md
+   .venv/bin/python -m src.wiki.manager lint --fitmvp-sources ../looks_db/sources.md
    ```
    可一次性核对 FitMVP 已登记的每一张图是否存在 ID 漂移、文件缺失或被上游后期废弃。
