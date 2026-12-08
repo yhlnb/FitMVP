@@ -2,10 +2,42 @@
 
 > 触发：用户说“拆图 / 入库 / 打标”并指定图片。执行前确认已遵守 `CLAUDE.md` 的禁用词红线。
 
+## 0. 素材来源与登记（DATA → `looks_db/sources.md`）
+
+> 触发：「从 DATA 领图 / 登记素材 / 体检素材库 / lint」。
+
+原图由子目录 `DATA/`（上游素材资产层，见 `DATA/CLAUDE.md`）采集、质检、供数；对接契约以 `DATA/wiki/contracts/fitmvp-interface.md` 为准。FitMVP 只用 `looks_db/sources.md` 登记领来的图，以 sha256 前 12 位为唯一凭据。
+
+**铁律**
+1. **对 DATA 只读**：只调用它的供数 CLI，不改 `snapshot.db`、质检账本或 `DATA/wiki/`；原图不复制、不提交，卡片只引用 `DATA/data/images/...`。
+2. **只领质检通过的图**：只从 `approved` / `featured` 池领（`export-fitmvp`、`DATA/wiki/catalog/approved.md`），不得从未审或已废弃的池取。
+3. **先登记后拆解**：没写进 `sources.md` 的图不得拆。
+4. **废弃不删**：`sources.md` 的行只追加；仅允许回写「源 ID / 原图路径」（修 ID 漂移）与「状态 / 派生卡片 / 入库日期 / 备注」。
+
+**add（领图登记）**：在 `DATA/` 下预览，再正式导出，把输出的行原样追加到 `sources.md` 末尾：
+```bash
+cd DATA && .venv/bin/python -m src.wiki.manager export-fitmvp --limit 10 --format table --fitmvp-sources ../looks_db/sources.md
+cd DATA && .venv/bin/python -m src.wiki.manager export-fitmvp --limit 10 --format sources-md --mark-exported --fitmvp-sources ../looks_db/sources.md
+```
+- 可加筛选：`--brands`、`--shot-types full_body three_quarter`、`--featured-only`、`--genders`、`--seed`。
+- 输出为空 = 可用池里没有符合条件的图（或已全部领过），如实告诉用户需先在 DATA 侧质检，不得改从未审池取图。
+
+**lint（体检）**：
+```bash
+cd DATA && .venv/bin/python -m src.wiki.manager lint --fitmvp-sources ../looks_db/sources.md
+```
+- `fitmvp_id_drift`：`resolve {sha256 前 12 位}` 查新 ID 和路径，回写 `sources.md`，并同步改派生卡片头部的 `原图：` 行。
+- `fitmvp_missing_sha256`：状态改 `missing`。
+- `fitmvp_uses_rejected`：`pending` 改 `discarded`；`ingested` 保留卡片，备注写「上游已废弃：{原因}」，交用户决定是否下架。
+- FitMVP 侧自查（只读 `sources.md` 与 `looks_db/index.md`）：`ingested` 但索引里没有派生卡片的条目；`pending` 积压。
+- 结果直接回报用户，不另写日志。
+
+**状态枚举**：`pending`（已登记未拆）/ `ingested`（已入库）/ `discarded`（不入库，注明原因）/ `missing`（DATA 里按 sha256 也找不到，卡片保留、原图缺失）。
+
 ## 1. 输入
 
-- 输入为 `raw_images/sources.md` 中已登记的**源 ID**（DATA ID，如 `auralee-2025-001`），支持**单张**或**批量**。原图在 DATA 项目里，路径见 `sources.md`「原图路径」列；素材层规则见 `raw_images/README.md`。
-- 还没登记的：先按 `raw_images/README.md` 的 **add** 流程用 DATA 的 `export-fitmvp` 领图登记，再拆图。只拆 DATA 质检通过（`approved` / `featured`）的图。
+- 输入为 `looks_db/sources.md` 中已登记的**源 ID**（DATA ID，如 `auralee-2025-001`），支持**单张**或**批量**。原图路径见 `sources.md`「原图路径」列。
+- 还没登记的：先按第 0 节 **add** 领图登记，再拆图。只拆 DATA 质检通过（`approved` / `featured`）的图。
 - 拆图前用 DATA 的 `resolve {sha256 前 12 位}` 核对图片仍是登记的那张、且未被上游改判 `rejected`；对不上先走 lint 修正，不得拆错图。
 - DATA 原图**只读**，严禁复制进本仓库、修改或重命名。
 - DATA 自带的 `styles` / `tags` / `color_families` 只是品牌级配置和像素统计，**不得**直接抄进卡片；DATA 质检的 `shot_type` / `curation_notes` 可作提示（如鞋子出框）。所有字段以看图为准。
@@ -142,10 +174,9 @@ Look 卡片与 `looks_db/index.md` 落盘后，立刻把该 Look 的**核心单�
 - 未命中 → 按 `ITM-xxx` 顺序在表格末尾新增一行。
 - 拿不准是否同一件时，按新单品建行，并在描述末尾标 `[待人工确认：疑似同 ITM-xxx]`。
 
-### 4.4 回写素材层
+### 4.4 回写登记表
 
-- `raw_images/sources.md`：该源 ID 行状态改为 `ingested`，填「派生卡片」编号（一图多卡用 `/` 分隔）与入库日期。只改这一行的这几列。
-- `raw_images/log.md` 末尾追加：`## [YYYY-MM-DD] ingest | {源 ID} → {卡片编号}`。
+- `looks_db/sources.md`：该源 ID 行状态改为 `ingested`，填「派生卡片」编号（一图多卡用 `/` 分隔）与入库日期。只改这一行的这几列。
 
 ## 5. 完成回报
 

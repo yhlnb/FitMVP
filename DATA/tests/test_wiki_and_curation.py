@@ -243,7 +243,7 @@ def test_curation_ledger_wiki_sync_and_fitmvp_export(tmp_path: Path) -> None:
     sync_wiki(db_path=db_path, wiki_dir=wiki_dir, manifest_path=tmp_path / "missing.json", probe_report_path=tmp_path / "missing_probe.json")
     assert custom_note in auralee_doc.read_text(encoding="utf-8")
 
-    # Export for FitMVP: simulate FitMVP/raw_images/sources.md already having r1
+    # Export for FitMVP: simulate FitMVP/looks_db/sources.md already having r1
     fitmvp_sources = tmp_path / "sources.md"
     fitmvp_sources.write_text(
         "| 源 ID | sha256 | 原图路径 | 来源 | 来源页 | 登记日期 | 状态 | 派生卡片 | 入库日期 | 备注 |\n"

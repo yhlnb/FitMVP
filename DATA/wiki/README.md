@@ -48,10 +48,10 @@ wiki/
 
 ### 3. 给 FitMVP 供数
 ```bash
-# 生成可直接追加到 FitMVP/raw_images/sources.md 的表格行（自动跳过 FitMVP 已登记的 sha256）
+# 生成可直接追加到 FitMVP/looks_db/sources.md 的表格行（自动跳过 FitMVP 已登记的 sha256）
 .venv/bin/python -m src.wiki.manager export-fitmvp \
   --limit 15 \
-  --fitmvp-sources ../raw_images/sources.md \
+  --fitmvp-sources ../looks_db/sources.md \
   --format sources-md \
   --mark-exported
 ```
@@ -59,7 +59,7 @@ wiki/
 ### 4. 一致性体检（lint）与 LLM 质检评测 / Badcase 闭环
 ```bash
 # 跨仓库一致性体检
-.venv/bin/python -m src.wiki.manager lint --verify-sha256 --fitmvp-sources ../raw_images/sources.md
+.venv/bin/python -m src.wiki.manager lint --verify-sha256 --fitmvp-sources ../looks_db/sources.md
 
 # 跑全量 eval/cases/ 门禁与视觉真值回归套件
 .venv/bin/python -m src.wiki.manager eval-suite

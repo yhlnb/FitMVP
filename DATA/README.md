@@ -77,12 +77,12 @@ cd DATA
 # 3. 为 FitMVP 导出干净的可用素材（仅 approved/featured，自动按 FitMVP sources.md 去重）
 .venv/bin/python -m src.wiki.manager export-fitmvp \
   --limit 15 \
-  --fitmvp-sources ../raw_images/sources.md \
+  --fitmvp-sources ../looks_db/sources.md \
   --format sources-md \
   --mark-exported
 
 # 4. 跨仓库一致性体检（检查文件、sha256、孤儿图、质检规范及 FitMVP sources.md）
-.venv/bin/python -m src.wiki.manager lint --verify-sha256 --fitmvp-sources ../raw_images/sources.md
+.venv/bin/python -m src.wiki.manager lint --verify-sha256 --fitmvp-sources ../looks_db/sources.md
 
 # 5. 按 sha256 前缀反查当前 ID 与路径
 .venv/bin/python -m src.wiki.manager resolve <sha256前12位>

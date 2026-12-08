@@ -407,7 +407,7 @@ def sync_wiki(
 
 
 def parse_fitmvp_sources(sources_path: Path) -> List[Dict[str, str]]:
-    """Parse FitMVP/raw_images/sources.md rows to read registered source IDs and sha256 prefixes."""
+    """Parse FitMVP/looks_db/sources.md rows to read registered source IDs and sha256 prefixes."""
     if not sources_path.exists():
         return []
     rows: List[Dict[str, str]] = []
@@ -685,7 +685,7 @@ def export_for_fitmvp(
 
 
 def format_fitmvp_sources_rows(records: Sequence[LookRecord]) -> str:
-    """Format selected DATA records as exact FitMVP/raw_images/sources.md Markdown rows."""
+    """Format selected DATA records as exact FitMVP/looks_db/sources.md Markdown rows."""
     today = _today_str()
     lines: List[str] = []
     for r in records:
@@ -919,7 +919,7 @@ def main() -> None:
 
     p_lint = sub.add_parser("lint", help="Check DB, images, thumbs, ledger, and optional FitMVP sources.md")
     p_lint.add_argument("--verify-sha256", action="store_true", help="Re-hash every JPEG on disk to verify sha256")
-    p_lint.add_argument("--fitmvp-sources", help="Path to FitMVP/raw_images/sources.md for cross-repo check")
+    p_lint.add_argument("--fitmvp-sources", help="Path to FitMVP/looks_db/sources.md for cross-repo check")
     p_lint.add_argument("--no-log", action="store_true", help="Do not append lint result to wiki/log.md")
     p_lint.set_defaults(func=_cmd_lint)
 
@@ -933,7 +933,7 @@ def main() -> None:
     p_export.add_argument("--limit", type=int, default=20, help="Max looks to select (brand-balanced)")
     p_export.add_argument("--seed", type=int, default=None, help="Random seed for deterministic sampling")
     p_export.add_argument("--exclude-sha256", nargs="*", help="sha256 prefixes to skip")
-    p_export.add_argument("--fitmvp-sources", help="Path to FitMVP/raw_images/sources.md to auto-skip already registered sha256")
+    p_export.add_argument("--fitmvp-sources", help="Path to FitMVP/looks_db/sources.md to auto-skip already registered sha256")
     p_export.add_argument("--mark-exported", action="store_true", help="Tag selected looks with downstream_refs.fitmvp")
     p_export.add_argument("--format", choices=["sources-md", "json", "table"], default="sources-md")
     p_export.set_defaults(func=_cmd_export_fitmvp)
