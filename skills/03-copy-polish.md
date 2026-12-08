@@ -9,7 +9,7 @@ description: 把通过 scripts/validate_ids.py 校验的推荐结果块，写成
 
 ## 输入
 
-`skills/02` Step 2.5 中**已通过** `scripts/validate_ids.py check` 的结构化结果块（`look_ids`、`item_ids`、`gui`）。
+`skills/02` Step 2.5 中**已通过** `scripts/validate_ids.py check` 的结构化结果块（`look_ids`、`item_ids`、`anchor_item_ids`、`constraints`）。
 没有通过校验的结果块，不写文案。
 
 ## 导购文案模式

@@ -148,7 +148,7 @@ Look 卡片与 `looks_db/index.md` 落盘后，立刻把该 Look 的**核心单�
 
 处理结束后，向用户汇报：新增文件路径、索引追加行、`items_db/index.md` 新增行与追加了关联编号的已有行、`sources.md` 回写行、`[待人工确认]` 项清单（含 `主色_色系 = 待人工确认` 的单品）。
 
-落盘后自检：对本次新增的 Look 与 Item 跑一次 `python3 scripts/validate_ids.py check -`（`gui` 留空，`look_ids` / `item_ids` 填本次新增编号），确认 ID 能被索引查到、色系取值合法、温区列可解析。
+落盘后自检：对本次新增的 Look 与 Item 跑一次 `python3 scripts/validate_ids.py check -`（`constraints` 留空，`look_ids` / `item_ids` 填本次新增编号），确认 ID 能被索引查到、色系取值合法、温区列可解析。
 
 ### 温区判定校准规则（严禁凭材质刻板印象乱猜）
 1. 区分“防风”与“保暖”：普通单层皮衣、风衣、牛仔夹克、西装均属于防风/造型层，不具备强保暖性，常规基准温区为 12–20℃，严禁默认归入 0–10℃ 冬季温区。
