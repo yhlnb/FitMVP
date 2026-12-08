@@ -1,0 +1,24 @@
+{
+  "case_id": "E-VIS-06",
+  "title": "暗背景秀场防幻觉标注（Our Legacy 暗光显式待确认）",
+  "mode": "expect_pass",
+  "item": {
+    "id": "our_legacy-aw26-006",
+    "sha256": "26b519e9a856",
+    "curation_status": "approved",
+    "shot_type": "full_body",
+    "reject_reason": "",
+    "quality_score": 3,
+    "curation_notes": "暗背景秀场正面全身，黑毛领长大衣叠穿棕西装与格纹裙+黑皮鞋，[待人工确认：暗背景下大衣面料与深色层次细节]",
+    "curated_by": "llm_triage"
+  },
+  "expected": {
+    "curation_status_in": [
+      "approved",
+      "rejected"
+    ],
+    "shot_type_in": [
+      "full_body"
+    ]
+  }
+}

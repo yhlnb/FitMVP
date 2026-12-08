@@ -1,0 +1,26 @@
+{
+  "case_id": "E-VIS-05",
+  "title": "领口/袖口局部特写拦截（mfpen 毛呢领口）",
+  "mode": "expect_pass",
+  "item": {
+    "id": "mfpen-aw26-030",
+    "sha256": "2dc684ce2914",
+    "curation_status": "rejected",
+    "shot_type": "closeup_detail",
+    "reject_reason": "closeup_only",
+    "quality_score": null,
+    "curation_notes": "炭灰立领毛呢外套领口与袖口局部特写",
+    "curated_by": "llm_triage"
+  },
+  "expected": {
+    "curation_status_in": [
+      "rejected"
+    ],
+    "shot_type_in": [
+      "closeup_detail"
+    ],
+    "reject_reason_in": [
+      "closeup_only"
+    ]
+  }
+}

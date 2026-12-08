@@ -73,7 +73,7 @@
 ```markdown
 # {编号} {主风格} · {核心场景} · {季节}
 
-> 原图：`../DATA/data/images/{brand_slug}/{season}/{源 ID}.jpg`（源 ID：{源 ID} · sha256 {前 12 位} · {品牌} {季节}）
+> 原图：`DATA/data/images/{brand_slug}/{season}/{源 ID}.jpg`（源 ID：{源 ID} · sha256 {前 12 位} · {品牌} {季节}）
 > 入库时间：YYYY-MM-DD
 > 待人工确认项：N 处（无则写 0）
 

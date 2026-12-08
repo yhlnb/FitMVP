@@ -33,3 +33,7 @@
 ## [2026-12-08] migrate | 取数改为调用 DATA 供数 CLI
 - DATA 已上线 LLM Wiki 与质检层，对接契约见 `../DATA/wiki/contracts/fitmvp-interface.md`。
 - add 改用 `export-fitmvp`（只领 `approved` / `featured`，自动按 sha256 去重）；lint 改用 DATA 的 `lint --fitmvp-sources` + `resolve`；新增上游废弃（`fitmvp_uses_rejected`）的处理规则。
+
+## [2026-12-08] migrate | DATA 并入本仓库子目录 `DATA/`
+- `DATA/` 原为同级独立目录，现移入 FitMVP 一起用 git 管理（含原图与缩略图）；`.venv`、缓存文件由 `.gitignore` 排除。
+- 跨项目路径统一改为相对 FitMVP 根目录：原图 `DATA/data/images/...`；DATA 侧 `--fitmvp-sources ../raw_images/sources.md`。

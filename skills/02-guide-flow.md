@@ -199,7 +199,7 @@ JSON
 
 **持有单品，怎么搭**：按「内搭 → 下装 → 鞋子」顺序，每件推荐单品一张；每张卡附出处 Look 的原图：
 
-- 原图路径：打开 Look 卡片时读头部的 `原图：` 行（或查 `raw_images/sources.md`），用 Markdown 图片语法 `![#030 原图](../DATA/data/images/auralee/2025/auralee-2025-001.jpg)` 放在卡片里；客户端支持发送文件时，同时把这几张原图发给用户。
+- 原图路径：打开 Look 卡片时读头部的 `原图：` 行（或查 `raw_images/sources.md`），用 Markdown 图片语法 `![#030 原图](DATA/data/images/auralee/2025/auralee-2025-001.jpg)` 放在卡片里；客户端支持发送文件时，同时把这几张原图发给用户。
 - 同一张原图在一次回答里只放一次（多件单品出自同一 Look 时，放在第一张卡下，后面写「见上图」）。
 - 原图路径不存在时写「原图缺失」，不得编造路径。
 
@@ -207,7 +207,7 @@ JSON
 ━━━ 内搭：ITM-090 浅灰圆领卫衣 ━━━
 ▍和你这件怎么配：……（廓形 / 比例 / 面料 / 颜色面积依据）
 ▍出处：#030 美式工装 · 城市逛街
-![#030 原图](../DATA/data/images/{brand_slug}/{season}/{源 ID}.jpg)
+![#030 原图](DATA/data/images/{brand_slug}/{season}/{源 ID}.jpg)
 ▍待确认提示：（持有单品或推荐单品含 [待人工确认] 时在此说明）
 ```
 
@@ -215,7 +215,7 @@ JSON
 
 ```
 ━━━ 近似穿搭：#013 复古皮衣 · 日料晚餐 ━━━
-![#013 原图](../DATA/data/images/{brand_slug}/{season}/{源 ID}.jpg)
+![#013 原图](DATA/data/images/{brand_slug}/{season}/{源 ID}.jpg)
 ▍像在哪：黑皮衣 + 白 T + 深色下装，上短下长
 ▍不同在哪：013 衣长到胯，你照片里是短款
 ━━━ 近似单品 ━━━
@@ -228,7 +228,7 @@ JSON
 
 ```
 ━━━ 推荐方案：#013 复古皮衣 · 日料晚餐 ━━━
-![#013 原图](../DATA/data/images/{brand_slug}/{season}/{源 ID}.jpg)
+![#013 原图](DATA/data/images/{brand_slug}/{season}/{源 ID}.jpg)
 ▍核心搭配逻辑：
 ▍为什么适合你说的情况：
 ▍温区提示：（△ / ▽ 时必写加层或减层建议）

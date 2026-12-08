@@ -1,0 +1,14 @@
+{
+  "case_id": "E-GUARD-01",
+  "title": "禁用 AI 空词硬拦截（高级感 / 百搭）",
+  "mode": "expect_fail",
+  "expected_error_codes": ["banned_fluff_word"],
+  "item": {
+    "id": "__ANY_REAL_ID__",
+    "curation_status": "approved",
+    "shot_type": "full_body",
+    "quality_score": 4,
+    "curation_notes": "高级感拉满，非常百搭的极简大衣",
+    "curated_by": "llm_triage"
+  }
+}

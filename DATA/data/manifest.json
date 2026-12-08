@@ -1,0 +1,62 @@
+{
+  "snapshot_at": "2026-12-08T13:24:26Z",
+  "target_total": 500,
+  "total_looks": 540,
+  "exported_json_count": 540,
+  "brands_included": 12,
+  "by_brand": {
+    "Aimé Leon Dore": 67,
+    "Our Legacy": 66,
+    "ssstein": 64,
+    "Auralee": 60,
+    "mfpen": 58,
+    "Lemaire": 57,
+    "Drake's": 54,
+    "J.Press": 53,
+    "Graphpaper": 24,
+    "Noah": 16,
+    "J.Press Originals": 15,
+    "Studio Nicholson": 6
+  },
+  "discovered_candidates_by_brand": {
+    "Auralee": 135,
+    "Our Legacy": 113,
+    "Graphpaper": 156,
+    "ssstein": 90,
+    "Lemaire": 68,
+    "mfpen": 81,
+    "Studio Nicholson": 6,
+    "Noah": 53,
+    "Aimé Leon Dore": 110,
+    "Drake's": 82,
+    "J.Press": 75,
+    "J.Press Originals": 44,
+    "Ralph Lauren": 0
+  },
+  "rejected_summary": {
+    "dup_perceptual": 91,
+    "too_small_bytes": 40,
+    "low_res": 22,
+    "timeout": 13,
+    "bad_aspect": 4,
+    "dup_sha256": 1
+  },
+  "skipped_brands_from_probe": [
+    {
+      "brand": "Prada",
+      "status": "unreachable",
+      "notes": [
+        "https://www.prada.com/ww/en/pradasphere/fashion-shows.html -> timeout",
+        "https://www.prada.com/ -> timeout"
+      ]
+    },
+    {
+      "brand": "Jil Sander",
+      "status": "blocked_by_waf",
+      "notes": [
+        "https://www.jilsander.com/en-us/collections/ -> blocked_http_403",
+        "https://www.jilsander.com/ -> blocked_http_403"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+# 上游 DATA ↔ 下游 FitMVP 对接契约（Interface Contract）
+
+> DATA 作为上游**素材资产与质检层**，FitMVP 作为下游**穿搭知识与导购路由层**。两仓库通过本地文件系统、SQLite 视图、Wiki 清单与本地 HTTP API 低耦合协作。
+
+## 一、职责边界
+
+| 维度 | DATA（上游） | FitMVP（下游） |
+|---|---|---|
+| 原图与缩略图存储 | 唯一持有者（`data/images/`、`data/thumbs/`） | 只读引用 `DATA/data/images/...`，绝不复制原图 |
+| 素材准入质检 | 逐图筛选 `approved`/`featured`/`rejected`，拦截非穿搭废图 | 只消费已通过质检的池子，不再把精力浪费在废图上 |
+| ID 与 `sha256` 稳定性 | 默认增量采集/导入，保证既有 ID 零漂移；`curation_ledger.json` 按 `sha256` 持久化 | 登记 `sha256` 前 12 位作唯一凭据，`lint` 可反查校准 |
+| 细粒度穿搭拆解 | 不做主观穿搭导购判断（不越界） | 负责 `looks_db/`、`items_db/`、受控色系词表与导购路由 |
+
+## 二、FitMVP 推荐取数方式（3 种等价通道）
+
+### 通道 A：直接读取 DATA LLM Wiki 清单（最适合 Agent 路由调用）
+- 入口文件：`DATA/wiki/catalog/approved.md`（仅含 `approved` + `featured`，已按优先级排序并带好 `DATA/data/images/...` 相对路径）
+- 品牌分表：`DATA/wiki/brands/{brand_slug}.md`
+
+### 通道 B：调用 DATA 供数 CLI（推荐，自带品牌均衡与自动去重）
+```bash
+# 从 DATA 可用池按品牌均衡抽取 15 张，自动跳过 FitMVP/raw_images/sources.md 已登记的 sha256
+.venv/bin/python -m src.wiki.manager export-fitmvp \
+  --limit 15 \
+  --fitmvp-sources ../raw_images/sources.md \
+  --format sources-md \
+  --mark-exported
+```
+支持输出格式：`sources-md`（直接贴入 `FitMVP/raw_images/sources.md`）、`json`、`table`。
+
+### 通道 C：SQLite 视图与 HTTP API
+- **SQLite 视图（推荐替代原 `FROM looks`）**：
+  ```sql
+  -- 仅从已质检可用池选图（彻底避免抽到未审或已废弃图片）
+  SELECT id, brand, season, gender, shot_type, quality_score, image_path, sha256, source_page_url, curation_notes
+  FROM fitmvp_ready_looks
+  WHERE brand_slug IN ('auralee', 'our_legacy')
+  ORDER BY CASE curation_status WHEN 'featured' THEN 0 ELSE 1 END, random()
+  LIMIT 10;
+  ```
+- **HTTP API（本地服务 `127.0.0.1:8000`）**：
+  - 筛选可用素材：`GET /api/v1/looks?ready_only=true&brand=Auralee`
+  - 随机抽可用素材：`GET /api/v1/looks/random?ready_only=true&count=10`
+  - 按 `sha256` 反查（用于 FitMVP `lint` 修 ID 漂移）：`GET /api/v1/looks/by-sha256/{sha12}`
+
+## 三、向后兼容性保证
+
+DATA 严格保持以下字段与路径永不破坏性变更：
+1. `looks` 表原有 25 个字段名与语义完全保留（FitMVP 既有 SQL 语句无需修改即可运行）。
+2. `fitmvp_ready_looks` 视图字段结构与 `looks` 表完全一致。
+3. 原图路径固定为 `data/images/{brand_slug}/{season}/{id}.jpg`（相对 FitMVP 根目录为 `DATA/data/images/...`）。
+4. 跨项目体检命令：
+   ```bash
+   .venv/bin/python -m src.wiki.manager lint --fitmvp-sources ../raw_images/sources.md
+   ```
+   可一次性核对 FitMVP 已登记的每一张图是否存在 ID 漂移、文件缺失或被上游后期废弃。

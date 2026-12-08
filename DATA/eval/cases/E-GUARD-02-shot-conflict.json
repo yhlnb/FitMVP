@@ -1,0 +1,14 @@
+{
+  "case_id": "E-GUARD-02",
+  "title": "备注写鞋出框但构图标 full_body 的矛盾拦截",
+  "mode": "expect_fail",
+  "expected_error_codes": ["shot_notes_contradiction"],
+  "item": {
+    "id": "__ANY_REAL_ID__",
+    "curation_status": "approved",
+    "shot_type": "full_body",
+    "quality_score": 4,
+    "curation_notes": "正面棚拍，灰大衣配直筒裤，鞋子出框",
+    "curated_by": "llm_triage"
+  }
+}

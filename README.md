@@ -21,7 +21,7 @@ DATA 质检通过池 ──export-fitmvp──▶ raw_images/sources.md 登记 �
 
 | 路径 | 作用 |
 |---|---|
-| `raw_images/` | 素材登记层：原图由同级 DATA 项目供数（只领质检通过的图），这里只存 `sources.md` 登记表（sha256 为凭据） |
+| `raw_images/` | 素材登记层：原图由子目录 `DATA/` 供数（只领质检通过的图），这里只存 `sources.md` 登记表（sha256 为凭据） |
 | `looks_db/` | Look 卡片 + `index.md`（粗排索引）；2026-12-08 起清空，从 DATA 重新拆图入库 |
 | `items_db/index.md` | 单品汇总表，入库时同步抽取 |
 | `schema/colors.md` | 颜色受控词表（13 个色系 + 2 个特殊值） |
