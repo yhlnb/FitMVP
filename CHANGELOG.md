@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## 2026-12-08 · 素材层切换到 DATA 快照
+
+### 为什么改
+- 旧素材 `raw_images/assets/` 里有大量本人照片，不适合留在公开仓库。
+- 同级 DATA 项目已有 540 张品牌 lookbook 快照（带品牌、季节、来源页溯源，已去重和画质过滤），可以作为素材来源。
+
+### 改了什么
+| 范围 | 改动 |
+|---|---|
+| `raw_images/` | 删除 `assets/`、`_inbox/`；`README.md` 重写：原图引用 `../DATA/data/images/`，不复制进仓库；以 sha256 为凭据，lint 负责修正 DATA 重建后的 ID 漂移；DATA 的风格 / 颜色字段只作参考 |
+| `raw_images/sources.md` | 新表头：源 ID（DATA ID）/ sha256 / 原图路径 / 来源 / 来源页 … |
+| `looks_db/`、`items_db/` | 清空 001–060 卡片与 ITM-001–203；编号不复用，新库从 061 / ITM-204 起 |
+| `skills/01` | 输入改为已登记的 DATA 源 ID；拆图前核对 sha256；非穿搭图标 `discarded` |
+| `skills/02` | 原图示例路径、库内缺口提示改为 DATA |
+| 其他 | `CLAUDE.md` 数据流与路由、`README.md`；删除含旧卡片副本的 `review_pack.md`；`eval/eval-log.md` 追加库重置说明 |
+
+### 待办
+- 从 DATA 选第一批图（建议按品牌均衡 50–80 张）拆图入库，再重跑回归用例。
+
 ## V3 · 2026-12-08 · 推断优先导购（进行中）
 
 ### 为什么改

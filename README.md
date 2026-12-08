@@ -7,7 +7,7 @@
 ## 流程
 
 ```
-raw_images/ ──01 拆图入库──▶ looks_db/ + items_db/
+DATA 快照 ─▶ raw_images/sources.md 登记 ──01 拆图入库──▶ looks_db/ + items_db/
 
 用户图片 / 文字 ──02 即时结构化──▶ validate_ids.py match（双库对比）──▶ 精排 ──▶ 结构化结果块
                                                                                        │
@@ -21,9 +21,9 @@ raw_images/ ──01 拆图入库──▶ looks_db/ + items_db/
 
 | 路径 | 作用 |
 |---|---|
-| `raw_images/` | 原图素材：`_inbox/` 投放 → `assets/` 只读原图，`sources.md` 登记 |
-| `looks_db/` | 60 张 Look 卡片 + `index.md`（粗排索引） |
-| `items_db/index.md` | 203 条单品汇总表，入库时同步抽取 |
+| `raw_images/` | 素材登记层：原图在同级 DATA 项目（`../DATA/data/`），这里只存 `sources.md` 登记表（sha256 为凭据） |
+| `looks_db/` | Look 卡片 + `index.md`（粗排索引）；2026-12-08 起清空，从 DATA 重新拆图入库 |
+| `items_db/index.md` | 单品汇总表，入库时同步抽取 |
 | `schema/colors.md` | 颜色受控词表（13 个色系 + 2 个特殊值） |
 | `skills/01-look-tagger.md` | 拆图、打标、入库 |
 | `skills/02-guide-flow.md` | 导购（V3）：图片或文字即时拆成结构化查询 → `match` 双库对比 → 精排 ≤3 套 → 校验 |

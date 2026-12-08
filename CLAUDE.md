@@ -7,7 +7,7 @@
 - 目标：从「内容审美」打通到「人货匹配与种草转化」。
 - 本项目**不写任何前后端业务代码**，完全基于本地 Markdown 文件系统 + 渐进式检索 + 模块化 Skill 跑通闭环。
 - 唯一例外（V2）：`scripts/validate_ids.py`（仅标准库），只负责「必须由代码保证」的推荐 ID 存在性与硬约束校验，以及双库对比（`match`）；颜色受控词表见 `schema/colors.md`。
-- 数据流：`raw_images/`（原图素材层：`_inbox/` 投放 → `assets/` 只读原图 + `sources.md` 登记表，规则见 `raw_images/README.md`）→ `skills/01` 拆解 → `looks_db/`（结构化卡片 + `index.md`）+ `items_db/index.md`（单品层汇总表，入库时同步抽取）→ `skills/02` 导购检索 → `scripts/validate_ids.py` 校验 → `skills/03` 文案润色 → `eval/eval-log.md` 评测复盘。
+- 数据流：`raw_images/`（原图素材层：原图来自 DATA 快照 `../DATA/data/`，本仓库只存 `sources.md` 登记表（以 sha256 为凭据），规则见 `raw_images/README.md`）→ `skills/01` 拆解 → `looks_db/`（结构化卡片 + `index.md`）+ `items_db/index.md`（单品层汇总表，入库时同步抽取）→ `skills/02` 导购检索 → `scripts/validate_ids.py` 校验 → `skills/03` 文案润色 → `eval/eval-log.md` 评测复盘。
 
 ## 二、路由规则
 
@@ -15,7 +15,7 @@
 |---|---|
 | “拆图 / 入库 / 打标” + 指定图片 | 读取并**严格执行** `skills/01-look-tagger.md`（用户只是上传图片求推荐时不算，走下一行，图片不入库） |
 | 上传穿搭或单品图片求推荐 / 提出穿搭诉求 / 模拟粉丝提问 / 已有单品求搭配或平替 | 读取并**严格执行** `skills/02-guide-flow.md`（先按 Step 1 把输入即时拆成结构化查询，再按 Step 2 同时对比 Look 库与单品库；先推断后确认，不先发选项让用户答题）；最终推荐文案必须按 `skills/03-copy-polish.md` 润色 |
-| “登记素材 / 体检素材库 / lint” | 按 `raw_images/README.md` 的 add / lint 流程执行，结果追加到 `raw_images/log.md` |
+| “登记素材 / 从 DATA 选图 / 体检素材库 / lint” | 按 `raw_images/README.md` 的 add / lint 流程执行，结果追加到 `raw_images/log.md` |
 | “记 Badcase / 复盘 / 评测” | 按 `eval/eval-log.md` 中的模板格式**追加**记录（不得改写历史记录） |
 
 未命中以上路由时，先用一句话确认用户意图，再决定执行哪个 Skill。

@@ -4,11 +4,14 @@
 
 ## 1. 输入
 
-- `raw_images/assets/img_xxx.ext` 路径，支持**单张**或**批量**（多路径 / 通配列表）。素材层规则见 `raw_images/README.md`。
-- 若用户给的图还在 `raw_images/_inbox/` 或用的是原文件名：先按 `raw_images/README.md` 的 **add** 流程登记（移入 `assets/`、追加 `sources.md`、写 `log.md`），再拆图。
-- `assets/` 内原图**只读**，严禁修改、覆盖或重命名。
+- 输入为 `raw_images/sources.md` 中已登记的**源 ID**（DATA ID，如 `auralee-2025-001`），支持**单张**或**批量**。原图在 DATA 项目里，路径见 `sources.md`「原图路径」列；素材层规则见 `raw_images/README.md`。
+- 用户直接给 DATA ID 或筛选条件、但还没登记的：先按 `raw_images/README.md` 的 **add** 流程登记，再拆图。
+- 拆图前用 sha256 核对图片仍是登记的那张（DATA 重建会重新编号）；对不上先走 lint 修正，不得拆错图。
+- DATA 原图**只读**，严禁复制进本仓库、修改或重命名。
+- DATA 自带的 `styles` / `tags` / `color_families` 只是品牌级配置和像素统计，**不得**直接抄进卡片；所有字段以看图为准。
+- 看图发现不是可拆的穿搭图（博客封面、单品平铺、局部特写等）：不建卡，`sources.md` 状态改 `discarded` 并写原因。
 - 批量时逐张处理，每张独立生成一个卡片文件，不合并。
-- 若路径不存在、非图片或未在 `raw_images/sources.md` 登记，直接报错并列出无效路径，不得跳过不提。
+- 若源 ID 未登记、原图路径不存在或 sha256 对不上，直接报错并列出无效项，不得跳过不提。
 
 ## 2. 强制输出结构（4 大模块 · 8 个字段，严禁写散文）
 
@@ -63,14 +66,14 @@
 ### 4.1 保存卡片文件
 
 - 路径格式：`looks_db/{编号}_{主风格}_{核心场景}_{季节}.md`
-  - 编号：三位递增，如 `001`、`002`；先读 `looks_db/index.md` 取当前最大 ID + 1。
+  - 编号：三位递增，如 `001`、`002`；先读 `looks_db/index.md` 取当前最大 ID + 1（编号永不复用，表头注明了空表时的起始号）。
   - 示例：`looks_db/001_极简通勤_办公室_秋.md`
 - 文件顶部必须注明原图路径：
 
 ```markdown
 # {编号} {主风格} · {核心场景} · {季节}
 
-> 原图：`raw_images/assets/img_xxx.jpg`（源 ID：img_xxx）
+> 原图：`../DATA/data/images/{brand_slug}/{season}/{源 ID}.jpg`（源 ID：{源 ID} · sha256 {前 12 位} · {品牌} {季节}）
 > 入库时间：YYYY-MM-DD
 > 待人工确认项：N 处（无则写 0）
 
@@ -122,7 +125,7 @@ Look 卡片与 `looks_db/index.md` 落盘后，立刻把该 Look 的**核心单�
 
 | 列 | 填写规则 |
 |---|---|
-| Item ID | `ITM-001` 起三位递增；先读 `items_db/index.md` 取当前最大号 + 1 |
+| Item ID | `ITM-001` 起三位递增；先读 `items_db/index.md` 取当前最大号 + 1（永不复用，空表起始号见表头） |
 | 品类 | 枚举，只能填：`外套` / `内搭` / `下装` / `鞋履` / `包袋配饰` |
 | 单品描述（版型+特征） | 版型 + 长度 + 关键特征，如 `短款落肩皮夹克，翻领明扣，罗纹下摆` |
 | 主色_色系 | **只能**从 `schema/colors.md` 受控词表里选一个值（13 个色系 + `多色/拼色` + `待人工确认`），按该文件第三节归类规则判定。色系拿不准、颜色看不清时一律填 `待人工确认`，不得猜 |
@@ -142,7 +145,7 @@ Look 卡片与 `looks_db/index.md` 落盘后，立刻把该 Look 的**核心单�
 ### 4.4 回写素材层
 
 - `raw_images/sources.md`：该源 ID 行状态改为 `ingested`，填「派生卡片」编号（一图多卡用 `/` 分隔）与入库日期。只改这一行的这几列。
-- `raw_images/log.md` 末尾追加：`## [YYYY-MM-DD] ingest | img_xxx → {卡片编号}`。
+- `raw_images/log.md` 末尾追加：`## [YYYY-MM-DD] ingest | {源 ID} → {卡片编号}`。
 
 ## 5. 完成回报
 
