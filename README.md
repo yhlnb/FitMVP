@@ -7,9 +7,11 @@
 ## 流程
 
 ```
-raw_images/ ──01 拆图入库──▶ looks_db/ + items_db/ ──02 导购检索──▶ 结构化结果块
-                                                                    │
-                                        validate_ids.py check ◀─────┘
+raw_images/ ──01 拆图入库──▶ looks_db/ + items_db/
+
+用户图片 / 文字 ──02 即时结构化──▶ validate_ids.py match（双库对比）──▶ 精排 ──▶ 结构化结果块
+                                                                                       │
+                                                           validate_ids.py check ◀─────┘
                                                 │ 通过
                                                 ▼
                                    03 文案润色 ──▶ 推荐方案 + 文案 ──▶ eval/ 复盘
@@ -24,9 +26,9 @@ raw_images/ ──01 拆图入库──▶ looks_db/ + items_db/ ──02 导购
 | `items_db/index.md` | 203 条单品汇总表，入库时同步抽取 |
 | `schema/colors.md` | 颜色受控词表（13 个色系 + 2 个特殊值） |
 | `skills/01-look-tagger.md` | 拆图、打标、入库 |
-| `skills/02-guide-flow.md` | 导购检索：路径 A（场景 / 痛点）或 B（已有单品），粗排 ≤3 套 → 精排 |
+| `skills/02-guide-flow.md` | 导购（V3）：图片或文字即时拆成结构化查询 → `match` 双库对比 → 精排 ≤3 套 → 校验 |
 | `skills/03-copy-polish.md` | 把已校验的结果写成可溯源的推荐文案 |
-| `scripts/validate_ids.py` | 唯一的代码：校验推荐 ID 是否存在、是否满足色系 / 品类 / 温区硬约束 |
+| `scripts/validate_ids.py` | 唯一的代码：`match` 双库对比用户的结构化查询；`check` 校验推荐 ID 是否存在、是否满足色系 / 品类 / 温区硬约束 |
 | `eval/` | Badcase 与回归评测记录（只追加） |
 
 ## 用法
@@ -53,6 +55,9 @@ python3 scripts/validate_ids.py candidates -h
 - [x] V1：Markdown 库 + 两阶段检索 + 三个 Skill 跑通闭环
 - [x] V2：颜色受控词表、`validate_ids.py` 程序兜底、单品层索引、回归评测 6 条全部通过
 - [x] 精简 `skills/03`：只保留导购文案模式
+
+**进行中**
+- [ ] V3：推断优先导购（图片 / 文字即时结构化 + 双库对比，取消逐个选项问答）；`match` 已实测，端到端用例见 `eval/eval-log.md` 第四节，尚未运行
 
 **下一步**（来自 V2 已知遗留）
 - [ ] 温区两段写法（单穿 / 叠穿）推广到 001 以外的叠穿卡片（006、010、023、026、030 等）并逐张复核
