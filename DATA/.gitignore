@@ -1,0 +1,12 @@
+# Virtual environment & Python caches (recreate after moving directory)
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS metadata
+.DS_Store
+
+# Brand lookbook raw images & thumbnails (~205MB, personal study only — do NOT commit to Git)
+data/images/
+data/thumbs/

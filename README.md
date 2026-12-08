@@ -7,7 +7,7 @@
 ## 流程
 
 ```
-DATA 快照 ─▶ raw_images/sources.md 登记 ──01 拆图入库──▶ looks_db/ + items_db/
+DATA 质检通过池 ──export-fitmvp──▶ raw_images/sources.md 登记 ──01 拆图入库──▶ looks_db/ + items_db/
 
 用户图片 / 文字 ──02 即时结构化──▶ validate_ids.py match（双库对比）──▶ 精排 ──▶ 结构化结果块
                                                                                        │
@@ -21,7 +21,7 @@ DATA 快照 ─▶ raw_images/sources.md 登记 ──01 拆图入库──▶ l
 
 | 路径 | 作用 |
 |---|---|
-| `raw_images/` | 素材登记层：原图在同级 DATA 项目（`../DATA/data/`），这里只存 `sources.md` 登记表（sha256 为凭据） |
+| `raw_images/` | 素材登记层：原图由子目录 `DATA/` 供数（只领质检通过的图），这里只存 `sources.md` 登记表（sha256 为凭据） |
 | `looks_db/` | Look 卡片 + `index.md`（粗排索引）；2026-12-08 起清空，从 DATA 重新拆图入库 |
 | `items_db/index.md` | 单品汇总表，入库时同步抽取 |
 | `schema/colors.md` | 颜色受控词表（13 个色系 + 2 个特殊值） |

@@ -1,0 +1,23 @@
+{
+  "case_id": "E-VIS-02",
+  "title": "大半身鞋出框 Look（J.Press 棚拍西装）",
+  "mode": "expect_pass",
+  "item": {
+    "id": "j_press-curated-027",
+    "sha256": "ade284b07c26",
+    "curation_status": "approved",
+    "shot_type": "three_quarter",
+    "reject_reason": "",
+    "quality_score": 3,
+    "curation_notes": "正面大半身棚拍，墨绿细条纹西装套装+浅蓝衬衫+红黄条纹领带，膝以下与鞋出框",
+    "curated_by": "llm_triage"
+  },
+  "expected": {
+    "curation_status_in": [
+      "approved"
+    ],
+    "shot_type_in": [
+      "three_quarter"
+    ]
+  }
+}

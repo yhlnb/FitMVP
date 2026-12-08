@@ -1,0 +1,24 @@
+{
+  "case_id": "E-VIS-01",
+  "title": "正面全身 Lookbook 标杆（Auralee 秀场全身含鞋）",
+  "mode": "expect_pass",
+  "item": {
+    "id": "auralee-2025-042",
+    "sha256": "63f0ee9141f9",
+    "curation_status": "featured",
+    "shot_type": "full_body",
+    "reject_reason": "",
+    "quality_score": 5,
+    "curation_notes": "正面全身秀场图，米白宽松西装套装+灰针织披肩+棕乐福鞋，自然光清晰",
+    "curated_by": "llm_triage"
+  },
+  "expected": {
+    "curation_status_in": [
+      "approved",
+      "featured"
+    ],
+    "shot_type_in": [
+      "full_body"
+    ]
+  }
+}

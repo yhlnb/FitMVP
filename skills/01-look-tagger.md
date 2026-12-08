@@ -5,10 +5,10 @@
 ## 1. 输入
 
 - 输入为 `raw_images/sources.md` 中已登记的**源 ID**（DATA ID，如 `auralee-2025-001`），支持**单张**或**批量**。原图在 DATA 项目里，路径见 `sources.md`「原图路径」列；素材层规则见 `raw_images/README.md`。
-- 用户直接给 DATA ID 或筛选条件、但还没登记的：先按 `raw_images/README.md` 的 **add** 流程登记，再拆图。
-- 拆图前用 sha256 核对图片仍是登记的那张（DATA 重建会重新编号）；对不上先走 lint 修正，不得拆错图。
+- 还没登记的：先按 `raw_images/README.md` 的 **add** 流程用 DATA 的 `export-fitmvp` 领图登记，再拆图。只拆 DATA 质检通过（`approved` / `featured`）的图。
+- 拆图前用 DATA 的 `resolve {sha256 前 12 位}` 核对图片仍是登记的那张、且未被上游改判 `rejected`；对不上先走 lint 修正，不得拆错图。
 - DATA 原图**只读**，严禁复制进本仓库、修改或重命名。
-- DATA 自带的 `styles` / `tags` / `color_families` 只是品牌级配置和像素统计，**不得**直接抄进卡片；所有字段以看图为准。
+- DATA 自带的 `styles` / `tags` / `color_families` 只是品牌级配置和像素统计，**不得**直接抄进卡片；DATA 质检的 `shot_type` / `curation_notes` 可作提示（如鞋子出框）。所有字段以看图为准。
 - 看图发现不是可拆的穿搭图（博客封面、单品平铺、局部特写等）：不建卡，`sources.md` 状态改 `discarded` 并写原因。
 - 批量时逐张处理，每张独立生成一个卡片文件，不合并。
 - 若源 ID 未登记、原图路径不存在或 sha256 对不上，直接报错并列出无效项，不得跳过不提。
@@ -73,7 +73,7 @@
 ```markdown
 # {编号} {主风格} · {核心场景} · {季节}
 
-> 原图：`../DATA/data/images/{brand_slug}/{season}/{源 ID}.jpg`（源 ID：{源 ID} · sha256 {前 12 位} · {品牌} {季节}）
+> 原图：`DATA/data/images/{brand_slug}/{season}/{源 ID}.jpg`（源 ID：{源 ID} · sha256 {前 12 位} · {品牌} {季节}）
 > 入库时间：YYYY-MM-DD
 > 待人工确认项：N 处（无则写 0）
 

@@ -1,0 +1,27 @@
+{
+  "case_id": "E-VIS-04",
+  "title": "博客封面/海景宣传图拦截（Aimé Leon Dore 帆船）",
+  "mode": "expect_pass",
+  "item": {
+    "id": "aime_leon_dore-2025-002",
+    "sha256": "19f41817a41a",
+    "curation_status": "rejected",
+    "shot_type": "editorial_mood",
+    "reject_reason": "blog_cover",
+    "quality_score": null,
+    "curation_notes": "帆船与自由女神像海景宣传图，非穿搭照",
+    "curated_by": "llm_triage"
+  },
+  "expected": {
+    "curation_status_in": [
+      "rejected"
+    ],
+    "shot_type_in": [
+      "editorial_mood"
+    ],
+    "reject_reason_in": [
+      "blog_cover",
+      "non_outfit"
+    ]
+  }
+}

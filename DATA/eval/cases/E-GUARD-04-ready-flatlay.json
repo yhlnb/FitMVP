@@ -1,0 +1,14 @@
+{
+  "case_id": "E-GUARD-04",
+  "title": "approved 混入非穿搭构图（flatlay_product）拦截",
+  "mode": "expect_fail",
+  "expected_error_codes": ["ready_non_outfit_shot"],
+  "item": {
+    "id": "__ANY_REAL_ID__",
+    "curation_status": "approved",
+    "shot_type": "flatlay_product",
+    "quality_score": 3,
+    "curation_notes": "针织衫静物平铺",
+    "curated_by": "llm_triage"
+  }
+}

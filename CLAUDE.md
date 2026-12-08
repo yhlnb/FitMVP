@@ -7,7 +7,8 @@
 - 目标：从「内容审美」打通到「人货匹配与种草转化」。
 - 本项目**不写任何前后端业务代码**，完全基于本地 Markdown 文件系统 + 渐进式检索 + 模块化 Skill 跑通闭环。
 - 唯一例外（V2）：`scripts/validate_ids.py`（仅标准库），只负责「必须由代码保证」的推荐 ID 存在性与硬约束校验，以及双库对比（`match`）；颜色受控词表见 `schema/colors.md`。
-- 数据流：`raw_images/`（原图素材层：原图来自 DATA 快照 `../DATA/data/`，本仓库只存 `sources.md` 登记表（以 sha256 为凭据），规则见 `raw_images/README.md`）→ `skills/01` 拆解 → `looks_db/`（结构化卡片 + `index.md`）+ `items_db/index.md`（单品层汇总表，入库时同步抽取）→ `skills/02` 导购检索 → `scripts/validate_ids.py` 校验 → `skills/03` 文案润色 → `eval/eval-log.md` 评测复盘。
+- 子目录 `DATA/` 是上游素材资产层（采集、质检、供数，含 Python 代码与自己的 `DATA/CLAUDE.md`），不受上条「不写代码」约束；FitMVP 侧只调用它的供数 CLI，不改它的数据。
+- 数据流：`raw_images/`（原图素材层：原图由上游 DATA 供数（只领质检通过的 `approved` / `featured` 池，契约见 `DATA/wiki/contracts/fitmvp-interface.md`），本仓库只存 `sources.md` 登记表（以 sha256 为凭据），规则见 `raw_images/README.md`）→ `skills/01` 拆解 → `looks_db/`（结构化卡片 + `index.md`）+ `items_db/index.md`（单品层汇总表，入库时同步抽取）→ `skills/02` 导购检索 → `scripts/validate_ids.py` 校验 → `skills/03` 文案润色 → `eval/eval-log.md` 评测复盘。
 
 ## 二、路由规则
 

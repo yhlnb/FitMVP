@@ -1,0 +1,14 @@
+{
+  "case_id": "E-GUARD-03",
+  "title": "rejected 缺少 reject_reason 拦截",
+  "mode": "expect_fail",
+  "expected_error_codes": ["missing_reject_reason"],
+  "item": {
+    "id": "__ANY_REAL_ID__",
+    "curation_status": "rejected",
+    "shot_type": "flatlay_product",
+    "reject_reason": "",
+    "curation_notes": "白色衬衫单品平铺图",
+    "curated_by": "llm_triage"
+  }
+}

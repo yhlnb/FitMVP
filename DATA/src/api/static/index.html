@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOOKBOOK ARCHIVE — Minimalist OOTD Snapshot</title>
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --surface: #ffffff;
+      --surface-muted: #efede8;
+      --text: #161614;
+      --text-muted: #6f6d67;
+      --border: #e3e0d8;
+      --accent: #161614;
+      --accent-fg: #faf9f6;
+      --radius: 6px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 246, 243, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-right: auto;
+    }
+
+    .brand-mark h1 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .count-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .search-box {
+      position: relative;
+      width: 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 34px;
+      padding: 0 12px 0 32px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--text);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .btn:hover {
+      border-color: var(--text);
+      background: var(--surface-muted);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    .btn.primary:hover {
+      opacity: 0.88;
+    }
+
+    /* Filter Bar */
+    .filters-wrap {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 16px 24px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      width: 56px;
+      flex-shrink: 0;
+    }
+
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.12s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip:hover {
+      border-color: var(--text);
+      background: var(--surface);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    .chip .cnt {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      opacity: 0.65;
+    }
+
+    .color-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    select.compact-select {
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Masonry Lookbook Grid */
+    .gallery-wrap {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 12px 24px 64px;
+    }
+
+    .grid {
+      columns: 5 240px;
+      column-gap: 16px;
+    }
+
+    .card {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(227, 224, 216, 0.7);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(22, 22, 20, 0.08);
+    }
+
+    .card img {
+      width: 100%;
+      display: block;
+      background: var(--surface-muted);
+      min-height: 220px;
+      object-fit: cover;
+    }
+
+    .card-meta {
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+    }
+
+    .card-brand {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .card-season {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .swatches {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .swatch-mini {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    /* Footer / Load More */
+    .pager {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .pager-info {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(16, 16, 14, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 10px;
+      max-width: 1120px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) 340px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    @media (max-width: 860px) {
+      .modal {
+        grid-template-columns: 1fr;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+      .modal-img-pane {
+        max-height: 58vh;
+      }
+    }
+
+    .modal-img-pane {
+      background: #111110;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 420px;
+    }
+
+    .modal-img-pane img {
+      max-width: 100%;
+      max-height: 90vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(20, 20, 18, 0.55);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .nav-arrow:hover { background: rgba(20, 20, 18, 0.88); }
+    .nav-arrow.prev { left: 14px; }
+    .nav-arrow.next { right: 14px; }
+
+    .modal-info-pane {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+      border-left: 1px solid var(--border);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .modal-brand {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .modal-collection {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover { background: var(--surface-muted); }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 12px;
+      background: var(--bg);
+      border-radius: var(--radius);
+    }
+
+    .meta-item .k {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .meta-item .v {
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .palette-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .palette-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--surface);
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      font-size: 11px;
+      color: var(--text);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .tag-badge:hover {
+      border-color: var(--text);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+    .card-badge.approved { background: rgba(28, 124, 68, 0.88); color: #fff; }
+    .card-badge.featured { background: rgba(180, 128, 22, 0.92); color: #fff; }
+    .card-badge.rejected { background: rgba(164, 48, 48, 0.88); color: #fff; }
+    .card-badge.archived { background: rgba(88, 86, 80, 0.85); color: #fff; }
+
+    .triage-box {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .triage-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .triage-btn {
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .triage-btn:hover { border-color: var(--text); }
+    .triage-btn.active-approved { background: #1c7c44; color: #fff; border-color: #1c7c44; }
+    .triage-btn.active-featured { background: #b48016; color: #fff; border-color: #b48016; }
+    .triage-btn.active-rejected { background: #a43030; color: #fff; border-color: #a43030; }
+
+    .triage-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .triage-select, .triage-input {
+      width: 100%;
+      height: 28px;
+      padding: 0 8px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11px;
+      outline: none;
+    }
+    .triage-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      background: var(--accent);
+      color: var(--accent-fg);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.18s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .modal-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark">
+        <h1>Lookbook Archive</h1>
+        <span class="count-pill" id="countPill">Loading...</span>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="搜索品牌、单品、色系、标签..." />
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="syncWikiBtn" title="将最新质检结果同步写入 wiki/ Markdown 文件">↻ 同步 Wiki</button>
+        <button class="btn" id="shuffleBtn" title="随机打乱当前筛选结果">⇄ 随机灵感</button>
+        <button class="btn" id="resetBtn">重置</button>
+        <a class="btn" href="/docs" target="_blank" rel="noopener">API Docs</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="filters-wrap">
+    <div class="filter-row" id="statusRow">
+      <span class="filter-label">Curation</span>
+    </div>
+    <div class="filter-row" id="styleRow">
+      <span class="filter-label">Style</span>
+    </div>
+    <div class="filter-row" id="brandRow">
+      <span class="filter-label">Brand</span>
+    </div>
+    <div class="filter-row" id="colorRow">
+      <span class="filter-label">Color</span>
+      <select class="compact-select" id="seasonSelect" style="margin-left:auto">
+        <option value="">全部季节</option>
+      </select>
+      <select class="compact-select" id="genderSelect">
+        <option value="">全部性别</option>
+      </select>
+    </div>
+  </section>
+
+  <main class="gallery-wrap">
+    <div class="grid" id="grid"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      当前筛选条件下没有匹配的 Look，试着减少筛选条件或点击「重置」。
+    </div>
+    <div class="pager" id="pager">
+      <div class="pager-info" id="pagerInfo"></div>
+      <button class="btn primary" id="loadMoreBtn" style="display:none;">加载更多 Look</button>
+    </div>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-img-pane">
+        <button class="nav-arrow prev" id="prevBtn" aria-label="Previous">‹</button>
+        <img id="modalImg" src="" alt="" />
+        <button class="nav-arrow next" id="nextBtn" aria-label="Next">›</button>
+      </div>
+      <div class="modal-info-pane">
+        <div class="modal-header">
+          <div>
+            <div class="modal-brand" id="modalBrand"></div>
+            <div class="modal-collection" id="modalCollection"></div>
+          </div>
+          <button class="close-btn" id="closeModalBtn" aria-label="Close">×</button>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-item"><div class="k">Season</div><div class="v" id="modalSeason">-</div></div>
+          <div class="meta-item"><div class="k">Gender</div><div class="v" id="modalGender">-</div></div>
+          <div class="meta-item"><div class="k">Resolution</div><div class="v" id="modalRes">-</div></div>
+          <div class="meta-item"><div class="k">Source</div><div class="v" id="modalSource">-</div></div>
+        </div>
+
+        <div>
+          <div class="section-title">Palette</div>
+          <div class="palette-list" id="modalPalette"></div>
+        </div>
+
+        <div>
+          <div class="section-title">Styles & Tags (点击筛选)</div>
+          <div class="tag-cloud" id="modalTags"></div>
+        </div>
+
+        <div class="triage-box">
+          <div class="triage-hint">
+            <span>TRIAGE · FITMVP 质检</span>
+            <span id="modalSha">-</span>
+          </div>
+          <div class="triage-actions">
+            <button class="triage-btn" id="btnApprove" title="快捷键 A">✓ 通过 (A)</button>
+            <button class="triage-btn" id="btnFeature" title="快捷键 F">★ 精选 (F)</button>
+            <button class="triage-btn" id="btnReject" title="快捷键 R">✕ 废弃 (R)</button>
+          </div>
+          <div class="triage-row">
+            <select class="triage-select" id="modalShotType" title="构图类型">
+              <option value="unknown">构图: 未标注</option>
+              <option value="full_body">全身 full_body</option>
+              <option value="three_quarter">大半身 three_quarter</option>
+              <option value="half_body">半身 half_body</option>
+              <option value="closeup_detail">局部特写 closeup</option>
+              <option value="flatlay_product">单品平铺 flatlay</option>
+              <option value="editorial_mood">氛围/封面 mood</option>
+              <option value="multi_person">多人 multi_person</option>
+              <option value="collage">拼图 collage</option>
+            </select>
+            <select class="triage-select" id="modalRejectReason" title="废弃原因（废弃时必填）">
+              <option value="">废弃原因: 无</option>
+              <option value="flatlay_product">单品平铺</option>
+              <option value="blog_cover">博客/文章封面</option>
+              <option value="closeup_only">局部特写/看不全</option>
+              <option value="heavy_crop">严重裁切</option>
+              <option value="low_visibility">暗光/模糊/遮挡</option>
+              <option value="duplicate_visual">视觉重复</option>
+              <option value="non_outfit">非穿搭图</option>
+              <option value="text_overlay">文字遮挡</option>
+              <option value="unwearable_runway">秀场难日常参考</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+          <div class="triage-row" style="grid-template-columns: 78px 1fr auto;">
+            <select class="triage-select" id="modalScore" title="质量评分">
+              <option value="">评分 -</option>
+              <option value="5">5 分</option>
+              <option value="4">4 分</option>
+              <option value="3">3 分</option>
+              <option value="2">2 分</option>
+              <option value="1">1 分</option>
+            </select>
+            <input class="triage-input" id="modalNotes" type="text" placeholder="视觉备注（如：全身正面、自然光清晰）" />
+            <button class="triage-btn" id="btnSaveTriage" style="padding:0 10px;">保存</button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <a class="btn primary" id="openOriginalBtn" href="#" target="_blank" rel="noopener">查看高清原图</a>
+          <a class="btn" id="openSourceBtn" href="#" target="_blank" rel="noopener">品牌官网出处 ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STATUS_LABELS = {
+      "": "全部",
+      ready: "FitMVP 可用",
+      unreviewed: "待审 unreviewed",
+      approved: "通过 approved",
+      featured: "精选 featured",
+      rejected: "已弃 rejected",
+    };
+
+    const STYLE_LABELS = {
+      minimalist: "极简 Minimalist",
+      japanese_clean: "日系 Clean Fit",
+      scandinavian_minimal: "北欧极简",
+      ivy_prep: "美式学院 Ivy/Prep",
+      designer_minimal: "智性极简",
+      classic_heritage: "经典复古 Heritage",
+      intellectual_luxury: "设计师时装",
+      daily_ootd: "日常 OOTD",
+    };
+
+    const COLOR_HEX = {
+      black: "#181818",
+      charcoal: "#3e3e3c",
+      gray: "#91918c",
+      white: "#fafaf8",
+      off_white: "#edeae2",
+      beige: "#d5c7b2",
+      camel: "#b99268",
+      brown: "#6b4f3a",
+      navy: "#223047",
+      blue: "#57789c",
+      olive: "#5d6647",
+      green: "#3e624d",
+      burgundy: "#6a2832",
+      red: "#a93832",
+      purple: "#5d4968",
+    };
+
+    const state = {
+      page: 1,
+      pageSize: 40,
+      total: 0,
+      totalPages: 0,
+      status: "",
+      style: "",
+      brands: new Set(),
+      color: "",
+      season: "",
+      gender: "",
+      tag: "",
+      q: "",
+      sort: "random",
+      seed: Math.floor(Math.random() * 100000),
+      items: [],
+      activeIndex: -1,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    async function loadFacets() {
+      const res = await fetch("/api/v1/facets");
+      const data = await res.json();
+
+      // Curation status row
+      const statusRow = $("statusRow");
+      statusRow.innerHTML = '<span class="filter-label">Curation</span>';
+      const statusMap = Object.fromEntries((data.curation_statuses || []).map((s) => [s.value, s.count]));
+      const statusChips = [
+        ["", data.total_looks],
+        ["ready", data.ready_looks || 0],
+        ["unreviewed", statusMap.unreviewed || 0],
+        ["featured", statusMap.featured || 0],
+        ["approved", statusMap.approved || 0],
+        ["rejected", statusMap.rejected || 0],
+      ];
+      statusChips.forEach(([key, cnt]) => {
+        const c = makeChip(STATUS_LABELS[key] || key, cnt, () => {
+          state.status = state.status === key ? "" : key;
+          refreshFromPage1();
+        });
+        c.dataset.status = key;
+        statusRow.appendChild(c);
+      });
+
+      // Style pills
+      const styleRow = $("styleRow");
+      styleRow.innerHTML = '<span class="filter-label">Style</span>';
+      const preferredOrder = ["minimalist", "japanese_clean", "scandinavian_minimal", "ivy_prep", "designer_minimal"];
+      const styleMap = Object.fromEntries(data.styles.map((s) => [s.value, s.count]));
+
+      const allStyleChip = makeChip("全部", data.total_looks, () => {
+        state.style = "";
+        refreshFromPage1();
+      });
+      allStyleChip.dataset.style = "";
+      styleRow.appendChild(allStyleChip);
+
+      preferredOrder.forEach((key) => {
+        if (!styleMap[key]) return;
+        const c = makeChip(STYLE_LABELS[key] || key, styleMap[key], () => {
+          state.style = state.style === key ? "" : key;
+          refreshFromPage1();
+        });
+        c.dataset.style = key;
+        styleRow.appendChild(c);
+      });
+
+      // Brand multi-select chips
+      const brandRow = $("brandRow");
+      brandRow.innerHTML = '<span class="filter-label">Brand</span>';
+      data.brands.forEach((b) => {
+        const c = makeChip(b.value, b.count, () => {
+          if (state.brands.has(b.value)) state.brands.delete(b.value);
+          else state.brands.add(b.value);
+          refreshFromPage1();
+        });
+        c.dataset.brand = b.value;
+        brandRow.appendChild(c);
+      });
+
+      // Color chips
+      const colorRow = $("colorRow");
+      const seasonSelect = $("seasonSelect");
+      const genderSelect = $("genderSelect");
+      colorRow.querySelectorAll(".chip").forEach((n) => n.remove());
+      data.color_families.slice(0, 12).forEach((cf) => {
+        const btn = document.createElement("button");
+        btn.className = "chip";
+        btn.dataset.color = cf.value;
+        btn.innerHTML = `<span class="color-dot" style="background:${COLOR_HEX[cf.value] || "#ccc"}"></span>${cf.value}<span class="cnt">${cf.count}</span>`;
+        btn.onclick = () => {
+          state.color = state.color === cf.value ? "" : cf.value;
+          refreshFromPage1();
+        };
+        colorRow.insertBefore(btn, seasonSelect);
+      });
+
+      // Season dropdown
+      seasonSelect.innerHTML = '<option value="">全部季节</option>';
+      data.seasons.forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = s.value;
+        opt.textContent = `${s.value} (${s.count})`;
+        seasonSelect.appendChild(opt);
+      });
+
+      // Gender dropdown
+      genderSelect.innerHTML = '<option value="">全部性别</option>';
+      data.genders.forEach((g) => {
+        const opt = document.createElement("option");
+        opt.value = g.value;
+        opt.textContent = `${g.value} (${g.count})`;
+        genderSelect.appendChild(opt);
+      });
+
+      syncActiveChips();
+    }
+
+    function makeChip(label, count, onClick) {
+      const btn = document.createElement("button");
+      btn.className = "chip";
+      btn.innerHTML = `${label}<span class="cnt">${count}</span>`;
+      btn.onclick = onClick;
+      return btn;
+    }
+
+    function syncActiveChips() {
+      document.querySelectorAll("#statusRow .chip").forEach((el) => {
+        el.classList.toggle("active", el.dataset.status === state.status);
+      });
+      document.querySelectorAll("#styleRow .chip").forEach((el) => {
+        el.classList.toggle("active", el.dataset.style === state.style);
+      });
+      document.querySelectorAll("#brandRow .chip").forEach((el) => {
+        el.classList.toggle("active", state.brands.has(el.dataset.brand));
+      });
+      document.querySelectorAll("#colorRow .chip").forEach((el) => {
+        el.classList.toggle("active", el.dataset.color === state.color);
+      });
+      $("seasonSelect").value = state.season;
+      $("genderSelect").value = state.gender;
+      $("searchInput").value = state.q;
+    }
+
+    function buildQueryParams() {
+      const params = new URLSearchParams();
+      params.set("page", String(state.page));
+      params.set("page_size", String(state.pageSize));
+      params.set("sort", state.sort);
+      if (state.sort === "random") params.set("seed", String(state.seed));
+      if (state.status === "ready") params.set("ready_only", "true");
+      else if (state.status) params.set("status", state.status);
+      if (state.style) params.set("style", state.style);
+      state.brands.forEach((b) => params.append("brand", b));
+      if (state.color) params.set("color", state.color);
+      if (state.season) params.set("season", state.season);
+      if (state.gender) params.set("gender", state.gender);
+      if (state.tag) params.set("tag", state.tag);
+      if (state.q.trim()) params.set("q", state.q.trim());
+      return params;
+    }
+
+    async function fetchLooks({ append = false } = {}) {
+      syncActiveChips();
+      const params = buildQueryParams();
+      const res = await fetch(`/api/v1/looks?${params.toString()}`);
+      const data = await res.json();
+
+      state.total = data.total;
+      state.totalPages = data.total_pages;
+
+      if (append) {
+        const startIdx = state.items.length;
+        state.items = state.items.concat(data.items);
+        renderCards(data.items, startIdx);
+      } else {
+        state.items = data.items;
+        $("grid").innerHTML = "";
+        renderCards(data.items, 0);
+      }
+
+      const tagHint = state.tag ? ` · #${state.tag}` : "";
+      $("countPill").textContent = `${data.total} LOOKS${tagHint}`;
+      $("emptyState").style.display = data.total === 0 ? "block" : "none";
+      $("pagerInfo").textContent =
+        data.total > 0 ? `已显示 ${state.items.length} / ${data.total} 张` : "";
+      $("loadMoreBtn").style.display = state.page < state.totalPages ? "inline-flex" : "none";
+    }
+
+    function renderCards(items, startIdx) {
+      const frag = document.createDocumentFragment();
+      items.forEach((item, offset) => {
+        const idx = startIdx + offset;
+        const card = document.createElement("article");
+        card.className = "card";
+        card.onclick = () => openModal(idx);
+
+        const swatchesHtml = (item.dominant_colors || [])
+          .slice(0, 3)
+          .map((hex) => `<span class="swatch-mini" style="background:${hex}" title="${hex}"></span>`)
+          .join("");
+
+        const badgeHtml =
+          item.curation_status && item.curation_status !== "unreviewed"
+            ? `<span class="card-badge ${item.curation_status}">${item.curation_status.toUpperCase()}</span>`
+            : "";
+
+        card.dataset.id = item.id;
+        card.innerHTML = `
+          ${badgeHtml}
+          <img src="${item.thumb_url}" alt="${item.brand} ${item.season}" loading="lazy" decoding="async" />
+          <div class="card-meta">
+            <span class="card-brand">${item.brand}</span>
+            <span class="card-right">
+              <span class="card-season">${item.season}</span>
+              <span class="swatches">${swatchesHtml}</span>
+            </span>
+          </div>
+        `;
+        frag.appendChild(card);
+      });
+      $("grid").appendChild(frag);
+    }
+
+    function refreshFromPage1() {
+      state.page = 1;
+      fetchLooks({ append: false });
+    }
+
+    function openModal(index) {
+      if (index < 0 || index >= state.items.length) return;
+      state.activeIndex = index;
+      const item = state.items[index];
+
+      $("modalImg").src = item.image_url;
+      $("modalImg").alt = `${item.brand} ${item.season}`;
+      $("modalBrand").textContent = item.brand;
+      $("modalCollection").textContent = item.collection || item.id;
+      $("modalSeason").textContent = item.season;
+      $("modalGender").textContent = item.gender;
+      $("modalRes").textContent = `${item.width} × ${item.height}`;
+      $("modalSource").textContent = item.source;
+      $("openOriginalBtn").href = item.image_url;
+      $("openSourceBtn").href = item.source_page_url;
+      syncModalTriage(item);
+
+      const palette = $("modalPalette");
+      palette.innerHTML = "";
+      (item.dominant_colors || []).forEach((hex, i) => {
+        const fam = (item.color_families || [])[i] || "";
+        const span = document.createElement("span");
+        span.className = "palette-chip";
+        span.innerHTML = `<span class="color-dot" style="background:${hex}"></span>${hex}${fam ? " · " + fam : ""}`;
+        palette.appendChild(span);
+      });
+
+      const tagsEl = $("modalTags");
+      tagsEl.innerHTML = "";
+      [...new Set([...(item.styles || []), ...(item.tags || [])])].forEach((t) => {
+        const b = document.createElement("button");
+        b.className = "tag-badge";
+        b.textContent = `#${t}`;
+        b.onclick = () => {
+          closeModal();
+          state.tag = t;
+          refreshFromPage1();
+        };
+        tagsEl.appendChild(b);
+      });
+
+      $("modalBackdrop").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function syncModalTriage(item) {
+      $("modalSha").textContent = `${item.id} · ${(item.sha256 || "").slice(0, 12)}`;
+      $("modalShotType").value = item.shot_type || "unknown";
+      $("modalRejectReason").value = item.reject_reason || "";
+      $("modalScore").value = item.quality_score ? String(item.quality_score) : "";
+      $("modalNotes").value = item.curation_notes || "";
+      $("btnApprove").className = "triage-btn" + (item.curation_status === "approved" ? " active-approved" : "");
+      $("btnFeature").className = "triage-btn" + (item.curation_status === "featured" ? " active-featured" : "");
+      $("btnReject").className = "triage-btn" + (item.curation_status === "rejected" ? " active-rejected" : "");
+    }
+
+    async function saveCuration(statusOverride = null, { advance = false } = {}) {
+      if (state.activeIndex < 0 || state.activeIndex >= state.items.length) return;
+      const item = state.items[state.activeIndex];
+      const nextStatus = statusOverride || item.curation_status || "unreviewed";
+      let shotType = $("modalShotType").value;
+      if ((nextStatus === "approved" || nextStatus === "featured") && shotType === "unknown") {
+        shotType = "full_body";
+      }
+      let rejectReason = $("modalRejectReason").value;
+      if (nextStatus === "rejected" && !rejectReason) {
+        rejectReason = "non_outfit";
+      }
+      const scoreVal = $("modalScore").value;
+      const body = {
+        curation_status: nextStatus,
+        shot_type: shotType,
+        reject_reason: nextStatus === "rejected" ? rejectReason : "",
+        quality_score: scoreVal ? Number(scoreVal) : null,
+        curation_notes: $("modalNotes").value.trim(),
+        curated_by: "human_ui",
+      };
+
+      const res = await fetch(`/api/v1/looks/${encodeURIComponent(item.id)}/curation`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) {
+        showToast("保存失败，请检查服务日志");
+        return;
+      }
+      const updated = await res.json();
+      state.items[state.activeIndex] = updated;
+      syncModalTriage(updated);
+
+      // Update badge on corresponding card in grid without full reload
+      const cardEl = document.querySelector(`.card[data-id="${CSS.escape(updated.id)}"]`);
+      if (cardEl) {
+        const oldBadge = cardEl.querySelector(".card-badge");
+        if (oldBadge) oldBadge.remove();
+        if (updated.curation_status !== "unreviewed") {
+          const b = document.createElement("span");
+          b.className = `card-badge ${updated.curation_status}`;
+          b.textContent = updated.curation_status.toUpperCase();
+          cardEl.prepend(b);
+        }
+      }
+
+      showToast(`${updated.id} → ${updated.curation_status}`);
+      loadFacets();
+      if (advance && state.activeIndex + 1 < state.items.length) {
+        openModal(state.activeIndex + 1);
+      }
+    }
+
+    function closeModal() {
+      $("modalBackdrop").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    // Event wiring
+    let searchTimer = null;
+    $("searchInput").addEventListener("input", (e) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.q = e.target.value;
+        refreshFromPage1();
+      }, 240);
+    });
+
+    $("seasonSelect").addEventListener("change", (e) => {
+      state.season = e.target.value;
+      refreshFromPage1();
+    });
+
+    $("genderSelect").addEventListener("change", (e) => {
+      state.gender = e.target.value;
+      refreshFromPage1();
+    });
+
+    $("shuffleBtn").addEventListener("click", () => {
+      state.sort = "random";
+      state.seed = Math.floor(Math.random() * 1000000);
+      refreshFromPage1();
+    });
+
+    $("syncWikiBtn").addEventListener("click", async () => {
+      const res = await fetch("/api/v1/wiki/sync", { method: "POST" });
+      if (res.ok) {
+        const data = await res.json();
+        showToast(`Wiki 已同步：可用 ${data.ready_looks} / 总计 ${data.total_looks}`);
+      } else {
+        showToast("Wiki 同步失败");
+      }
+    });
+
+    $("btnApprove").addEventListener("click", () => saveCuration("approved", { advance: true }));
+    $("btnFeature").addEventListener("click", () => saveCuration("featured", { advance: true }));
+    $("btnReject").addEventListener("click", () => saveCuration("rejected", { advance: true }));
+    $("btnSaveTriage").addEventListener("click", () => saveCuration(null, { advance: false }));
+
+    $("resetBtn").addEventListener("click", () => {
+      state.status = "";
+      state.style = "";
+      state.brands.clear();
+      state.color = "";
+      state.season = "";
+      state.gender = "";
+      state.tag = "";
+      state.q = "";
+      state.sort = "random";
+      state.seed = Math.floor(Math.random() * 1000000);
+      refreshFromPage1();
+    });
+
+    $("loadMoreBtn").addEventListener("click", () => {
+      if (state.page < state.totalPages) {
+        state.page += 1;
+        fetchLooks({ append: true });
+      }
+    });
+
+    $("closeModalBtn").addEventListener("click", closeModal);
+    $("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target === $("modalBackdrop")) closeModal();
+    });
+    $("prevBtn").addEventListener("click", () => openModal(state.activeIndex - 1));
+    $("nextBtn").addEventListener("click", () => openModal(state.activeIndex + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (!$("modalBackdrop").classList.contains("open")) return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+      const inInput = tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA";
+      if (e.key === "Escape") { closeModal(); return; }
+      if (inInput) return;
+      if (e.key === "ArrowLeft") openModal(state.activeIndex - 1);
+      else if (e.key === "ArrowRight") openModal(state.activeIndex + 1);
+      else if (e.key === "a" || e.key === "A") saveCuration("approved", { advance: true });
+      else if (e.key === "f" || e.key === "F") saveCuration("featured", { advance: true });
+      else if (e.key === "r" || e.key === "R") saveCuration("rejected", { advance: true });
+    });
+
+    // Init
+    loadFacets().then(() => fetchLooks());
+  </script>
+</body>
+</html>

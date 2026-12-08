@@ -1,0 +1,693 @@
+[
+  {
+    "slug": "auralee",
+    "name": "Auralee",
+    "tier": "core",
+    "base_url": "https://auralee.jp",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://auralee.jp/collection/",
+        "status_code": 200,
+        "img_tags": 135,
+        "title": "COLLECTION - AURALEE Official Website"
+      },
+      {
+        "url": "https://auralee.jp/projects/",
+        "status_code": 200,
+        "img_tags": 44,
+        "title": "PROJECTS - AURALEE Official Website"
+      }
+    ],
+    "discovered_links": [
+      "https://auralee.jp/collection/",
+      "https://auralee.jp/projects",
+      "https://auralee.jp/collection",
+      "https://auralee.jp/collection/aw-26",
+      "https://auralee.jp/collection/ss-26",
+      "https://auralee.jp/collection/aw-25",
+      "https://auralee.jp/collection/ss-25",
+      "https://auralee.jp/collection/aw-24",
+      "https://auralee.jp/collection/ss-24",
+      "https://auralee.jp/collection/aw-23",
+      "https://auralee.jp/collection/ss-23",
+      "https://auralee.jp/collection/aw-22",
+      "https://auralee.jp/projects/31",
+      "https://auralee.jp/projects/30",
+      "https://auralee.jp/projects/29",
+      "https://auralee.jp/projects/28",
+      "https://auralee.jp/projects/27",
+      "https://auralee.jp/projects/26",
+      "https://auralee.jp/projects/25",
+      "https://auralee.jp/projects/24",
+      "https://auralee.jp/projects/23",
+      "https://auralee.jp/projects/22"
+    ],
+    "img_count_sample": 135,
+    "notes": []
+  },
+  {
+    "slug": "comoli",
+    "name": "COMOLI",
+    "tier": "japanese_minimal",
+    "base_url": "https://www.comoli.jp",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://www.comoli.jp/",
+        "status_code": 200,
+        "img_tags": 20,
+        "title": "COMOLI"
+      }
+    ],
+    "discovered_links": [],
+    "img_count_sample": 20,
+    "notes": [
+      "https://www.comoli.jp/look/ -> http_404"
+    ]
+  },
+  {
+    "slug": "aton",
+    "name": "ATON",
+    "tier": "japanese_minimal",
+    "base_url": "https://aton-tokyo.com",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://aton-tokyo.com/",
+        "status_code": 200,
+        "img_tags": 1,
+        "title": "ATON  |  エイトン"
+      }
+    ],
+    "discovered_links": [
+      "https://aton-tokyo.com/collections/women-all",
+      "https://aton-tokyo.com/collections/men-all",
+      "https://aton-staples.com/collections/frontpage",
+      "https://aton-tokyo.com/collections/women",
+      "https://aton-tokyo.com/collections/men_all"
+    ],
+    "img_count_sample": 1,
+    "notes": [
+      "https://aton-tokyo.com/lookbook/ -> http_404",
+      "https://aton-tokyo.com/collection/ -> http_404"
+    ]
+  },
+  {
+    "slug": "graphpaper",
+    "name": "Graphpaper",
+    "tier": "japanese_minimal",
+    "base_url": "https://graphpaper-tokyo.com",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://graphpaper-tokyo.com/",
+        "status_code": 200,
+        "img_tags": 154,
+        "title": "Graphpaper official site"
+      }
+    ],
+    "discovered_links": [
+      "https://graphpaper-tokyo.com/collections/mens",
+      "https://graphpaper-tokyo.com/collections/womens",
+      "https://graphpaper-tokyo.com/collections/accessories",
+      "https://graphpaper-tokyo.com/collections/objects-furniture",
+      "https://graphpaper-tokyo.com/collections/will-be-available-soon",
+      "https://graphpaper-tokyo.com/pages/collection-2026-autumn-winter",
+      "https://graphpaper-tokyo.com/pages/collection-2026-spring-summer",
+      "https://graphpaper-tokyo.com/pages/collection-2025-autumn-winter",
+      "https://graphpaper-tokyo.com/pages/collection-2025-spring-summer",
+      "https://graphpaper-tokyo.com/pages/collection-2024-autumn-winter",
+      "https://graphpaper-tokyo.com/pages/collection-2024-spring-summer",
+      "https://graphpaper-tokyo.com/pages/collection-2023-autumn-winter"
+    ],
+    "img_count_sample": 154,
+    "notes": [
+      "https://graphpaper-tokyo.com/pages/collection -> http_404",
+      "https://graphpaper-tokyo.com/blogs/collection -> http_404"
+    ]
+  },
+  {
+    "slug": "yoke",
+    "name": "YOKE",
+    "tier": "japanese_minimal",
+    "base_url": "https://www.yoketokyo.com",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://yoketokyo.com/",
+        "status_code": 200,
+        "img_tags": 93,
+        "title": "YOKE | Official Website | 日本"
+      }
+    ],
+    "discovered_links": [
+      "https://yoketokyo.com/collections/shop-all-men",
+      "https://yoketokyo.com/collections/new-arrivals",
+      "https://yoketokyo.com/collections/next-restock",
+      "https://yoketokyo.com/collections/jackets-men",
+      "https://yoketokyo.com/collections/blousons-%E3%82%B3%E3%83%94%E3%83%BC",
+      "https://yoketokyo.com/collections/coats-men",
+      "https://yoketokyo.com/collections/knitwear-men",
+      "https://yoketokyo.com/collections/shirts-%E3%82%B3%E3%83%94%E3%83%BC",
+      "https://yoketokyo.com/collections/t-shirts-tops-men",
+      "https://yoketokyo.com/collections/pants-men",
+      "https://yoketokyo.com/collections/accessories",
+      "https://yoketokyo.com/collections/shop-all-women"
+    ],
+    "img_count_sample": 93,
+    "notes": [
+      "https://www.yoketokyo.com/collection -> http_404"
+    ]
+  },
+  {
+    "slug": "ssstein",
+    "name": "ssstein",
+    "tier": "japanese_minimal",
+    "base_url": "https://ssstein.com",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://ssstein.com/",
+        "status_code": 200,
+        "img_tags": 70,
+        "title": "ssstein｜official website"
+      }
+    ],
+    "discovered_links": [
+      "https://ssstein.com/collections/all",
+      "https://ssstein.com/collections/coat-outer",
+      "https://ssstein.com/collections/jacket",
+      "https://ssstein.com/collections/trousers",
+      "https://ssstein.com/collections/shirts-1",
+      "https://ssstein.com/collections/tops-1",
+      "https://ssstein.com/collections/knit-1",
+      "https://ssstein.com/collections/bags",
+      "https://ssstein.com/collections/accessories",
+      "https://ssstein.com/pages/26fw-runway-paris",
+      "https://ssstein.com/pages/26fw-look-by-krisztian-eder",
+      "https://ssstein.com/pages/26ss-runway-paris"
+    ],
+    "img_count_sample": 70,
+    "notes": [
+      "https://ssstein.com/pages/lookbook -> http_404",
+      "https://ssstein.com/blogs/lookbook -> http_404"
+    ]
+  },
+  {
+    "slug": "our_legacy",
+    "name": "Our Legacy",
+    "tier": "core",
+    "base_url": "https://www.ourlegacy.com",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://www.ourlegacy.com/runways",
+        "status_code": 200,
+        "img_tags": 15,
+        "title": "Our Legacy - Runways"
+      },
+      {
+        "url": "https://www.ourlegacy.com/",
+        "status_code": 200,
+        "img_tags": 7,
+        "title": "Our Legacy - Official Online Shop"
+      }
+    ],
+    "discovered_links": [
+      "https://www.ourlegacy.com/spring-2027",
+      "https://www.ourlegacy.com/spring-2026",
+      "https://www.ourlegacy.com/spring-2025",
+      "https://www.ourlegacy.com/spring-2024",
+      "https://www.ourlegacy.com/spring-2023",
+      "https://www.ourlegacy.com/spring-2022",
+      "https://www.ourlegacy.com/spring-2021",
+      "https://www.ourlegacy.com/runways",
+      "https://www.ourlegacy.com/projects"
+    ],
+    "img_count_sample": 15,
+    "notes": [
+      "https://www.ourlegacy.com/collections -> http_404"
+    ]
+  },
+  {
+    "slug": "mfpen",
+    "name": "mfpen",
+    "tier": "scandinavian_minimal",
+    "base_url": "https://mfpen.com",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://mfpen.com/pages/collections",
+        "status_code": 200,
+        "img_tags": 2,
+        "title": "Collections\n – mfpen"
+      },
+      {
+        "url": "https://mfpen.com/collections/all",
+        "status_code": 200,
+        "img_tags": 381,
+        "title": "Products\n – mfpen"
+      },
+      {
+        "url": "https://mfpen.com/",
+        "status_code": 200,
+        "img_tags": 9,
+        "title": "mfpen"
+      }
+    ],
+    "discovered_links": [
+      "https://mfpen.com/collections/ss25-sale-all",
+      "https://mfpen.com/collections/mens-new-arrivals",
+      "https://mfpen.com/collections/outerwear",
+      "https://mfpen.com/collections/suiting",
+      "https://mfpen.com/collections/shirting",
+      "https://mfpen.com/collections/knitwear",
+      "https://mfpen.com/collections/jersey",
+      "https://mfpen.com/collections/trousers",
+      "https://mfpen.com/collections/jeans",
+      "https://mfpen.com/collections/shorts",
+      "https://mfpen.com/collections/footwear",
+      "https://mfpen.com/collections/items-objects"
+    ],
+    "img_count_sample": 381,
+    "notes": [
+      "https://mfpen.com/pages/lookbook -> http_404"
+    ]
+  },
+  {
+    "slug": "studio_nicholson",
+    "name": "Studio Nicholson",
+    "tier": "scandinavian_minimal",
+    "base_url": "https://www.studionicholson.com",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://www.studionicholson.com/",
+        "status_code": 200,
+        "img_tags": 88,
+        "title": "Studio Nicholson | Ready-to-wear, Shoes and Accessories"
+      }
+    ],
+    "discovered_links": [
+      "https://www.studionicholson.com/collections/studio-nicholson-x-asics",
+      "https://www.studionicholson.com/collections/gifts",
+      "https://www.studionicholson.com/collections/winter-module-26",
+      "https://www.studionicholson.com/collections/new-arrivals",
+      "https://www.studionicholson.com/collections/womens-new-collection",
+      "https://www.studionicholson.com/collections/womens-denim",
+      "https://www.studionicholson.com/collections/womens-dresses",
+      "https://www.studionicholson.com/collections/womens-knitwear",
+      "https://www.studionicholson.com/collections/womens-jackets-outerwear",
+      "https://www.studionicholson.com/collections/womens-pants",
+      "https://www.studionicholson.com/collections/womens-shorts",
+      "https://www.studionicholson.com/collections/womens-shirts"
+    ],
+    "img_count_sample": 88,
+    "notes": [
+      "https://www.studionicholson.com/pages/lookbooks -> http_404",
+      "https://www.studionicholson.com/blogs/lookbooks -> http_404"
+    ]
+  },
+  {
+    "slug": "sefr",
+    "name": "Séfr",
+    "tier": "scandinavian_minimal",
+    "base_url": "https://www.sefr-online.com",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://www.sefr-online.com/pages/lookbook",
+        "status_code": 200,
+        "img_tags": 0,
+        "title": "Lookbook | Séfr"
+      },
+      {
+        "url": "https://www.sefr-online.com/pages/collections",
+        "status_code": 200,
+        "img_tags": 0,
+        "title": ""
+      },
+      {
+        "url": "https://www.sefr-online.com/",
+        "status_code": 200,
+        "img_tags": 0,
+        "title": "Start | Séfr"
+      }
+    ],
+    "discovered_links": [],
+    "img_count_sample": 0,
+    "notes": []
+  },
+  {
+    "slug": "sunflower",
+    "name": "Sunflower",
+    "tier": "scandinavian_minimal",
+    "base_url": "https://hellosunflower.com",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://hellosunflower.com/pages/collections",
+        "status_code": 200,
+        "img_tags": 8,
+        "title": "COLLECTIONS\n – Sunflower"
+      },
+      {
+        "url": "https://hellosunflower.com/",
+        "status_code": 200,
+        "img_tags": 69,
+        "title": "Hello Sunflower - Shop the official site"
+      }
+    ],
+    "discovered_links": [
+      "https://hellosunflower.com/collections/all",
+      "https://hellosunflower.com/collections/view-all",
+      "https://hellosunflower.com/collections/denim",
+      "https://hellosunflower.com/collections/knit",
+      "https://hellosunflower.com/collections/leather",
+      "https://hellosunflower.com/collections/suiting",
+      "https://hellosunflower.com/collections/jackets",
+      "https://hellosunflower.com/collections/shirting",
+      "https://hellosunflower.com/collections/jersey",
+      "https://hellosunflower.com/collections/trousers",
+      "https://hellosunflower.com/collections/accessories",
+      "https://hellosunflower.com/collections/collection-16-5-ps27"
+    ],
+    "img_count_sample": 69,
+    "notes": [
+      "https://hellosunflower.com/pages/lookbook -> http_404"
+    ]
+  },
+  {
+    "slug": "margaret_howell",
+    "name": "Margaret Howell",
+    "tier": "scandinavian_minimal",
+    "base_url": "https://www.margarethowell.co.uk",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://www.margarethowell.co.uk/collections",
+        "status_code": 200,
+        "img_tags": 0,
+        "title": "Collections\n– Margaret Howell"
+      },
+      {
+        "url": "https://www.margarethowell.co.uk/",
+        "status_code": 200,
+        "img_tags": 11,
+        "title": "MARGARET HOWELL - Margaret Howell® | Official UK Website"
+      }
+    ],
+    "discovered_links": [
+      "https://www.margarethowell.co.uk/collections/new-arrivals-all",
+      "https://www.margarethowell.co.uk/collections/gift-ideas?filter.p.m.custom.gender=Women&filter.p.m.custom.gender=Universal",
+      "https://www.margarethowell.co.uk/collections/new-arrivals-women",
+      "https://www.margarethowell.co.uk/collections/women-all",
+      "https://www.margarethowell.co.uk/collections/women-jackets-coats",
+      "https://www.margarethowell.co.uk/collections/women-shirts-tops",
+      "https://www.margarethowell.co.uk/collections/women-knitwear",
+      "https://www.margarethowell.co.uk/collections/skirts-dresses",
+      "https://www.margarethowell.co.uk/collections/women-trousers",
+      "https://www.margarethowell.co.uk/collections/women-jersey",
+      "https://www.margarethowell.co.uk/collections/women-shoes",
+      "https://www.margarethowell.co.uk/collections/women-accessories-all"
+    ],
+    "img_count_sample": 11,
+    "notes": []
+  },
+  {
+    "slug": "ralph_lauren",
+    "name": "Ralph Lauren",
+    "tier": "core",
+    "base_url": "https://www.ralphlauren.com",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://www.ralphlauren.com/",
+        "status_code": 200,
+        "img_tags": 63,
+        "title": "Ralph Lauren | Men's, Women's, & Kids' Clothing - Home Decor"
+      }
+    ],
+    "discovered_links": [
+      "https://www.ralphlauren.com/brands-polo-ralph-lauren-women-holiday-winter-cg",
+      "https://www.ralphlauren.com/brands-ralph-lauren-collection-holiday-cg",
+      "https://www.ralphlauren.com/brands-ralph-lauren-collection-hub",
+      "https://www.ralphlauren.com/brands-polo-ralph-lauren-women-holiday-winter-cg?ab=en_NA_women_navimage_S2",
+      "https://www.ralphlauren.com/baby-collection-cg",
+      "https://www.ralphlauren.com/home-saddlebrook-collection-cg",
+      "https://www.ralphlauren.com/home-bedding-bedding-collections"
+    ],
+    "img_count_sample": 63,
+    "notes": [
+      "https://www.ralphlauren.com/brands-polo-ralph-lauren-men-lookbook -> http_404"
+    ]
+  },
+  {
+    "slug": "j_press",
+    "name": "J.Press",
+    "tier": "core",
+    "base_url": "https://jpressonline.com",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://jpress.com/",
+        "status_code": 200,
+        "img_tags": 762,
+        "title": "J. PRESS | Men's Suits, Sport Coats, Trousers, Dress Shirts, Ties...."
+      }
+    ],
+    "discovered_links": [
+      "https://jpress.com/collections/dress-shirts",
+      "https://jpress.com/collections/new-arrivals",
+      "https://jpress.com/collections/suits",
+      "https://jpress.com/collections/sport-coats-blazers",
+      "https://jpress.com/collections/sport-shirts",
+      "https://jpress.com/collections/dress-trousers",
+      "https://jpress.com/collections/casual-trousers-1",
+      "https://jpress.com/collections/sweaters",
+      "https://jpress.com/collections/shaggy-dog-sweaters",
+      "https://jpress.com/collections/polos",
+      "https://jpress.com/collections/tuxedos-formal-wear",
+      "https://jpress.com/collections/sweats-and-tees"
+    ],
+    "img_count_sample": 762,
+    "notes": [
+      "https://jpressonline.com/pages/lookbook -> http_404",
+      "https://jpressonline.com/blogs/lookbook -> http_404"
+    ]
+  },
+  {
+    "slug": "j_press_jp",
+    "name": "J.Press Originals",
+    "tier": "ivy_prep",
+    "base_url": "https://www.jpress.jp",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://www.jpress.jp/",
+        "status_code": 200,
+        "img_tags": 206,
+        "title": "【公式】J.PRESS (ジェイプレス) | アメトラファッションブランド"
+      }
+    ],
+    "discovered_links": [
+      "https://www.jpress.jp/pages/j-press-boys-collection/FW24-Aaron-Chang-TOP",
+      "https://www.jpress.jp/pages/j-press-boys-collection/#FW24-Aaron-Chang-Products",
+      "https://www.jpress.jp/pages/j-press-boys-collection/#FW24-Aaron-Chang-Shop",
+      "https://www.jpress.jp/pages/j-press-originals-ss26-looks",
+      "https://www.jpress.jp/pages/pick-up-products-archive",
+      "https://www.jpress.jp/pages/26aw-season-looks-all"
+    ],
+    "img_count_sample": 206,
+    "notes": [
+      "https://www.jpress.jp/lookbook/ -> http_404"
+    ]
+  },
+  {
+    "slug": "drakes",
+    "name": "Drake's",
+    "tier": "ivy_prep",
+    "base_url": "https://www.drakes.com",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://www.drakes.com/blogs/news",
+        "status_code": 200,
+        "img_tags": 28,
+        "title": "News\n| Drakes"
+      },
+      {
+        "url": "https://www.drakes.com/",
+        "status_code": 200,
+        "img_tags": 37,
+        "title": "Drake's | The Finest Men's Clothing and Accessories\n| Drakes"
+      }
+    ],
+    "discovered_links": [
+      "https://www.drakes.com/collections/new-in",
+      "https://www.drakes.com/collections/latest-coats-jackets",
+      "https://www.drakes.com/collections/latest-games",
+      "https://www.drakes.com/collections/latest-shirts",
+      "https://www.drakes.com/collections/latest-knitwear",
+      "https://www.drakes.com/collections/latest-trousers",
+      "https://www.drakes.com/collections/latest-footwear",
+      "https://www.drakes.com/collections/latest-polos-sweatshirts",
+      "https://www.drakes.com/collections/latest-t-shirts",
+      "https://www.drakes.com/collections/latest-accessories",
+      "https://www.drakes.com/collections/latest-ties",
+      "https://www.drakes.com/collections/bundles"
+    ],
+    "img_count_sample": 37,
+    "notes": [
+      "https://www.drakes.com/pages/lookbooks -> http_404"
+    ]
+  },
+  {
+    "slug": "noah",
+    "name": "Noah",
+    "tier": "ivy_prep",
+    "base_url": "https://noahny.com",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://noahny.com/blogs/lookbooks",
+        "status_code": 200,
+        "img_tags": 145,
+        "title": "Lookbooks - Noah"
+      },
+      {
+        "url": "https://noahny.com/pages/lookbooks",
+        "status_code": 200,
+        "img_tags": 147,
+        "title": "Lookbooks - Noah"
+      },
+      {
+        "url": "https://noahny.com/",
+        "status_code": 200,
+        "img_tags": 223,
+        "title": "Noah: Clothing Made Responsibly - Noah"
+      }
+    ],
+    "discovered_links": [
+      "https://noahny.com/collections/shop",
+      "https://noahny.com/collections/the-november-edit",
+      "https://noahny.com/collections/aw26-new-arrivals",
+      "https://noahny.com/collections/outerwear",
+      "https://noahny.com/collections/sweaters",
+      "https://noahny.com/collections/shirts",
+      "https://noahny.com/collections/sweatshirts-and-sweatpants",
+      "https://noahny.com/collections/tops",
+      "https://noahny.com/collections/tees",
+      "https://noahny.com/collections/suiting",
+      "https://noahny.com/collections/pants",
+      "https://noahny.com/collections/denim"
+    ],
+    "img_count_sample": 223,
+    "notes": []
+  },
+  {
+    "slug": "aime_leon_dore",
+    "name": "Aimé Leon Dore",
+    "tier": "ivy_prep",
+    "base_url": "https://www.aimeleondore.com",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://www.aimeleondore.com/blogs/news",
+        "status_code": 200,
+        "img_tags": 252,
+        "title": "News\n– Aimé Leon Dore"
+      },
+      {
+        "url": "https://www.aimeleondore.com/",
+        "status_code": 200,
+        "img_tags": 4,
+        "title": "Aimé Leon Dore"
+      }
+    ],
+    "discovered_links": [
+      "https://www.aimeleondore.com/collections/shop-all",
+      "https://www.aimeleondore.com/collections/new-arrivals",
+      "https://www.aimeleondore.com/collections/curatedselects",
+      "https://www.aimeleondore.com/collections/uniform",
+      "https://www.aimeleondore.com/collections/tees",
+      "https://www.aimeleondore.com/collections/sweatshirts",
+      "https://www.aimeleondore.com/collections/shirting",
+      "https://www.aimeleondore.com/collections/sweaters",
+      "https://www.aimeleondore.com/collections/pants",
+      "https://www.aimeleondore.com/collections/sweats",
+      "https://www.aimeleondore.com/collections/shorts",
+      "https://www.aimeleondore.com/collections/swim"
+    ],
+    "img_count_sample": 252,
+    "notes": []
+  },
+  {
+    "slug": "prada",
+    "name": "Prada",
+    "tier": "core",
+    "base_url": "https://www.prada.com",
+    "status": "unreachable",
+    "accessible_urls": [],
+    "discovered_links": [],
+    "img_count_sample": 0,
+    "notes": [
+      "https://www.prada.com/ww/en/pradasphere/fashion-shows.html -> timeout",
+      "https://www.prada.com/ -> timeout"
+    ]
+  },
+  {
+    "slug": "lemaire",
+    "name": "Lemaire",
+    "tier": "designer_minimal",
+    "base_url": "https://www.lemaire.fr",
+    "status": "accessible",
+    "accessible_urls": [
+      {
+        "url": "https://www.lemaire.fr/",
+        "status_code": 200,
+        "img_tags": 76,
+        "title": "Official Online Store | LEMAIRE"
+      },
+      {
+        "url": "https://www.lemaire.fr/",
+        "status_code": 200,
+        "img_tags": 76,
+        "title": "Official Online Store | LEMAIRE"
+      }
+    ],
+    "discovered_links": [
+      "https://www.lemaire.fr/collections/ready-to-wear-new-arrivals",
+      "https://www.lemaire.fr/collections/objects",
+      "https://www.lemaire.fr/collections/gift-list",
+      "https://www.lemaire.fr/collections/new-arrivals-women-unisex",
+      "https://www.lemaire.fr/collections/new-arrivals-men-unisex",
+      "https://www.lemaire.fr/collections/new-arrivals-bags-w",
+      "https://www.lemaire.fr/collections/new-arrivals-acc-w",
+      "https://www.lemaire.fr/collections/new-arrivals-jewellery-w",
+      "https://www.lemaire.fr/collections/shoes-new-arrivals",
+      "https://www.lemaire.fr/collections/new-arrivals-shoes-w",
+      "https://www.lemaire.fr/collections/new-arrivals-shoes-m",
+      "https://www.lemaire.fr/collections/autumn-winter-2026-collection"
+    ],
+    "img_count_sample": 76,
+    "notes": [
+      "https://www.lemaire.fr/pages/lookbook -> http_404"
+    ]
+  },
+  {
+    "slug": "jil_sander",
+    "name": "Jil Sander",
+    "tier": "designer_minimal",
+    "base_url": "https://www.jilsander.com",
+    "status": "blocked_by_waf",
+    "accessible_urls": [],
+    "discovered_links": [],
+    "img_count_sample": 0,
+    "notes": [
+      "https://www.jilsander.com/en-us/collections/ -> blocked_http_403",
+      "https://www.jilsander.com/ -> blocked_http_403"
+    ]
+  }
+]

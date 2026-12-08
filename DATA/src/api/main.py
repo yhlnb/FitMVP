@@ -1,0 +1,452 @@
+from __future__ import annotations
+
+import math
+import random
+from collections import Counter
+from pathlib import Path
+from typing import Dict, List, Optional
+
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from src.config import (
+    CURATION_LEDGER_PATH,
+    DB_PATH,
+    IMAGES_DIR,
+    JSON_SNAPSHOT_PATH,
+    READY_CURATION_STATUSES,
+    THUMBS_DIR,
+)
+from src.db import (
+    find_looks_by_sha256,
+    get_look_by_id,
+    load_all_looks,
+    update_look_curation,
+)
+from src.models import (
+    CurationUpdateRequest,
+    FacetBucket,
+    FacetsResponse,
+    LookRecord,
+    PaginatedLooksResponse,
+    StatsResponse,
+)
+from src.wiki.manager import append_wiki_log, sync_wiki
+
+app = FastAPI(
+    title="Minimalist OOTD Lookbook Snapshot & LLM Wiki API",
+    description=(
+        "Local personal fashion inspiration snapshot, curation triage, and LLM Wiki API "
+        "serving as the upstream data asset layer for FitMVP."
+    ),
+    version="2.0.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+    allow_headers=["*"],
+)
+
+IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+THUMBS_DIR.mkdir(parents=True, exist_ok=True)
+PREVIEW_HTML_PATH = Path(__file__).resolve().parent / "static" / "index.html"
+
+app.mount("/images", StaticFiles(directory=str(IMAGES_DIR)), name="images")
+app.mount("/thumbs", StaticFiles(directory=str(THUMBS_DIR)), name="thumbs")
+
+
+def _split_csv(values: Optional[List[str]]) -> List[str]:
+    if not values:
+        return []
+    out: List[str] = []
+    for item in values:
+        for part in item.split(","):
+            cleaned = part.strip().lower()
+            if cleaned:
+                out.append(cleaned)
+    return out
+
+
+def _filter_looks(
+    looks: List[LookRecord],
+    *,
+    brand: Optional[List[str]] = None,
+    source: Optional[List[str]] = None,
+    style: Optional[List[str]] = None,
+    tag: Optional[List[str]] = None,
+    tag_mode: str = "and",
+    season: Optional[List[str]] = None,
+    gender: Optional[List[str]] = None,
+    color: Optional[List[str]] = None,
+    status: Optional[List[str]] = None,
+    shot_type: Optional[List[str]] = None,
+    ready_only: bool = False,
+    q: Optional[str] = None,
+) -> List[LookRecord]:
+    brands = set(_split_csv(brand))
+    sources = set(_split_csv(source))
+    styles = set(_split_csv(style))
+    tags = set(_split_csv(tag))
+    seasons = set(_split_csv(season))
+    genders = set(_split_csv(gender))
+    colors = set(_split_csv(color))
+    statuses = set(_split_csv(status))
+    shot_types = set(_split_csv(shot_type))
+    if ready_only:
+        statuses = set(READY_CURATION_STATUSES) if not statuses else (statuses & set(READY_CURATION_STATUSES))
+    query = q.strip().lower() if q else ""
+
+    filtered: List[LookRecord] = []
+    for item in looks:
+        if brands and item.brand.lower() not in brands and item.brand_slug.lower() not in brands:
+            continue
+        if sources and item.source.lower() not in sources:
+            continue
+        if seasons and item.season.lower() not in seasons:
+            continue
+        if genders and item.gender.lower() not in genders:
+            continue
+        if statuses and item.curation_status.lower() not in statuses:
+            continue
+        if shot_types and item.shot_type.lower() not in shot_types:
+            continue
+
+        item_styles = {s.lower() for s in item.styles}
+        if styles and not (styles & item_styles):
+            continue
+
+        item_tags = {t.lower() for t in item.tags}
+        if tags:
+            if tag_mode.lower() == "or":
+                if not (tags & item_tags):
+                    continue
+            else:
+                if not tags.issubset(item_tags):
+                    continue
+
+        item_colors = {c.lower() for c in item.color_families}
+        if colors and not (colors & item_colors):
+            continue
+
+        if query:
+            haystack = " ".join(
+                [
+                    item.id,
+                    item.sha256[:12],
+                    item.brand,
+                    item.brand_slug,
+                    item.source,
+                    item.season,
+                    item.collection,
+                    item.gender,
+                    item.curation_status,
+                    item.shot_type,
+                    item.reject_reason,
+                    item.curation_notes,
+                    *item.styles,
+                    *item.tags,
+                    *item.color_families,
+                ]
+            ).lower()
+            if query not in haystack:
+                continue
+
+        filtered.append(item)
+
+    return filtered
+
+
+def _load_snapshot(db_path: Path = DB_PATH) -> List[LookRecord]:
+    return load_all_looks(db_path)
+
+
+@app.get("/", include_in_schema=False)
+def preview_gallery() -> FileResponse:
+    return FileResponse(PREVIEW_HTML_PATH)
+
+
+@app.get("/api/v1")
+def api_index() -> Dict[str, object]:
+    return {
+        "name": "Minimalist OOTD Lookbook Snapshot & LLM Wiki API",
+        "preview_ui": "/",
+        "docs": "/docs",
+        "endpoints": {
+            "health": "/health",
+            "looks": "/api/v1/looks",
+            "random_looks": "/api/v1/looks/random",
+            "look_detail": "/api/v1/looks/{look_id}",
+            "look_by_sha256": "/api/v1/looks/by-sha256/{sha_prefix}",
+            "look_curation": "/api/v1/looks/{look_id}/curation",
+            "wiki_sync": "/api/v1/wiki/sync",
+            "facets": "/api/v1/facets",
+            "stats": "/api/v1/stats",
+            "images": "/images/{path}",
+            "thumbs": "/thumbs/{path}",
+        },
+    }
+
+
+@app.get("/health")
+def health() -> Dict[str, object]:
+    looks = _load_snapshot()
+    ready = sum(1 for r in looks if r.curation_status in READY_CURATION_STATUSES)
+    snapshot_at = max((r.snapshot_at for r in looks), default=None)
+    return {
+        "status": "ok",
+        "total_looks": len(looks),
+        "ready_looks": ready,
+        "snapshot_at": snapshot_at,
+    }
+
+
+@app.get("/api/v1/looks", response_model=PaginatedLooksResponse)
+def list_looks(
+    page: int = Query(1, ge=1, description="Page number (1-indexed)"),
+    page_size: int = Query(20, ge=1, le=100, description="Items per page"),
+    brand: Optional[List[str]] = Query(None, description="Filter by brand name or slug (repeatable or comma-separated)"),
+    source: Optional[List[str]] = Query(None, description="Filter by source identifier"),
+    style: Optional[List[str]] = Query(None, description="Filter by style (e.g. minimalist, ivy_prep, japanese_clean)"),
+    tag: Optional[List[str]] = Query(None, description="Filter by tag"),
+    tag_mode: str = Query("and", pattern="^(and|or)$", description="Combine multiple tags with 'and' or 'or'"),
+    season: Optional[List[str]] = Query(None, description="Filter by season (e.g. AW25, SS26)"),
+    gender: Optional[List[str]] = Query(None, description="Filter by gender (menswear, womenswear, unisex)"),
+    color: Optional[List[str]] = Query(None, description="Filter by dominant color family (black, beige, navy, ...)"),
+    status: Optional[List[str]] = Query(None, description="Filter by curation_status (unreviewed, approved, featured, rejected, archived)"),
+    shot_type: Optional[List[str]] = Query(None, description="Filter by shot_type (full_body, three_quarter, ...)"),
+    ready_only: bool = Query(False, description="Shortcut to return only FitMVP-ready (approved + featured) looks"),
+    q: Optional[str] = Query(None, description="Full-text search across ID, sha256, brand, collection, tags, curation notes"),
+    sort: str = Query("default", pattern="^(default|brand|season|random|score)$", description="Sort order"),
+    seed: Optional[int] = Query(None, description="Random seed for stable random pagination"),
+) -> PaginatedLooksResponse:
+    looks = _load_snapshot()
+    filtered = _filter_looks(
+        looks,
+        brand=brand,
+        source=source,
+        style=style,
+        tag=tag,
+        tag_mode=tag_mode,
+        season=season,
+        gender=gender,
+        color=color,
+        status=status,
+        shot_type=shot_type,
+        ready_only=ready_only,
+        q=q,
+    )
+
+    if sort == "brand":
+        filtered.sort(key=lambda r: (r.brand.lower(), r.season.lower(), r.id))
+    elif sort == "season":
+        filtered.sort(key=lambda r: (r.season.lower(), r.brand.lower(), r.id), reverse=True)
+    elif sort == "score":
+        filtered.sort(
+            key=lambda r: (0 if r.curation_status == "featured" else 1, -(r.quality_score or 0), r.id)
+        )
+    elif sort == "random":
+        rng = random.Random(seed if seed is not None else 42)
+        rng.shuffle(filtered)
+
+    total = len(filtered)
+    total_pages = math.ceil(total / page_size) if total > 0 else 0
+    start = (page - 1) * page_size
+    end = start + page_size
+
+    return PaginatedLooksResponse(
+        total=total,
+        page=page,
+        page_size=page_size,
+        total_pages=total_pages,
+        items=filtered[start:end],
+    )
+
+
+@app.get("/api/v1/looks/random", response_model=List[LookRecord])
+def random_looks(
+    count: int = Query(10, ge=1, le=50, description="Number of random looks to return"),
+    brand: Optional[List[str]] = Query(None),
+    source: Optional[List[str]] = Query(None),
+    style: Optional[List[str]] = Query(None),
+    tag: Optional[List[str]] = Query(None),
+    season: Optional[List[str]] = Query(None),
+    gender: Optional[List[str]] = Query(None),
+    color: Optional[List[str]] = Query(None),
+    status: Optional[List[str]] = Query(None),
+    shot_type: Optional[List[str]] = Query(None),
+    ready_only: bool = Query(False),
+    seed: Optional[int] = Query(None),
+) -> List[LookRecord]:
+    looks = _load_snapshot()
+    filtered = _filter_looks(
+        looks,
+        brand=brand,
+        source=source,
+        style=style,
+        tag=tag,
+        season=season,
+        gender=gender,
+        color=color,
+        status=status,
+        shot_type=shot_type,
+        ready_only=ready_only,
+    )
+    rng = random.Random(seed)
+    if len(filtered) <= count:
+        rng.shuffle(filtered)
+        return filtered
+    return rng.sample(filtered, count)
+
+
+@app.get("/api/v1/looks/by-sha256/{sha_prefix}", response_model=List[LookRecord])
+def lookup_by_sha256(sha_prefix: str) -> List[LookRecord]:
+    if len(sha_prefix.strip()) < 6:
+        raise HTTPException(status_code=400, detail="sha_prefix must be at least 6 hex characters")
+    matches = find_looks_by_sha256(sha_prefix)
+    if not matches:
+        raise HTTPException(status_code=404, detail=f"No look matching sha256 prefix '{sha_prefix}'")
+    return matches
+
+
+@app.get("/api/v1/looks/{look_id}", response_model=LookRecord)
+def get_look(look_id: str) -> LookRecord:
+    record = get_look_by_id(look_id)
+    if record is None:
+        raise HTTPException(status_code=404, detail=f"Look '{look_id}' not found")
+    return record
+
+
+@app.patch("/api/v1/looks/{look_id}/curation", response_model=LookRecord)
+def patch_look_curation(look_id: str, payload: CurationUpdateRequest) -> LookRecord:
+    updated = update_look_curation(
+        look_id,
+        curation_status=payload.curation_status,
+        shot_type=payload.shot_type,
+        reject_reason=payload.reject_reason,
+        quality_score=payload.quality_score,
+        curation_notes=payload.curation_notes,
+        curated_by=payload.curated_by or "human_ui",
+        downstream_refs=payload.downstream_refs,
+        db_path=DB_PATH,
+        ledger_path=CURATION_LEDGER_PATH,
+        json_path=JSON_SNAPSHOT_PATH,
+    )
+    if updated is None:
+        raise HTTPException(status_code=404, detail=f"Look '{look_id}' not found")
+    return updated
+
+
+@app.post("/api/v1/wiki/sync")
+def trigger_wiki_sync() -> Dict[str, object]:
+    result = sync_wiki()
+    append_wiki_log("sync", f"API 触发同步（共 {result['total_looks']} 张，可用 {result['ready_looks']} 张）")
+    return result
+
+
+@app.get("/api/v1/facets", response_model=FacetsResponse)
+def get_facets() -> FacetsResponse:
+    looks = _load_snapshot()
+    brand_c: Counter[str] = Counter()
+    source_c: Counter[str] = Counter()
+    style_c: Counter[str] = Counter()
+    tag_c: Counter[str] = Counter()
+    season_c: Counter[str] = Counter()
+    gender_c: Counter[str] = Counter()
+    color_c: Counter[str] = Counter()
+    status_c: Counter[str] = Counter()
+    shot_c: Counter[str] = Counter()
+
+    for r in looks:
+        brand_c[r.brand] += 1
+        source_c[r.source] += 1
+        season_c[r.season] += 1
+        gender_c[r.gender] += 1
+        status_c[r.curation_status] += 1
+        shot_c[r.shot_type] += 1
+        for s in r.styles:
+            style_c[s] += 1
+        for t in r.tags:
+            tag_c[t] += 1
+        for c in r.color_families:
+            color_c[c] += 1
+
+    def to_buckets(counter: Counter[str]) -> List[FacetBucket]:
+        return [FacetBucket(value=k, count=v) for k, v in counter.most_common()]
+
+    ready_looks = status_c["approved"] + status_c["featured"]
+
+    return FacetsResponse(
+        total_looks=len(looks),
+        ready_looks=ready_looks,
+        brands=to_buckets(brand_c),
+        sources=to_buckets(source_c),
+        styles=to_buckets(style_c),
+        tags=to_buckets(tag_c),
+        seasons=to_buckets(season_c),
+        genders=to_buckets(gender_c),
+        color_families=to_buckets(color_c),
+        curation_statuses=to_buckets(status_c),
+        shot_types=to_buckets(shot_c),
+    )
+
+
+@app.get("/api/v1/stats", response_model=StatsResponse)
+def get_stats() -> StatsResponse:
+    looks = _load_snapshot()
+    if not looks:
+        return StatsResponse(
+            total_looks=0,
+            ready_looks=0,
+            total_brands=0,
+            total_sources=0,
+            avg_width=0.0,
+            avg_height=0.0,
+            total_image_size_mb=0.0,
+            by_brand={},
+            by_style={},
+            by_season={},
+            by_curation_status={},
+            by_shot_type={},
+            snapshot_at=None,
+        )
+
+    by_brand: Counter[str] = Counter()
+    by_style: Counter[str] = Counter()
+    by_season: Counter[str] = Counter()
+    by_status: Counter[str] = Counter()
+    by_shot: Counter[str] = Counter()
+    sources = set()
+
+    for r in looks:
+        by_brand[r.brand] += 1
+        by_season[r.season] += 1
+        by_status[r.curation_status] += 1
+        by_shot[r.shot_type] += 1
+        sources.add(r.source)
+        for s in r.styles:
+            by_style[s] += 1
+
+    avg_w = round(sum(r.width for r in looks) / len(looks), 1)
+    avg_h = round(sum(r.height for r in looks) / len(looks), 1)
+    total_mb = round(sum(r.file_size_bytes for r in looks) / (1024 * 1024), 2)
+    snapshot_at = max(r.snapshot_at for r in looks)
+
+    return StatsResponse(
+        total_looks=len(looks),
+        ready_looks=by_status["approved"] + by_status["featured"],
+        total_brands=len(by_brand),
+        total_sources=len(sources),
+        avg_width=avg_w,
+        avg_height=avg_h,
+        total_image_size_mb=total_mb,
+        by_brand=dict(by_brand.most_common()),
+        by_style=dict(by_style.most_common()),
+        by_season=dict(by_season.most_common()),
+        by_curation_status=dict(by_status.most_common()),
+        by_shot_type=dict(by_shot.most_common()),
+        snapshot_at=snapshot_at,
+    )

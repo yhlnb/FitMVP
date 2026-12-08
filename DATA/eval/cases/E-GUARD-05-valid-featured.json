@@ -1,0 +1,17 @@
+{
+  "case_id": "E-GUARD-05",
+  "title": "合规 featured 全身质检样本放行",
+  "mode": "expect_pass",
+  "item": {
+    "id": "__ANY_REAL_ID__",
+    "curation_status": "featured",
+    "shot_type": "full_body",
+    "quality_score": 5,
+    "curation_notes": "正面全身、自然光清晰、灰大衣配深色直筒裤与皮鞋完整入镜",
+    "curated_by": "llm_triage"
+  },
+  "expected": {
+    "curation_status_in": ["featured", "approved"],
+    "shot_type_in": ["full_body"]
+  }
+}
