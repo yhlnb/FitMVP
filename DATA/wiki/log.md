@@ -250,3 +250,13 @@
 
 ## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
 - 总计 656 张（可用 340 · 待审 0），错误 0 项，警告 0 项
+
+## [2026-12-10] sync | 刷新 Wiki（共 656 张，可用 340 张）
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 656 张（可用 340 · 待审 0），错误 0 项，警告 0 项
+
+## [2026-12-09] overnight | 通宵质检积压与增量采集收尾（分支 data/overnight-2026-12-09）
+- 任务一（积压清零）：完成 11 个品牌 440 张待审图逐张看图质检与 Curation Schema v2 标注（`featured` +119、`approved` +90、`rejected` +231、`unreviewed` 0），全量回填 11 个品牌 `wiki/brands/{slug}.md` 品牌规律区块，逐品牌独立提交。
+- 任务二（增量采集与审图）：以 `--mode incremental` 对 6 个高产出既有品牌（`graphpaper`、`auralee`、`our_legacy`、`mfpen`、`ssstein`、`lemaire`）增量采集 116 张去重原图，并全部逐张审毕（`featured` +57、`approved` +35、`rejected` +24、`unreviewed` 0），同步更新 6 个品牌规律并逐品牌提交。
+- 最终状态：总库 540 → 656 张（原有 540 张 ID / sha256 零漂移），可用池 39 → 340 张（`featured` 209 + `approved` 131），待审 440 → 0 张；`lint --fitmvp-sources ../looks_db/sources.md` 0 error / 0 warning；`eval-suite` 14/14 全部通过；详报见 `DATA/overnight-report-2026-12-09.md`。
