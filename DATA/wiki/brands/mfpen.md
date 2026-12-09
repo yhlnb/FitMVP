@@ -1,6 +1,6 @@
 # mfpen（`mfpen`）
 
-> 自动同步时间：`2026-12-08T14:38:04Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-09T03:36:46Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：mfpen
@@ -16,6 +16,28 @@
 <!-- MANUAL_NOTES_START -->
 （可在此记录该品牌 Lookbook 的常见噪声类型、拍摄特点、最适合 FitMVP 的季节或版型亮点；sync 时会自动保留此区块。）
 <!-- MANUAL_NOTES_END -->
+
+## 品牌规律（版型 / 面料 / 色板 / 价格 / 拍摄）
+
+> 只写可验证的客观规律，每条以 `- ` 开头并附证据：本品牌库内 Look ID（看图得出）或官网来源 URL（尺码表、成分、价格）。
+> 仅作 FitMVP 拆图与导购的**先验**，不得替代逐图看图；写法见 `wiki/schema/curation.md` 第七节。sync 时自动保留此区块。
+
+<!-- BRAND_TRAITS_START -->
+### 版型与尺码
+_待梳理_
+
+### 常用面料
+_待梳理_
+
+### 色板
+_待梳理_
+
+### 价格带
+_待梳理_
+
+### 拍摄惯例
+_待梳理_
+<!-- BRAND_TRAITS_END -->
 
 ## 可供 FitMVP 选用清单（`approved` + `featured`：5 张）
 

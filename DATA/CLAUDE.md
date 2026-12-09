@@ -12,7 +12,7 @@
    - `wiki/catalog/approved.md`：**FitMVP 可用素材总表**（仅 `approved` / `featured`）
    - `wiki/catalog/unreviewed_queue.md`：待质检队列
    - `wiki/catalog/rejected.md`：软废弃账本
-   - `wiki/brands/{brand_slug}.md`：逐品牌档案与人工观察备注
+   - `wiki/brands/{brand_slug}.md`：逐品牌档案、人工观察备注与「品牌规律」区块（5 个固定小节，须附证据，sync 保留）
    - `wiki/schema/curation.md`：质检受控词表与判别标准
    - `wiki/contracts/fitmvp-interface.md`：与 FitMVP 的正式对接契约
    - `wiki/log.md`：只追加操作日志
@@ -22,7 +22,7 @@
 
 | 用户意图 / 触发词 | 必须执行的动作 |
 |---|---|
-| “质检 / 审图 / 筛图 / 标注素材” + 品牌或批次 | 读取 `wiki/schema/curation.md`；逐张**实际看图**后判断 `curation_status`、`shot_type`、`reject_reason`、`quality_score` 与客观 `curation_notes`，通过 `.venv/bin/python -m src.wiki.manager curate`（批量 JSON 默认自动过 `eval-check` 门禁）落盘并同步 `wiki/` |
+| “质检 / 审图 / 筛图 / 标注素材” + 品牌或批次 | 读取 `wiki/schema/curation.md`；逐张**实际看图**后判断 `curation_status`、`shot_type`、`reject_reason`、`quality_score`、客观 `curation_notes`，以及 v2 视觉字段 `source_context` / `view_angle` / `visible_categories` / `color_cast` / `color_reliable`（可用图必填，见 `wiki/schema/curation.md` 第六节），通过 `.venv/bin/python -m src.wiki.manager curate`（批量 JSON 默认自动过 `eval-check` 门禁）落盘并同步 `wiki/`；每审完一个品牌的一批图，按第七节把确认到的规律（版型与尺码 / 常用面料 / 色板 / 价格带 / 拍摄惯例，须附证据）回填到 `wiki/brands/{slug}.md` 的「品牌规律」区块 |
 | “记 Badcase / 复盘 / 评测 / 跑 eval” | 参照 `eval/eval-log.md` 的 4 维度 true/false 标准判定，使用 `.venv/bin/python -m src.wiki.manager badcase` **只追加** `BC-DATA-NNN` 记录（不得改写历史），必要时同步固化复现 JSON 到 `eval/cases/` 并跑 `.venv/bin/python -m src.wiki.manager eval-suite` 回归 |
 | “给 FitMVP 供数 / 选图 / 导出素材” | 仅从 `approved` / `featured` 池抽取，执行 `.venv/bin/python -m src.wiki.manager export-fitmvp`（默认可配合 `--fitmvp-sources ../looks_db/sources.md` 自动去重），严禁将 `unreviewed` 或 `rejected` 素材交给 FitMVP |
 | “增量采集 / 扩充品牌 / 导入本地图” | 官网增量采集使用 `.venv/bin/python -m src.pipeline.build_snapshot --mode incremental`；本地图片导入使用 `.venv/bin/python -m src.pipeline.import_local`；完成后执行 `sync` 与 `lint` |

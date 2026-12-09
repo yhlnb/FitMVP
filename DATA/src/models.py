@@ -16,6 +16,10 @@ ShotType = Literal[
     "multi_person",
     "collage",
 ]
+SourceContext = Literal["unknown", "runway", "lookbook", "campaign", "pdp_on_model"]
+ViewAngle = Literal["unknown", "front", "three_quarter", "side", "back"]
+VisibleCategory = Literal["outerwear", "top", "bottom", "footwear", "bag_accessory"]
+ColorCast = Literal["unknown", "none", "warm", "cool", "bw", "heavy_filter"]
 
 
 class LookRecord(BaseModel):
@@ -53,11 +57,22 @@ class LookRecord(BaseModel):
     curated_at: Optional[str] = None
     curated_by: str = ""
     downstream_refs: Dict[str, str] = Field(default_factory=dict)
+    # --- Curation schema v2: per-image objective visual fields ---
+    source_context: SourceContext = "unknown"
+    view_angle: ViewAngle = "unknown"
+    visible_categories: List[VisibleCategory] = Field(default_factory=list)
+    color_reliable: Optional[bool] = None
+    color_cast: ColorCast = "unknown"
 
 
 class CurationUpdateRequest(BaseModel):
     curation_status: Optional[CurationStatus] = None
     shot_type: Optional[ShotType] = None
+    source_context: Optional[SourceContext] = None
+    view_angle: Optional[ViewAngle] = None
+    visible_categories: Optional[List[VisibleCategory]] = None
+    color_reliable: Optional[bool] = None
+    color_cast: Optional[ColorCast] = None
     reject_reason: Optional[str] = None
     quality_score: Optional[int] = Field(default=None, ge=1, le=5)
     curation_notes: Optional[str] = None

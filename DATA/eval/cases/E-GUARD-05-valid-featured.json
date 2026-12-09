@@ -8,10 +8,25 @@
     "shot_type": "full_body",
     "quality_score": 5,
     "curation_notes": "正面全身、自然光清晰、灰大衣配深色直筒裤与皮鞋完整入镜",
-    "curated_by": "llm_triage"
+    "curated_by": "llm_triage",
+    "source_context": "lookbook",
+    "view_angle": "front",
+    "visible_categories": [
+      "outerwear",
+      "top",
+      "bottom",
+      "footwear"
+    ],
+    "color_cast": "none",
+    "color_reliable": true
   },
   "expected": {
-    "curation_status_in": ["featured", "approved"],
-    "shot_type_in": ["full_body"]
+    "curation_status_in": [
+      "featured",
+      "approved"
+    ],
+    "shot_type_in": [
+      "full_body"
+    ]
   }
 }

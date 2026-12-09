@@ -8,11 +8,17 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from src.config import (
+    COLOR_CASTS,
     CURATION_LEDGER_PATH,
+    CURATION_SCHEMA_VERSION,
     CURATION_STATUSES,
     DB_PATH,
     JSON_SNAPSHOT_PATH,
     SHOT_TYPES,
+    SOURCE_CONTEXTS,
+    UNRELIABLE_COLOR_CASTS,
+    VIEW_ANGLES,
+    VISIBLE_CATEGORIES,
 )
 from src.models import LookRecord
 
@@ -51,7 +57,12 @@ CREATE TABLE IF NOT EXISTS looks (
     curation_notes TEXT NOT NULL DEFAULT '',
     curated_at TEXT,
     curated_by TEXT NOT NULL DEFAULT '',
-    downstream_refs_json TEXT NOT NULL DEFAULT '{}'
+    downstream_refs_json TEXT NOT NULL DEFAULT '{}',
+    source_context TEXT NOT NULL DEFAULT 'unknown',
+    view_angle TEXT NOT NULL DEFAULT 'unknown',
+    visible_categories_json TEXT NOT NULL DEFAULT '[]',
+    color_reliable INTEGER,
+    color_cast TEXT NOT NULL DEFAULT 'unknown'
 );
 
 CREATE INDEX IF NOT EXISTS idx_looks_brand_slug ON looks(brand_slug);
@@ -70,11 +81,19 @@ MIGRATION_COLUMNS: List[Tuple[str, str]] = [
     ("curated_at", "TEXT"),
     ("curated_by", "TEXT NOT NULL DEFAULT ''"),
     ("downstream_refs_json", "TEXT NOT NULL DEFAULT '{}'"),
+    # curation schema v2
+    ("source_context", "TEXT NOT NULL DEFAULT 'unknown'"),
+    ("view_angle", "TEXT NOT NULL DEFAULT 'unknown'"),
+    ("visible_categories_json", "TEXT NOT NULL DEFAULT '[]'"),
+    ("color_reliable", "INTEGER"),
+    ("color_cast", "TEXT NOT NULL DEFAULT 'unknown'"),
 ]
 
 POST_MIGRATION_SQL = """
 CREATE INDEX IF NOT EXISTS idx_looks_curation_status ON looks(curation_status);
 CREATE INDEX IF NOT EXISTS idx_looks_shot_type ON looks(shot_type);
+CREATE INDEX IF NOT EXISTS idx_looks_source_context ON looks(source_context);
+CREATE INDEX IF NOT EXISTS idx_looks_view_angle ON looks(view_angle);
 
 CREATE VIEW IF NOT EXISTS fitmvp_ready_looks AS
 SELECT *
@@ -164,6 +183,11 @@ def _record_to_row(r: LookRecord) -> Tuple[Any, ...]:
         r.curated_at,
         r.curated_by,
         json.dumps(r.downstream_refs, ensure_ascii=False),
+        r.source_context,
+        r.view_angle,
+        json.dumps(list(r.visible_categories), ensure_ascii=False),
+        None if r.color_reliable is None else int(r.color_reliable),
+        r.color_cast,
     )
 
 
@@ -182,7 +206,8 @@ def insert_looks(records: Iterable[LookRecord], db_path: Path = DB_PATH) -> int:
                 original_image_url, source_page_url,
                 width, height, aspect_ratio, file_size_bytes, sha256, dhash, snapshot_at,
                 curation_status, shot_type, reject_reason, quality_score,
-                curation_notes, curated_at, curated_by, downstream_refs_json
+                curation_notes, curated_at, curated_by, downstream_refs_json,
+                source_context, view_angle, visible_categories_json, color_reliable, color_cast
             ) VALUES (
                 ?, ?, ?, ?, ?, ?, ?,
                 ?, ?, ?, ?, ?,
@@ -190,7 +215,8 @@ def insert_looks(records: Iterable[LookRecord], db_path: Path = DB_PATH) -> int:
                 ?, ?,
                 ?, ?, ?, ?, ?, ?, ?,
                 ?, ?, ?, ?,
-                ?, ?, ?, ?
+                ?, ?, ?, ?,
+                ?, ?, ?, ?, ?
             )
             """,
             rows,
@@ -206,6 +232,12 @@ def _row_to_record(row: sqlite3.Row) -> LookRecord:
         downstream_refs = json.loads(downstream_raw) if downstream_raw else {}
     except json.JSONDecodeError:
         downstream_refs = {}
+    visible_raw = row["visible_categories_json"] if "visible_categories_json" in keys else "[]"
+    try:
+        visible_categories = json.loads(visible_raw) if visible_raw else []
+    except json.JSONDecodeError:
+        visible_categories = []
+    color_reliable_raw = row["color_reliable"] if "color_reliable" in keys else None
 
     return LookRecord(
         id=row["id"],
@@ -241,7 +273,25 @@ def _row_to_record(row: sqlite3.Row) -> LookRecord:
         curated_at=row["curated_at"] if "curated_at" in keys else None,
         curated_by=row["curated_by"] if "curated_by" in keys and row["curated_by"] else "",
         downstream_refs=downstream_refs,
+        source_context=row["source_context"] if "source_context" in keys and row["source_context"] else "unknown",
+        view_angle=row["view_angle"] if "view_angle" in keys and row["view_angle"] else "unknown",
+        visible_categories=visible_categories,
+        color_reliable=None if color_reliable_raw is None else bool(color_reliable_raw),
+        color_cast=row["color_cast"] if "color_cast" in keys and row["color_cast"] else "unknown",
     )
+
+
+def normalize_visible_categories(values: Optional[Iterable[str]]) -> List[str]:
+    """Validate, de-duplicate and canonically order visible_categories."""
+    if values is None:
+        return []
+    if isinstance(values, str):
+        values = [v for v in re.split(r"[,\s]+", values) if v]
+    cleaned = {str(v).strip().lower() for v in values if str(v).strip()}
+    unknown = sorted(cleaned - set(VISIBLE_CATEGORIES))
+    if unknown:
+        raise ValueError(f"Invalid visible_categories: {', '.join(unknown)}")
+    return [c for c in VISIBLE_CATEGORIES if c in cleaned]
 
 
 def load_all_looks(db_path: Path = DB_PATH) -> List[LookRecord]:
@@ -283,6 +333,11 @@ def _has_curation_data(rec: LookRecord) -> bool:
         or rec.quality_score is not None
         or bool(rec.curation_notes)
         or bool(rec.downstream_refs)
+        or rec.source_context != "unknown"
+        or rec.view_angle != "unknown"
+        or bool(rec.visible_categories)
+        or rec.color_reliable is not None
+        or rec.color_cast != "unknown"
     )
 
 
@@ -298,6 +353,11 @@ def _curation_entry_from_record(rec: LookRecord) -> Dict[str, Any]:
         "curated_at": rec.curated_at,
         "curated_by": rec.curated_by,
         "downstream_refs": rec.downstream_refs,
+        "source_context": rec.source_context,
+        "view_angle": rec.view_angle,
+        "visible_categories": list(rec.visible_categories),
+        "color_reliable": rec.color_reliable,
+        "color_cast": rec.color_cast,
     }
 
 
@@ -318,7 +378,7 @@ def save_curation_ledger(
 ) -> int:
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
-        "schema_version": 1,
+        "schema_version": CURATION_SCHEMA_VERSION,
         "updated_at": _utc_now_iso(),
         "total_curated": len(entries),
         "entries": dict(sorted(entries.items())),
@@ -359,6 +419,12 @@ def apply_curation_ledger_to_record(
             "curated_at": entry.get("curated_at", rec.curated_at),
             "curated_by": entry.get("curated_by", rec.curated_by),
             "downstream_refs": entry.get("downstream_refs", rec.downstream_refs),
+            # v1 ledger entries lack these keys → keep record defaults
+            "source_context": entry.get("source_context", rec.source_context),
+            "view_angle": entry.get("view_angle", rec.view_angle),
+            "visible_categories": entry.get("visible_categories", rec.visible_categories),
+            "color_reliable": entry.get("color_reliable", rec.color_reliable),
+            "color_cast": entry.get("color_cast", rec.color_cast),
         }
     )
 
@@ -374,6 +440,11 @@ def update_look_curation(
     curation_notes: Optional[str] = None,
     curated_by: Optional[str] = None,
     downstream_refs: Optional[Dict[str, str]] = None,
+    source_context: Optional[str] = None,
+    view_angle: Optional[str] = None,
+    visible_categories: Optional[Iterable[str]] = None,
+    color_reliable: Optional[bool] = None,
+    color_cast: Optional[str] = None,
     db_path: Path = DB_PATH,
     ledger_path: Path = CURATION_LEDGER_PATH,
     json_path: Optional[Path] = JSON_SNAPSHOT_PATH,
@@ -389,6 +460,29 @@ def update_look_curation(
     new_shot = shot_type if shot_type is not None else existing.shot_type
     if new_shot not in SHOT_TYPES:
         raise ValueError(f"Invalid shot_type: {new_shot}")
+
+    new_source_context = source_context if source_context is not None else existing.source_context
+    if new_source_context not in SOURCE_CONTEXTS:
+        raise ValueError(f"Invalid source_context: {new_source_context}")
+
+    new_view_angle = view_angle if view_angle is not None else existing.view_angle
+    if new_view_angle not in VIEW_ANGLES:
+        raise ValueError(f"Invalid view_angle: {new_view_angle}")
+
+    new_visible = (
+        normalize_visible_categories(visible_categories)
+        if visible_categories is not None
+        else list(existing.visible_categories)
+    )
+
+    new_color_cast = color_cast if color_cast is not None else existing.color_cast
+    if new_color_cast not in COLOR_CASTS:
+        raise ValueError(f"Invalid color_cast: {new_color_cast}")
+    new_color_reliable = color_reliable if color_reliable is not None else existing.color_reliable
+    if new_color_cast in UNRELIABLE_COLOR_CASTS:
+        if color_reliable is True:
+            raise ValueError(f"color_cast={new_color_cast} implies color_reliable=false")
+        new_color_reliable = False
 
     new_reject_reason = reject_reason if reject_reason is not None else existing.reject_reason
     if new_status in ("approved", "featured", "unreviewed") and reject_reason is None:
@@ -406,7 +500,18 @@ def update_look_curation(
     new_refs = dict(existing.downstream_refs)
     if downstream_refs is not None:
         new_refs.update(downstream_refs)
-    new_curated_at = _utc_now_iso() if new_status != "unreviewed" or new_shot != "unknown" or new_notes else None
+    new_curated_at = (
+        _utc_now_iso()
+        if new_status != "unreviewed"
+        or new_shot != "unknown"
+        or new_notes
+        or new_source_context != "unknown"
+        or new_view_angle != "unknown"
+        or new_visible
+        or new_color_cast != "unknown"
+        or new_color_reliable is not None
+        else None
+    )
 
     with get_connection(db_path) as conn:
         ensure_schema(conn)
@@ -420,7 +525,12 @@ def update_look_curation(
                 curation_notes = ?,
                 curated_at = ?,
                 curated_by = ?,
-                downstream_refs_json = ?
+                downstream_refs_json = ?,
+                source_context = ?,
+                view_angle = ?,
+                visible_categories_json = ?,
+                color_reliable = ?,
+                color_cast = ?
             WHERE id = ?
             """,
             (
@@ -432,6 +542,11 @@ def update_look_curation(
                 new_curated_at,
                 new_by,
                 json.dumps(new_refs, ensure_ascii=False),
+                new_source_context,
+                new_view_angle,
+                json.dumps(new_visible, ensure_ascii=False),
+                None if new_color_reliable is None else int(new_color_reliable),
+                new_color_cast,
                 look_id,
             ),
         )

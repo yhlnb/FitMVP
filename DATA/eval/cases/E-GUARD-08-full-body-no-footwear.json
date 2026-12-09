@@ -1,0 +1,25 @@
+{
+  "case_id": "E-GUARD-08",
+  "title": "全身构图但可见品类缺鞋履 / 缺下装必须拦截",
+  "mode": "expect_fail",
+  "item": {
+    "id": "__ANY_REAL_ID__",
+    "curated_by": "llm_triage",
+    "curation_status": "approved",
+    "shot_type": "full_body",
+    "quality_score": 4,
+    "source_context": "runway",
+    "view_angle": "front",
+    "visible_categories": [
+      "outerwear",
+      "top"
+    ],
+    "color_cast": "none",
+    "color_reliable": true,
+    "curation_notes": "正面秀场图，长大衣+针织衫"
+  },
+  "expected_error_codes": [
+    "full_body_missing_footwear",
+    "ready_missing_top_or_bottom"
+  ]
+}

@@ -322,19 +322,27 @@ def get_look(look_id: str) -> LookRecord:
 
 @app.patch("/api/v1/looks/{look_id}/curation", response_model=LookRecord)
 def patch_look_curation(look_id: str, payload: CurationUpdateRequest) -> LookRecord:
-    updated = update_look_curation(
-        look_id,
-        curation_status=payload.curation_status,
-        shot_type=payload.shot_type,
-        reject_reason=payload.reject_reason,
-        quality_score=payload.quality_score,
-        curation_notes=payload.curation_notes,
-        curated_by=payload.curated_by or "human_ui",
-        downstream_refs=payload.downstream_refs,
-        db_path=DB_PATH,
-        ledger_path=CURATION_LEDGER_PATH,
-        json_path=JSON_SNAPSHOT_PATH,
-    )
+    try:
+        updated = update_look_curation(
+            look_id,
+            curation_status=payload.curation_status,
+            shot_type=payload.shot_type,
+            reject_reason=payload.reject_reason,
+            quality_score=payload.quality_score,
+            curation_notes=payload.curation_notes,
+            curated_by=payload.curated_by or "human_ui",
+            downstream_refs=payload.downstream_refs,
+            source_context=payload.source_context,
+            view_angle=payload.view_angle,
+            visible_categories=payload.visible_categories,
+            color_reliable=payload.color_reliable,
+            color_cast=payload.color_cast,
+            db_path=DB_PATH,
+            ledger_path=CURATION_LEDGER_PATH,
+            json_path=JSON_SNAPSHOT_PATH,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     if updated is None:
         raise HTTPException(status_code=404, detail=f"Look '{look_id}' not found")
     return updated

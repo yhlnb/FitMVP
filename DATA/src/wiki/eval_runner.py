@@ -7,6 +7,8 @@ from typing import Any, Dict, List, Optional, Sequence
 
 from src.config import (
     BANNED_FLUFF_WORDS,
+    COLOR_CASTS,
+    CURATION_SCHEMA_VERSION,
     CURATION_STATUSES,
     DB_PATH,
     EVAL_CASES_DIR,
@@ -14,6 +16,10 @@ from src.config import (
     READY_CURATION_STATUSES,
     REJECT_REASONS,
     SHOT_TYPES,
+    SOURCE_CONTEXTS,
+    UNRELIABLE_COLOR_CASTS,
+    VIEW_ANGLES,
+    VISIBLE_CATEGORIES,
 )
 from src.db import find_looks_by_sha256, get_look_by_id, load_all_looks
 
@@ -27,8 +33,13 @@ def validate_triage_item(
     *,
     db_path: Path = DB_PATH,
     allow_placeholder_id: bool = False,
+    curation_schema: int = CURATION_SCHEMA_VERSION,
 ) -> Dict[str, Any]:
-    """Validate a single LLM curation/triage item against DATA's hard rules & optional expected ground truth."""
+    """Validate a single LLM curation/triage item against DATA's hard rules & optional expected ground truth.
+
+    curation_schema=1 only skips the v2 *required-for-ready* checks (legacy samples
+    authored before the v2 fields existed); v2 values that are present are always validated.
+    """
     errors: List[Dict[str, str]] = []
 
     raw_id = str(item.get("id") or "").strip()
@@ -38,6 +49,17 @@ def validate_triage_item(
     reject_reason = str(item.get("reject_reason") or "").strip()
     score = item.get("quality_score")
     notes = str(item.get("curation_notes") if "curation_notes" in item else item.get("notes", "") or "").strip()
+    source_context = str(item.get("source_context") or "unknown").strip()
+    view_angle = str(item.get("view_angle") or "unknown").strip()
+    raw_visible = item.get("visible_categories")
+    if raw_visible is None:
+        visible: List[str] = []
+    elif isinstance(raw_visible, str):
+        visible = [v for v in re.split(r"[,\s]+", raw_visible.strip()) if v]
+    else:
+        visible = [str(v).strip() for v in raw_visible if str(v).strip()]
+    color_cast = str(item.get("color_cast") or "unknown").strip()
+    color_reliable = item.get("color_reliable")
 
     # 1. Provenance check: ID & sha256 exist and match in snapshot.db
     resolved_id = raw_id
@@ -94,6 +116,56 @@ def validate_triage_item(
             }
         )
 
+    if source_context not in SOURCE_CONTEXTS:
+        errors.append(
+            {
+                "dimension": "构图与标签一致度",
+                "code": "invalid_source_context",
+                "detail": f"非法 source_context='{source_context}'（允许：{', '.join(SOURCE_CONTEXTS)}）",
+            }
+        )
+    if view_angle not in VIEW_ANGLES:
+        errors.append(
+            {
+                "dimension": "构图与标签一致度",
+                "code": "invalid_view_angle",
+                "detail": f"非法 view_angle='{view_angle}'（允许：{', '.join(VIEW_ANGLES)}）",
+            }
+        )
+    bad_visible = [v for v in visible if v not in VISIBLE_CATEGORIES]
+    if bad_visible:
+        errors.append(
+            {
+                "dimension": "构图与标签一致度",
+                "code": "invalid_visible_categories",
+                "detail": f"非法 visible_categories={bad_visible}（允许：{', '.join(VISIBLE_CATEGORIES)}）",
+            }
+        )
+    if color_cast not in COLOR_CASTS:
+        errors.append(
+            {
+                "dimension": "视觉事实与防幻觉",
+                "code": "invalid_color_cast",
+                "detail": f"非法 color_cast='{color_cast}'（允许：{', '.join(COLOR_CASTS)}）",
+            }
+        )
+    if color_reliable is not None and not isinstance(color_reliable, bool):
+        errors.append(
+            {
+                "dimension": "视觉事实与防幻觉",
+                "code": "invalid_color_reliable",
+                "detail": f"color_reliable 须为 true/false，当前为 {color_reliable!r}",
+            }
+        )
+    if color_cast in UNRELIABLE_COLOR_CASTS and color_reliable is True:
+        errors.append(
+            {
+                "dimension": "视觉事实与防幻觉",
+                "code": "color_cast_reliable_conflict",
+                "detail": f"color_cast='{color_cast}' 时颜色不可用于色系匹配，color_reliable 必须为 false",
+            }
+        )
+
     # 3. Triage & consistency guardrails
     if status == "rejected" and not reject_reason:
         errors.append(
@@ -129,6 +201,65 @@ def validate_triage_item(
                     "detail": f"status='{status}' 不应携带 reject_reason='{reject_reason}'",
                 }
             )
+
+    if status in READY_CURATION_STATUSES and curation_schema >= 2:
+        if source_context == "unknown":
+            errors.append(
+                {
+                    "dimension": "构图与标签一致度",
+                    "code": "ready_unknown_source_context",
+                    "detail": f"status='{status}' 时必须标注 source_context，不得为 unknown",
+                }
+            )
+        if view_angle == "unknown":
+            errors.append(
+                {
+                    "dimension": "构图与标签一致度",
+                    "code": "ready_unknown_view_angle",
+                    "detail": f"status='{status}' 时必须标注 view_angle，不得为 unknown",
+                }
+            )
+        if not visible:
+            errors.append(
+                {
+                    "dimension": "构图与标签一致度",
+                    "code": "ready_missing_visible_categories",
+                    "detail": f"status='{status}' 时必须列出 visible_categories",
+                }
+            )
+        elif "bottom" not in visible or not ({"top", "outerwear"} & set(visible)):
+            errors.append(
+                {
+                    "dimension": "废图拦截准度",
+                    "code": "ready_missing_top_or_bottom",
+                    "detail": f"可用图须同时可见上装（top/outerwear）与下装（bottom），当前 visible_categories={visible}",
+                }
+            )
+        if color_cast == "unknown":
+            errors.append(
+                {
+                    "dimension": "视觉事实与防幻觉",
+                    "code": "ready_unknown_color_cast",
+                    "detail": f"status='{status}' 时必须标注 color_cast，不得为 unknown",
+                }
+            )
+        if color_reliable is None and color_cast not in UNRELIABLE_COLOR_CASTS:
+            errors.append(
+                {
+                    "dimension": "视觉事实与防幻觉",
+                    "code": "ready_missing_color_reliable",
+                    "detail": f"status='{status}' 时必须明确 color_reliable（true/false）",
+                }
+            )
+
+    if shot_type == "full_body" and visible and "footwear" not in visible:
+        errors.append(
+            {
+                "dimension": "构图与标签一致度",
+                "code": "full_body_missing_footwear",
+                "detail": f"shot_type='full_body' 但 visible_categories 未含 footwear：{visible}",
+            }
+        )
 
     if status == "featured":
         if shot_type != "full_body":
@@ -206,7 +337,8 @@ def evaluate_case_file(case_path: Path, *, db_path: Path = DB_PATH) -> Dict[str,
         title = str(payload.get("title") or case_id)
         mode = str(payload.get("mode") or "expect_pass")
         item = payload["item"]
-        res = validate_triage_item(item, db_path=db_path, allow_placeholder_id=True)
+        case_schema = int(payload.get("curation_schema") or CURATION_SCHEMA_VERSION)
+        res = validate_triage_item(item, db_path=db_path, allow_placeholder_id=True, curation_schema=case_schema)
         actual_codes = [e["code"] for e in res["errors"]]
 
         # Compare against optional golden ground truth ("expected")

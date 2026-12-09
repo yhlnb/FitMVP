@@ -1,0 +1,24 @@
+{
+  "case_id": "E-GUARD-07",
+  "title": "黑白片不得标颜色可信",
+  "mode": "expect_fail",
+  "item": {
+    "id": "__ANY_REAL_ID__",
+    "curated_by": "llm_triage",
+    "curation_status": "approved",
+    "shot_type": "three_quarter",
+    "quality_score": 3,
+    "source_context": "campaign",
+    "view_angle": "front",
+    "visible_categories": [
+      "outerwear",
+      "bottom"
+    ],
+    "color_cast": "bw",
+    "color_reliable": true,
+    "curation_notes": "黑白摄影大半身，长大衣+宽腿裤，鞋出框"
+  },
+  "expected_error_codes": [
+    "color_cast_reliable_conflict"
+  ]
+}

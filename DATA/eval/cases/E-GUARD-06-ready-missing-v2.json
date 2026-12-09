@@ -1,0 +1,20 @@
+{
+  "case_id": "E-GUARD-06",
+  "title": "可用图缺 v2 视觉字段必须拦截",
+  "mode": "expect_fail",
+  "item": {
+    "id": "__ANY_REAL_ID__",
+    "curated_by": "llm_triage",
+    "curation_status": "approved",
+    "shot_type": "full_body",
+    "quality_score": 4,
+    "curation_notes": "正面全身、自然光，深灰大衣+白衬衫+黑直筒裤+黑皮鞋"
+  },
+  "expected_error_codes": [
+    "ready_unknown_source_context",
+    "ready_unknown_view_angle",
+    "ready_missing_visible_categories",
+    "ready_unknown_color_cast",
+    "ready_missing_color_reliable"
+  ]
+}
