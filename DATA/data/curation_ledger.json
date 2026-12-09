@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09T14:33:17Z",
-  "total_curated": 100,
+  "updated_at": "2026-12-09T15:00:15Z",
+  "total_curated": 107,
   "entries": {
     "026014d8dc02d835c23ad778638ffd1492e0ec7af7951f1502f0fe9d86c99636": {
       "last_known_id": "j_press-curated-053",
@@ -317,6 +317,23 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "354359cd0d56a28c03dc41ce9f189f462bb968f8317071cdc54c76be77f348b4": {
+      "last_known_id": "noah-curated-005",
+      "brand_slug": "noah",
+      "curation_status": "rejected",
+      "shot_type": "flatlay_product",
+      "reject_reason": "flatlay_product",
+      "quality_score": 1,
+      "curation_notes": "黑色圆领长袖卫衣白底单品平铺图，左胸带品牌刺绣标识，非真人穿搭图",
+      "curated_at": "2026-12-09T15:00:15Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "392eba94ca5d4d3693cea19174ab83bd2542b7a266c00021b9d4d430b86b85e8": {
       "last_known_id": "j_press_jp-curated-002",
@@ -814,6 +831,23 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "791b1e3295e4661d47bc866517845a1d798581105f2248a272a2b86fb08537f4": {
+      "last_known_id": "noah-aw22-001",
+      "brand_slug": "noah",
+      "curation_status": "rejected",
+      "shot_type": "collage",
+      "reject_reason": "other",
+      "quality_score": 2,
+      "curation_notes": "左右双图拼图，分别展示两套不同秋冬造型（左侧米白条纹立领外套配深色长裤与棕色绒面皮鞋，右侧灰色人字纹西装套装配针织毛衣与深棕皮鞋），非单人独立穿搭图",
+      "curated_at": "2026-12-09T15:00:15Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "7d38e89d102648dcfbbe948c55248cd7146d140deaae045e4273935f642200e7": {
       "last_known_id": "graphpaper-ss26-006",
       "brand_slug": "graphpaper",
@@ -1039,6 +1073,23 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "a82064da97ed0c7b6d46aaa2caf240208664ad66e96e50eb94ccd3df3bdc1f9a": {
+      "last_known_id": "noah-curated-006",
+      "brand_slug": "noah",
+      "curation_status": "rejected",
+      "shot_type": "flatlay_product",
+      "reject_reason": "flatlay_product",
+      "quality_score": 1,
+      "curation_notes": "浅灰色抽绳束脚运动卫裤白底单品平铺图，左侧裤身带品牌刺绣标识，非真人穿搭图",
+      "curated_at": "2026-12-09T15:00:15Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "abd4ccd6562d57b052b2c3765443442c15bbd067e8849417ac3a466c5a88dbbd": {
       "last_known_id": "auralee-2025-035",
       "brand_slug": "auralee",
@@ -1165,6 +1216,23 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "b877bc511161649342367d154563bd38d763987c4ebb4ee92cf331ad558d36e2": {
+      "last_known_id": "noah-curated-013",
+      "brand_slug": "noah",
+      "curation_status": "rejected",
+      "shot_type": "flatlay_product",
+      "reject_reason": "flatlay_product",
+      "quality_score": 1,
+      "curation_notes": "黑色短袖圆领T恤白底单品平铺图，左下摆带品牌刺绣标识，非真人穿搭图",
+      "curated_at": "2026-12-09T15:00:15Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "bcb3d496c30161fb0f6c054aa5f8e2fb9a57c62ffae051bbdaebecc29cc10bea": {
       "last_known_id": "lemaire-aw26-041",
       "brand_slug": "lemaire",
@@ -1245,6 +1313,23 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "c66e79160b63b426f28f86397caa5b9ce6bfaa0e7d3b7e33f932d3f9ada81ce4": {
+      "last_known_id": "noah-curated-004",
+      "brand_slug": "noah",
+      "curation_status": "rejected",
+      "shot_type": "flatlay_product",
+      "reject_reason": "flatlay_product",
+      "quality_score": 1,
+      "curation_notes": "藏青色圆领长袖卫衣白底单品平铺图，左胸带品牌刺绣标识，非真人穿搭图",
+      "curated_at": "2026-12-09T15:00:15Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "c75b951c64a951face93b4b5a149f54ffa341ec49b4df2ef7b5b624059ee3263": {
       "last_known_id": "drakes-curated-043",
@@ -1453,6 +1538,40 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "e8cdfb98103e1d47c24ba114c264dd586057631fd8de929637e03bf7928d9be7": {
+      "last_known_id": "noah-curated-010",
+      "brand_slug": "noah",
+      "curation_status": "rejected",
+      "shot_type": "flatlay_product",
+      "reject_reason": "flatlay_product",
+      "quality_score": 1,
+      "curation_notes": "水洗蓝色口袋长袖T恤白底单品平铺图，左胸口袋带品牌刺绣标识，非真人穿搭图",
+      "curated_at": "2026-12-09T15:00:15Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "ec05a923fe38fcf6b27516d50bf7d1fa7c0f04197f25ec75e03b3a9edc863be5": {
+      "last_known_id": "noah-curated-011",
+      "brand_slug": "noah",
+      "curation_status": "rejected",
+      "shot_type": "flatlay_product",
+      "reject_reason": "flatlay_product",
+      "quality_score": 1,
+      "curation_notes": "白色口袋长袖T恤白底单品平铺图，左胸口袋带品牌刺绣标识，非真人穿搭图",
+      "curated_at": "2026-12-09T15:00:15Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "ef67ead97dfd39813a825bbaae8b4276746e7c205a0f8cb95ca1376a3f5a481b": {
       "last_known_id": "graphpaper-ss26-003",

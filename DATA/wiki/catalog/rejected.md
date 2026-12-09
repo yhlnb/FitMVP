@@ -1,6 +1,6 @@
 # 已废弃素材表（Rejected Ledger）
 
-> 自动同步时间：`2026-12-09T14:38:08Z` · 共 **61** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
+> 自动同步时间：`2026-12-09T15:00:15Z` · 共 **68** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
 
 | ID | sha256 | 品牌 | 季节 | 废弃原因 | 构图 | 备注 | 审核时间 |
 |---|---|---|---|---|---|---|---|
@@ -33,10 +33,16 @@
 | `noah-curated-001` | `3522e8c10b70` | Noah | curated | `flatlay_product` | `flatlay_product` | 浅灰连帽卫衣白底单品平铺图 | `2026-12-08T14:31:28Z` |
 | `noah-curated-002` | `977804fea285` | Noah | curated | `flatlay_product` | `flatlay_product` | 藏青连帽卫衣白底单品平铺图 | `2026-12-08T14:31:28Z` |
 | `noah-curated-003` | `74f96d0f7921` | Noah | curated | `flatlay_product` | `flatlay_product` | 浅灰圆领卫衣白底单品平铺图 | `2026-12-08T14:31:28Z` |
+| `noah-curated-004` | `c66e79160b63` | Noah | curated | `flatlay_product` | `flatlay_product` | 藏青色圆领长袖卫衣白底单品平铺图，左胸带品牌刺绣标识，非真人穿搭图 | `2026-12-09T15:00:15Z` |
+| `noah-curated-005` | `354359cd0d56` | Noah | curated | `flatlay_product` | `flatlay_product` | 黑色圆领长袖卫衣白底单品平铺图，左胸带品牌刺绣标识，非真人穿搭图 | `2026-12-09T15:00:15Z` |
+| `noah-curated-006` | `a82064da97ed` | Noah | curated | `flatlay_product` | `flatlay_product` | 浅灰色抽绳束脚运动卫裤白底单品平铺图，左侧裤身带品牌刺绣标识，非真人穿搭图 | `2026-12-09T15:00:15Z` |
 | `noah-curated-007` | `625a9341c1f9` | Noah | curated | `flatlay_product` | `flatlay_product` | 浅灰口袋短袖T恤白底单品平铺图 | `2026-12-08T14:31:28Z` |
 | `noah-curated-008` | `9d0463a3fb71` | Noah | curated | `flatlay_product` | `flatlay_product` | 黑色口袋短袖T恤白底单品平铺图 | `2026-12-08T14:31:28Z` |
 | `noah-curated-009` | `0eadd51d6bea` | Noah | curated | `flatlay_product` | `flatlay_product` | 白色口袋短袖T恤白底单品平铺图 | `2026-12-08T14:31:28Z` |
+| `noah-curated-010` | `e8cdfb98103e` | Noah | curated | `flatlay_product` | `flatlay_product` | 水洗蓝色口袋长袖T恤白底单品平铺图，左胸口袋带品牌刺绣标识，非真人穿搭图 | `2026-12-09T15:00:15Z` |
+| `noah-curated-011` | `ec05a923fe38` | Noah | curated | `flatlay_product` | `flatlay_product` | 白色口袋长袖T恤白底单品平铺图，左胸口袋带品牌刺绣标识，非真人穿搭图 | `2026-12-09T15:00:15Z` |
 | `noah-curated-012` | `f4609a15c782` | Noah | curated | `flatlay_product` | `flatlay_product` | 浅灰口袋长袖T恤白底单品平铺图 | `2026-12-08T14:31:28Z` |
+| `noah-curated-013` | `b877bc511161` | Noah | curated | `flatlay_product` | `flatlay_product` | 黑色短袖圆领T恤白底单品平铺图，左下摆带品牌刺绣标识，非真人穿搭图 | `2026-12-09T15:00:15Z` |
 | `aime_leon_dore-curated-051` | `d34bf7cff75c` | Aimé Leon Dore | curated | `heavy_crop` | `half_body` | 渔夫帽与亮黄上衣肩胸近景肖像，缺下装与廓形比例 | `2026-12-08T14:31:28Z` |
 | `drakes-curated-007` | `1dfd9ad10ba7` | Drake's | curated | `heavy_crop` | `half_body` | 咖啡馆坐姿半身人物照，仅见深棕外套上半身，缺下装与鞋履 | `2026-12-08T14:31:28Z` |
 | `drakes-curated-024` | `4c15bc855180` | Drake's | curated | `heavy_crop` | `half_body` | 白衬衫配绿波点领带与托特包半身裁切，头与下装均出框 | `2026-12-08T14:31:28Z` |
@@ -60,6 +66,7 @@
 | `noah-ss22-001` | `d44118039515` | Noah | SS22 | `non_outfit` | `collage` | 左右双图拼图展示两套不同穿搭，非单人独立穿搭图 | `2026-12-08T14:31:28Z` |
 | `our_legacy-ss25-011` | `efa2fa5ff1d4` | Our Legacy | SS25 | `non_outfit` | `multi_person` | 双人同框且有玻璃反光干扰，不符合单人清晰拆解要求 | `2026-12-08T14:31:28Z` |
 | `studio_nicholson-aw26-004` | `af746fcfb1bb` | Studio Nicholson | AW26 | `non_outfit` | `multi_person` | 双人街景远景合照，右侧人物下装裁切、左侧人物过小，不适合单套拆图 | `2026-12-08T14:31:28Z` |
+| `noah-aw22-001` | `791b1e3295e4` | Noah | AW22 | `other` | `collage` | 左右双图拼图，分别展示两套不同秋冬造型（左侧米白条纹立领外套配深色长裤与棕色绒面皮鞋，右侧灰色人字纹西装套装配针织毛衣与深棕皮鞋），非单人独立穿搭图 | `2026-12-09T15:00:15Z` |
 | `aime_leon_dore-curated-043` | `503f029fe1cb` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后半身肖像，胸口覆盖大面积白色文字且无下装 | `2026-12-08T14:31:28Z` |
 | `graphpaper-ss26-001` | `18c8d2bb4675` | Graphpaper | SS26 | `text_overlay` | `editorial_mood` | 画册封面图，卡其风衣侧面局部叠加满屏大字与品牌文案 | `2026-12-08T14:31:28Z` |
 | `j_press_jp-curated-002` | `392eba94ca5d` | J.Press Originals | curated | `text_overlay` | `editorial_mood` | 坐姿暗光侧面宣传图，中央覆盖大片日英文产品介绍文字 | `2026-12-08T14:31:28Z` |

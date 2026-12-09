@@ -1,7 +1,7 @@
 # DATA LLM Wiki — 素材资产总索引
 
 > 上游素材资产层与质检知识库（为下游 `FitMVP` 提供干净、稳定、零 ID 漂移的多域数据支持，兼作个人外置大脑与产品上游池）。
-> 最近同步：`2026-12-09T14:38:08Z` · 快照版本：`2026-12-08T13:24:26Z`
+> 最近同步：`2026-12-09T15:00:15Z` · 快照版本：`2026-12-08T13:24:26Z`
 
 ## 一、资产池概览（Dashboard）
 
@@ -9,8 +9,8 @@
 |---|---|---|
 | 总素材数（穿搭 Looks） | **540** | 覆盖 **12** 个品牌 |
 | FitMVP 穿搭可用池（`approved` + `featured`） | **39** | 精选 `33` + 可用 `6`（对应 SQLite 视图 `fitmvp_ready_looks`） |
-| 穿搭待质检（`unreviewed`） | **440** | 质检完成率 `18.5%` |
-| 穿搭已软废弃（`rejected`） | **61** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |
+| 穿搭待质检（`unreviewed`） | **433** | 质检完成率 `19.8%` |
+| 穿搭已软废弃（`rejected`） | **68** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |
 | 历史归档（`archived`） | **0** | 暂不推送给下游 |
 | 家居可用池（`home` · 可推荐实体） | **6** / 8 | 精选 `6` · 可用 `0` · 待审 `0`（视图 `fitmvp_ready_home`） |
 | 建筑可用池（`arch` · 可推荐实体） | **7** / 9 | 精选 `5` · 可用 `2` · 待审 `0`（视图 `fitmvp_ready_arch`） |
@@ -45,7 +45,7 @@
 | Drake's | `ivy_prep, classic_heritage, daily_ootd` | 54 | 1 | 1 | 45 | 7 | [brands/drakes.md](brands/drakes.md) |
 | J.Press | `ivy_prep, classic_heritage, daily_ootd` | 53 | 0 | 1 | 44 | 8 | [brands/j_press.md](brands/j_press.md) |
 | Graphpaper | `minimalist, daily_ootd, japanese_clean` | 24 | 7 | 0 | 16 | 1 | [brands/graphpaper.md](brands/graphpaper.md) |
-| Noah | `ivy_prep, classic_heritage, daily_ootd` | 16 | 0 | 0 | 7 | 9 | [brands/noah.md](brands/noah.md) |
+| Noah | `ivy_prep, classic_heritage, daily_ootd` | 16 | 0 | 0 | 0 | 16 | [brands/noah.md](brands/noah.md) |
 | J.Press Originals | `ivy_prep, classic_heritage, daily_ootd` | 15 | 0 | 0 | 7 | 8 | [brands/j_press_jp.md](brands/j_press_jp.md) |
 | Studio Nicholson | `minimalist, daily_ootd, scandinavian_minimal` | 6 | 0 | 0 | 0 | 6 | [brands/studio_nicholson.md](brands/studio_nicholson.md) |
 
@@ -53,12 +53,12 @@
 
 | 构图类型 | 数量 |
 |---|---|
-| `unknown` | 440 |
+| `unknown` | 433 |
 | `full_body` | 40 |
-| `flatlay_product` | 21 |
+| `flatlay_product` | 27 |
 | `half_body` | 14 |
 | `closeup_detail` | 11 |
 | `editorial_mood` | 5 |
 | `multi_person` | 5 |
+| `collage` | 3 |
 | `three_quarter` | 2 |
-| `collage` | 2 |

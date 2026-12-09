@@ -128,3 +128,13 @@
 ## [2026-12-09] note | 更正第 107 行那条 lint 记录的来源
 - 上方「lint | 发现 46 项（err=1, warn=45）」由 FitMVP 联调测试产生：当时 `--fitmvp-root` 指向一个临时目录，里面是 44 张未入库的演练卡，HOM-001 的错误 sha256、ARC-001 的 `arch-nope-001` 都是为了测试拦截而故意写错的。
 - 这些卡片不存在于 FitMVP 仓库，记录里的告警不代表真实数据问题。以本条之上那条 `lint | 发现 0 项` 为准。
+
+## [2026-12-09] lint | 发现 0 项（err=0, warn=0）
+- 总计 540 张（可用 39 · 待审 440），错误 0 项，警告 0 项
+
+## [2026-12-09] curate | 7 张（rejected=7）
+- by=llm_triage
+- ids=noah-aw22-001, noah-curated-004, noah-curated-005, noah-curated-006, noah-curated-010, noah-curated-011, noah-curated-013
+
+## [2026-12-09] lint | 发现 0 项（err=0, warn=0）
+- 总计 540 张（可用 39 · 待审 433），错误 0 项，警告 0 项
