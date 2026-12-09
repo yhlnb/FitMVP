@@ -1,6 +1,6 @@
 # FitMVP 人物意象锚点总表（Persons Imagery Anchors · 非推荐实体）
 
-> 自动同步时间：`2026-12-09T16:10:57Z` · 共 **10** 位可用（SQLite 视图 `fitmvp_ready_persons_anchor_only` → 下游 `concepts_db/` `PER-`）。
+> 自动同步时间：`2026-12-09T16:11:21Z` · 共 **10** 位可用（SQLite 视图 `fitmvp_ready_persons_anchor_only` → 下游 `concepts_db/` `PER-`）。
 > **核心红线**：人物在图谱中独立建库，仅作「很有某某的感觉」的**意象锚点（`recommendable = false`）**，**绝不作为独立推荐结果输出**。
 
 | ID | sha256 | 状态 | 姓名 | 别名 | 主领域 | 国籍/活跃年代 | 代表作（客观） | 关联概念 | 专著/出处 | 客观特征摘要 |

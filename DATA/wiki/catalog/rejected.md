@@ -1,6 +1,6 @@
 # 已废弃素材表（Rejected Ledger）
 
-> 自动同步时间：`2026-12-09T16:10:57Z` · 共 **190** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
+> 自动同步时间：`2026-12-09T16:11:21Z` · 共 **218** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
 
 | ID | sha256 | 品牌 | 季节 | 废弃原因 | 构图 | 备注 | 审核时间 |
 |---|---|---|---|---|---|---|---|
@@ -37,9 +37,35 @@
 | `j_press_jp-curated-013` | `9281f5c2b9b3` | J.Press Originals | curated | `closeup_only` | `closeup_detail` | 藏青西装内袋与缝线细节特写 | `2026-12-08T14:31:28Z` |
 | `j_press_jp-curated-015` | `10c1e05dd0dd` | J.Press Originals | curated | `closeup_only` | `closeup_detail` | 西装领口与内里走线局部特写 | `2026-12-08T14:31:28Z` |
 | `lemaire-aw26-020` | `43d9da447709` | Lemaire | AW26 | `closeup_only` | `closeup_detail` | 腰部局部特写，仅展示蓝灰西装下摆、米色罗纹打底、黑皮金扣腰带与西裤裤腰，非完整穿搭图 | `2026-12-09T16:10:57Z` |
+| `mfpen-aw26-002` | `f738f00d32b1` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 灰褐斜纹拉链夹克领口与胸前拉链袋局部特写，无全身穿搭 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-004` | `0087c946d58d` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 水洗做旧黑灰牛仔裤前袋与腰头局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-007` | `8e254d913a23` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 炭灰竖条纹西装贴袋与驳领面料局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-010` | `37001c476cab` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 黑色压花皮带银色针扣与皮面纹路局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-011` | `4367e527dc35` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 炭灰竖条纹西裤后腰带袢与后袋纽扣局部特写 | `2026-12-09T16:11:21Z` |
 | `mfpen-aw26-013` | `f399be81e8c5` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 灰棕派克外套腰部抽绳与口袋局部特写 | `2026-12-08T14:31:28Z` |
+| `mfpen-aw26-015` | `ff1e9f542b02` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 水洗炭灰T恤胸前手绘字母印花局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-018` | `b5c6382c42ee` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 炭灰褶皱提花格纹衬衫领口与纽扣门襟局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-019` | `761ebb1df713` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 浅灰蓝棉质衬衫胸前贴袋与珠光纽扣局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-021` | `d12e2dc24db9` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 深咖色长袖T恤袖口与外露灰白锁边拷克缝线局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-024` | `98b8546485e8` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 炭灰双排扣毛呢大衣驳领与前襟纽扣局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-026` | `a342d0f10cf3` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 深藏青风衣领口、门襟纽扣与袖口绊带局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-028` | `f7c28b332ddc` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 炭黑暗格毛呢大衣插袋与袖口局部特写 | `2026-12-09T16:11:21Z` |
 | `mfpen-aw26-030` | `2dc684ce2914` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 炭灰立领毛呢外套领口与袖口局部特写 | `2026-12-08T14:31:28Z` |
+| `mfpen-aw26-032` | `2e65b46cd64f` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 浅灰蓝水洗棉布短夹克后背拼接与袖笼走线局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-034` | `9bb5d3a41c27` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 深炭灰毛呢大衣插肩袖与插袋局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-036` | `0c8ce076a608` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 深藏青棉质短夹克袖口插袋与缝线局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-037` | `e3b910304da7` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 黑色毛呢大衣立领风纪扣与颈部侧面特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-039` | `af467c26dc5c` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 水洗炭黑牛仔夹克金属纽扣、下摆与袖口局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-040` | `0982659e39b5` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 黑色双排扣毛呢大衣驳领与白色衬衫领口局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-042` | `31164424ddb6` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 棕色斜纹羊毛西装驳领与浅米黄衬衫领口局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-044` | `de3322e60bcf` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 黑色单排扣羊毛西装驳领与蓝白条纹衬衫领口局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-046` | `0b5aa457c712` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 黑色精纺羊毛西裤腰头纽扣与前褶局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-048` | `e3e975108ea9` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 黑色西裤腰头裤袢与细条纹衬衫袖口局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-050` | `56114d997147` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 黑色西装驳领、纽扣与黑白条纹针织内搭局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-052` | `299008661637` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 黑色羊毛西裤后袋纽扣与后腰裤袢局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-055` | `6f6230aa6f47` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 炭灰精纺斜纹西裤后腰带袢与尖角袋盖后袋局部特写 | `2026-12-09T16:11:21Z` |
 | `mfpen-aw26-056` | `b348fbbe5884` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 深灰西装驳领与内搭领口局部特写 | `2026-12-08T14:31:28Z` |
+| `mfpen-aw26-057` | `3dc5e1b17d8e` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 黑色双排扣西装前襟纽扣、袋盖与条纹衬衫袖口局部特写 | `2026-12-09T16:11:21Z` |
 | `studio_nicholson-aw26-002` | `4980e2199684` | Studio Nicholson | AW26 | `closeup_only` | `closeup_detail` | 双人背影肩领局部特写，无完整穿搭 | `2026-12-08T14:31:28Z` |
 | `drakes-aw00-001` | `be8266dd6fa6` | Drake's | AW00 | `flatlay_product` | `flatlay_product` | 棕灰底单品平铺图，米白色罗纹半高领粗针毛衣，无模特上身 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-015` | `817b8bac147a` | Drake's | curated | `flatlay_product` | `flatlay_product` | 木墙悬挂单品静物图，梅子红半拉链立领卫衣，无模特上身 | `2026-12-09T16:09:31Z` |
@@ -99,6 +125,8 @@
 | `lemaire-aw26-007` | `fb67be0791d9` | Lemaire | AW26 | `flatlay_product` | `flatlay_product` | 白底单品静物图，仅展示单只深棕光滑皮革套脚皮鞋，无真人穿搭 | `2026-12-09T16:10:57Z` |
 | `lemaire-aw26-013` | `a0192b64906d` | Lemaire | AW26 | `flatlay_product` | `flatlay_product` | 白底单品静物图，仅展示单只米色褶皱鞋头绑带粗跟凉鞋，无真人穿搭 | `2026-12-09T16:10:57Z` |
 | `lemaire-aw26-017` | `c7701337a0e5` | Lemaire | AW26 | `flatlay_product` | `flatlay_product` | 白底单品静物图，仅展示单条黑色压纹皮带配黄铜方扣，无真人穿搭 | `2026-12-09T16:10:57Z` |
+| `mfpen-aw26-005` | `77c73997c502` | mfpen | AW26 | `flatlay_product` | `flatlay_product` | 黑色麂皮单肩包纯白底单品静物平铺图，无模特上身 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-008` | `28c9abe41a79` | mfpen | AW26 | `flatlay_product` | `flatlay_product` | 黑色压花银扣皮带纯白底单品静物图，无穿搭 | `2026-12-09T16:11:21Z` |
 | `noah-curated-001` | `3522e8c10b70` | Noah | curated | `flatlay_product` | `flatlay_product` | 浅灰连帽卫衣白底单品平铺图 | `2026-12-08T14:31:28Z` |
 | `noah-curated-002` | `977804fea285` | Noah | curated | `flatlay_product` | `flatlay_product` | 藏青连帽卫衣白底单品平铺图 | `2026-12-08T14:31:28Z` |
 | `noah-curated-003` | `74f96d0f7921` | Noah | curated | `flatlay_product` | `flatlay_product` | 浅灰圆领卫衣白底单品平铺图 | `2026-12-08T14:31:28Z` |

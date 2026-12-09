@@ -1,16 +1,16 @@
 # DATA LLM Wiki — 素材资产总索引
 
 > 上游素材资产层与质检知识库（为下游 `FitMVP` 提供干净、稳定、零 ID 漂移的多域数据支持，兼作个人外置大脑与产品上游池）。
-> 最近同步：`2026-12-09T16:10:57Z` · 快照版本：`2026-12-08T13:24:26Z`
+> 最近同步：`2026-12-09T16:11:21Z` · 快照版本：`2026-12-08T13:24:26Z`
 
 ## 一、资产池概览（Dashboard）
 
 | 指标 | 数值 | 说明 |
 |---|---|---|
 | 总素材数（穿搭 Looks） | **540** | 覆盖 **12** 个品牌 |
-| FitMVP 穿搭可用池（`approved` + `featured`） | **128** | 精选 `95` + 可用 `33`（对应 SQLite 视图 `fitmvp_ready_looks`） |
-| 穿搭待质检（`unreviewed`） | **222** | 质检完成率 `58.9%` |
-| 穿搭已软废弃（`rejected`） | **190** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |
+| FitMVP 穿搭可用池（`approved` + `featured`） | **150** | 精选 `114` + 可用 `36`（对应 SQLite 视图 `fitmvp_ready_looks`） |
+| 穿搭待质检（`unreviewed`） | **172** | 质检完成率 `68.1%` |
+| 穿搭已软废弃（`rejected`） | **218** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |
 | 历史归档（`archived`） | **0** | 暂不推送给下游 |
 | 家居可用池（`home` · 可推荐实体） | **6** / 8 | 精选 `6` · 可用 `0` · 待审 `0`（视图 `fitmvp_ready_home`） |
 | 建筑可用池（`arch` · 可推荐实体） | **7** / 9 | 精选 `5` · 可用 `2` · 待审 `0`（视图 `fitmvp_ready_arch`） |
@@ -40,7 +40,7 @@
 | Our Legacy | `minimalist, daily_ootd, scandinavian_minimal` | 66 | 1 | 3 | 58 | 4 | [brands/our_legacy.md](brands/our_legacy.md) |
 | ssstein | `minimalist, daily_ootd, japanese_clean` | 64 | 7 | 1 | 55 | 1 | [brands/ssstein.md](brands/ssstein.md) |
 | Auralee | `minimalist, daily_ootd, japanese_clean` | 60 | 42 | 15 | 0 | 3 | [brands/auralee.md](brands/auralee.md) |
-| mfpen | `minimalist, daily_ootd, scandinavian_minimal` | 58 | 5 | 0 | 50 | 3 | [brands/mfpen.md](brands/mfpen.md) |
+| mfpen | `minimalist, daily_ootd, scandinavian_minimal` | 58 | 24 | 3 | 0 | 31 | [brands/mfpen.md](brands/mfpen.md) |
 | Lemaire | `intellectual_luxury, designer_minimal, minimalist, daily_ootd` | 57 | 19 | 2 | 0 | 36 | [brands/lemaire.md](brands/lemaire.md) |
 | Drake's | `ivy_prep, classic_heritage, daily_ootd` | 54 | 2 | 6 | 0 | 46 | [brands/drakes.md](brands/drakes.md) |
 | J.Press | `ivy_prep, classic_heritage, daily_ootd` | 53 | 0 | 3 | 0 | 50 | [brands/j_press.md](brands/j_press.md) |
@@ -53,12 +53,12 @@
 
 | 构图类型 | 数量 |
 |---|---|
-| `unknown` | 222 |
-| `full_body` | 123 |
-| `flatlay_product` | 72 |
+| `unknown` | 172 |
+| `full_body` | 142 |
+| `flatlay_product` | 74 |
+| `closeup_detail` | 59 |
 | `half_body` | 52 |
-| `closeup_detail` | 33 |
 | `editorial_mood` | 13 |
 | `multi_person` | 12 |
-| `three_quarter` | 9 |
+| `three_quarter` | 12 |
 | `collage` | 4 |

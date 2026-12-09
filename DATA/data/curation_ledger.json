@@ -1,8 +1,25 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09T16:10:57Z",
-  "total_curated": 318,
+  "updated_at": "2026-12-09T16:11:21Z",
+  "total_curated": 368,
   "entries": {
+    "0087c946d58d5b853bd63f34a1e55ff926c099299ae953bc3b6158e3703736b9": {
+      "last_known_id": "mfpen-aw26-004",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "水洗做旧黑灰牛仔裤前袋与腰头局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "009c008c32983cb4e0e3124a87dd7463442768d10510cbb52b4c90fb1e2b491c": {
       "last_known_id": "drakes-curated-032",
       "brand_slug": "drakes",
@@ -196,6 +213,28 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "0727d1821ca8e8d0e38917917d82d8b07a6ad8dd0c0efba59af4898aed4a6ac2": {
+      "last_known_id": "mfpen-aw26-027",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍微侧全身，炭黑暗格插肩袖中长款巴尔玛肯大衣+深灰与浅蓝双层衬衫领+黑色宽松西裤+焦糖棕压纹皮鞋，廓形清晰完整",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "three_quarter",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "07d82aa016080c7cee37233ca19bb49be9a8104459ba9f044a1dc7c7e96403de": {
       "last_known_id": "drakes-curated-017",
       "brand_slug": "drakes",
@@ -288,6 +327,23 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "0982659e39b5d9c14c623058d4d09b7002325ec23f0bf2a927b1e10315bb00c0": {
+      "last_known_id": "mfpen-aw26-040",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "黑色双排扣毛呢大衣驳领与白色衬衫领口局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "0acfe04078fa0897de2a57051bebdde68d781da630656a9d2b8d3162e5ebb55a": {
       "last_known_id": "lemaire-aw26-022",
       "brand_slug": "lemaire",
@@ -297,6 +353,23 @@
       "quality_score": 2,
       "curation_notes": "棚拍上半身照，深棕毛呢系带短大衣立领扣合，腰胯以下下装与靴子裁切缺失",
       "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "0b5aa457c7126a7f8502214bf48051869772b2219d2fd274ff1a6d7e2454faf0": {
+      "last_known_id": "mfpen-aw26-046",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "黑色精纺羊毛西裤腰头纽扣与前褶局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "unknown",
@@ -326,6 +399,23 @@
       "quality_score": 2,
       "curation_notes": "棚拍上半身照，深棕圆领毛衣叠穿高领针织与深色皮裤腰部，大腿以下及鞋履裁切缺失",
       "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "0c8ce076a608d6f1825da14c2347dac10232332937bd8c87963584ad167555db": {
+      "last_known_id": "mfpen-aw26-036",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "深藏青棉质短夹克袖口插袋与缝线局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "unknown",
@@ -783,6 +873,29 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "21db62a32006dbdfa35b62952ae91f1bac158bf364d850a2ccb8b8842faf0d5a": {
+      "last_known_id": "mfpen-aw26-025",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，深藏青暗黑长款单排扣风衣+深灰竖坑条针织衫+蓝白细条纹衬衫+黑色宽松西裤+米白皮带与钥匙扣+深色皮鞋，多层次清晰完整",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "21f37b2119f478d319788e4d09109ec254d82ea18de8283ceeab003a10f26810": {
       "last_known_id": "j_press-curated-052",
       "brand_slug": "j_press",
@@ -902,6 +1015,29 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "26063b12537ff4f4c20b1661c5e915c8ec7243ea5cd6b09880b6839a43ad9fa5": {
+      "last_known_id": "mfpen-aw26-033",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，深炭灰插肩袖过膝单排扣毛呢大衣+黑色内搭马甲+灰白格纹衬衫+米白针织袖口+炭灰宽松直筒裤+深棕乐福皮鞋+手提黑布袋，叠穿完整清晰",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "26469eeb902acb3d707956a7d6d7602572241e30423206bb4eac4cfd9633ea9a": {
       "last_known_id": "auralee-2025-015",
       "brand_slug": "auralee",
@@ -965,6 +1101,23 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "28c9abe41a7956a0a213eb5de953484aa988a457dee38d9f3fae3b11009f12e9": {
+      "last_known_id": "mfpen-aw26-008",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "flatlay_product",
+      "reject_reason": "flatlay_product",
+      "quality_score": 1,
+      "curation_notes": "黑色压花银扣皮带纯白底单品静物图，无穿搭",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "2971303a0a05807ee8c32ce07d7506f9b154ebce8427620d7c3cd423afe4e6ac": {
       "last_known_id": "auralee-2025-001",
       "brand_slug": "auralee",
@@ -987,6 +1140,23 @@
       ],
       "color_reliable": true,
       "color_cast": "none"
+    },
+    "2990086616373447069a14bb1bd1023dab73a069fbb693e95c5869971c1eb0b5": {
+      "last_known_id": "mfpen-aw26-052",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "黑色羊毛西裤后袋纽扣与后腰裤袢局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "29a7918189a6a67b8e0e45afeca0eae1b43452f4f17ca7fc4e068af72de4909d": {
       "last_known_id": "graphpaper-aw26-011",
@@ -1093,6 +1263,23 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "2e65b46cd64f2a227456842d8e234d7558bd5133d2a1d922c5b921156a2a4162": {
+      "last_known_id": "mfpen-aw26-032",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "浅灰蓝水洗棉布短夹克后背拼接与袖笼走线局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "2eaa06b1076c6cfdc8a6d1256c5c64d722fdf82618144c9c795c8279cb68385d": {
       "last_known_id": "auralee-2025-056",
       "brand_slug": "auralee",
@@ -1154,6 +1341,23 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "31164424ddb6266377a22dc80c6dbf611f3fb5ab0363f5fa6402a7f8d5b8f024": {
+      "last_known_id": "mfpen-aw26-042",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "棕色斜纹羊毛西装驳领与浅米黄衬衫领口局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "3159bbaab190167d98743a665672ad2be2f2ba392cadfa31cb07a7d562197dc7": {
       "last_known_id": "lemaire-aw26-002",
       "brand_slug": "lemaire",
@@ -1204,6 +1408,27 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "3319749335bd0d2e393a7aefa7b808b51ef544c7c261d80c22ef69bf7148ff4a": {
+      "last_known_id": "mfpen-aw26-022",
+      "brand_slug": "mfpen",
+      "curation_status": "approved",
+      "shot_type": "three_quarter",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "纯白棚拍正面至大腿中段，深咖灯芯绒立领双向拉链短夹克+灰褐斜纹双褶宽腿西裤+手提水洗黑帆布包，面料肌理清晰，小腿与鞋履未入框",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "bottom",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "34cb1a60f3259c1eb0ca7e8cae4f15ea6ba44bc466daf8871659b6aed05faf5f": {
       "last_known_id": "auralee-2025-021",
@@ -1271,6 +1496,23 @@
       "quality_score": 1,
       "curation_notes": "黑色圆领长袖卫衣白底单品平铺图，左胸带品牌刺绣标识，非真人穿搭图",
       "curated_at": "2026-12-09T15:00:15Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "37001c476cab90948f3d10cec6226eac30c5d76f7ea2368bcc09fc3b438a351d": {
+      "last_known_id": "mfpen-aw26-010",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "黑色压花皮带银色针扣与皮面纹路局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "unknown",
@@ -1476,6 +1718,45 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "3c40438745e722e8505789839407b8dd5391e7f521a0bab1cc6ea1d346d8a803": {
+      "last_known_id": "mfpen-aw26-049",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，黑色贴袋宽松单排扣西装外套+黑白细横条纹Polo针织衫+黑色前褶宽松西裤+黑色方头皮鞋，套装比例清晰完整",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "3dc5e1b17d8e6ad0c90929bce98983c14f6d55e4887fa57392f884fc62b37983": {
+      "last_known_id": "mfpen-aw26-057",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "黑色双排扣西装前襟纽扣、袋盖与条纹衬衫袖口局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "3f091e2a827b3b247f8dc94d8a67fb557f3d20b145feffd5e9cd10b32f3ed658": {
       "last_known_id": "j_press-curated-022",
       "brand_slug": "j_press",
@@ -1492,6 +1773,28 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "408543ed81aa5b41b605d2c1b1a9a7a0ae33a0d9713b085ae94e2c6f9797505e": {
+      "last_known_id": "mfpen-aw26-043",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，浅蓝细条纹宽松长袖衬衫+深棕斜纹双褶宽腿西裤+黑色多孔气眼皮带+黑色方头皮鞋，光线清晰比例完整",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "40ea5d73ef1e8812ddadd5692cf7ec63cbbf6a6fef8722fe0da137e8699fc080": {
       "last_known_id": "our_legacy-ss26-007",
@@ -1536,6 +1839,46 @@
       "quality_score": 1,
       "curation_notes": "浅米布底单品平铺图，中蓝水洗宽松直筒牛仔裤，无模特上身",
       "curated_at": "2026-12-09T16:09:31Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "43039ea39e7f17fc6cf2a7865d1ed0841e771eb5ed3285b620ad293008d23dfe": {
+      "last_known_id": "mfpen-aw26-001",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，灰褐细斜纹短款翻领拉链夹克+浅灰棕圆领打底T+深灰炭黑竖条纹直筒牛仔裤+做旧深棕黑皮鞋+手提炭黑帆布袋，版型与比例完整清晰",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "4367e527dc35f31a5b19dbe858229ead0bc5c2c60b8091193c48bdbc511de92e": {
+      "last_known_id": "mfpen-aw26-011",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "炭灰竖条纹西裤后腰带袢与后袋纽扣局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "unknown",
@@ -1784,6 +2127,28 @@
       "view_angle": "front",
       "visible_categories": [
         "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "4cdd6145716fb6628616a42ec25169803659c0d481d6e0a9477eb1436a9bbb0a": {
+      "last_known_id": "mfpen-aw26-003",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，深棕黑暗横条纹宽松长袖T+做旧水洗灰绿破洞直筒牛仔裤+黑色压花皮带+深棕黑系带皮鞋，光线自然清晰",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
         "top",
         "bottom",
         "footwear",
@@ -2047,6 +2412,23 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "56114d99714729533e48fad028c379338e912d331ad7d9fa2611f59a86b623af": {
+      "last_known_id": "mfpen-aw26-050",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "黑色西装驳领、纽扣与黑白条纹针织内搭局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "567f17303631a179f8fa8133abd182381d834aa55f4b4d10f5bc4ec6e26d8dff": {
       "last_known_id": "drakes-curated-005",
       "brand_slug": "drakes",
@@ -2063,6 +2445,28 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "56b67f8a8eb103a519445e449a113e81a89271cb252436fd20b896fb261eef00": {
+      "last_known_id": "mfpen-aw26-006",
+      "brand_slug": "mfpen",
+      "curation_status": "approved",
+      "shot_type": "three_quarter",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "纯白棚拍四分之三侧身至大腿中段，炭灰竖条纹单排扣西装外套+浅雾蓝衬衫+水洗灰绿牛仔裤+黑色麂皮单肩大包，光线清晰，小腿与鞋履未入框",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "three_quarter",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "571f85e315b59fb7b5b45d4e722fffbc823d5ef6df8ddf9ec5d4fe1b6221b8ad": {
       "last_known_id": "drakes-curated-045",
@@ -2367,6 +2771,28 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "67a7a7b0e434317503f8b16403d6e76d6466fc34c4a6fb992d29d9ac3608e9d0": {
+      "last_known_id": "mfpen-aw26-047",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，浅米绿细条纹宽松衬衫+黑色直筒西裤（腰间外露米白针织腰边与米白细皮带）+深棕乐福皮鞋，比例清晰完整",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "6909c0aaf4ff9b8b6647d92cd9f96fb64ab58b18da44a9d59a41dde756034c28": {
       "last_known_id": "drakes-curated-008",
       "brand_slug": "drakes",
@@ -2489,6 +2915,23 @@
       ],
       "color_reliable": true,
       "color_cast": "none"
+    },
+    "6f6230aa6f47e4944e0847d0621d2bd11e79650ed055c1e637717938d159691d": {
+      "last_known_id": "mfpen-aw26-055",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "炭灰精纺斜纹西裤后腰带袢与尖角袋盖后袋局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "701e60c72b663861aeb1df310480e158f16141e96a27c036510acb177544bdaf": {
       "last_known_id": "lemaire-aw26-038",
@@ -2653,6 +3096,23 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "761ebb1df7139a6c41b29ee358d07f9ac3fa7e596c4e33c3b9243686067f6194": {
+      "last_known_id": "mfpen-aw26-019",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "浅灰蓝棉质衬衫胸前贴袋与珠光纽扣局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "774b3cdf3d15bb816756a83676b7120c3778e4d27e605319a2ac88571aa9a1e2": {
       "last_known_id": "graphpaper-aw26-013",
       "brand_slug": "graphpaper",
@@ -2672,6 +3132,45 @@
         "bottom",
         "footwear",
         "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "77c73997c5029bb5138dadded796e84931c1336a1dd0802de19dc2cc03f4a5c3": {
+      "last_known_id": "mfpen-aw26-005",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "flatlay_product",
+      "reject_reason": "flatlay_product",
+      "quality_score": 1,
+      "curation_notes": "黑色麂皮单肩包纯白底单品静物平铺图，无模特上身",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "785393bceaae146fa0e8482aae467d0b3fb4367c3e38850cc8bccb950db66e87": {
+      "last_known_id": "mfpen-aw26-038",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，水洗炭黑短款牛仔夹克+灰棕长袖内搭+黑色宽松直筒长裤+米白皮鞋，光线均匀轮廓清晰",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
       ],
       "color_reliable": true,
       "color_cast": "none"
@@ -2867,6 +3366,28 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "83a66bade41aa29a170e4bb04ec20856f989b5e180d38f8cd6bfb1752a804b37": {
+      "last_known_id": "mfpen-aw26-029",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，炭灰插肩袖过膝单排扣毛呢大衣+深藏青双向拉链针织开衫+米白条纹衬衫+黑色宽松西裤+深棕方头皮鞋，多层次清晰完整",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "8400f07db2b89f5c84f947a7dfe405945dc8f9e1e1956ec9b12fc0263e7fc3ef": {
       "last_known_id": "mfpen-aw26-014",
       "brand_slug": "mfpen",
@@ -2917,6 +3438,51 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "852fe6276dfafd5d9289088a485d6935d3e14f6f2869bfcdcf0416134883fe5d": {
+      "last_known_id": "mfpen-aw26-017",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，浅灰蓝宽松长袖棉质衬衫+水洗做旧灰绿破洞直筒牛仔裤+深棕乐福皮鞋+手提水洗炭黑单肩帆布包，比例完整清晰",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "85ecf7071aec7a196db5ae68257382b373260afda651ac399bad82bb69c2e54d": {
+      "last_known_id": "mfpen-aw26-012",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，灰棕长款抽绳派克风衣+深棕绞花粗针毛衣+浅蓝衬衫叠穿+深灰竖条纹直筒牛仔裤+深棕皮鞋+黑色麂皮手提包，多层次清晰完整",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "8602a86908778497958eaf956a506d6d66e57228e00c35c54ea34db19b4cf510": {
       "last_known_id": "lemaire-aw26-021",
@@ -2991,6 +3557,29 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "8b2ff48773cb5c15deba9253c6c72ea7c790b8d8bc9a49c8513adc3235a92600": {
+      "last_known_id": "mfpen-aw26-023",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，炭灰双排扣宽肩过膝毛呢大衣+深灰罗纹针织毛衣+黑色直筒西裤+做旧黑皮鞋+手提炭黑单肩帆布包，廓形与比例完整清晰",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "8b7b1aa51567e8efb17e5586d859e7e1d2d3383cd6e84d15345b274d44308fd8": {
       "last_known_id": "lemaire-aw26-011",
       "brand_slug": "lemaire",
@@ -3050,6 +3639,23 @@
       ],
       "color_reliable": true,
       "color_cast": "none"
+    },
+    "8e254d913a23b5a65dbd61fdadd62a1b0e9c9206df99a7b35a20f20f608f8612": {
+      "last_known_id": "mfpen-aw26-007",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "炭灰竖条纹西装贴袋与驳领面料局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "8e9483f8f3b52317d7b74728ec6204927692266ca9d479102a9ac72d97c61fc4": {
       "last_known_id": "auralee-2025-039",
@@ -3286,6 +3892,23 @@
       "color_reliable": false,
       "color_cast": "warm"
     },
+    "98b8546485e8f706b653f0ad32387a93ddff4677b01f01b7120ea9d1998ee641": {
+      "last_known_id": "mfpen-aw26-024",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "炭灰双排扣毛呢大衣驳领与前襟纽扣局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "98cb5bd9b14072436aa0247c68f3f8d9ac6e8d45c0da745cea70329a2264d392": {
       "last_known_id": "lemaire-aw26-053",
       "brand_slug": "lemaire",
@@ -3295,6 +3918,23 @@
       "quality_score": 2,
       "curation_notes": "男女双人棚拍合照，同框展示燕麦米色V领毛衣搭配不同下装的两套穿搭，不符合单人拆解标准",
       "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "9bb5d3a41c27aa87ade1d4364f42bcbb010121126720b1889a4539ecb2f6fe17": {
+      "last_known_id": "mfpen-aw26-034",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "深炭灰毛呢大衣插肩袖与插袋局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "unknown",
@@ -3512,6 +4152,45 @@
       ],
       "color_reliable": true,
       "color_cast": "none"
+    },
+    "a2ca735e7230a1339ab4502a957c4ec5fae574cd934aa4d4478ebddb7eb30a58": {
+      "last_known_id": "mfpen-aw26-058",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，浅米白宽松衬衫+黑色直筒微锥西裤（腰间外露米白针织腰边与黑色多孔气眼皮带）+黑色德比皮鞋，光线均匀清晰",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "a342d0f10cf3e011f58a673de7c0d6a01e5e257eb354f3ebe6978d2c5b5cda1b": {
+      "last_known_id": "mfpen-aw26-026",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "深藏青风衣领口、门襟纽扣与袖口绊带局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "a39c27eb29cc9442d40c87556e8d0902b88fd7a286282705128cd9058c962c5b": {
       "last_known_id": "lemaire-aw26-010",
@@ -3882,6 +4561,23 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "af467c26dc5c143ebc96ee2657db518f2a3cf40ce2c36a87901a9c5ad5c9fcf7": {
+      "last_known_id": "mfpen-aw26-039",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "水洗炭黑牛仔夹克金属纽扣、下摆与袖口局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "af5f07e977c1a9194ec942e7a6f02d44f0ad8e16019be69dfaee2a048dafb3ad": {
       "last_known_id": "auralee-2025-032",
       "brand_slug": "auralee",
@@ -3988,6 +4684,28 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "b312beb0bd215b0f2f324c84a4a05cbcb43aec99aa7860bc8d5e56ff7375ba83": {
+      "last_known_id": "mfpen-aw26-041",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，黑色中长款抽绳立领派克大衣+浅米黄衬衫与白色背心叠穿+黑色宽松西裤+米白皮鞋，光线自然清晰",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "b33370a087a688e08f7899475a905c30ac7a10390d6109ccced29ebd4b9d0a55": {
       "last_known_id": "j_press-curated-032",
       "brand_slug": "j_press",
@@ -4068,6 +4786,23 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "b5c6382c42ee198747e19d8f22c1c75b0e88fd1c0c80c44a4cf1f47bae34f840": {
+      "last_known_id": "mfpen-aw26-018",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "炭灰褶皱提花格纹衬衫领口与纽扣门襟局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "b5ccf6861db7ca281c9c851f003a373183df08c56d660aca2b35091c6bb45192": {
       "last_known_id": "auralee-2025-048",
       "brand_slug": "auralee",
@@ -4083,6 +4818,28 @@
       "view_angle": "front",
       "visible_categories": [
         "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "b5d2f597d92ff53628e697d4f6f8f9a8aaae103b16c14c0d15736d2c851fd8c8": {
+      "last_known_id": "mfpen-aw26-045",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，淡奶油黄宽松长袖衬衫（袖口露出浅灰针织袖套）+黑色单褶宽松西裤+红棕色多孔皮带+深棕方头皮鞋，清晰完整",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
         "top",
         "bottom",
         "footwear",
@@ -4471,6 +5228,26 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "c7a3658afa703b799d71ac1cfb2101878177900ec59d675cd2bf2a1a876543cd": {
+      "last_known_id": "mfpen-aw26-016",
+      "brand_slug": "mfpen",
+      "curation_status": "approved",
+      "shot_type": "three_quarter",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "纯白棚拍正面至膝盖构图，炭灰深色泡泡纱提花暗格宽松长袖衬衫+水洗做旧灰绿破洞直筒牛仔裤，面料肌理清晰，小腿与鞋履未入框",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "c7b4cd2968ee1160b449a3f697d3d8ab7b40fd7cdc6b0fd4428e38d02fbb2314": {
       "last_known_id": "drakes-curated-036",
       "brand_slug": "drakes",
@@ -4692,6 +5469,28 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "cef8f8ef0b0e805eaf3dee4aa2b2a9443cc52edff2b908652fd4c316bb12532e": {
+      "last_known_id": "mfpen-aw26-053",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，深咖色明线宽松长袖T恤+炭灰双褶垂坠宽西裤+黑色多孔气眼皮带+做旧黑皮鞋，光线清晰比例完整",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "cf9fa0bd635a578ec10e2af48c4a134aef46cbf217344f98d437d6eb791163e7": {
       "last_known_id": "auralee-2025-031",
       "brand_slug": "auralee",
@@ -4734,6 +5533,23 @@
       ],
       "color_reliable": true,
       "color_cast": "none"
+    },
+    "d12e2dc24db949c90f85ebc3adfc0127a454dff0655bee35f592a10fcb4f856d": {
+      "last_known_id": "mfpen-aw26-021",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "深咖色长袖T恤袖口与外露灰白锁边拷克缝线局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "d18d5dd21240eeb053da92fdf16ad8143f545898f1f34fa02c50e62fe658ed1f": {
       "last_known_id": "lemaire-aw26-056",
@@ -4878,6 +5694,29 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "d83ecbdfc22e2adcb35a8a7f0573490415f9361e6a2f9a7c5c5014009d74fd64": {
+      "last_known_id": "mfpen-aw26-054",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，黑色双排扣宽肩枪驳领西装外套+浅米细条纹衬衫+蓝色波点领带+黑色宽松西裤+做旧黑系带皮鞋+手提棕色木珠手拿包，造型完整清晰",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "d886a34e092480df3648cd4a845fd5cfacc5538fa923d88a6077bdd24b9c23c6": {
       "last_known_id": "j_press-curated-021",
       "brand_slug": "j_press",
@@ -5018,6 +5857,23 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "de3322e60bcf4b307ca769c3c4eef38d4a2fa0d1d878e7c4bcf952339f815a75": {
+      "last_known_id": "mfpen-aw26-044",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "黑色单排扣羊毛西装驳领与蓝白条纹衬衫领口局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "ded9213c7ed8bb081443996ca92b58017ced6337782b23cd9dcef635f785f4ef": {
       "last_known_id": "auralee-2025-058",
       "brand_slug": "auralee",
@@ -5113,6 +5969,40 @@
       ],
       "color_reliable": true,
       "color_cast": "warm"
+    },
+    "e3b910304da789c139565d2f9c55f2e36a8f331d330c26f8cf44495ef695cb7b": {
+      "last_known_id": "mfpen-aw26-037",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "黑色毛呢大衣立领风纪扣与颈部侧面特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "e3e975108ea916e34fb0fdf28b4675b0fc20e2365dad3977b7fb4f0dbd775d44": {
+      "last_known_id": "mfpen-aw26-048",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "黑色西裤腰头裤袢与细条纹衬衫袖口局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "e41549bbc33a1eeddc8d35980c695ea8989242d219fcc1a345025232115abcb8": {
       "last_known_id": "auralee-2025-012",
@@ -5605,6 +6495,40 @@
       "color_reliable": true,
       "color_cast": "warm"
     },
+    "f738f00d32b1a03514c4436ad3d96dcf7ae02d811c9d8d321737b83c13b18998": {
+      "last_known_id": "mfpen-aw26-002",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "灰褐斜纹拉链夹克领口与胸前拉链袋局部特写，无全身穿搭",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "f7c28b332ddc82035a2c26a29a82982a88381fd5c91e247f53e3af8170a773e3": {
+      "last_known_id": "mfpen-aw26-028",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "炭黑暗格毛呢大衣插袋与袖口局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "f856ae271e19fc0fd812557f0b99cf45aeb00c70fc7467936f3f979bf6d08189": {
       "last_known_id": "drakes-curated-038",
       "brand_slug": "drakes",
@@ -5770,6 +6694,45 @@
         "top",
         "bottom",
         "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "ff1e9f542b02be056bdd58df3fab792626f5a16d341b890e8515e0239ab49f4b": {
+      "last_known_id": "mfpen-aw26-015",
+      "brand_slug": "mfpen",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "水洗炭灰T恤胸前手绘字母印花局部特写",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "ffcff7f8e182a4828038d0dcb717e6cf847b146e6a988313a9a2134fce6c65f5": {
+      "last_known_id": "mfpen-aw26-051",
+      "brand_slug": "mfpen",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "纯白棚拍四分之三侧身全身，黑色微肌理圆领长袖针织衫+黑色双褶宽腿西裤+黑色多孔气眼皮带+深棕方头皮鞋，侧身垂坠廓形清晰完整",
+      "curated_at": "2026-12-09T16:11:21Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "three_quarter",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
       ],
       "color_reliable": true,
       "color_cast": "none"

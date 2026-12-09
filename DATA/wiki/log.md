@@ -180,3 +180,10 @@
 
 ## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
 - 总计 540 张（可用 128 · 待审 222），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 50 张（featured=19, rejected=28, approved=3）
+- by=llm_triage
+- ids=mfpen-aw26-001, mfpen-aw26-002, mfpen-aw26-003, mfpen-aw26-004, mfpen-aw26-005, mfpen-aw26-006, mfpen-aw26-007, mfpen-aw26-008, mfpen-aw26-010, mfpen-aw26-011, mfpen-aw26-012, mfpen-aw26-015...
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 540 张（可用 150 · 待审 172），错误 0 项，警告 0 项
