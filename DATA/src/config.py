@@ -68,7 +68,53 @@ REJECT_REASONS = (
     "other",
 )
 
-USER_AGENT = "PersonalLookbookArchiveBot/1.0 (+local personal inspiration snapshot; polite rate-limited)"
+# --- Curation schema v2: per-image objective visual fields (see wiki/schema/curation.md §六) ---
+CURATION_SCHEMA_VERSION = 2
+
+SOURCE_CONTEXTS = (
+    "unknown",
+    "runway",
+    "lookbook",
+    "campaign",
+    "pdp_on_model",
+)
+
+VIEW_ANGLES = (
+    "unknown",
+    "front",
+    "three_quarter",
+    "side",
+    "back",
+)
+
+# English codes ↔ FitMVP items_db 品类 (外套 / 内搭 / 下装 / 鞋履 / 包袋配饰)
+VISIBLE_CATEGORIES = (
+    "outerwear",
+    "top",
+    "bottom",
+    "footwear",
+    "bag_accessory",
+)
+VISIBLE_CATEGORY_TO_FITMVP = {
+    "outerwear": "外套",
+    "top": "内搭",
+    "bottom": "下装",
+    "footwear": "鞋履",
+    "bag_accessory": "包袋配饰",
+}
+
+COLOR_CASTS = (
+    "unknown",
+    "none",
+    "warm",
+    "cool",
+    "bw",
+    "heavy_filter",
+)
+# Casts under which garment colour can never be trusted for FitMVP 色系 matching
+UNRELIABLE_COLOR_CASTS = ("bw", "heavy_filter")
+
+USER_AGENT ="PersonalLookbookArchiveBot/1.0 (+local personal inspiration snapshot; polite rate-limited)"
 REQUEST_TIMEOUT_SEC = 20.0
 MIN_REQUEST_INTERVAL_SEC = 0.6
 MAX_RETRIES = 2

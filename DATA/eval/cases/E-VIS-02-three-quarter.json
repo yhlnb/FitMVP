@@ -2,6 +2,8 @@
   "case_id": "E-VIS-02",
   "title": "大半身鞋出框 Look（J.Press 棚拍西装）",
   "mode": "expect_pass",
+  "curation_schema": 1,
+  "schema_note": "v1 样本：v2 字段（source_context / view_angle / visible_categories / color_*）待原图到位后看图回填，回填后删除 curation_schema",
   "item": {
     "id": "j_press-curated-027",
     "sha256": "ade284b07c26",

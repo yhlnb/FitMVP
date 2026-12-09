@@ -22,6 +22,8 @@ from src.db import (
 from src.models import LookRecord
 from src.pipeline.import_local import import_local_directory
 from src.wiki.manager import (
+    BRAND_TRAITS_END,
+    BRAND_TRAITS_START,
     MANUAL_END,
     MANUAL_START,
     export_for_fitmvp,
@@ -177,6 +179,11 @@ def test_curation_ledger_wiki_sync_and_fitmvp_export(tmp_path: Path) -> None:
         quality_score=5,
         curation_notes="正面全身、自然光清晰",
         curated_by="llm_triage",
+        source_context="lookbook",
+        view_angle="front",
+        visible_categories=["footwear", "outerwear", "bottom", "outerwear"],
+        color_cast="none",
+        color_reliable=True,
         db_path=db_path,
         ledger_path=ledger_path,
         json_path=json_path,
@@ -188,6 +195,11 @@ def test_curation_ledger_wiki_sync_and_fitmvp_export(tmp_path: Path) -> None:
         quality_score=4,
         curation_notes="大半身、鞋出框",
         curated_by="human_ui",
+        source_context="pdp_on_model",
+        view_angle="three_quarter",
+        visible_categories=["top", "bottom"],
+        color_cast="warm",
+        color_reliable=False,
         db_path=db_path,
         ledger_path=ledger_path,
         json_path=json_path,
@@ -218,6 +230,13 @@ def test_curation_ledger_wiki_sync_and_fitmvp_export(tmp_path: Path) -> None:
     assert restored.curation_status == "featured"
     assert restored.shot_type == "full_body"
     assert restored.quality_score == 5
+    # v2 fields: normalized (dedup + canonical order) and restored from the sha256 ledger
+    assert r1.visible_categories == ["outerwear", "bottom", "footwear"]
+    assert restored.source_context == "lookbook"
+    assert restored.view_angle == "front"
+    assert restored.visible_categories == ["outerwear", "bottom", "footwear"]
+    assert restored.color_reliable is True and restored.color_cast == "none"
+    assert r2.color_reliable is False
 
     # Verify sha256 prefix lookup
     found = find_looks_by_sha256(r1.sha256[:12], db_path)
@@ -276,6 +295,7 @@ def test_curation_ledger_wiki_sync_and_fitmvp_export(tmp_path: Path) -> None:
         fitmvp_sources_path=fitmvp_sources,
         verify_sha256=True,
         log_path=wiki_dir / "log.md",
+        wiki_dir=wiki_dir,
     )
     assert lint_report["error_count"] == 0
     assert lint_report["warning_count"] == 0
@@ -373,3 +393,112 @@ def load_all_looks_by_id(look_id: str, db_path: Path) -> LookRecord | None:
         if r.id == look_id:
             return r
     return None
+
+
+def test_curation_v2_fields_validation_and_export_filters(tmp_path: Path, monkeypatch) -> None:
+    env = _seed_isolated_env(tmp_path)
+    kw = dict(db_path=env["db_path"], ledger_path=env["ledger_path"], json_path=env["json_path"])
+
+    # bw / heavy_filter force color_reliable=false; explicit true is rejected
+    rec = update_look_curation("auralee-aw25-001", curation_status="approved", shot_type="full_body", color_cast="bw", **kw)
+    assert rec is not None and rec.color_reliable is False
+    try:
+        update_look_curation("auralee-aw25-001", color_cast="heavy_filter", color_reliable=True, **kw)
+        raise AssertionError("expected ValueError")
+    except ValueError as exc:
+        assert "color_reliable" in str(exc)
+
+    # invalid vocab is rejected
+    for bad in ({"view_angle": "overhead"}, {"source_context": "tiktok"}, {"visible_categories": ["hat"]}):
+        try:
+            update_look_curation("auralee-aw25-001", **bad, **kw)
+            raise AssertionError(f"expected ValueError for {bad}")
+        except ValueError:
+            pass
+
+    # rows never curated keep neutral v2 defaults
+    untouched = next(r for r in load_all_looks(env["db_path"]) if r.id == "lemaire-ss26-001")
+    assert untouched.source_context == "unknown" and untouched.visible_categories == [] and untouched.color_reliable is None
+
+    update_look_curation(
+        "auralee-aw25-001", source_context="lookbook", view_angle="front",
+        visible_categories=["outerwear", "bottom", "footwear"], color_cast="none", color_reliable=True, **kw,
+    )
+    update_look_curation(
+        "our_legacy-aw25-001", curation_status="approved", shot_type="three_quarter",
+        source_context="pdp_on_model", view_angle="back", visible_categories=["top", "bottom"],
+        color_cast="warm", color_reliable=False, **kw,
+    )
+
+    def pick(**filters):
+        return [r.id for r in export_for_fitmvp(db_path=env["db_path"], limit=10, log_path=None, json_path=None, **filters)]
+
+    assert pick(require_visible=["footwear"]) == ["auralee-aw25-001"]
+    assert pick(color_reliable_only=True) == ["auralee-aw25-001"]
+    assert pick(source_contexts=["pdp_on_model"]) == ["our_legacy-aw25-001"]
+    assert pick(view_angles=["back"]) == ["our_legacy-aw25-001"]
+
+    rows = format_fitmvp_sources_rows(export_for_fitmvp(db_path=env["db_path"], view_angles=["back"], log_path=None, json_path=None))
+    assert "视角back" in rows and "可见:内搭/下装" in rows and "颜色不可信(warm)" in rows
+
+    # API PATCH accepts v2 fields and maps ValueError → 400
+    monkeypatch.setattr(api_main, "DB_PATH", env["db_path"])
+    monkeypatch.setattr(api_main, "CURATION_LEDGER_PATH", env["ledger_path"])
+    monkeypatch.setattr(api_main, "JSON_SNAPSHOT_PATH", env["json_path"])
+    client = TestClient(api_main.app)
+    ok = client.patch("/api/v1/looks/lemaire-ss26-001/curation", json={"view_angle": "side", "visible_categories": ["top", "bottom"]})
+    assert ok.status_code == 200 and ok.json()["view_angle"] == "side"
+    bad = client.patch("/api/v1/looks/lemaire-ss26-001/curation", json={"color_cast": "bw", "color_reliable": True})
+    assert bad.status_code == 400
+
+
+def test_brand_traits_block_preserved_and_linted(tmp_path: Path) -> None:
+    env = _seed_isolated_env(tmp_path)
+    wiki_dir = env["wiki_dir"]
+    kw = dict(db_path=env["db_path"], manifest_path=tmp_path / "missing.json", probe_report_path=tmp_path / "missing_probe.json")
+    sync_wiki(wiki_dir=wiki_dir, **kw)
+
+    doc = wiki_dir / "brands" / "auralee.md"
+    md = doc.read_text(encoding="utf-8")
+    # Default template: 5 fixed sections, all placeholders, and lint stays quiet on it
+    for title in ("版型与尺码", "常用面料", "色板", "价格带", "拍摄惯例"):
+        assert f"### {title}" in md
+    assert md.count("_待梳理_") == 5
+
+    filled = chr(10).join(
+        [
+            "### 版型与尺码",
+            "- 西装外套落肩、裤型直筒宽松｜证据：auralee-aw25-001, auralee-aw25-002",
+            "### 常用面料",
+            "- 精纺羊毛为主｜来源：https://example.com/auralee/size",
+            "### 色板",
+            "- 灰色系与藏青色系反复出现",
+            "### 价格带",
+            "- 外套高级感拉满｜证据：our_legacy-aw25-001",
+            "### 拍摄惯例",
+            "- 棚拍｜证据：auralee-aw25-999",
+        ]
+    )
+    start, end = md.index(BRAND_TRAITS_START), md.index(BRAND_TRAITS_END) + len(BRAND_TRAITS_END)
+    doc.write_text(md[:start] + BRAND_TRAITS_START + chr(10) + filled + chr(10) + BRAND_TRAITS_END + md[end:], encoding="utf-8")
+
+    # sync must keep hand-written traits
+    sync_wiki(wiki_dir=wiki_dir, **kw)
+    assert "精纺羊毛为主" in doc.read_text(encoding="utf-8")
+
+    report = lint_data_and_wiki(
+        db_path=env["db_path"],
+        data_dir=env["data_dir"],
+        images_dir=env["images_dir"],
+        thumbs_dir=env["thumbs_dir"],
+        ledger_path=env["ledger_path"],
+        log_path=None,
+        wiki_dir=wiki_dir,
+    )
+    codes = sorted(i["code"] for i in report["issues"] if i["code"].startswith("brand_trait"))
+    assert codes == [
+        "brand_trait_bad_evidence",  # our_legacy ID cited for auralee
+        "brand_trait_bad_evidence",  # auralee-aw25-999 does not exist
+        "brand_trait_fluff",
+        "brand_trait_no_evidence",  # 色板 line has neither ID nor URL
+    ]

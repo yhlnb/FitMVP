@@ -2,6 +2,8 @@
   "case_id": "E-VIS-01",
   "title": "正面全身 Lookbook 标杆（Auralee 秀场全身含鞋）",
   "mode": "expect_pass",
+  "curation_schema": 1,
+  "schema_note": "v1 样本：v2 字段（source_context / view_angle / visible_categories / color_*）待原图到位后看图回填，回填后删除 curation_schema",
   "item": {
     "id": "auralee-2025-042",
     "sha256": "63f0ee9141f9",

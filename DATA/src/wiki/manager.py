@@ -11,7 +11,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from src.config import (
+    BANNED_FLUFF_WORDS,
     BRAND_MAP,
+    COLOR_CASTS,
     CURATION_LEDGER_PATH,
     CURATION_STATUSES,
     DATA_DIR,
@@ -24,7 +26,11 @@ from src.config import (
     PROBE_REPORT_PATH,
     READY_CURATION_STATUSES,
     SHOT_TYPES,
+    SOURCE_CONTEXTS,
     THUMBS_DIR,
+    VIEW_ANGLES,
+    VISIBLE_CATEGORIES,
+    VISIBLE_CATEGORY_TO_FITMVP,
     WIKI_DIR,
     WIKI_LOG_PATH,
 )
@@ -56,6 +62,20 @@ def _today_str() -> str:
     return datetime.now().strftime("%Y-%m-%d")
 
 
+def _visible_cn(r: LookRecord) -> str:
+    """visible_categories rendered as FitMVP 品类 names, e.g. 外套/内搭/下装/鞋履."""
+    if not r.visible_categories:
+        return "-"
+    return "/".join(VISIBLE_CATEGORY_TO_FITMVP.get(c, c) for c in r.visible_categories)
+
+
+def _color_flag(r: LookRecord) -> str:
+    if r.color_reliable is None:
+        return "-"
+    flag = "可信" if r.color_reliable else "不可信"
+    return f"{flag}·{r.color_cast}" if r.color_cast != "unknown" else flag
+
+
 def _utc_now_str() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
@@ -64,15 +84,85 @@ def _md_escape(text: str) -> str:
     return (text or "").replace("|", "\\|").replace("\n", " ").strip()
 
 
-def _extract_manual_block(path: Path) -> str:
+BRAND_TRAITS_START = "<!-- BRAND_TRAITS_START -->"
+BRAND_TRAITS_END = "<!-- BRAND_TRAITS_END -->"
+BRAND_TRAIT_SECTIONS = ("版型与尺码", "常用面料", "色板", "价格带", "拍摄惯例")
+BRAND_TRAIT_PLACEHOLDER = "_待梳理_"
+# Look IDs look like `auralee-2025-034` / `j_press-curated-027`
+LOOK_ID_PATTERN = re.compile(r"\b([a-z0-9_]+-[a-z0-9_]+-\d{3})\b")
+
+
+def _default_brand_traits_block() -> str:
+    parts: List[str] = []
+    for title in BRAND_TRAIT_SECTIONS:
+        parts.extend([f"### {title}", BRAND_TRAIT_PLACEHOLDER, ""])
+    return "\n".join(parts).rstrip()
+
+
+def _extract_marked_block(path: Path, start_marker: str, end_marker: str) -> str:
     if not path.exists():
         return ""
     content = path.read_text(encoding="utf-8")
-    start = content.find(MANUAL_START)
-    end = content.find(MANUAL_END)
+    start = content.find(start_marker)
+    end = content.find(end_marker)
     if start != -1 and end != -1 and end > start:
-        return content[start + len(MANUAL_START) : end].strip()
+        return content[start + len(start_marker) : end].strip()
     return ""
+
+
+def _extract_manual_block(path: Path) -> str:
+    return _extract_marked_block(path, MANUAL_START, MANUAL_END)
+
+
+def _extract_brand_traits_block(path: Path) -> str:
+    return _extract_marked_block(path, BRAND_TRAITS_START, BRAND_TRAITS_END)
+
+
+def lint_brand_traits(
+    brand_slug: str,
+    block: str,
+    looks_by_id: Dict[str, LookRecord],
+) -> List[Dict[str, str]]:
+    """Check that each filled brand-trait bullet carries evidence (a Look ID of this brand or a source URL)
+    and contains no banned fluff words. Placeholder sections are skipped."""
+    issues: List[Dict[str, str]] = []
+    present = {line[4:].strip() for line in block.splitlines() if line.startswith("### ")}
+    for title in BRAND_TRAIT_SECTIONS:
+        if title not in present:
+            issues.append(
+                {"severity": "warning", "code": "brand_trait_section_missing", "id": brand_slug, "detail": f"缺少小节：{title}"}
+            )
+    for raw in block.splitlines():
+        line = raw.strip()
+        if not line.startswith(("- ", "* ")):
+            continue
+        hit = [w for w in BANNED_FLUFF_WORDS if w in line]
+        if hit:
+            issues.append(
+                {"severity": "warning", "code": "brand_trait_fluff", "id": brand_slug, "detail": f"命中禁用空词 {hit}：{line[:60]}"}
+            )
+        ids = LOOK_ID_PATTERN.findall(line)
+        has_url = "http://" in line or "https://" in line
+        if not ids and not has_url:
+            issues.append(
+                {"severity": "warning", "code": "brand_trait_no_evidence", "id": brand_slug, "detail": f"缺证据（库内 Look ID 或来源 URL）：{line[:60]}"}
+            )
+        for look_id in ids:
+            rec = looks_by_id.get(look_id)
+            if rec is None:
+                issues.append(
+                    {"severity": "warning", "code": "brand_trait_bad_evidence", "id": brand_slug, "detail": f"证据图不存在：{look_id}"}
+                )
+            elif rec.brand_slug != brand_slug:
+                issues.append(
+                    {
+                        "severity": "warning",
+                        "code": "brand_trait_bad_evidence",
+                        "id": brand_slug,
+                        "detail": f"证据图 {look_id} 属于 {rec.brand_slug}，不是本品牌",
+                    }
+                )
+    return issues
 
 
 def ensure_wiki_log(log_path: Path = WIKI_LOG_PATH) -> None:
@@ -172,6 +262,7 @@ def sync_wiki(
 
         brand_file = brands_dir / f"{slug}.md"
         manual_notes = _extract_manual_block(brand_file)
+        brand_traits = _extract_brand_traits_block(brand_file)
 
         lines: List[str] = [
             f"# {brand_name}（`{slug}`）",
@@ -192,6 +283,15 @@ def sync_wiki(
             MANUAL_START,
             manual_notes or "（可在此记录该品牌 Lookbook 的常见噪声类型、拍摄特点、最适合 FitMVP 的季节或版型亮点；sync 时会自动保留此区块。）",
             MANUAL_END,
+            "",
+            "## 品牌规律（版型 / 面料 / 色板 / 价格 / 拍摄）",
+            "",
+            "> 只写可验证的客观规律，每条以 `- ` 开头并附证据：本品牌库内 Look ID（看图得出）或官网来源 URL（尺码表、成分、价格）。",
+            "> 仅作 FitMVP 拆图与导购的**先验**，不得替代逐图看图；写法见 `wiki/schema/curation.md` 第七节。sync 时自动保留此区块。",
+            "",
+            BRAND_TRAITS_START,
+            brand_traits or _default_brand_traits_block(),
+            BRAND_TRAITS_END,
             "",
             f"## 可供 FitMVP 选用清单（`approved` + `featured`：{len(ready)} 张）",
             "",
@@ -282,12 +382,15 @@ def sync_wiki(
         "",
     ]
     if ready_sorted:
-        approved_lines.append("| ID | sha256 | 状态 | 构图 | 评分 | 品牌 | 季节 | 性别 | FitMVP 相对路径 | 质检备注 | 来源页 |")
-        approved_lines.append("|---|---|---|---|---|---|---|---|---|---|---|")
+        approved_lines.append(
+            "| ID | sha256 | 状态 | 构图 | 评分 | 来源语境 | 视角 | 可见品类 | 颜色 | 品牌 | 季节 | 性别 | FitMVP 相对路径 | 质检备注 | 来源页 |"
+        )
+        approved_lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for r in ready_sorted:
             score_str = str(r.quality_score) if r.quality_score is not None else "-"
             approved_lines.append(
                 f"| `{r.id}` | `{r.sha256[:12]}` | `{r.curation_status}` | `{r.shot_type}` | {score_str} | "
+                f"`{r.source_context}` | `{r.view_angle}` | {_visible_cn(r)} | {_color_flag(r)} | "
                 f"{_md_escape(r.brand)} | {_md_escape(r.season)} | `{r.gender}` | "
                 f"`DATA/data/{r.image_path}` | {_md_escape(r.curation_notes)} | {r.source_page_url} |"
             )
@@ -442,6 +545,7 @@ def lint_data_and_wiki(
     fitmvp_sources_path: Optional[Path] = None,
     verify_sha256: bool = False,
     log_path: Optional[Path] = WIKI_LOG_PATH,
+    wiki_dir: Optional[Path] = WIKI_DIR,
 ) -> Dict[str, Any]:
     """Run full integrity, hygiene, and optional FitMVP contract lint checks."""
     looks = load_all_looks(db_path)
@@ -491,6 +595,28 @@ def lint_data_and_wiki(
                 }
             )
 
+        if r.curation_status in READY_CURATION_STATUSES:
+            missing_v2 = [
+                name
+                for name, empty in (
+                    ("source_context", r.source_context == "unknown"),
+                    ("view_angle", r.view_angle == "unknown"),
+                    ("visible_categories", not r.visible_categories),
+                    ("color_cast", r.color_cast == "unknown"),
+                    ("color_reliable", r.color_reliable is None),
+                )
+                if empty
+            ]
+            if missing_v2:
+                issues.append(
+                    {
+                        "severity": "warning",
+                        "code": "ready_missing_v2_fields",
+                        "id": r.id,
+                        "detail": "needs re-look backfill: " + ", ".join(missing_v2),
+                    }
+                )
+
     # Check orphan files on disk
     if images_dir.exists():
         for p in images_dir.rglob("*.jpg"):
@@ -500,6 +626,16 @@ def lint_data_and_wiki(
         for p in thumbs_dir.rglob("*.webp"):
             if p.resolve() not in tracked_thumbs:
                 issues.append({"severity": "warning", "code": "orphan_thumb", "id": p.stem, "detail": str(p.relative_to(data_dir))})
+
+    # Brand trait blocks: evidence & fluff checks
+    if wiki_dir is not None and (wiki_dir / "brands").exists():
+        looks_by_id = {r.id: r for r in looks}
+        for brand_file in sorted((wiki_dir / "brands").glob("*.md")):
+            if brand_file.name.startswith("_"):
+                continue
+            block = _extract_brand_traits_block(brand_file)
+            if block:
+                issues.extend(lint_brand_traits(brand_file.stem, block, looks_by_id))
 
     # Check ledger consistency
     ledger = load_curation_ledger(ledger_path)
@@ -593,6 +729,10 @@ def export_for_fitmvp(
     exclude_sha256: Optional[Sequence[str]] = None,
     fitmvp_sources_path: Optional[Path] = None,
     mark_exported: bool = False,
+    source_contexts: Optional[Sequence[str]] = None,
+    view_angles: Optional[Sequence[str]] = None,
+    require_visible: Optional[Sequence[str]] = None,
+    color_reliable_only: bool = False,
     ledger_path: Path = CURATION_LEDGER_PATH,
     json_path: Optional[Path] = JSON_SNAPSHOT_PATH,
     log_path: Optional[Path] = WIKI_LOG_PATH,
@@ -612,6 +752,9 @@ def export_for_fitmvp(
     season_set = {s.strip().lower() for s in (seasons or []) if s.strip()}
     gender_set = {g.strip().lower() for g in (genders or []) if g.strip()}
     shot_set = {s.strip().lower() for s in (shot_types or []) if s.strip()}
+    context_set = {s.strip().lower() for s in (source_contexts or []) if s.strip()}
+    angle_set = {s.strip().lower() for s in (view_angles or []) if s.strip()}
+    visible_required = {s.strip().lower() for s in (require_visible or []) if s.strip()}
 
     pool: List[LookRecord] = []
     for r in looks:
@@ -628,6 +771,14 @@ def export_for_fitmvp(
         if gender_set and r.gender.lower() not in gender_set:
             continue
         if shot_set and r.shot_type.lower() not in shot_set:
+            continue
+        if context_set and r.source_context not in context_set:
+            continue
+        if angle_set and r.view_angle not in angle_set:
+            continue
+        if visible_required and not visible_required.issubset(set(r.visible_categories)):
+            continue
+        if color_reliable_only and r.color_reliable is not True:
             continue
         pool.append(r)
 
@@ -694,6 +845,12 @@ def format_fitmvp_sources_rows(records: Sequence[LookRecord]) -> str:
             note_parts.append("DATA精选")
         if r.shot_type != "unknown":
             note_parts.append(r.shot_type)
+        if r.view_angle not in ("unknown", "front"):
+            note_parts.append(f"视角{r.view_angle}")
+        if r.visible_categories:
+            note_parts.append("可见:" + _visible_cn(r))
+        if r.color_reliable is False:
+            note_parts.append(f"颜色不可信({r.color_cast})")
         if r.curation_notes:
             note_parts.append(r.curation_notes)
         note = _md_escape(" · ".join(note_parts))
@@ -754,6 +911,11 @@ def _cmd_curate(args: argparse.Namespace) -> None:
                 quality_score=entry.get("quality_score"),
                 curation_notes=entry.get("curation_notes") if "curation_notes" in entry else entry.get("notes"),
                 curated_by=entry.get("curated_by") or args.by,
+                source_context=entry.get("source_context"),
+                view_angle=entry.get("view_angle"),
+                visible_categories=entry.get("visible_categories"),
+                color_reliable=entry.get("color_reliable"),
+                color_cast=entry.get("color_cast"),
                 json_path=None,
             )
             if rec is not None:
@@ -777,6 +939,11 @@ def _cmd_curate(args: argparse.Namespace) -> None:
                 quality_score=args.score,
                 curation_notes=args.notes,
                 curated_by=args.by,
+                source_context=args.source_context,
+                view_angle=args.view_angle,
+                visible_categories=args.visible,
+                color_reliable=None if args.color_reliable is None else args.color_reliable == "true",
+                color_cast=args.color_cast,
                 json_path=None,
             )
             if rec is not None:
@@ -834,6 +1001,10 @@ def _cmd_export_fitmvp(args: argparse.Namespace) -> None:
         exclude_sha256=args.exclude_sha256,
         fitmvp_sources_path=fitmvp_path,
         mark_exported=args.mark_exported,
+        source_contexts=args.source_contexts,
+        view_angles=args.view_angles,
+        require_visible=args.require_visible,
+        color_reliable_only=args.color_reliable_only,
     )
     if args.format == "sources-md":
         print(format_fitmvp_sources_rows(records))
@@ -843,6 +1014,7 @@ def _cmd_export_fitmvp(args: argparse.Namespace) -> None:
         for r in records:
             print(
                 f"{r.id:28s} | {r.sha256[:12]} | {r.curation_status:8s} | {r.shot_type:14s} | "
+                f"{r.source_context:12s} | {r.view_angle:13s} | {_visible_cn(r)} | {_color_flag(r)} | "
                 f"{r.brand} ({r.season}) | DATA/data/{r.image_path}"
             )
 
@@ -912,6 +1084,11 @@ def main() -> None:
     p_curate.add_argument("--reject-reason", help="Reason code when rejecting")
     p_curate.add_argument("--score", type=int, choices=[1, 2, 3, 4, 5], help="Optional quality score (1-5)")
     p_curate.add_argument("--notes", help="Concise visual/factual curation notes")
+    p_curate.add_argument("--source-context", choices=list(SOURCE_CONTEXTS), help="Image provenance context (runway / lookbook / campaign / pdp_on_model)")
+    p_curate.add_argument("--view-angle", choices=list(VIEW_ANGLES), help="Body orientation to camera")
+    p_curate.add_argument("--visible", nargs="*", choices=list(VISIBLE_CATEGORIES), help="Garment categories visibly present")
+    p_curate.add_argument("--color-cast", choices=list(COLOR_CASTS), help="Overall colour cast of the photo")
+    p_curate.add_argument("--color-reliable", choices=["true", "false"], help="Whether garment colours can be trusted for 色系 matching")
     p_curate.add_argument("--by", default="cli", help="Curator identifier (e.g. human_ui, llm_triage, cli)")
     p_curate.add_argument("--no-strict-eval", action="store_true", help="Bypass strict eval gate for --batch-json")
     p_curate.add_argument("--no-sync", action="store_true", help="Skip automatic wiki/ sync after curating")
@@ -929,6 +1106,10 @@ def main() -> None:
     p_export.add_argument("--seasons", nargs="*", help="Season filters")
     p_export.add_argument("--genders", nargs="*", help="Gender filters")
     p_export.add_argument("--shot-types", nargs="*", help="Shot type filters (e.g. full_body three_quarter)")
+    p_export.add_argument("--source-contexts", nargs="*", choices=list(SOURCE_CONTEXTS), help="source_context filters (e.g. pdp_on_model)")
+    p_export.add_argument("--view-angles", nargs="*", choices=list(VIEW_ANGLES), help="view_angle filters (e.g. front three_quarter)")
+    p_export.add_argument("--require-visible", nargs="*", choices=list(VISIBLE_CATEGORIES), help="Only looks where ALL these categories are visible")
+    p_export.add_argument("--color-reliable-only", action="store_true", help="Only looks with color_reliable=true")
     p_export.add_argument("--featured-only", action="store_true", help="Only select featured looks")
     p_export.add_argument("--limit", type=int, default=20, help="Max looks to select (brand-balanced)")
     p_export.add_argument("--seed", type=int, default=None, help="Random seed for deterministic sampling")

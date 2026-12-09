@@ -48,6 +48,9 @@
 DATA 严格保持以下字段与路径永不破坏性变更：
 1. `looks` 表原有 25 个字段名与语义完全保留（FitMVP 既有 SQL 语句无需修改即可运行）。
 2. `fitmvp_ready_looks` 视图字段结构与 `looks` 表完全一致。
+   - **Curation Schema v2（2026-12-09，纯新增列）**：`source_context` / `view_angle` / `visible_categories_json` / `color_reliable`（0/1/NULL）/ `color_cast`，定义见 `wiki/schema/curation.md` 第六节。原有字段不变；视图为 `SELECT *`，自动带出新列。
+   - FitMVP 用法：`visible_categories` 对应 `items_db` 品类（outerwear=外套、top=内搭、bottom=下装、footwear=鞋履、bag_accessory=包袋配饰）；`color_reliable = false` 的图，拆图时 `主色_色系` 一律填 `待人工确认`。
+   - `export-fitmvp` 新增筛选：`--source-contexts`、`--view-angles`、`--require-visible`、`--color-reliable-only`；`sources-md` 备注会附上非正面视角、可见品类与“颜色不可信”提示。
 3. 原图路径固定为 `data/images/{brand_slug}/{season}/{id}.jpg`（相对 FitMVP 根目录为 `DATA/data/images/...`）。
 4. 跨项目体检命令：
    ```bash

@@ -2,6 +2,8 @@
   "case_id": "E-VIS-06",
   "title": "暗背景秀场防幻觉标注（Our Legacy 暗光显式待确认）",
   "mode": "expect_pass",
+  "curation_schema": 1,
+  "schema_note": "v1 样本：v2 字段（source_context / view_angle / visible_categories / color_*）待原图到位后看图回填，回填后删除 curation_schema",
   "item": {
     "id": "our_legacy-aw26-006",
     "sha256": "26b519e9a856",
