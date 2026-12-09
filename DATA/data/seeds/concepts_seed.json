@@ -3,10 +3,18 @@
     "id": "aes-wabi_sabi",
     "concept_kind": "aesthetic",
     "title": "侘寂",
-    "aliases": ["wabi-sabi", "侘び寂び", "Wabi Sabi"],
+    "aliases": [
+      "wabi-sabi",
+      "侘び寂び",
+      "Wabi Sabi"
+    ],
     "origin_era": "15–16 世纪（室町至桃山时代）",
     "origin_region": "日本",
-    "primary_domains": ["fashion", "home", "arch"],
+    "primary_domains": [
+      "fashion",
+      "home",
+      "arch"
+    ],
     "factual_summary": "源自日本茶道美学体系，强调不完美、非对称、自然老化与质朴材料本色；排斥工业抛光的完美表面，重视时间在器物与空间中留下的磨损痕迹。",
     "domain_manifestations": {
       "fashion": "粗麻、生丹宁、洗水棉与未漂白羊毛，低饱和大地色系，宽松非紧绷剪裁",
@@ -28,18 +36,39 @@
         "key_takeaway": "以茶室空间与茶器阐述不对称与空寂美学"
       }
     ],
-    "source_urls": ["https://plato.stanford.edu/entries/japanese-aesthetics/"],
+    "source_urls": [
+      "https://plato.stanford.edu/entries/japanese-aesthetics/"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["idea-impermanence", "idea-ma", "aes-shibui", "aes-mingei"]
+    "related_concept_ids": [
+      "idea-impermanence",
+      "idea-ma",
+      "aes-shibui",
+      "aes-mingei"
+    ],
+    "tag_aliases": [
+      "wabi_sabi",
+      "wabi-sabi",
+      "sukiya"
+    ]
   },
   {
     "id": "aes-minimalism",
     "concept_kind": "aesthetic",
     "title": "极简主义",
-    "aliases": ["Minimalism", "极简", "Minimalist"],
+    "aliases": [
+      "Minimalism",
+      "极简",
+      "Minimalist"
+    ],
     "origin_era": "20 世纪 60 年代（渊源可溯至 20 世纪初现代主义）",
     "origin_region": "欧美 / 日本",
-    "primary_domains": ["fashion", "home", "arch", "art"],
+    "primary_domains": [
+      "fashion",
+      "home",
+      "arch",
+      "art"
+    ],
     "factual_summary": "通过删减一切非必要装饰与视觉干扰，使比例、几何秩序、光线与材料表面本身成为视觉主体。",
     "domain_manifestations": {
       "fashion": "利落直线剪裁、隐藏式门襟、低饱和单色或同色系组合、注重精纺面料垂坠",
@@ -62,18 +91,36 @@
         "key_takeaway": "界定 1960 年代极简艺术的几何秩序与材料直白性"
       }
     ],
-    "source_urls": ["https://www.tate.org.uk/art/art-terms/m/minimalism"],
+    "source_urls": [
+      "https://www.tate.org.uk/art/art-terms/m/minimalism"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["idea-less_is_more", "aes-bauhaus_functionalism"]
+    "related_concept_ids": [
+      "idea-less_is_more",
+      "aes-bauhaus_functionalism"
+    ],
+    "tag_aliases": [
+      "minimalism",
+      "minimalist",
+      "modernism"
+    ]
   },
   {
     "id": "aes-brutalism",
     "concept_kind": "aesthetic",
     "title": "粗野主义",
-    "aliases": ["Brutalism", "New Brutalism", "Béton Brut"],
+    "aliases": [
+      "Brutalism",
+      "New Brutalism",
+      "Béton Brut"
+    ],
     "origin_era": "1950–1970 年代",
     "origin_region": "英国 / 法国",
-    "primary_domains": ["arch", "home", "fashion"],
+    "primary_domains": [
+      "arch",
+      "home",
+      "fashion"
+    ],
     "factual_summary": "名称源于法语 béton brut（清水/毛面混凝土），主张裸露承重结构、粗犷未修饰材料表面与沉重雕塑感体块，反对粉饰与伪装。",
     "domain_manifestations": {
       "fashion": "厚重粗纺呢、硬挺皮革或涂层帆布、大廓形厚肩与裸露接缝结构",
@@ -89,18 +136,36 @@
         "key_takeaway": "确立粗野主义三大标准：清晰意象、结构外露、按材料本貌呈现"
       }
     ],
-    "source_urls": ["https://www.tate.org.uk/art/art-terms/b/brutalism"],
+    "source_urls": [
+      "https://www.tate.org.uk/art/art-terms/b/brutalism"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["idea-truth_to_materials", "aes-critical_regionalism"]
+    "related_concept_ids": [
+      "idea-truth_to_materials",
+      "aes-critical_regionalism"
+    ],
+    "tag_aliases": [
+      "brutalism",
+      "new_brutalism",
+      "beton_brut"
+    ]
   },
   {
     "id": "aes-bauhaus_functionalism",
     "concept_kind": "aesthetic",
     "title": "包豪斯功能主义",
-    "aliases": ["Bauhaus", "包豪斯", "Functionalism"],
+    "aliases": [
+      "Bauhaus",
+      "包豪斯",
+      "Functionalism"
+    ],
     "origin_era": "1919–1933",
     "origin_region": "德国",
-    "primary_domains": ["arch", "home", "fashion"],
+    "primary_domains": [
+      "arch",
+      "home",
+      "fashion"
+    ],
     "factual_summary": "由德国包豪斯学院推动的设计体系，强调艺术与工业技术统一、基本几何形体（圆/方/三角）、标准化生产与材料构造透明。",
     "domain_manifestations": {
       "fashion": "几何色块拼接、功能性口袋与直筒结构剪裁、模块化工装思路",
@@ -123,18 +188,37 @@
         "key_takeaway": "系统记录包豪斯各工坊（金属、家具、织物、建筑）代表作品与方法"
       }
     ],
-    "source_urls": ["https://www.moma.org/collection/terms/bauhaus"],
+    "source_urls": [
+      "https://www.moma.org/collection/terms/bauhaus"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["idea-form_follows_function", "idea-less_is_more", "aes-minimalism"]
+    "related_concept_ids": [
+      "idea-form_follows_function",
+      "idea-less_is_more",
+      "aes-minimalism"
+    ],
+    "tag_aliases": [
+      "bauhaus_functionalism",
+      "bauhaus",
+      "functionalism"
+    ]
   },
   {
     "id": "aes-scandinavian_modern",
     "concept_kind": "aesthetic",
     "title": "北欧现代主义",
-    "aliases": ["Scandinavian Modern", "Nordic Modernism", "斯堪的纳维亚现代"],
+    "aliases": [
+      "Scandinavian Modern",
+      "Nordic Modernism",
+      "斯堪的纳维亚现代"
+    ],
     "origin_era": "1930–1960 年代",
     "origin_region": "北欧（丹麦 / 芬兰 / 瑞典）",
-    "primary_domains": ["home", "arch", "fashion"],
+    "primary_domains": [
+      "home",
+      "arch",
+      "fashion"
+    ],
     "factual_summary": "将功能主义与温和人性化尺度结合，善用浅色天然木材（桦木、橡木、松木）、柔和曲木工艺与高采光低对比色调来应对高纬度冬季。",
     "domain_manifestations": {
       "fashion": "宽松微落肩剪裁、浅灰/燕麦/驼色等柔和低饱和色板、针织与羊毛混纺",
@@ -157,18 +241,37 @@
         "key_takeaway": "从触感、光影、材质与日常尺度切入解读北欧现代空间感"
       }
     ],
-    "source_urls": ["https://www.britannica.com/art/Scandinavian-design"],
+    "source_urls": [
+      "https://www.britannica.com/art/Scandinavian-design"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["idea-use_beauty", "idea-form_follows_function", "aes-mid_century_modern"]
+    "related_concept_ids": [
+      "idea-use_beauty",
+      "idea-form_follows_function",
+      "aes-mid_century_modern"
+    ],
+    "tag_aliases": [
+      "scandinavian_modern",
+      "nordic_modern",
+      "scandinavian"
+    ]
   },
   {
     "id": "aes-mingei",
     "concept_kind": "aesthetic",
     "title": "民艺",
-    "aliases": ["Mingei", "民藝", "Folk Craft"],
+    "aliases": [
+      "Mingei",
+      "民藝",
+      "Folk Craft"
+    ],
     "origin_era": "1920–1930 年代",
     "origin_region": "日本",
-    "primary_domains": ["home", "fashion", "arch"],
+    "primary_domains": [
+      "home",
+      "fashion",
+      "arch"
+    ],
     "factual_summary": "由柳宗悦发起的民众工艺运动，推崇无名工匠为日常实用而作、取材当地天然原料、经反复使用而耐久耐看的器物与织物。",
     "domain_manifestations": {
       "fashion": "蓝染、手织棉麻、耐久工装斜纹布与无夸张标徽的日常实穿版型",
@@ -184,18 +287,37 @@
         "key_takeaway": "提出民艺核心原则：实用、健康、地方材料、无名性与日常耐久"
       }
     ],
-    "source_urls": ["https://www.mingeikan.or.jp/english/"],
+    "source_urls": [
+      "https://www.mingeikan.or.jp/english/"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["idea-use_beauty", "aes-wabi_sabi", "aes-shibui"]
+    "related_concept_ids": [
+      "idea-use_beauty",
+      "aes-wabi_sabi",
+      "aes-shibui"
+    ],
+    "tag_aliases": [
+      "mingei",
+      "folk_craft"
+    ]
   },
   {
     "id": "aes-ivy_trad",
     "concept_kind": "aesthetic",
     "title": "常春藤学院派",
-    "aliases": ["Ivy Style", "Ivy League", "Trad", "Ametora"],
+    "aliases": [
+      "Ivy Style",
+      "Ivy League",
+      "Trad",
+      "Ametora"
+    ],
     "origin_era": "1950–1960 年代",
     "origin_region": "美国 / 日本（二次体系化）",
-    "primary_domains": ["fashion", "home", "arch"],
+    "primary_domains": [
+      "fashion",
+      "home",
+      "arch"
+    ],
     "factual_summary": "发源于美国东海岸高校校园并在日本被系统归档的着装与生活语言，特征为自然肩软西装、牛津纺扣领衬衫、斜纹卡其裤、乐福鞋与红砖常春藤校园空间质感。",
     "domain_manifestations": {
       "fashion": "三扣滚翻领自然肩西装、牛津纺衬衫、粗花呢、灯芯绒、卡其斜纹裤与便士乐福鞋",
@@ -218,18 +340,36 @@
         "key_takeaway": "考据美式 Ivy 与工装如何在日本被规范化并演变为当代洁净学院风格"
       }
     ],
-    "source_urls": ["https://www.britannica.com/topic/Ivy-League"],
+    "source_urls": [
+      "https://www.britannica.com/topic/Ivy-League"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["aes-quiet_utilitarian"]
+    "related_concept_ids": [
+      "aes-quiet_utilitarian"
+    ],
+    "tag_aliases": [
+      "ivy_trad",
+      "ivy_prep",
+      "ivy_style",
+      "trad"
+    ]
   },
   {
     "id": "aes-deconstructivism",
     "concept_kind": "aesthetic",
     "title": "解构主义",
-    "aliases": ["Deconstructivism", "Deconstruction", "解构"],
+    "aliases": [
+      "Deconstructivism",
+      "Deconstruction",
+      "解构"
+    ],
     "origin_era": "1980–1990 年代",
     "origin_region": "欧洲 / 日本",
-    "primary_domains": ["fashion", "arch", "home"],
+    "primary_domains": [
+      "fashion",
+      "arch",
+      "home"
+    ],
     "factual_summary": "主动打破传统对称、完整收边与结构隐藏规则，通过错位拼接、外露缝线、反穿重组与非正交体块暴露制作过程本身。",
     "domain_manifestations": {
       "fashion": "毛边、外露车线、不对称门襟、多件重组拼接与反常规垫肩/袖窿",
@@ -245,18 +385,34 @@
         "key_takeaway": "MoMA 经典展录，界定建筑中打破稳定几何与暴露结构张力的形式语言"
       }
     ],
-    "source_urls": ["https://www.moma.org/calendar/exhibitions/1813"],
+    "source_urls": [
+      "https://www.moma.org/calendar/exhibitions/1813"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["idea-truth_to_materials", "aes-brutalism"]
+    "related_concept_ids": [
+      "idea-truth_to_materials",
+      "aes-brutalism"
+    ],
+    "tag_aliases": [
+      "deconstructivism",
+      "deconstruction"
+    ]
   },
   {
     "id": "aes-critical_regionalism",
     "concept_kind": "aesthetic",
     "title": "批判性地域主义",
-    "aliases": ["Critical Regionalism", "地域现代主义"],
+    "aliases": [
+      "Critical Regionalism",
+      "地域现代主义"
+    ],
     "origin_era": "1980 年代起",
     "origin_region": "国际（理论成型于欧美与日本/瑞士实践）",
-    "primary_domains": ["arch", "home", "fashion"],
+    "primary_domains": [
+      "arch",
+      "home",
+      "fashion"
+    ],
     "factual_summary": "抵制全球同质化玻璃盒子，同时拒绝复古仿古，主张用现代构造语言回应具体场所的地形、气候、光线与地方石木材料。",
     "domain_manifestations": {
       "fashion": "以当代廓形重新剪裁地方传统织物（如尾州羊毛、冈山丹宁、苏格兰粗花呢）",
@@ -272,18 +428,37 @@
         "key_takeaway": "强调场所地形、自然光线、构造真实与触觉体验而非纯视觉表皮"
       }
     ],
-    "source_urls": ["https://www.britannica.com/art/architecture"],
+    "source_urls": [
+      "https://www.britannica.com/art/architecture"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["idea-phenomenology_of_space", "idea-truth_to_materials", "aes-brutalism"]
+    "related_concept_ids": [
+      "idea-phenomenology_of_space",
+      "idea-truth_to_materials",
+      "aes-brutalism"
+    ],
+    "tag_aliases": [
+      "critical_regionalism",
+      "regionalism"
+    ]
   },
   {
     "id": "aes-quiet_utilitarian",
     "concept_kind": "aesthetic",
     "title": "克制实用主义",
-    "aliases": ["Good Design", "Utilitarian Minimal", "克制机能", "实用极简"],
+    "aliases": [
+      "Good Design",
+      "Utilitarian Minimal",
+      "克制机能",
+      "实用极简"
+    ],
     "origin_era": "1950 年代至当代",
     "origin_region": "德国 / 日本",
-    "primary_domains": ["home", "fashion", "arch"],
+    "primary_domains": [
+      "home",
+      "fashion",
+      "arch"
+    ],
     "factual_summary": "以迪特·拉姆斯「好设计十原则」与日本实用设计脉络为代表：产品退居背景服务使用者，操作与穿脱逻辑清晰、比例克制、耐看且不追逐短期潮流。",
     "domain_manifestations": {
       "fashion": "隐藏式功能口袋、高支防风棉/精纺呢、清晰层叠结构与中性无标配色",
@@ -306,18 +481,37 @@
         "key_takeaway": "探讨「空」与日常器物中退后一步的克制设计观"
       }
     ],
-    "source_urls": ["https://www.vitsoe.com/gb/about/good-design"],
+    "source_urls": [
+      "https://www.vitsoe.com/gb/about/good-design"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["idea-form_follows_function", "idea-less_is_more", "aes-bauhaus_functionalism"]
+    "related_concept_ids": [
+      "idea-form_follows_function",
+      "idea-less_is_more",
+      "aes-bauhaus_functionalism"
+    ],
+    "tag_aliases": [
+      "quiet_utilitarian",
+      "good_design",
+      "utilitarian"
+    ]
   },
   {
     "id": "aes-shibui",
     "concept_kind": "aesthetic",
     "title": "涩味",
-    "aliases": ["Shibui", "Shibusa", "渋い"],
+    "aliases": [
+      "Shibui",
+      "Shibusa",
+      "渋い"
+    ],
     "origin_era": "江户时代起（20 世纪由柳宗悦理论化）",
     "origin_region": "日本",
-    "primary_domains": ["fashion", "home", "arch"],
+    "primary_domains": [
+      "fashion",
+      "home",
+      "arch"
+    ],
     "factual_summary": "指表面素净、低饱和、初看并不抢眼，但在近看纹理、织法、釉面或光影过渡时显现丰富细节与克制层次的审美品质。",
     "domain_manifestations": {
       "fashion": "灰绿/炭灰/深棕等含灰复合色、细密混纺纱线纹理、看似基础却讲究肩袖结构的衣服",
@@ -339,18 +533,36 @@
         "key_takeaway": "以暗光、旧漆与哑光肌理说明内敛深沉的视觉层次"
       }
     ],
-    "source_urls": ["https://plato.stanford.edu/entries/japanese-aesthetics/"],
+    "source_urls": [
+      "https://plato.stanford.edu/entries/japanese-aesthetics/"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["idea-yoin_shadow", "aes-wabi_sabi", "aes-mingei"]
+    "related_concept_ids": [
+      "idea-yoin_shadow",
+      "aes-wabi_sabi",
+      "aes-mingei"
+    ],
+    "tag_aliases": [
+      "shibui",
+      "shibusa"
+    ]
   },
   {
     "id": "aes-mid_century_modern",
     "concept_kind": "aesthetic",
     "title": "中世纪现代",
-    "aliases": ["Mid-Century Modern", "MCM", "中世纪现代主义"],
+    "aliases": [
+      "Mid-Century Modern",
+      "MCM",
+      "中世纪现代主义"
+    ],
     "origin_era": "1945–1969",
     "origin_region": "美国 / 北欧",
-    "primary_domains": ["home", "arch", "fashion"],
+    "primary_domains": [
+      "home",
+      "arch",
+      "fashion"
+    ],
     "factual_summary": "战后融合胶合板热弯、玻璃纤维与轻型钢材的现代设计潮流，以有机曲线结合利落斜细腿、大面玻璃窗与明快克制的色彩比例为标志。",
     "domain_manifestations": {
       "fashion": "简洁修身针织衫、高腰锥形裤、几何轮廓大衣与清晰复古色调",
@@ -366,18 +578,35 @@
         "key_takeaway": "首次普及 Mid-Century Modern 术语并系统归档 1950 年代欧美与北欧家具"
       }
     ],
-    "source_urls": ["https://www.britannica.com/art/mid-century-modern"],
+    "source_urls": [
+      "https://www.britannica.com/art/mid-century-modern"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["idea-form_follows_function", "aes-scandinavian_modern"]
+    "related_concept_ids": [
+      "idea-form_follows_function",
+      "aes-scandinavian_modern"
+    ],
+    "tag_aliases": [
+      "mid_century_modern",
+      "mcm"
+    ]
   },
   {
     "id": "idea-impermanence",
     "concept_kind": "idea",
     "title": "无常",
-    "aliases": ["Mujō", "無常", "Impermanence", "Anicca"],
+    "aliases": [
+      "Mujō",
+      "無常",
+      "Impermanence",
+      "Anicca"
+    ],
     "origin_era": "古代佛教思想（日本镰仓/室町时代深刻影响审美）",
     "origin_region": "印度 / 日本",
-    "primary_domains": ["philosophy", "aesthetics"],
+    "primary_domains": [
+      "philosophy",
+      "aesthetics"
+    ],
     "factual_summary": "万事万物处于持续生成与衰变之中，没有恒久静止的完美状态；在审美中衍生出接纳磨损、褪色、老旧与短暂之美的观念。",
     "domain_manifestations": {},
     "source_books": [
@@ -394,18 +623,37 @@
         "key_takeaway": "将无常确立为侘寂美学的三大核心前提之一"
       }
     ],
-    "source_urls": ["https://plato.stanford.edu/entries/japanese-aesthetics/"],
+    "source_urls": [
+      "https://plato.stanford.edu/entries/japanese-aesthetics/"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["aes-wabi_sabi", "aes-shibui"]
+    "related_concept_ids": [
+      "aes-wabi_sabi",
+      "aes-shibui"
+    ],
+    "tag_aliases": [
+      "impermanence",
+      "mujo"
+    ]
   },
   {
     "id": "idea-ma",
     "concept_kind": "idea",
     "title": "间",
-    "aliases": ["Ma", "間", "Negative Space", "留白"],
+    "aliases": [
+      "Ma",
+      "間",
+      "Negative Space",
+      "留白"
+    ],
     "origin_era": "日本传统空间与艺道观念",
     "origin_region": "日本",
-    "primary_domains": ["philosophy", "arch", "home", "fashion"],
+    "primary_domains": [
+      "philosophy",
+      "arch",
+      "home",
+      "fashion"
+    ],
     "factual_summary": "「间」并非单纯的空洞，而是两物之间、声音之间或结构之间刻意留出的张力与停顿；它让留白本身成为构成节奏的积极元素。",
     "domain_manifestations": {},
     "source_books": [
@@ -417,18 +665,35 @@
         "key_takeaway": "从建筑、庭园、音乐与日常举止系统解释「间」作为时空停顿的结构作用"
       }
     ],
-    "source_urls": ["https://plato.stanford.edu/entries/japanese-aesthetics/"],
+    "source_urls": [
+      "https://plato.stanford.edu/entries/japanese-aesthetics/"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["aes-wabi_sabi", "aes-minimalism"]
+    "related_concept_ids": [
+      "aes-wabi_sabi",
+      "aes-minimalism"
+    ],
+    "tag_aliases": [
+      "ma",
+      "negative_space"
+    ]
   },
   {
     "id": "idea-less_is_more",
     "concept_kind": "idea",
     "title": "少即是多",
-    "aliases": ["Less is More", "减法原则"],
+    "aliases": [
+      "Less is More",
+      "减法原则"
+    ],
     "origin_era": "20 世纪初现代主义建筑",
     "origin_region": "德国 / 美国",
-    "primary_domains": ["philosophy", "arch", "home", "fashion"],
+    "primary_domains": [
+      "philosophy",
+      "arch",
+      "home",
+      "fashion"
+    ],
     "factual_summary": "由密斯·凡·德·罗在现代建筑语境中发扬的原则：削减次要构图与装饰后，剩余的比例、结构交接与材料质地会获得更高的表现密度。",
     "domain_manifestations": {},
     "source_books": [
@@ -447,18 +712,35 @@
         "key_takeaway": "说明减法并非贫乏，而是让比例与光线显形的精密控制"
       }
     ],
-    "source_urls": ["https://www.britannica.com/biography/Ludwig-Mies-van-der-Rohe"],
+    "source_urls": [
+      "https://www.britannica.com/biography/Ludwig-Mies-van-der-Rohe"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["aes-minimalism", "aes-bauhaus_functionalism", "aes-quiet_utilitarian"]
+    "related_concept_ids": [
+      "aes-minimalism",
+      "aes-bauhaus_functionalism",
+      "aes-quiet_utilitarian"
+    ],
+    "tag_aliases": [
+      "less_is_more"
+    ]
   },
   {
     "id": "idea-truth_to_materials",
     "concept_kind": "idea",
     "title": "忠于材料",
-    "aliases": ["Truth to Materials", "材料诚实性"],
+    "aliases": [
+      "Truth to Materials",
+      "材料诚实性"
+    ],
     "origin_era": "19 世纪中叶至 20 世纪现代主义",
     "origin_region": "英国 / 欧洲",
-    "primary_domains": ["philosophy", "arch", "home", "fashion"],
+    "primary_domains": [
+      "philosophy",
+      "arch",
+      "home",
+      "fashion"
+    ],
     "factual_summary": "主张任何材料都应依其真实物理特性被使用和显现，不把木材涂成石材、不隐藏承重结构，以此建立视觉与触觉上的诚实感。",
     "domain_manifestations": {},
     "source_books": [
@@ -476,18 +758,35 @@
         "key_takeaway": "将「as found（按材料本貌）」推进为战后建筑美学准则"
       }
     ],
-    "source_urls": ["https://www.tate.org.uk/art/art-terms/t/truth-to-materials"],
+    "source_urls": [
+      "https://www.tate.org.uk/art/art-terms/t/truth-to-materials"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["aes-brutalism", "aes-critical_regionalism", "aes-deconstructivism"]
+    "related_concept_ids": [
+      "aes-brutalism",
+      "aes-critical_regionalism",
+      "aes-deconstructivism"
+    ],
+    "tag_aliases": [
+      "truth_to_materials"
+    ]
   },
   {
     "id": "idea-form_follows_function",
     "concept_kind": "idea",
     "title": "形式追随功能",
-    "aliases": ["Form Follows Function", "功能决定形式"],
+    "aliases": [
+      "Form Follows Function",
+      "功能决定形式"
+    ],
     "origin_era": "1896 年起（芝加哥学派至包豪斯）",
     "origin_region": "美国 / 德国",
-    "primary_domains": ["philosophy", "arch", "home", "fashion"],
+    "primary_domains": [
+      "philosophy",
+      "arch",
+      "home",
+      "fashion"
+    ],
     "factual_summary": "由建筑师路易斯·沙利文提出的设计命题：器物与建筑的外形应当直接由其使用目的与结构需求推导而出，而非套用历史装饰外壳。",
     "domain_manifestations": {},
     "source_books": [
@@ -504,18 +803,36 @@
         "key_takeaway": "将功能原则扩展至工业家具、灯具与标准化现代住宅"
       }
     ],
-    "source_urls": ["https://www.britannica.com/biography/Louis-Sullivan"],
+    "source_urls": [
+      "https://www.britannica.com/biography/Louis-Sullivan"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["aes-bauhaus_functionalism", "aes-quiet_utilitarian", "aes-scandinavian_modern"]
+    "related_concept_ids": [
+      "aes-bauhaus_functionalism",
+      "aes-quiet_utilitarian",
+      "aes-scandinavian_modern"
+    ],
+    "tag_aliases": [
+      "form_follows_function"
+    ]
   },
   {
     "id": "idea-yoin_shadow",
     "concept_kind": "idea",
     "title": "阴翳美学",
-    "aliases": ["In Praise of Shadows", "阴翳礼赞", "幽玄微光"],
+    "aliases": [
+      "In Praise of Shadows",
+      "阴翳礼赞",
+      "幽玄微光"
+    ],
     "origin_era": "1933 年（总结日本传统光影经验）",
     "origin_region": "日本",
-    "primary_domains": ["philosophy", "arch", "home", "fashion"],
+    "primary_domains": [
+      "philosophy",
+      "arch",
+      "home",
+      "fashion"
+    ],
     "factual_summary": "认为美并不必然诞生于强光直射的明艳物体，而常藏在微暗阴影、漫射纸光与哑光深色表面之间；弱光能放大材质的微弱起伏与深沉色调。",
     "domain_manifestations": {},
     "source_books": [
@@ -527,18 +844,35 @@
         "key_takeaway": "通过障子纸、深挑檐、漆器与暗室对比说明弱光下的材质层次"
       }
     ],
-    "source_urls": ["https://plato.stanford.edu/entries/japanese-aesthetics/"],
+    "source_urls": [
+      "https://plato.stanford.edu/entries/japanese-aesthetics/"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["aes-shibui", "aes-wabi_sabi"]
+    "related_concept_ids": [
+      "aes-shibui",
+      "aes-wabi_sabi"
+    ],
+    "tag_aliases": [
+      "yoin_shadow",
+      "in_praise_of_shadows"
+    ]
   },
   {
     "id": "idea-phenomenology_of_space",
     "concept_kind": "idea",
     "title": "空间现象学",
-    "aliases": ["Architectural Phenomenology", "空间的诗学", "身体知觉"],
+    "aliases": [
+      "Architectural Phenomenology",
+      "空间的诗学",
+      "身体知觉"
+    ],
     "origin_era": "1958 年至当代",
     "origin_region": "法国 / 芬兰 / 瑞士",
-    "primary_domains": ["philosophy", "arch", "home"],
+    "primary_domains": [
+      "philosophy",
+      "arch",
+      "home"
+    ],
     "factual_summary": "把建筑与器物视为全身感官（触觉、温度、回声、气味与光线移动）的经验场，而不只是平面摄影上的视觉构图。",
     "domain_manifestations": {},
     "source_books": [
@@ -564,18 +898,34 @@
         "key_takeaway": "以实际建造经验阐释石材温度、光线与空间氛围的物理构成"
       }
     ],
-    "source_urls": ["https://plato.stanford.edu/entries/phenomenology/"],
+    "source_urls": [
+      "https://plato.stanford.edu/entries/phenomenology/"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["aes-critical_regionalism", "aes-brutalism"]
+    "related_concept_ids": [
+      "aes-critical_regionalism",
+      "aes-brutalism"
+    ],
+    "tag_aliases": [
+      "phenomenology_of_space",
+      "phenomenology"
+    ]
   },
   {
     "id": "idea-use_beauty",
     "concept_kind": "idea",
     "title": "用之美",
-    "aliases": ["Beauty of Utility", "实用之美"],
+    "aliases": [
+      "Beauty of Utility",
+      "实用之美"
+    ],
     "origin_era": "1920 年代（民艺理论核心）",
     "origin_region": "日本",
-    "primary_domains": ["philosophy", "home", "fashion"],
+    "primary_domains": [
+      "philosophy",
+      "home",
+      "fashion"
+    ],
     "factual_summary": "日常器物与衣着的美诞生于反复使用与贴合人手/身体尺度的过程中，脱离使用而纯粹供奉陈列的饰品反而会失去生命力。",
     "domain_manifestations": {},
     "source_books": [
@@ -586,8 +936,66 @@
         "key_takeaway": "提出「用即美」，反对将工艺品供奉为脱离生活的炫耀物"
       }
     ],
-    "source_urls": ["https://www.mingeikan.or.jp/english/"],
+    "source_urls": [
+      "https://www.mingeikan.or.jp/english/"
+    ],
     "source_tier": "primary_book",
-    "related_concept_ids": ["aes-mingei", "aes-scandinavian_modern", "aes-quiet_utilitarian"]
+    "related_concept_ids": [
+      "aes-mingei",
+      "aes-scandinavian_modern",
+      "aes-quiet_utilitarian"
+    ],
+    "tag_aliases": [
+      "use_beauty"
+    ]
+  },
+  {
+    "id": "aes-organic_architecture",
+    "concept_kind": "aesthetic",
+    "title": "有机建筑",
+    "aliases": [
+      "Organic Architecture",
+      "有机现代建筑"
+    ],
+    "tag_aliases": [
+      "organic_architecture",
+      "organic_modern"
+    ],
+    "origin_era": "20 世纪初至中叶（草原学派延续）",
+    "origin_region": "美国 / 北欧",
+    "primary_domains": [
+      "arch",
+      "home"
+    ],
+    "factual_summary": "由弗兰克·劳埃德·赖特系统提出，主张建筑应如同从场地自然生长而出，顺应地形、水流与气候，以当地砂岩、原木与水平悬挑体块把室内外连为一体。",
+    "domain_manifestations": {
+      "home": "依自然肌理与木石本貌成形的内置家具、低矮水平比例器物与贴合人体的有机曲面",
+      "arch": "水平延展悬挑露台、当地毛石核心墙、转角无柱开窗与直接融入自然地形水系的布局"
+    },
+    "source_books": [
+      {
+        "title": "An Organic Architecture: The Architecture of Democracy",
+        "author": "Frank Lloyd Wright",
+        "year": 1939,
+        "edition_or_isbn": "Lund Humphries / MIT Press",
+        "key_takeaway": "系统阐述建筑与自然场地、地方材料和人类居住尺度统一的有机原则"
+      },
+      {
+        "title": "The Natural House",
+        "author": "Frank Lloyd Wright",
+        "year": 1954,
+        "edition_or_isbn": "Horizon Press",
+        "key_takeaway": "结合流水别墅与乌森尼亚住宅案例说明天然石木材料与水平悬挑空间"
+      }
+    ],
+    "source_urls": [
+      "https://franklloydwright.org/"
+    ],
+    "source_tier": "primary_book",
+    "related_concept_ids": [
+      "idea-truth_to_materials",
+      "aes-critical_regionalism",
+      "aes-scandinavian_modern"
+    ]
   }
 ]

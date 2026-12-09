@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "updated_at": "2026-12-08T14:31:28Z",
+  "schema_version": 2,
+  "updated_at": "2026-12-09T14:33:17Z",
   "total_curated": 100,
   "entries": {
     "026014d8dc02d835c23ad778638ffd1492e0ec7af7951f1502f0fe9d86c99636": {
@@ -23,9 +23,20 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "纯白棚拍正面全身，炭灰竖条纹宽松西装套装+米白衬衫+深棕皮鞋，比例完整清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "0937d5fe5353c49cc728c5a8ca3ad1542292e5bdbb6b81665f743d605beb6fb0": {
       "last_known_id": "lemaire-aw26-052",
@@ -47,9 +58,20 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "纯白棚拍正面全身，浅灰蓝宽松短夹克+深灰衬衫+深橄榄直筒裤+棕皮鞋，完整清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "0b733cf6ad85916fef55ca136fca5ff2d53a55e88944e326e3e71c687f62d93a": {
       "last_known_id": "drakes-curated-019",
@@ -83,9 +105,19 @@
       "reject_reason": "",
       "quality_score": 4,
       "curation_notes": "正面全身秀场图，深棕宽松皮夹克+粉衬衫+棕短裤+中筒袜配黑皮鞋，比例清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "10c1e05dd0dd8011f8ebd23e145cbcdc3523eccaef8a2cd0bc0bf834257c4632": {
       "last_known_id": "j_press_jp-curated-015",
@@ -107,9 +139,18 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "正面全身秀场走秀图，浅奶黄V领宽松针织+卡其内搭+灰褐直筒西裤+深棕皮鞋，自然光清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "16fde94834fce9fd1dd7320e053238c4f93b3badcbe8f9760857a443590a4553": {
       "last_known_id": "aime_leon_dore-curated-024",
@@ -191,9 +232,20 @@
       "reject_reason": "",
       "quality_score": 3,
       "curation_notes": "暗背景秀场正面全身，黑毛领长大衣叠穿棕西装与格纹裙+黑皮鞋，[待人工确认：暗背景下大衣面料与深色层次细节]",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": false,
+      "color_cast": "warm"
     },
     "2c35dc2145413b201dad4a92000577b0eb7a6294f904f431a177f3d822190429": {
       "last_known_id": "aime_leon_dore-curated-025",
@@ -227,9 +279,20 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "正面全身秀场图，深藏青长大衣配同色裙装+浅蓝领带白衬衫+黑皮鞋，全身完整",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "32e9daa14dddadccd3a5682a84053aa06a21fe4cf94d433c8e1e82a756adf932": {
       "last_known_id": "studio_nicholson-aw26-003",
@@ -275,9 +338,19 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "正面全身秀场走秀图，灰棕宽松西装+同色针织内搭+深灰宽直筒西裤+深棕皮鞋，比例清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "40ea5d73ef1e8812ddadd5692cf7ec63cbbf6a6fef8722fe0da137e8699fc080": {
       "last_known_id": "our_legacy-ss26-007",
@@ -299,9 +372,19 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "正面全身秀场图，灰蓝长风衣束腰+蓝格纹内搭+白色平底鞋，全身完整清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "473929ce5ad47223597d36537ab63141fc34cd87585d968bd97a153933811c59": {
       "last_known_id": "our_legacy-ss26-012",
@@ -371,9 +454,20 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "纯白棚拍正面全身，炭黑宽松西装大衣+深灰衬衫+黑阔腿西裤+黑皮鞋，完整清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "4d3abe8e08133f756b3f67e47838de0dfc105b0f59b1376571310ccbd30fce54": {
       "last_known_id": "auralee-2025-043",
@@ -383,9 +477,20 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "正面全身秀场图，深藏青宽松西装套装+浅蓝衬衫+黑皮鞋，版型与配色完整",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "4dcd5006ea28b66e79bb281469cbcd766e09415f18414456e5abcedb7dddecb8": {
       "last_known_id": "j_press_jp-curated-004",
@@ -419,9 +524,19 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "正面全身秀场走秀图，灰蓝毛领短夹克+深灰高领+米白直筒长裤+黑皮鞋，配色与比例清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "503f029fe1cb9c326d44169b93acdd9df9011462fd1e3011f68d518182b36720": {
       "last_known_id": "aime_leon_dore-curated-043",
@@ -443,9 +558,20 @@
       "reject_reason": "",
       "quality_score": 4,
       "curation_notes": "棚拍全身坐踩木凳造型，人字纹粗花呢大衣+白裤+深棕系带靴，完整清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "three_quarter",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "5ac4d53ce81cd4a160b5350a27f21e8d9e1bf32f7a9b68b03d31dcdef40812f0": {
       "last_known_id": "auralee-2025-044",
@@ -455,9 +581,19 @@
       "reject_reason": "",
       "quality_score": 4,
       "curation_notes": "正面全身秀场图，浅米头巾+黑色无袖长连衣裙+平底凉鞋+手持包，清晰完整",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "5da7c7972c2fee2fa3a7964f830ee9c94cdae38da2ed49f021128a78e54133e0": {
       "last_known_id": "mfpen-aw26-035",
@@ -467,9 +603,20 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "纯白棚拍正面全身，深藏青短夹克+米白内搭+深灰褶裥宽西裤+米白皮鞋，完整清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "5ee321d738918c499c96d9f5291f53b754351b033be98cf781b7a4be37519f2a": {
       "last_known_id": "mfpen-aw26-020",
@@ -479,9 +626,18 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "纯白棚拍正面全身，深咖宽松长袖T+灰格直筒西裤+黑皮鞋，自然光极清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "625a9341c1f9615469d562ad04bfa352577337f646450b957752085415d8b463": {
       "last_known_id": "noah-curated-007",
@@ -503,9 +659,19 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "正面全身秀场图，米白宽松西装套装+灰针织披肩+棕乐福鞋，自然光清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "6520bfb6f4c353d211b8679a495e3a37f9a3c3ec74b665db6c8cfda0fb7e8761": {
       "last_known_id": "lemaire-aw26-001",
@@ -527,9 +693,19 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "正面全身秀场走秀图，深棕黑宽松长大衣+中灰垂坠阔腿西裤+黑皮鞋，廓形完整清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "69313b3a63c87add6ee54d008c3150ef8840982402f7a90be1ed50e2e5f9f23f": {
       "last_known_id": "studio_nicholson-aw26-001",
@@ -623,9 +799,20 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "纯白棚拍正面全身，中灰宽松工装夹克+炭灰直筒西裤+黑皮鞋，同色系层次极清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "three_quarter",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "7d38e89d102648dcfbbe948c55248cd7146d140deaae045e4273935f642200e7": {
       "last_known_id": "graphpaper-ss26-006",
@@ -635,9 +822,18 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "纯白棚拍正面全身，米白无袖直筒长连衣裙+黑凉鞋，自然光极清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "8400f07db2b89f5c84f947a7dfe405945dc8f9e1e1956ec9b12fc0263e7fc3ef": {
       "last_known_id": "mfpen-aw26-014",
@@ -647,9 +843,19 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "纯白棚拍正面全身，水洗炭灰印花短袖T+深棕直筒裤+米白皮鞋+斜挎帆布包，清晰完整",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "84221316a7932e5a0ae25705c79a7a1d8d87277724cb1fcba944ebf7a61fa85c": {
       "last_known_id": "drakes-curated-051",
@@ -671,9 +877,18 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "正面全身秀场走秀图，白短袖衬衫叠穿黑针织背心+腰系浅米针织+黑阔腿裤+浅色鞋，层次清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "8d9ab18d6142406cc3fd4799de991e95db7a6cf8242f793fe41e8df65a7afde2": {
       "last_known_id": "ssstein-curated-009",
@@ -683,9 +898,19 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "正面全身秀场走秀图，深棕翻毛领皮夹克+灰褐垂坠直筒西裤+深棕皮鞋，完整清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "90810f327791360cd62023d02ca60e7226faea3b9b02b0e54b2ba1971bef6aa4": {
       "last_known_id": "j_press_jp-curated-008",
@@ -707,9 +932,19 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "纯白棚拍全身，深咖圆领针织+深棕七分皮裤+黑色高筒靴+手提黑包，层次完整清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "three_quarter",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "9281f5c2b9b30b2513a3ba7590daacfd75fb2891a4b5e0145eef82042dc05eb4": {
       "last_known_id": "j_press_jp-curated-013",
@@ -743,9 +978,19 @@
       "reject_reason": "",
       "quality_score": 3,
       "curation_notes": "暗背景秀场正面全身，深棕绞花无袖针织马甲+高领+灰格开衩半裙+黑长靴，[待人工确认：暗光下内搭与包袋材质]",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": false,
+      "color_cast": "warm"
     },
     "9d0463a3fb71b519a18ce74e325ac1afeeb8709238ac0c1be9b8139a86e40339": {
       "last_known_id": "noah-curated-008",
@@ -779,9 +1024,20 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "纯白棚拍正面全身，焦糖棕短飞行夹克+黑高领+黑长裙+黑靴，廓形极清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "abd4ccd6562d57b052b2c3765443442c15bbd067e8849417ac3a466c5a88dbbd": {
       "last_known_id": "auralee-2025-035",
@@ -791,9 +1047,19 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "正面全身秀场走秀图，黑冷帽+亮绿连帽外套叠穿深蓝大衣+深灰直筒裤+黑鞋，层次清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "ade284b07c2681f8609be9100d28a8e886bd110f8e07db4142a2f0402016c287": {
       "last_known_id": "j_press-curated-027",
@@ -803,9 +1069,19 @@
       "reject_reason": "",
       "quality_score": 3,
       "curation_notes": "正面大半身棚拍，墨绿细条纹西装套装+浅蓝衬衫+红黄条纹领带，膝以下与鞋出框",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "warm"
     },
     "ade804657a0e96c2610a50e53dbd2d162a32bae4e5b953be64736b958d658b08": {
       "last_known_id": "aime_leon_dore-curated-005",
@@ -827,9 +1103,19 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "正面全身秀场走秀图，深棕长大衣叠穿浅灰西装与浅蓝衬衫+水洗直筒牛仔裤+黑皮鞋，层次完整",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "af746fcfb1bb9e1ab01fc0358314e011233dd8cdb688e980b30cc4e01d8d93ea": {
       "last_known_id": "studio_nicholson-aw26-004",
@@ -899,9 +1185,19 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "纯白棚拍正面全身，炭黑休闲西装+浅灰衬衫+卡其百慕大短裤+黑凉鞋，比例清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "c1237e27ed43832b8e5a105d96e04babffe3eb68cc7e16d1c128e3806282baf5": {
       "last_known_id": "auralee-2025-034",
@@ -911,9 +1207,20 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "正面全身秀场走秀图，白冷帽+黑皮夹克+深蓝直筒西裤+黑皮鞋，鞋履与廓形完整",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "c289a19118897505b0acf2297bea2e70852341a66801effa6aa2bf47133a19b6": {
       "last_known_id": "lemaire-aw26-028",
@@ -983,9 +1290,20 @@
       "reject_reason": "",
       "quality_score": 4,
       "curation_notes": "正面全身秀场图，米白吊带裙腰系卡其针织外套+棕色托特包+凉鞋，层次清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "ccb4668bd0b5afd139c9d1ebe7d46e61fe83cb44bcd485d64cf9b90523440278": {
       "last_known_id": "graphpaper-aw26-012",
@@ -995,9 +1313,20 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "纯白棚拍正面全身，深棕翻毛领夹克+灰褐衬衫+米卡其宽直筒西裤+棕皮鞋，完整清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "ce9842f53b1c7237006ef3680e1f49cf31f93186a28ea0dd8a101bc7a0505b48": {
       "last_known_id": "j_press_jp-curated-009",
@@ -1043,9 +1372,20 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "正面全身棚拍，卡其工装夹克+彩色条纹针织+深蓝牛仔裤+棕麂皮乐福鞋，清晰完整",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "da0e46231897e5418566a1d003b09afb45f47de3c0fe1ff7664e8aa7e446d1fa": {
       "last_known_id": "lemaire-aw26-019",
@@ -1055,9 +1395,18 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "纯白棚拍全身3/4侧面，深棕立领系带长大衣+米白阔腿裤+黑鞋，廓形清晰完整",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "three_quarter",
+      "visible_categories": [
+        "outerwear",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "dfae0a7069f1d3a4cd7b01f52e0890cc9c745dd2a1a9236ac7c0f6235bcc6994": {
       "last_known_id": "j_press-curated-020",
@@ -1079,9 +1428,19 @@
       "reject_reason": "",
       "quality_score": 3,
       "curation_notes": "暗背景秀场正面全身，米白披肩叠穿缎面流苏连衣裙+浅米平底鞋，偏秀场造型",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "warm"
     },
     "e44ad5742d4a01195ec8b376d863f83ec4ddfa7cc9ddf62093bd475797572b05": {
       "last_known_id": "aime_leon_dore-curated-004",
@@ -1103,9 +1462,18 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "纯白棚拍正面全身，薄荷浅绿立领长袖连衣裙+黑凉鞋，清晰完整",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "efa2fa5ff1d4b07b5ea055310c9c2060f6471cb0240450999624924bf0aa8f37": {
       "last_known_id": "our_legacy-ss25-011",
@@ -1127,9 +1495,19 @@
       "reject_reason": "",
       "quality_score": 4,
       "curation_notes": "正面全身秀场走秀图，深灰无袖上衣肩腰系灰针织叠穿+深灰垂坠长裤，造型感较强",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "f399be81e8c50f516030d3d041662477aa067af6bf8ddbf1de430c87843ff6a7": {
       "last_known_id": "mfpen-aw26-013",
@@ -1163,9 +1541,19 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "纯白棚拍正面全身，灰蓝短夹克+黑高领腰系针织+焦糖棕拖地阔腿裤，比例极清晰",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "f5c95c7855f7e9b9720913f538e9403a285d7d51b557c2c3bb42acd347f687af": {
       "last_known_id": "aime_leon_dore-curated-008",
@@ -1199,9 +1587,20 @@
       "reject_reason": "",
       "quality_score": 5,
       "curation_notes": "正面全身棚拍，橄榄绿粗针开衫+卡其衬衫工装裤+黑鞋+黑手提包，细节与比例完整",
-      "curated_at": "2026-12-08T14:31:28Z",
+      "curated_at": "2026-12-09T14:33:17Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "warm"
     }
   }
 }

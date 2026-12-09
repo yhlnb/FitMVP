@@ -82,6 +82,7 @@ def test_multidomain_ingest_curation_gate_wiki_and_lint(tmp_path: Path) -> None:
                 "brand": "Artek",
                 "brand_slug": "artek",
                 "materials": ["芬兰桦木"],
+                "tags": ["wabi_sabi"],
                 "year": 1933,
                 "origin_country": "Finland",
                 "local_image_path": str(home_jpg),
@@ -110,6 +111,7 @@ def test_multidomain_ingest_curation_gate_wiki_and_lint(tmp_path: Path) -> None:
                 "location_country": "日本",
                 "building_type": "religious",
                 "materials": ["清水混凝土", "玻璃"],
+                "tags": ["wabi_sabi"],
                 "year_completed": 1989,
                 "local_image_path": str(arch_jpg),
                 "source_page_url": "https://commons.wikimedia.org/wiki/File:Church_of_the_Light.jpg",
@@ -322,3 +324,141 @@ def test_multidomain_ingest_curation_gate_wiki_and_lint(tmp_path: Path) -> None:
         assert p_resp["total"] == 1
     finally:
         api_main.DB_PATH = orig_db
+
+
+def test_tag_concept_resolution_and_fitmvp_frontmatter_linking(tmp_path: Path) -> None:
+    from src.wiki.domain_manager import (
+        link_fitmvp_id,
+        lint_fitmvp_frontmatter,
+        resolve_tags_to_concepts,
+        sync_links_from_fitmvp_root,
+    )
+
+    db_path = tmp_path / "snapshot.db"
+    data_dir = tmp_path / "data"
+    ledger_path = data_dir / "domain_curation_ledger.json"
+    init_db(db_path)
+
+    src_imgs = tmp_path / "imgs"
+    src_imgs.mkdir()
+    jpg = src_imgs / "chair.jpg"
+    _make_test_jpg(jpg, (140, 140, 140), size=(900, 1000))
+
+    ingest_concepts(
+        [
+            {
+                "id": "aes-bauhaus_functionalism",
+                "concept_kind": "aesthetic",
+                "title": "包豪斯功能主义",
+                "aliases": ["Bauhaus"],
+                "tag_aliases": ["bauhaus_functionalism", "bauhaus", "functionalism"],
+                "factual_summary": "包豪斯强调功能与工业标准化结构。",
+                "source_books": [{"title": "Bauhaus 1919-1933", "author": "Magdalena Droste", "year": 1990}],
+            }
+        ],
+        db_path=db_path,
+        ledger_path=ledger_path,
+        export_snapshots=False,
+    )
+    update_domain_curation(
+        "concepts",
+        "aes-bauhaus_functionalism",
+        curation_status="featured",
+        fact_verified=True,
+        quality_score=5,
+        curation_notes="书目核验通过",
+        db_path=db_path,
+        ledger_path=ledger_path,
+        export_snapshots=False,
+    )
+
+    res = ingest_visual_domain(
+        "home",
+        [
+            {
+                "title": "Wassily Chair",
+                "home_category": "furniture",
+                "designer": "Marcel Breuer",
+                "brand": "Knoll",
+                "brand_slug": "knoll",
+                "materials": ["弯管钢", "皮革"],
+                "tags": ["bauhaus"],
+                "local_image_path": str(jpg),
+                "source_page_url": "https://commons.wikimedia.org/wiki/File:Test.jpg",
+            }
+        ],
+        db_path=db_path,
+        data_dir=data_dir,
+        ledger_path=ledger_path,
+        export_snapshots=False,
+    )
+    hid = res["imported_ids"][0]
+    update_domain_curation(
+        "home",
+        hid,
+        curation_status="featured",
+        shot_type="full_product",
+        color_cast="none",
+        color_reliable=True,
+        fact_verified=True,
+        quality_score=5,
+        curation_notes="完整单品正面清晰",
+        db_path=db_path,
+        ledger_path=ledger_path,
+        export_snapshots=False,
+    )
+
+    # 1. Verify tag_aliases resolves 'bauhaus' -> 'aes-bauhaus_functionalism'
+    concepts = load_all_concepts(db_path)
+    homes = load_all_home(db_path)
+    assert resolve_tags_to_concepts(["bauhaus"], concepts) == ["aes-bauhaus_functionalism"]
+    assert resolve_tags_to_concepts(["bauhaus_functionalism"], concepts) == ["aes-bauhaus_functionalism"]
+
+    # 2. Build a mock FitMVP root with card frontmatter referencing DATA 源ID + sha256
+    fitmvp_root = tmp_path / "FitMVP_mock"
+    (fitmvp_root / "home_db").mkdir(parents=True)
+    (fitmvp_root / "concepts_db").mkdir(parents=True)
+    sha12 = homes[0].sha256[:12]
+    home_card = fitmvp_root / "home_db" / "HOM-001_Wassily.md"
+    home_card.write_text(
+        f"---\nid: HOM-001\ntype: home\ntitle: Wassily Chair\n源ID: {hid}\nsha256: {sha12}\ntier: 草稿\n---\nbody\n",
+        encoding="utf-8",
+    )
+    bad_card = fitmvp_root / "concepts_db" / "AES-009_Bad.md"
+    bad_card.write_text(
+        "---\nid: AES-009\ntype: aesthetic\ntitle: Bad\n源ID: aes-bauhaus_functionalism\nsha256: 000000000000\ntier: 草稿\n---\n",
+        encoding="utf-8",
+    )
+
+    # Read-only frontmatter lint detects sha mismatch + unlinked HOM-001
+    fm_rep = lint_fitmvp_frontmatter(fitmvp_root, db_path=db_path)
+    assert fm_rep["cards_checked"] == 2
+    codes = {i["code"] for i in fm_rep["issues"]}
+    assert "fitmvp_card_sha256_mismatch" in codes
+    assert "fitmvp_card_not_linked_in_data" in codes
+
+    # Auto-sync links only verified cards (HOM-001 linked, AES-009 skipped for sha mismatch)
+    sync_res = sync_links_from_fitmvp_root(
+        fitmvp_root,
+        db_path=db_path,
+        looks_ledger_path=data_dir / "curation_ledger.json",
+        domain_ledger_path=ledger_path,
+        looks_json_path=None,
+        export_snapshots=False,
+    )
+    assert sync_res["linked_count"] == 1
+    assert sync_res["linked"][0]["fitmvp_id"] == "HOM-001"
+    assert len(sync_res["skipped"]) == 1
+    assert load_all_home(db_path)[0].downstream_refs["fitmvp"] == "HOM-001"
+
+    # Explicit manual link also works
+    link_fitmvp_id(
+        "concepts",
+        "aes-bauhaus_functionalism",
+        "AES-001",
+        db_path=db_path,
+        domain_ledger_path=ledger_path,
+        export_snapshots=False,
+    )
+    assert load_all_concepts(db_path)[0].downstream_refs["fitmvp"] == "AES-001"
+

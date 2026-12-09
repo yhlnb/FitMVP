@@ -1,6 +1,6 @@
 # 未采集 / 受阻品牌记录（Probe Archive）
 
-> 自动同步自 `data/probe_report.json`（2026-12-09T13:41:27Z）。合规策略不绕过 WAF/登录墙；如需扩充这些品牌，请使用 `src.pipeline.import_local` 手动导入合规获取的本地图。
+> 自动同步自 `data/probe_report.json`（2026-12-09T14:38:08Z）。合规策略不绕过 WAF/登录墙；如需扩充这些品牌，请使用 `src.pipeline.import_local` 手动导入合规获取的本地图。
 
 | 品牌 | Slug | 探活状态 | 备注 |
 |---|---|---|---|

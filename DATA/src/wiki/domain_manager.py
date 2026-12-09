@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -12,6 +13,7 @@ from src.config import (
     BANNED_FLUFF_WORDS,
     COLOR_CASTS,
     CONCEPT_KIND_TO_FITMVP,
+    CURATION_LEDGER_PATH,
     CURATION_STATUSES,
     DATA_DIR,
     DB_PATH,
@@ -20,10 +22,17 @@ from src.config import (
     DOMAIN_REJECT_REASONS,
     HOME_CATEGORY_TO_FITMVP,
     HOME_SHOT_TYPES,
+    JSON_SNAPSHOT_PATH,
     PERSON_DOMAIN_TO_FITMVP,
     READY_CURATION_STATUSES,
     UNRELIABLE_COLOR_CASTS,
     WIKI_DIR,
+)
+from src.db import (
+    export_json_snapshot,
+    get_look_by_id,
+    load_all_looks,
+    update_look_curation,
 )
 from src.domain_db import (
     DomainRecord,
@@ -66,6 +75,48 @@ def _format_books(books: Sequence[BookSource]) -> str:
         yr = f" ({b.year})" if b.year else ""
         parts.append(f"《{b.title}》— {b.author}{yr}")
     return "; ".join(parts)
+
+
+def concept_slug(concept_id: str) -> str:
+    """Return canonical slug part of a concept ID (e.g. 'aes-bauhaus_functionalism' -> 'bauhaus_functionalism')."""
+    if "-" in concept_id:
+        return concept_id.split("-", 1)[1].strip().lower()
+    return concept_id.strip().lower()
+
+
+def build_concept_tag_index(concepts: Sequence[ConceptAssetRecord]) -> Dict[str, List[str]]:
+    """Map normalized tag tokens (concept id, canonical slug, and tag_aliases) -> sorted concept IDs."""
+    mapping: Dict[str, Set[str]] = {}
+    for c in concepts:
+        keys = {c.id.lower(), concept_slug(c.id)}
+        for ta in c.tag_aliases:
+            cleaned = str(ta).strip().lower()
+            if cleaned:
+                keys.add(cleaned)
+        for k in keys:
+            mapping.setdefault(k, set()).add(c.id)
+    return {k: sorted(v) for k, v in mapping.items()}
+
+
+def resolve_tags_to_concepts(
+    tags: Sequence[str],
+    concepts: Sequence[ConceptAssetRecord],
+    *,
+    aesthetic_only: bool = False,
+) -> List[str]:
+    """Resolve entity tags to matching DATA concept IDs (deterministic order, deduped)."""
+    tag_index = build_concept_tag_index(concepts)
+    seen: Set[str] = set()
+    ordered: List[str] = []
+    for raw in tags:
+        key = str(raw).strip().lower()
+        for cid in tag_index.get(key, []):
+            if aesthetic_only and not cid.startswith("aes-"):
+                continue
+            if cid not in seen:
+                seen.add(cid)
+                ordered.append(cid)
+    return ordered
 
 
 # ---------------- Quality Gate / Eval Validator ----------------
@@ -217,15 +268,17 @@ def sync_domain_wiki(
         "",
     ]
     if ready_home:
-        home_lines.append("| ID | sha256 | 状态 | 类别 | 评分 | 标题 | 设计师 / 品牌 | 材料 | 年份 | FitMVP 相对路径 | 授权说明 | 质检备注 | 来源页 |")
-        home_lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        home_lines.append("| ID | FitMVP 编号 | sha256 | 状态 | 类别 | 评分 | 标题 | 设计师 / 品牌 | 材料 | 年份 | 概念候选 | FitMVP 相对路径 | 授权说明 | 质检备注 | 来源页 |")
+        home_lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for r in ready_home:
             cat_cn = HOME_CATEGORY_TO_FITMVP.get(r.home_category, r.home_category)
             maker = " / ".join(x for x in (r.designer, r.brand) if x) or "-"
+            cands = ", ".join(f"`{c}`" for c in resolve_tags_to_concepts(r.tags, concepts)) or "-"
+            fitmvp_ref = r.downstream_refs.get("fitmvp") or "-"
             home_lines.append(
-                f"| `{r.id}` | `{r.sha256[:12]}` | `{r.curation_status}` | {cat_cn} | {r.quality_score or '-'} | "
+                f"| `{r.id}` | `{fitmvp_ref}` | `{r.sha256[:12]}` | `{r.curation_status}` | {cat_cn} | {r.quality_score or '-'} | "
                 f"{_md_escape(r.title)} | {_md_escape(maker)} | {_md_escape('、'.join(r.materials))} | "
-                f"{r.year or '-'} | `DATA/data/{r.image_path}` | {_md_escape(r.license_note)} | "
+                f"{r.year or '-'} | {cands} | `DATA/data/{r.image_path}` | {_md_escape(r.license_note)} | "
                 f"{_md_escape(r.curation_notes)} | {r.source_page_url} |"
             )
     else:
@@ -244,14 +297,16 @@ def sync_domain_wiki(
         "",
     ]
     if ready_arch:
-        arch_lines.append("| ID | sha256 | 状态 | 评分 | 建筑名称 | 建筑师 | 地点 | 材料 | 建成年份 | FitMVP 相对路径 | 授权说明 | 质检备注 | 来源页 |")
-        arch_lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        arch_lines.append("| ID | FitMVP 编号 | sha256 | 状态 | 评分 | 建筑名称 | 建筑师 | 地点 | 材料 | 建成年份 | 概念候选 | FitMVP 相对路径 | 授权说明 | 质检备注 | 来源页 |")
+        arch_lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for r in ready_arch:
             loc = f"{r.location_city}, {r.location_country}".strip(", ")
+            cands = ", ".join(f"`{c}`" for c in resolve_tags_to_concepts(r.tags, concepts)) or "-"
+            fitmvp_ref = r.downstream_refs.get("fitmvp") or "-"
             arch_lines.append(
-                f"| `{r.id}` | `{r.sha256[:12]}` | `{r.curation_status}` | {r.quality_score or '-'} | "
+                f"| `{r.id}` | `{fitmvp_ref}` | `{r.sha256[:12]}` | `{r.curation_status}` | {r.quality_score or '-'} | "
                 f"{_md_escape(r.title)} | {_md_escape(r.architect)} | {_md_escape(loc)} | "
-                f"{_md_escape('、'.join(r.materials))} | {r.year_completed or '-'} | "
+                f"{_md_escape('、'.join(r.materials))} | {r.year_completed or '-'} | {cands} | "
                 f"`DATA/data/{r.image_path}` | {_md_escape(r.license_note)} | "
                 f"{_md_escape(r.curation_notes)} | {r.source_page_url} |"
             )
@@ -278,13 +333,14 @@ def sync_domain_wiki(
         "",
     ]
     if ready_aes:
-        concept_lines.append("| ID | sha256 | 状态 | 名称 | 别名 | 源起年代/地域 | 核心书目来源 | 客观摘要 |")
-        concept_lines.append("|---|---|---|---|---|---|---|---|")
+        concept_lines.append("| ID | sha256 | 状态 | 名称 | 别名 | 标签别名 (`tag_aliases`) | 源起年代/地域 | 核心书目来源 | 客观摘要 |")
+        concept_lines.append("|---|---|---|---|---|---|---|---|---|")
         for r in ready_aes:
             origin = " · ".join(x for x in (r.origin_era, r.origin_region) if x) or "-"
+            ta_str = ", ".join(f"`{t}`" for t in r.tag_aliases) if r.tag_aliases else f"`{concept_slug(r.id)}`"
             concept_lines.append(
                 f"| `{r.id}` | `{r.sha256[:12]}` | `{r.curation_status}` | {_md_escape(r.title)} | "
-                f"{_md_escape(', '.join(r.aliases))} | {_md_escape(origin)} | "
+                f"{_md_escape(', '.join(r.aliases))} | {ta_str} | {_md_escape(origin)} | "
                 f"{_md_escape(_format_books(r.source_books))} | {_md_escape(r.factual_summary)} |"
             )
     else:
@@ -463,6 +519,17 @@ def lint_domains(
                 )
                 for err in chk["errors"]:
                     issues.append({"severity": "warning", "code": f"{domain}_{err['code']}", "id": r.id, "detail": err["detail"]})
+                if concepts:
+                    aes_cands = resolve_tags_to_concepts(r.tags, concepts, aesthetic_only=True)
+                    if not aes_cands:
+                        issues.append(
+                            {
+                                "severity": "warning",
+                                "code": f"{domain}_no_concept_candidate",
+                                "id": r.id,
+                                "detail": f"tags={r.tags} 未命中任何审美概念 slug 或 tag_aliases",
+                            }
+                        )
 
     for r in concepts:
         if r.curation_status in READY_CURATION_STATUSES:
@@ -561,10 +628,15 @@ def export_domain_for_fitmvp(
     if mark_exported and selected:
         tag = f"supplied:{_today_str()}"
         for r in selected:
+            # Never overwrite an already-linked FitMVP card ID (e.g. HOM-001) with a generic supplied:date tag
+            existing_ref = r.downstream_refs.get("fitmvp", "")
+            refs_update: Dict[str, str] = {"fitmvp_exported_at": _today_str()}
+            if not existing_ref or existing_ref.startswith("supplied:"):
+                refs_update["fitmvp"] = tag
             update_domain_curation(
                 domain,
                 r.id,
-                downstream_refs={"fitmvp": tag},
+                downstream_refs=refs_update,
                 db_path=db_path,
                 ledger_path=ledger_path,
                 export_snapshots=False,
@@ -572,3 +644,266 @@ def export_domain_for_fitmvp(
         export_domain_snapshots(db_path)
 
     return selected
+
+
+# ---------------- Bidirectional DATA <-> FitMVP Card ID Mapping & Frontmatter Lint ----------------
+
+FITMVP_CARD_DIRS = ("looks_db", "home_db", "arch_db", "concepts_db")
+FITMVP_TYPE_TO_DOMAIN = {
+    "look": "looks",
+    "home": "home",
+    "arch": "arch",
+    "aesthetic": "concepts",
+    "idea": "concepts",
+    "person": "persons",
+}
+
+
+def parse_fitmvp_card_frontmatter(md_path: Path) -> Optional[Dict[str, str]]:
+    """Read-only parser for top-level scalar fields in a FitMVP card YAML frontmatter."""
+    try:
+        text = md_path.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    if not text.startswith("---"):
+        return None
+    parts = text.split("---", 2)
+    if len(parts) < 3:
+        return None
+    fm_block = parts[1]
+    fields: Dict[str, str] = {}
+    for line in fm_block.splitlines():
+        if not line.strip() or line.startswith((" ", "\t", "#", "-")):
+            continue
+        m = re.match(r"^([^:#\s]+)\s*:\s*(.*)$", line)
+        if not m:
+            continue
+        key = m.group(1).strip()
+        val = m.group(2).strip()
+        # Strip inline comment outside quotes
+        if val and val[0] not in ('"', "'") and " #" in val:
+            val = val.split(" #", 1)[0].strip()
+        val = val.strip().strip('"').strip("'")
+        if val:
+            fields[key] = val
+    return fields if fields else None
+
+
+def scan_fitmvp_cards(fitmvp_root: Path) -> List[Dict[str, str]]:
+    """Strictly read-only scan of FitMVP card directories for cards referencing DATA via 源ID/sha256."""
+    cards: List[Dict[str, str]] = []
+    if not fitmvp_root.exists():
+        return cards
+    for sub in FITMVP_CARD_DIRS:
+        d = fitmvp_root / sub
+        if not d.exists():
+            continue
+        for md in sorted(d.glob("*.md")):
+            if md.name in ("index.md", "sources.md"):
+                continue
+            fm = parse_fitmvp_card_frontmatter(md)
+            if not fm:
+                continue
+            card_id = fm.get("id", "")
+            # Reserve 000 as example cards per schema/cards.md
+            if not card_id or card_id.endswith("-000") or card_id == "000":
+                continue
+            source_id = fm.get("源ID", "")
+            sha = fm.get("sha256", "").lower()
+            if not source_id and not sha:
+                continue
+            cards.append(
+                {
+                    "fitmvp_id": card_id,
+                    "type": fm.get("type", ""),
+                    "source_id": source_id,
+                    "sha256": sha,
+                    "tier": fm.get("tier", ""),
+                    "file": str(md.relative_to(fitmvp_root)),
+                }
+            )
+    return cards
+
+
+def _lookup_any_data_record(
+    source_id: str,
+    sha_prefix: str,
+    *,
+    db_path: Path = DB_PATH,
+) -> Tuple[Optional[str], Optional[Any]]:
+    """Find a DATA record across looks, home, arch, concepts, persons by ID or sha256 prefix."""
+    if source_id:
+        lk = get_look_by_id(source_id, db_path)
+        if lk is not None:
+            return "looks", lk
+        for dom in DOMAIN_NAMES:
+            rec = get_domain_record_by_id(dom, source_id, db_path)
+            if rec is not None:
+                return dom, rec
+    if sha_prefix:
+        for lk in load_all_looks(db_path):
+            if lk.sha256.startswith(sha_prefix):
+                return "looks", lk
+        matches = find_domain_records_by_sha256(sha_prefix, db_path=db_path)
+        if len(matches) == 1:
+            return matches[0]
+    return None, None
+
+
+def lint_fitmvp_frontmatter(
+    fitmvp_root: Path,
+    *,
+    db_path: Path = DB_PATH,
+) -> Dict[str, Any]:
+    """Read-only cross-repo verification between FitMVP card frontmatter (源ID/sha256) and DATA."""
+    cards = scan_fitmvp_cards(fitmvp_root)
+    issues: List[Dict[str, str]] = []
+    id_map: Dict[str, str] = {}
+
+    for card in cards:
+        fitmvp_id = card["fitmvp_id"]
+        src_id = card["source_id"]
+        sha = card["sha256"]
+        dom, rec = _lookup_any_data_record(src_id, sha, db_path=db_path)
+        if rec is None:
+            issues.append(
+                {
+                    "severity": "error",
+                    "code": "fitmvp_card_missing_in_data",
+                    "id": fitmvp_id,
+                    "detail": f"{card['file']} 引用 源ID='{src_id}' sha256='{sha}' 在 DATA 中不存在",
+                }
+            )
+            continue
+
+        id_map[rec.id] = fitmvp_id
+        if src_id and rec.id != src_id:
+            issues.append(
+                {
+                    "severity": "warning",
+                    "code": "fitmvp_card_id_drift",
+                    "id": fitmvp_id,
+                    "detail": f"{card['file']} 写 源ID='{src_id}'，但按 sha256 在 DATA 对应 '{rec.id}'",
+                }
+            )
+        if sha and not rec.sha256.startswith(sha):
+            issues.append(
+                {
+                    "severity": "error",
+                    "code": "fitmvp_card_sha256_mismatch",
+                    "id": fitmvp_id,
+                    "detail": f"{card['file']} 写 sha256='{sha}'，DATA ({rec.id}) 实际为 '{rec.sha256[:12]}'",
+                }
+            )
+        if rec.curation_status == "rejected":
+            issues.append(
+                {
+                    "severity": "warning",
+                    "code": "fitmvp_card_uses_rejected",
+                    "id": fitmvp_id,
+                    "detail": f"{card['file']} 引用了 DATA 已软废弃素材 {rec.id} ({rec.reject_reason})",
+                }
+            )
+        linked = (rec.downstream_refs or {}).get("fitmvp", "")
+        if linked != fitmvp_id:
+            issues.append(
+                {
+                    "severity": "warning",
+                    "code": "fitmvp_card_not_linked_in_data",
+                    "id": rec.id,
+                    "detail": f"FitMVP 卡片 {fitmvp_id} ({card['file']}) 尚未写回 DATA downstream_refs.fitmvp（当前='{linked or '-'}'），可运行 link-fitmvp --from-fitmvp-root 同步",
+                }
+            )
+
+    return {
+        "cards_checked": len(cards),
+        "id_map": id_map,
+        "issues": issues,
+    }
+
+
+def link_fitmvp_id(
+    domain: str,
+    record_id: str,
+    fitmvp_id: str,
+    *,
+    db_path: Path = DB_PATH,
+    looks_ledger_path: Path = CURATION_LEDGER_PATH,
+    domain_ledger_path: Path = DOMAIN_CURATION_LEDGER_PATH,
+    looks_json_path: Optional[Path] = JSON_SNAPSHOT_PATH,
+    export_snapshots: bool = True,
+) -> Optional[Any]:
+    """Write an assigned FitMVP card ID (e.g. HOM-001, ARC-001, AES-001, IDEA-001, PER-001, 061) into downstream_refs."""
+    refs = {"fitmvp": fitmvp_id.strip(), "fitmvp_linked_at": _today_str()}
+    if domain == "looks":
+        return update_look_curation(
+            record_id,
+            downstream_refs=refs,
+            db_path=db_path,
+            ledger_path=looks_ledger_path,
+            json_path=looks_json_path,
+        )
+    if domain in DOMAIN_NAMES:
+        return update_domain_curation(
+            domain,
+            record_id,
+            downstream_refs=refs,
+            db_path=db_path,
+            ledger_path=domain_ledger_path,
+            export_snapshots=export_snapshots,
+        )
+    raise ValueError(f"Unsupported domain: {domain}")
+
+
+def sync_links_from_fitmvp_root(
+    fitmvp_root: Path,
+    *,
+    db_path: Path = DB_PATH,
+    looks_ledger_path: Path = CURATION_LEDGER_PATH,
+    domain_ledger_path: Path = DOMAIN_CURATION_LEDGER_PATH,
+    looks_json_path: Optional[Path] = JSON_SNAPSHOT_PATH,
+    export_snapshots: bool = True,
+) -> Dict[str, Any]:
+    """Read-only scan of FitMVP cards to write verified FitMVP IDs back into DATA downstream_refs."""
+    cards = scan_fitmvp_cards(fitmvp_root)
+    linked: List[Dict[str, str]] = []
+    skipped: List[Dict[str, str]] = []
+    looks_touched = False
+    domains_touched = False
+
+    for card in cards:
+        dom, rec = _lookup_any_data_record(card["source_id"], card["sha256"], db_path=db_path)
+        if dom is None or rec is None:
+            skipped.append({"fitmvp_id": card["fitmvp_id"], "reason": "missing_in_data"})
+            continue
+        if card["sha256"] and not rec.sha256.startswith(card["sha256"]):
+            skipped.append({"fitmvp_id": card["fitmvp_id"], "reason": "sha256_mismatch"})
+            continue
+        link_fitmvp_id(
+            dom,
+            rec.id,
+            card["fitmvp_id"],
+            db_path=db_path,
+            looks_ledger_path=looks_ledger_path,
+            domain_ledger_path=domain_ledger_path,
+            looks_json_path=None,
+            export_snapshots=False,
+        )
+        if dom == "looks":
+            looks_touched = True
+        else:
+            domains_touched = True
+        linked.append({"domain": dom, "data_id": rec.id, "fitmvp_id": card["fitmvp_id"], "file": card["file"]})
+
+    if looks_touched and looks_json_path is not None:
+        export_json_snapshot(db_path, looks_json_path)
+    if domains_touched and export_snapshots:
+        export_domain_snapshots(db_path)
+
+    return {
+        "fitmvp_root": str(fitmvp_root),
+        "cards_scanned": len(cards),
+        "linked_count": len(linked),
+        "linked": linked,
+        "skipped": skipped,
+    }

@@ -140,6 +140,7 @@ CREATE TABLE IF NOT EXISTS concept_assets (
     concept_kind TEXT NOT NULL CHECK (concept_kind IN ('aesthetic', 'idea')),
     title TEXT NOT NULL,
     aliases_json TEXT NOT NULL DEFAULT '[]',
+    tag_aliases_json TEXT NOT NULL DEFAULT '[]',
     origin_era TEXT NOT NULL DEFAULT '',
     origin_region TEXT NOT NULL DEFAULT '',
     primary_domains_json TEXT NOT NULL DEFAULT '[]',
@@ -228,6 +229,11 @@ def compute_canonical_sha256(*parts: str) -> str:
 
 def ensure_domain_schema(conn: sqlite3.Connection) -> None:
     conn.executescript(DOMAIN_SCHEMA_SQL)
+    existing_concept_cols = {
+        row[1] for row in conn.execute("PRAGMA table_info(concept_assets)").fetchall()
+    }
+    if "tag_aliases_json" not in existing_concept_cols:
+        conn.execute("ALTER TABLE concept_assets ADD COLUMN tag_aliases_json TEXT NOT NULL DEFAULT '[]'")
     conn.commit()
 
 
@@ -348,11 +354,13 @@ def _arch_from_row(row: sqlite3.Row) -> ArchAssetRecord:
 
 
 def _concept_from_row(row: sqlite3.Row) -> ConceptAssetRecord:
+    keys = set(row.keys())
     return ConceptAssetRecord(
         id=row["id"],
         concept_kind=row["concept_kind"],
         title=row["title"],
         aliases=_parse_json(row["aliases_json"], []),
+        tag_aliases=_parse_json(row["tag_aliases_json"], []) if "tag_aliases_json" in keys else [],
         origin_era=row["origin_era"],
         origin_region=row["origin_region"],
         primary_domains=_parse_json(row["primary_domains_json"], []),
@@ -511,7 +519,9 @@ def insert_concept_assets(records: Iterable[ConceptAssetRecord], db_path: Path =
     rows = [
         (
             r.id, r.concept_kind, r.title,
-            json.dumps(r.aliases, ensure_ascii=False), r.origin_era, r.origin_region,
+            json.dumps(r.aliases, ensure_ascii=False),
+            json.dumps(r.tag_aliases, ensure_ascii=False),
+            r.origin_era, r.origin_region,
             json.dumps(r.primary_domains, ensure_ascii=False), r.factual_summary,
             json.dumps(r.domain_manifestations, ensure_ascii=False),
             json.dumps([b.model_dump() for b in r.source_books], ensure_ascii=False),
@@ -530,14 +540,14 @@ def insert_concept_assets(records: Iterable[ConceptAssetRecord], db_path: Path =
         conn.executemany(
             """
             INSERT OR REPLACE INTO concept_assets (
-                id, concept_kind, title, aliases_json, origin_era, origin_region,
+                id, concept_kind, title, aliases_json, tag_aliases_json, origin_era, origin_region,
                 primary_domains_json, factual_summary, domain_manifestations_json,
                 source_books_json, source_urls_json, source_tier, related_concept_ids_json,
                 sha256, snapshot_at, recommendable,
                 curation_status, fact_verified, reject_reason, quality_score,
                 curation_notes, curated_at, curated_by, downstream_refs_json
             ) VALUES (
-                ?, ?, ?, ?, ?, ?,
+                ?, ?, ?, ?, ?, ?, ?,
                 ?, ?, ?,
                 ?, ?, ?, ?,
                 ?, ?, ?,

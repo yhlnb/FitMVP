@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T13:41:27Z",
-  "total_curated": 47,
+  "updated_at": "2026-12-09T14:28:56Z",
+  "total_curated": 48,
   "entries": {
     "004a985313a351c5f38451a1b45d194ba1bed283be4062a2cec2ded531ad80e7": {
       "domain": "concepts",
@@ -447,6 +447,18 @@
       "quality_score": 5,
       "curation_notes": "核验 Neumeyer 专著与 Britannica；独立意象锚点（不可推荐），代表钢玻秩序与极简比例",
       "curated_at": "2026-12-09T13:32:39Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {}
+    },
+    "b98a17c54306ece9d84816c02ab8a7a2521b72bfff732516d519cef6bce00dfc": {
+      "domain": "concepts",
+      "last_known_id": "aes-organic_architecture",
+      "curation_status": "featured",
+      "fact_verified": true,
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "核验赖特 1939 与 1954 两本原著，精准对应流水别墅及场地自然生长材料语言",
+      "curated_at": "2026-12-09T14:28:56Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },

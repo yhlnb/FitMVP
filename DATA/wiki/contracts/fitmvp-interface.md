@@ -74,7 +74,7 @@ DATA 严格保持以下字段与路径永不破坏性变更：
 
 常用供数与质检命令：
 ```bash
-# 按域导出可用素材给 FitMVP（json 或 table）
+# 按域导出可用素材给 FitMVP（json 格式对 home/arch 自动附带 concept_candidates）
 .venv/bin/python -m src.wiki.manager domain-export --domain home --format json
 .venv/bin/python -m src.wiki.manager domain-export --domain arch --format json
 .venv/bin/python -m src.wiki.manager domain-export --domain concepts --concept-kind idea --format json
@@ -82,7 +82,19 @@ DATA 严格保持以下字段与路径永不破坏性变更：
 
 # 按域批量质检（默认过严苛门禁：书目出处 / fact_verified / 视觉一致性 / 禁用词 / 非推荐锁死）
 .venv/bin/python -m src.wiki.manager domain-curate --domain arch --batch-json /path/to/batch.json --by llm_triage
+
+# 双向核对与回写 DATA id ↔ FitMVP 编号（HOM-/ARC-/AES-/IDEA-/PER-）：
+# 方式 A：显式写回单条或批量 FitMVP 编号到 downstream_refs
+.venv/bin/python -m src.wiki.manager link-fitmvp --domain home --id home-artek-001 --fitmvp-id HOM-001
+# 方式 B：只读扫描 FitMVP 卡片 frontmatter（源ID / sha256）反向核对或自动回写
+.venv/bin/python -m src.wiki.manager lint --fitmvp-root ..
+.venv/bin/python -m src.wiki.manager link-fitmvp --from-fitmvp-root ..
 ```
+
+### 概念标签统一规则（PR #8 对齐）
+- `home_assets` / `arch_assets` 的美学标签统一使用 `concept_assets` 的标准概念 slug（去掉 `aes-`/`idea-` 前缀，如 `bauhaus_functionalism`、`organic_architecture`、`phenomenology_of_space`）。
+- 同时每条 `concept_assets` 维护 `tag_aliases` 对照表（如 `aes-bauhaus_functionalism` 含 `["bauhaus_functionalism", "bauhaus", "functionalism"]`）。
+- `domain-export --domain home|arch --format json` 自动输出 `concept_candidates`（匹配到的 `aes-*`/`idea-*` ID 列表），供 FitMVP 入库时直接作为概念候选；`lint` 会自动拦截未命中任何审美概念候选的可用家居/建筑素材。
 
 本地 HTTP API 只读接口：
 - `GET /api/v1/domains/stats`
