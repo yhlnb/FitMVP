@@ -1,16 +1,16 @@
 # Our Legacy（`our_legacy`）
 
-> 自动同步时间：`2026-12-09T16:20:13Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-09T16:27:14Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：Our Legacy
 - **Slug / Source**：`our_legacy` / `ourlegacy_official`
 - **官网**：https://www.ourlegacy.com
 - **风格线（品牌级配置，仅供粗筛参考）**：`minimalist, daily_ootd, scandinavian_minimal`
-- **当前素材数**：66 张（精选 `8` · 可用 `39` · 待审 `0` · 已弃 `19` · 归档 `0`）
-- **季节分布**：`SS27` (15) / `SS26` (14) / `AW25` (13) / `AW26` (13) / `SS25` (11)
-- **性别分布**：`unisex` (66)
-- **构图分布**：`full_body` (52) / `multi_person` (13) / `closeup_detail` (1)
+- **当前素材数**：90 张（精选 `8` · 可用 `39` · 待审 `24` · 已弃 `19` · 归档 `0`）
+- **季节分布**：`SS27` (15) / `AW24` (14) / `AW26` (14) / `SS25` (14) / `SS26` (14) / `AW25` (13) / `SS24` (6)
+- **性别分布**：`unisex` (90)
+- **构图分布**：`full_body` (52) / `unknown` (24) / `multi_person` (13) / `closeup_detail` (1)
 
 ## 人工 / Agent 观察备注
 <!-- MANUAL_NOTES_START -->
@@ -128,6 +128,7 @@ _待梳理_
 | `our_legacy-ss27-013` | `23c31436ac51` | `other` | `multi_person` | 户外公交站叙事街拍，左侧路人背影占据近半画面且玻璃白条与文字杂乱，模特胸前捧书遮挡黑夹克细节，不符合单人清晰穿搭标准 |
 | `our_legacy-ss27-014` | `3969c97fa51e` | `closeup_only` | `closeup_detail` | 面部与拉链条纹高领局部特写，无下装与全身搭配关系 |
 
-## 待审队列（`unreviewed`：0 张）
+## 待审队列（`unreviewed`：24 张）
 
-_全部已审毕。_
+- 下一批待审 ID：`our_legacy-aw24-001`, `our_legacy-aw24-002`, `our_legacy-aw24-003`, `our_legacy-aw24-004`, `our_legacy-aw24-005`, `our_legacy-aw24-006`, `our_legacy-aw24-007`, `our_legacy-aw24-008`, `our_legacy-aw24-009`, `our_legacy-aw24-010`, `our_legacy-aw24-011`, `our_legacy-aw24-012` 等共 24 张
+- 快速打开画廊质检：`http://127.0.0.1:8000/` 筛选 Brand=`Our Legacy` + Status=`unreviewed`

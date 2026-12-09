@@ -1,16 +1,16 @@
 # Auralee（`auralee`）
 
-> 自动同步时间：`2026-12-09T16:20:13Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-09T16:27:14Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：Auralee
 - **Slug / Source**：`auralee` / `auralee_official`
 - **官网**：https://auralee.jp
 - **风格线（品牌级配置，仅供粗筛参考）**：`minimalist, daily_ootd, japanese_clean`
-- **当前素材数**：60 张（精选 `42` · 可用 `15` · 待审 `0` · 已弃 `3` · 归档 `0`）
-- **季节分布**：`2025` (60)
-- **性别分布**：`unisex` (60)
-- **构图分布**：`full_body` (57) / `closeup_detail` (2) / `half_body` (1)
+- **当前素材数**：90 张（精选 `42` · 可用 `15` · 待审 `30` · 已弃 `3` · 归档 `0`）
+- **季节分布**：`2025` (81) / `2024` (9)
+- **性别分布**：`unisex` (90)
+- **构图分布**：`full_body` (57) / `unknown` (30) / `closeup_detail` (2) / `half_body` (1)
 
 ## 人工 / Agent 观察备注
 <!-- MANUAL_NOTES_START -->
@@ -116,6 +116,7 @@ _待梳理_
 | `auralee-2025-039` | `8e9483f8f3b5` | `closeup_only` | `closeup_detail` | 裤脚与鞋履局部特写图，仅见深蓝西裤脚与深棕联名运动鞋（对应 auralee-2025-003 的鞋履细节） |
 | `auralee-2025-040` | `daf911d5baab` | `heavy_crop` | `half_body` | 上半身半身特写图，仅见深灰细条纹西装上半身与宝蓝连指手套，下装完全不可见（对应 auralee-2025-006 的局部细节） |
 
-## 待审队列（`unreviewed`：0 张）
+## 待审队列（`unreviewed`：30 张）
 
-_全部已审毕。_
+- 下一批待审 ID：`auralee-2024-001`, `auralee-2024-002`, `auralee-2024-003`, `auralee-2024-004`, `auralee-2024-005`, `auralee-2024-006`, `auralee-2024-007`, `auralee-2024-008`, `auralee-2024-009`, `auralee-2025-061`, `auralee-2025-062`, `auralee-2025-063` 等共 30 张
+- 快速打开画廊质检：`http://127.0.0.1:8000/` 筛选 Brand=`Auralee` + Status=`unreviewed`

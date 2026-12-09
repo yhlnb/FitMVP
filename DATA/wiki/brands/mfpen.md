@@ -1,16 +1,16 @@
 # mfpen（`mfpen`）
 
-> 自动同步时间：`2026-12-09T16:20:13Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-09T16:27:14Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：mfpen
 - **Slug / Source**：`mfpen` / `mfpen_official`
 - **官网**：https://mfpen.com
 - **风格线（品牌级配置，仅供粗筛参考）**：`minimalist, daily_ootd, scandinavian_minimal`
-- **当前素材数**：58 张（精选 `24` · 可用 `3` · 待审 `0` · 已弃 `31` · 归档 `0`）
-- **季节分布**：`AW26` (58)
-- **性别分布**：`menswear` (58)
-- **构图分布**：`closeup_detail` (29) / `full_body` (24) / `three_quarter` (3) / `flatlay_product` (2)
+- **当前素材数**：72 张（精选 `24` · 可用 `3` · 待审 `14` · 已弃 `31` · 归档 `0`）
+- **季节分布**：`AW26` (72)
+- **性别分布**：`menswear` (72)
+- **构图分布**：`closeup_detail` (29) / `full_body` (24) / `unknown` (14) / `three_quarter` (3) / `flatlay_product` (2)
 
 ## 人工 / Agent 观察备注
 <!-- MANUAL_NOTES_START -->
@@ -117,6 +117,7 @@ _待梳理_
 | `mfpen-aw26-056` | `b348fbbe5884` | `closeup_only` | `closeup_detail` | 深灰西装驳领与内搭领口局部特写 |
 | `mfpen-aw26-057` | `3dc5e1b17d8e` | `closeup_only` | `closeup_detail` | 黑色双排扣西装前襟纽扣、袋盖与条纹衬衫袖口局部特写 |
 
-## 待审队列（`unreviewed`：0 张）
+## 待审队列（`unreviewed`：14 张）
 
-_全部已审毕。_
+- 下一批待审 ID：`mfpen-aw26-059`, `mfpen-aw26-060`, `mfpen-aw26-061`, `mfpen-aw26-062`, `mfpen-aw26-063`, `mfpen-aw26-064`, `mfpen-aw26-065`, `mfpen-aw26-066`, `mfpen-aw26-067`, `mfpen-aw26-068`, `mfpen-aw26-069`, `mfpen-aw26-070` 等共 14 张
+- 快速打开画廊质检：`http://127.0.0.1:8000/` 筛选 Brand=`mfpen` + Status=`unreviewed`

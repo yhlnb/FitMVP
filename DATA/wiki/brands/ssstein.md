@@ -1,16 +1,16 @@
 # ssstein（`ssstein`）
 
-> 自动同步时间：`2026-12-09T16:20:13Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-09T16:27:14Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：ssstein
 - **Slug / Source**：`ssstein` / `ssstein_official`
 - **官网**：https://ssstein.com
 - **风格线（品牌级配置，仅供粗筛参考）**：`minimalist, daily_ootd, japanese_clean`
-- **当前素材数**：64 张（精选 `30` · 可用 `22` · 待审 `0` · 已弃 `12` · 归档 `0`）
-- **季节分布**：`curated` (64)
-- **性别分布**：`unisex` (64)
-- **构图分布**：`full_body` (51) / `three_quarter` (7) / `half_body` (4) / `closeup_detail` (2)
+- **当前素材数**：75 张（精选 `30` · 可用 `22` · 待审 `11` · 已弃 `12` · 归档 `0`）
+- **季节分布**：`curated` (75)
+- **性别分布**：`unisex` (75)
+- **构图分布**：`full_body` (51) / `unknown` (11) / `three_quarter` (7) / `half_body` (4) / `closeup_detail` (2)
 
 ## 人工 / Agent 观察备注
 <!-- MANUAL_NOTES_START -->
@@ -121,6 +121,7 @@ _待梳理_
 | `ssstein-curated-055` | `4cd21f83e94b` | `low_visibility` | `half_body` | 黑白照片无法识别真实色彩，且为半身裁切缺下装与鞋履 |
 | `ssstein-curated-056` | `6a4045b832d4` | `duplicate_visual` | `full_body` | 与ssstein-curated-036同套同墙面同角度黑白重复图（仅插袋侧首微调），保留正面结构更清晰的ssstein-curated-036 |
 
-## 待审队列（`unreviewed`：0 张）
+## 待审队列（`unreviewed`：11 张）
 
-_全部已审毕。_
+- 下一批待审 ID：`ssstein-curated-065`, `ssstein-curated-066`, `ssstein-curated-067`, `ssstein-curated-068`, `ssstein-curated-069`, `ssstein-curated-070`, `ssstein-curated-071`, `ssstein-curated-072`, `ssstein-curated-073`, `ssstein-curated-074`, `ssstein-curated-075`
+- 快速打开画廊质检：`http://127.0.0.1:8000/` 筛选 Brand=`ssstein` + Status=`unreviewed`

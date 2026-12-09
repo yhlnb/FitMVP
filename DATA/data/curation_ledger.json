@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09T16:20:13Z",
+  "updated_at": "2026-12-09T16:27:02Z",
   "total_curated": 540,
   "entries": {
     "0087c946d58d5b853bd63f34a1e55ff926c099299ae953bc3b6158e3703736b9": {
@@ -81,7 +81,12 @@
       "curation_notes": "迷彩直筒长裤白底平铺图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "028f9290072cfa270965f45b8f5cdf34da080dcc90a90869df50c3103e9aa44a": {
       "last_known_id": "graphpaper-ss26-002",
@@ -437,7 +442,12 @@
       "curation_notes": "棚拍半身照，粉棕圆领针织+咖棕长裤腰部，大腿以下裁切缺失",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "09685a7b4a759b1ba05a5a40b997a2ba7b66053a1b06cd00126f4294df71580f": {
       "last_known_id": "mfpen-aw26-031",
@@ -540,7 +550,12 @@
       "curation_notes": "墨绿教练夹克单品平铺图，无模特上身",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "0b92822d1befae22dc5efa2769c41f7c9c2977c049e25413661bc292b9ae9d66": {
       "last_known_id": "ssstein-curated-050",
@@ -637,7 +652,12 @@
       "curation_notes": "白色口袋短袖T恤白底单品平铺图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "0f29482be29628c33f25e444e65da6ce4ad91d0ad600c73e481bca1594055819": {
       "last_known_id": "auralee-2025-013",
@@ -715,7 +735,12 @@
       "curation_notes": "西装领口与内里走线局部特写",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "11425cbdee20b3787dc2b7f64a38c3304980d94070f5295fb8a889517beac3ab": {
       "last_known_id": "lemaire-aw26-023",
@@ -950,7 +975,12 @@
       "curation_notes": "白色渔夫帽与格纹肩背特写，无完整穿搭",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "175f7effd243a65d0fc353aef4ef402695bc62d77ee1059685caeb1b87cdbfb0": {
       "last_known_id": "j_press-curated-045",
@@ -1035,7 +1065,12 @@
       "curation_notes": "画册封面图，卡其风衣侧面局部叠加满屏大字与品牌文案",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "1908ae78f54d3311a3206069aa86c0a5d132fde3a251f120c59ab93eaaff6b64": {
       "last_known_id": "aime_leon_dore-curated-054",
@@ -1091,7 +1126,12 @@
       "curation_notes": "帆船与自由女神像海景宣传图，非穿搭照",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "1bc1f12b2a26392ce8398d6d244907479882a5a487dda54fc2498507ea2976fb": {
       "last_known_id": "auralee-2025-005",
@@ -1182,7 +1222,12 @@
       "curation_notes": "白底整套黑西装与黑皮鞋平铺搭配图，无真人上身廓形",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "1da4ea3be9d2ff16f68f59ede3d8e56ba7638b2612167f82a7c1dd2d7e91840b": {
       "last_known_id": "ssstein-curated-019",
@@ -1234,7 +1279,12 @@
       "curation_notes": "咖啡馆坐姿半身人物照，仅见深棕外套上半身，缺下装与鞋履",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "1e07f073351b50d2f30febe100f82b2ad8132d43ea7fcce3710411945245fa8b": {
       "last_known_id": "j_press_jp-curated-001",
@@ -1280,7 +1330,12 @@
       "curation_notes": "双人棚拍合照，左侧人物被裁切一半，不符合单人拆解标准",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "20f1a1065b43864f2c414591f192f37f1576f968a390df13dde540aee26716b4": {
       "last_known_id": "aime_leon_dore-2026-003",
@@ -1867,7 +1922,12 @@
       "curation_notes": "门店室内与庭院空镜，中央带白色品牌文字，非穿搭图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "2ccf437f36d0ef2c7a60c22c71be6fb70b0bcdc16304fa70706a5339e174f9cc": {
       "last_known_id": "aime_leon_dore-2026-001",
@@ -1896,7 +1956,12 @@
       "curation_notes": "炭灰立领毛呢外套领口与袖口局部特写",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "2e65b46cd64f2a227456842d8e234d7558bd5133d2a1d922c5b921156a2a4162": {
       "last_known_id": "mfpen-aw26-032",
@@ -2099,7 +2164,12 @@
       "curation_notes": "室内强阴影暗光半身照，黑皮夹克细节模糊且缺下装与鞋履",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "3319749335bd0d2e393a7aefa7b808b51ef544c7c261d80c22ef69bf7148ff4a": {
       "last_known_id": "mfpen-aw26-022",
@@ -2177,7 +2247,12 @@
       "curation_notes": "浅灰连帽卫衣白底单品平铺图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "3523b6af14129d50fb16643305b40e34962ed03a8c874fab5b55b2c9b52ea101": {
       "last_known_id": "graphpaper-aw26-007",
@@ -2408,7 +2483,12 @@
       "curation_notes": "坐姿暗光侧面宣传图，中央覆盖大片日英文产品介绍文字",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "3945a0a25a29507b0f4aa9feadf8050c6ac1ac86758d44f0c4a703b688ab8fda": {
       "last_known_id": "aime_leon_dore-curated-052",
@@ -2734,7 +2814,12 @@
       "curation_notes": "蹲姿造型导致上下装版型与裤裙廓形被严重折叠遮挡，难以判断比例",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "410433a3af3f84c8eca423deb63f07b4fda729a8f3311b0241279f57f7faa70d": {
       "last_known_id": "aime_leon_dore-curated-033",
@@ -3002,7 +3087,12 @@
       "curation_notes": "裸上身蹲姿披黑长围巾概念造型，无日常穿搭参考价值",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "47e8396bc9641c6f427fe73a415685be2e5ca48602214565a4a2c7fb11804bb2": {
       "last_known_id": "j_press_jp-curated-006",
@@ -3054,7 +3144,12 @@
       "curation_notes": "双人背影肩领局部特写，无完整穿搭",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "4a2521c4f58d63914fce9993f755c1866af2631beac515164c45899ca03038fe": {
       "last_known_id": "auralee-2025-028",
@@ -3132,7 +3227,12 @@
       "curation_notes": "白衬衫配绿波点领带与托特包半身裁切，头与下装均出框",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "4c32601e6ed554493e9eab6808bd07438a25fe9db78f752f72377359e6171390": {
       "last_known_id": "j_press-curated-039",
@@ -3144,7 +3244,12 @@
       "curation_notes": "藏青毛衣胸口文字印花局部特写",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "4c89e92b5a3ab2aed52fbb826d22f03da980445976ca4d8491a4a099ffb9afce": {
       "last_known_id": "ssstein-curated-057",
@@ -3177,7 +3282,12 @@
       "curation_notes": "黑白照片无法识别真实色彩，且为半身裁切缺下装与鞋履",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "4cd5e7a0c108b4b004c5a3007a6a8282e67ce74966483fc8aae9fac7ce552fd9": {
       "last_known_id": "lemaire-aw26-025",
@@ -3257,7 +3367,12 @@
       "curation_notes": "衣架挂拍深灰羽绒大衣，中央覆盖大片宣传文字，无模特上身",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "4e121b62a9415a6ca4d57d1dd82182fb1203b944e1d3ab2236d15d8f9819936f": {
       "last_known_id": "aime_leon_dore-curated-058",
@@ -3292,7 +3407,12 @@
       "curation_notes": "黑底刺绣领带单品静物图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "4e741f07d20bdfc6efe7351f42c239677062d61f9a4d41ca990f4354fc380094": {
       "last_known_id": "lemaire-aw26-029",
@@ -3377,7 +3497,12 @@
       "curation_notes": "DJ台后半身肖像，胸口覆盖大面积白色文字且无下装",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "5060165af48b82835061a1d79778e00fc53ce54680e9a8549b88d6847ee8d33b": {
       "last_known_id": "our_legacy-aw26-011",
@@ -4134,7 +4259,12 @@
       "curation_notes": "浅灰口袋短袖T恤白底单品平铺图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "627466722fa685d29de48f3e45810674ef8fe83767076b474b2ab42b50190d09": {
       "last_known_id": "aime_leon_dore-curated-045",
@@ -4282,7 +4412,12 @@
       "curation_notes": "棚拍半身照，橄榄棕西装外套与同色衬衫，大腿以下与鞋履裁切缺失",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "6585a16e25c196b560a01f884e26b20f9f772e521059f7a5ebb44e9a0b1bac23": {
       "last_known_id": "ssstein-curated-003",
@@ -4444,7 +4579,12 @@
       "curation_notes": "暗光斜倚楼梯阴影过重，深色毛衣与裤装色彩和面料不可辨且小腿以下出框",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "6a4045b832d404993f616a2e23c84d36142c0dc34de7c9af1c1d2f573001b541": {
       "last_known_id": "ssstein-curated-056",
@@ -4495,7 +4635,12 @@
       "curation_notes": "左右双图拼图，包含两套不同造型与半身裁切，非单张独立穿搭图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "6cbde07a76e4e1f841bd4d93613a141c679a090c0191eb854b00e1ce4e7d941d": {
       "last_known_id": "j_press-curated-003",
@@ -4666,7 +4811,12 @@
       "curation_notes": "棚拍半身照，灰紫长袖套头上衣与黑裤腰部，缺完整下装与鞋履",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "704416377b80d281e3ea95e177d0f911d3327136e457bdb0aa992b3088aa2f20": {
       "last_known_id": "lemaire-aw26-014",
@@ -4758,7 +4908,12 @@
       "curation_notes": "墨绿波点领带白底静物平铺图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "72244957e3a102a0b6cc5543654193dee5af0970c1533f50f729d85b093c0f3e": {
       "last_known_id": "aime_leon_dore-curated-015",
@@ -4872,7 +5027,12 @@
       "curation_notes": "纯白棚拍半身照，黑短外套+白衬衫+黑高腰西裤腰部，大腿以下与鞋履裁切缺失",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "74f96d0f7921ed16eef811cda480af7529fbd043a76df9ca9f2c038ccec72e91": {
       "last_known_id": "noah-curated-003",
@@ -4884,7 +5044,12 @@
       "curation_notes": "浅灰圆领卫衣白底单品平铺图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "753745daf172d6f9182b144d4ee8e40518832e6e9a5ff48c3fb17ce1c20de8f8": {
       "last_known_id": "studio_nicholson-aw26-005",
@@ -4896,7 +5061,12 @@
       "curation_notes": "俯拍暗光沙发半身局部，大衣与背景融为一体且无下装",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "761ebb1df7139a6c41b29ee358d07f9ac3fa7e596c4e33c3b9243686067f6194": {
       "last_known_id": "mfpen-aw26-019",
@@ -5408,7 +5578,12 @@
       "curation_notes": "半身棚拍，格纹半拉链卫衣+白高领+红领巾，仅见大腿上部，缺完整下装与鞋履",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "84853ef5484f2461a9943a6ee1c99cb68122349c8895383d192016c7ebf500f7": {
       "last_known_id": "aime_leon_dore-curated-029",
@@ -5811,7 +5986,12 @@
       "curation_notes": "白底藏青西装+卡其裤+黑鞋平铺搭配图，无真人上身廓形",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "912136d47234bb13c14e5d7d7ddd551dc319cb8880fb63ec6d329e332689f911": {
       "last_known_id": "aime_leon_dore-curated-031",
@@ -5901,7 +6081,12 @@
       "curation_notes": "藏青西装内袋与缝线细节特写",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "94b9647dd75ad7aaea5a9258f8cd5d9e69cea0f8ac3520073208b6dfe96bc7a0": {
       "last_known_id": "drakes-curated-049",
@@ -6064,7 +6249,12 @@
       "curation_notes": "藏青连帽卫衣白底单品平铺图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "97b606c4b874043f38026299bb138b7d6318eba6b8be49500f96e9381c93a68f": {
       "last_known_id": "our_legacy-ss27-012",
@@ -6315,7 +6505,12 @@
       "curation_notes": "黑色口袋短袖T恤白底单品平铺图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "9d3c1a3dd67a52cfe3ede944362b0d3f1a5aad8cb631c5d30c533da197939af7": {
       "last_known_id": "auralee-2025-026",
@@ -6383,7 +6578,12 @@
       "curation_notes": "燕麦色圆领毛衣白底折叠静物图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "9f43d2d9f7adcdf5a7350d1f3a9db5e581eb4c50f652f0406b2672a26a228767": {
       "last_known_id": "graphpaper-aw26-002",
@@ -6961,7 +7161,12 @@
       "curation_notes": "室内篮球场联名海报，中央覆盖白色Logo文字且人物背影过暗",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "aef15974c658f7b0b3314ce59f38fe4ef0833e4e227e5aae43b7dbb441b5b510": {
       "last_known_id": "auralee-2025-037",
@@ -7073,7 +7278,12 @@
       "curation_notes": "双人街景远景合照，右侧人物下装裁切、左侧人物过小，不适合单套拆图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "b0207ef66147e4f84ed86fd17d859b1586b9aec17cca14ce1e3e50522d0f403a": {
       "last_known_id": "our_legacy-ss26-003",
@@ -7256,7 +7466,12 @@
       "curation_notes": "深灰西装驳领与内搭领口局部特写",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "b34dd6314ff6649d003d6ca8be34f1cfe4b0201f713e7dd67836dce161a8f2f9": {
       "last_known_id": "j_press_jp-curated-012",
@@ -7268,7 +7483,12 @@
       "curation_notes": "藏青西装内里平铺展示图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "b3600ed160bf0084dd7d1d7219d727a1c3935704a608e9f7b39fa6e4b3e95fcf": {
       "last_known_id": "our_legacy-aw25-008",
@@ -7444,7 +7664,12 @@
       "curation_notes": "人台假模展示灰西装与领带，无真人全身与下装",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "b714668db3c30f3f7b2bd9df565409b287b349bd532637960b5a004a21cb90f9": {
       "last_known_id": "auralee-2025-036",
@@ -7647,7 +7872,12 @@
       "curation_notes": "棚拍半身照，深棕双排扣粗纺夹克叠穿灰衬衫高领，缺下装与鞋履",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "bd84aec243e2e052d1970fbab27c62e9b09c5ef20f0c97a9fb5487988a902459": {
       "last_known_id": "lemaire-aw26-043",
@@ -7850,7 +8080,12 @@
       "curation_notes": "棚拍半身照，黑色双排扣毛呢短大衣，腰胯以下与鞋履裁切缺失",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "c29ff2c8beb20c257a438a0b3ed5bbde22f2615a5e9e32e83f9d38a079520d56": {
       "last_known_id": "our_legacy-ss27-006",
@@ -7985,7 +8220,12 @@
       "curation_notes": "油蜡夹克灯芯绒领口与品牌标局部特写",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "c66e79160b63b426f28f86397caa5b9ce6bfaa0e7d3b7e33f932d3f9ada81ce4": {
       "last_known_id": "noah-curated-004",
@@ -8014,7 +8254,12 @@
       "curation_notes": "米白红藏青横条纹橄榄球衫单品平铺图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "c7701337a0e5cb6eed3bd2bc671f968a0c70a8feba7ecf6cb50e4b3fa31cee8f": {
       "last_known_id": "lemaire-aw26-017",
@@ -8102,7 +8347,12 @@
       "curation_notes": "隔玻璃拍摄存在大面积反光遮挡且含多人入镜，服装细节辨识度低",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "ca40fdc2fc1d2c459b033286988109062ea82f2dc898a98c3539cc02a83be14e": {
       "last_known_id": "lemaire-aw26-024",
@@ -8131,7 +8381,12 @@
       "curation_notes": "深蓝丹宁工装外套木板平铺图，无模特上身",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "ca66c3ad0385733114ffb7fdb4fe2687b0b488b3d0ee89e1145f4959b04bed19": {
       "last_known_id": "lemaire-aw26-054",
@@ -8294,7 +8549,12 @@
       "curation_notes": "横幅半身照，蓝夹克+浅灰毛衣，仅见腰胯以上且缺下装与鞋履",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "cef3ac958a83be5727c9314288656c5a9d1d42d5d370e511400a8810ecd72d4c": {
       "last_known_id": "our_legacy-ss25-002",
@@ -8507,7 +8767,12 @@
       "curation_notes": "渔夫帽与亮黄上衣肩胸近景肖像，缺下装与廓形比例",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "d44118039515480a01e4297c0e14084f6baaa188f90eaf56e7e528c7eab7eca8": {
       "last_known_id": "noah-ss22-001",
@@ -8519,7 +8784,12 @@
       "curation_notes": "左右双图拼图展示两套不同穿搭，非单人独立穿搭图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "d589bdc28bd265cb26cb6b65c54439c0e0daee372165490657e8e058d70cc292": {
       "last_known_id": "drakes-curated-048",
@@ -8907,7 +9177,12 @@
       "curation_notes": "墨绿圆领毛衣白底平铺图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "e05b8f6848d688084fbc66c041b1e10e4f454a2c371c892ecbd671e201e25b02": {
       "last_known_id": "j_press-curated-040",
@@ -9056,7 +9331,12 @@
       "curation_notes": "双人远景坐阶梯街景宣传照，人物过小看不清服装细节",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "e4714482a21a45b1e5817b58c57517116b2577eb1ed7bb03cb59d70337418995": {
       "last_known_id": "drakes-curated-014",
@@ -9407,7 +9687,12 @@
       "curation_notes": "双人同框且有玻璃反光干扰，不符合单人清晰拆解要求",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "efb1e46aabe616cf0bb5d3aab6c7428df310b764730f371d5a3049b67a8eeac2": {
       "last_known_id": "j_press-curated-035",
@@ -9628,7 +9913,12 @@
       "curation_notes": "灰棕派克外套腰部抽绳与口袋局部特写",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "f3eca3890bd17e016a5d04dc5d331b8ccda1ef484494491e7285a1e89dffe255": {
       "last_known_id": "auralee-2025-050",
@@ -9683,7 +9973,12 @@
       "curation_notes": "浅灰口袋长袖T恤白底单品平铺图",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "f4c9e24282c416f0fd54002a7f0c45be764d7e0c045ef68f6a8b0067c28e5f2f": {
       "last_known_id": "ssstein-curated-022",
@@ -9824,7 +10119,12 @@
       "curation_notes": "藏青半拉链卫衣胸口刺绣局部特写，无下装与全身比例",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "f6db647360b40fdd9e5e7fc560a682901bcd22c684b9d59ba8c600442da38b62": {
       "last_known_id": "j_press-curated-002",
@@ -9836,7 +10136,12 @@
       "curation_notes": "叠放棒球帽静物特写，无人物穿搭",
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
-      "downstream_refs": {}
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "f71cd2bcd192c9d55e35818db409d4f11c38c7fcb6e66959cb532da021bda1fa": {
       "last_known_id": "our_legacy-aw25-010",

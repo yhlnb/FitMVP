@@ -1,6 +1,6 @@
 # FitMVP 可用素材总表（Approved & Featured Catalog）
 
-> 自动同步时间：`2026-12-09T16:20:13Z` · 共 **248** 张可用（`featured`: 152，`approved`: 96）。
+> 自动同步时间：`2026-12-09T16:27:14Z` · 共 **248** 张可用（`featured`: 152，`approved`: 96）。
 > 下游 FitMVP 应**仅从此表或 SQLite 视图 `fitmvp_ready_looks` 选图**，禁止从未审或已弃池中抽图。
 
 | ID | sha256 | 状态 | 构图 | 评分 | 来源语境 | 视角 | 可见品类 | 颜色 | 品牌 | 季节 | 性别 | FitMVP 相对路径 | 质检备注 | 来源页 |

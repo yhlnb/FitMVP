@@ -1,16 +1,16 @@
 # Lemaire（`lemaire`）
 
-> 自动同步时间：`2026-12-09T16:20:13Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-09T16:27:14Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：Lemaire
 - **Slug / Source**：`lemaire` / `lemaire_official`
 - **官网**：https://www.lemaire.fr
 - **风格线（品牌级配置，仅供粗筛参考）**：`intellectual_luxury, designer_minimal, minimalist, daily_ootd`
-- **当前素材数**：57 张（精选 `19` · 可用 `2` · 待审 `0` · 已弃 `36` · 归档 `0`）
-- **季节分布**：`AW26` (57)
-- **性别分布**：`unisex` (51) / `menswear` (5) / `womenswear` (1)
-- **构图分布**：`half_body` (28) / `full_body` (20) / `multi_person` (4) / `flatlay_product` (3) / `three_quarter` (1) / `closeup_detail` (1)
+- **当前素材数**：62 张（精选 `19` · 可用 `2` · 待审 `5` · 已弃 `36` · 归档 `0`）
+- **季节分布**：`AW26` (62)
+- **性别分布**：`unisex` (54) / `menswear` (7) / `womenswear` (1)
+- **构图分布**：`half_body` (28) / `full_body` (20) / `unknown` (5) / `multi_person` (4) / `flatlay_product` (3) / `three_quarter` (1) / `closeup_detail` (1)
 
 ## 人工 / Agent 观察备注
 <!-- MANUAL_NOTES_START -->
@@ -117,6 +117,7 @@ _待梳理_
 | `lemaire-aw26-055` | `6253ffae484d` | `other` | `multi_person` | 男女双人棚拍合照，同框展示深棕系带阔腿裤配皮夹克与炭灰V领毛衣两套穿搭，不符合单人拆解标准 |
 | `lemaire-aw26-056` | `d18d5dd21240` | `heavy_crop` | `half_body` | 棚拍上半身照，雾灰薄纱系结高领长袖上衣叠穿灰色吊带与深棕皮裤腰部，大腿以下及鞋履裁切缺失 |
 
-## 待审队列（`unreviewed`：0 张）
+## 待审队列（`unreviewed`：5 张）
 
-_全部已审毕。_
+- 下一批待审 ID：`lemaire-aw26-058`, `lemaire-aw26-059`, `lemaire-aw26-060`, `lemaire-aw26-061`, `lemaire-aw26-062`
+- 快速打开画廊质检：`http://127.0.0.1:8000/` 筛选 Brand=`Lemaire` + Status=`unreviewed`

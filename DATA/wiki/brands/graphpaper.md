@@ -1,16 +1,16 @@
 # Graphpaper（`graphpaper`）
 
-> 自动同步时间：`2026-12-09T16:20:13Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-09T16:27:14Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：Graphpaper
 - **Slug / Source**：`graphpaper` / `graphpaper_official`
 - **官网**：https://graphpaper-tokyo.com
 - **风格线（品牌级配置，仅供粗筛参考）**：`minimalist, daily_ootd, japanese_clean`
-- **当前素材数**：24 张（精选 `19` · 可用 `3` · 待审 `0` · 已弃 `2` · 归档 `0`）
-- **季节分布**：`AW26` (13) / `SS26` (11)
-- **性别分布**：`unisex` (24)
-- **构图分布**：`full_body` (22) / `editorial_mood` (2)
+- **当前素材数**：56 张（精选 `19` · 可用 `3` · 待审 `32` · 已弃 `2` · 归档 `0`）
+- **季节分布**：`AW25` (18) / `SS26` (18) / `AW26` (13) / `SS25` (7)
+- **性别分布**：`unisex` (49) / `womenswear` (7)
+- **构图分布**：`unknown` (32) / `full_body` (22) / `editorial_mood` (2)
 
 ## 人工 / Agent 观察备注
 <!-- MANUAL_NOTES_START -->
@@ -80,6 +80,7 @@ _待梳理_
 | `graphpaper-aw26-001` | `a80db42172cc` | `blog_cover` | `editorial_mood` | 画册文字封面页，卡其网格底纹配黑色标题与系列说明文案，无人物及服装 |
 | `graphpaper-ss26-001` | `18c8d2bb4675` | `text_overlay` | `editorial_mood` | 画册封面图，卡其风衣侧面局部叠加满屏大字与品牌文案 |
 
-## 待审队列（`unreviewed`：0 张）
+## 待审队列（`unreviewed`：32 张）
 
-_全部已审毕。_
+- 下一批待审 ID：`graphpaper-aw25-001`, `graphpaper-aw25-002`, `graphpaper-aw25-003`, `graphpaper-aw25-004`, `graphpaper-aw25-005`, `graphpaper-aw25-006`, `graphpaper-aw25-007`, `graphpaper-aw25-008`, `graphpaper-aw25-009`, `graphpaper-aw25-010`, `graphpaper-aw25-011`, `graphpaper-aw25-012` 等共 32 张
+- 快速打开画廊质检：`http://127.0.0.1:8000/` 筛选 Brand=`Graphpaper` + Status=`unreviewed`
