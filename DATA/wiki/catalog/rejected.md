@@ -1,6 +1,6 @@
 # 已废弃素材表（Rejected Ledger）
 
-> 自动同步时间：`2026-12-09T16:28:48Z` · 共 **295** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
+> 自动同步时间：`2026-12-09T16:29:34Z` · 共 **304** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
 
 | ID | sha256 | 品牌 | 季节 | 废弃原因 | 构图 | 备注 | 审核时间 |
 |---|---|---|---|---|---|---|---|
@@ -82,6 +82,15 @@
 | `mfpen-aw26-055` | `6f6230aa6f47` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 炭灰精纺斜纹西裤后腰带袢与尖角袋盖后袋局部特写 | `2026-12-09T16:11:21Z` |
 | `mfpen-aw26-056` | `b348fbbe5884` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 深灰西装驳领与内搭领口局部特写 | `2026-12-08T14:31:28Z` |
 | `mfpen-aw26-057` | `3dc5e1b17d8e` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 黑色双排扣西装前襟纽扣、袋盖与条纹衬衫袖口局部特写 | `2026-12-09T16:11:21Z` |
+| `mfpen-aw26-059` | `8e49fa2c64cf` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 深棕黑暗横条纹针织上衣圆领与外翻肩缝局部特写，无全身穿搭 | `2026-12-09T16:29:34Z` |
+| `mfpen-aw26-061` | `273a2a3e9927` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 深棕细斜纹西裤腰头纽扣、裤袢与前褶局部特写，无全身穿搭 | `2026-12-09T16:29:34Z` |
+| `mfpen-aw26-063` | `ce40f06cc44a` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 深棕粗针绞花毛衣做旧领口与内搭浅米细条纹衬衫领口局部特写，无全身穿搭 | `2026-12-09T16:29:34Z` |
+| `mfpen-aw26-065` | `d1d9be966294` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 黑色暗灰横条纹针织衫下摆、袖口卷边与水洗炭灰长裤腰间皮革钥匙挂饰局部特写，无全身穿搭 | `2026-12-09T16:29:34Z` |
+| `mfpen-aw26-066` | `f791c47765bd` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 黑色竖坑条针织开衫门襟纽扣与内搭浅米细条纹衬衫领口局部特写，无全身穿搭 | `2026-12-09T16:29:34Z` |
+| `mfpen-aw26-067` | `c26a977ec6a7` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 浅米灰粗针双向银色金属拉链针织开衫前襟与深灰细条纹衬衫领口局部特写，无全身穿搭 | `2026-12-09T16:29:34Z` |
+| `mfpen-aw26-068` | `0eadb68a088a` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 深炭灰粗针双向金属拉链立领针织开衫前襟与内搭浅米衬衫、棕灰格纹针织领带局部特写，无全身穿搭 | `2026-12-09T16:29:34Z` |
+| `mfpen-aw26-069` | `8f8dce75d959` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 深棕与浅灰竖条纹翻领针织开衫领口与罗纹针织肌理局部特写，无全身穿搭 | `2026-12-09T16:29:34Z` |
+| `mfpen-aw26-071` | `66a0f7202a62` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 米白黑细横条纹针织衫下摆、袖口与黑色长裤前袋花形铆钉及白色皮挂环局部特写，无全身穿搭 | `2026-12-09T16:29:34Z` |
 | `our_legacy-ss27-014` | `3969c97fa51e` | Our Legacy | SS27 | `closeup_only` | `closeup_detail` | 面部与拉链条纹高领局部特写，无下装与全身搭配关系 | `2026-12-09T16:20:13Z` |
 | `ssstein-curated-033` | `0dca67888153` | ssstein | curated | `closeup_only` | `closeup_detail` | 黑白肩部以上人像特写，仅露白T恤与黑背心领口，缺失下装与鞋履且无法识别色彩 | `2026-12-09T16:11:45Z` |
 | `ssstein-curated-050` | `0b92822d1bef` | ssstein | curated | `closeup_only` | `closeup_detail` | 与ssstein-curated-049同套的无头上半身局部特写，仅见正红大衣领襟、白衬衫领与交叠双袖，缺失头部、下装与鞋履 | `2026-12-09T16:11:45Z` |

@@ -1,16 +1,16 @@
 # mfpen（`mfpen`）
 
-> 自动同步时间：`2026-12-09T16:28:48Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-09T16:29:34Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：mfpen
 - **Slug / Source**：`mfpen` / `mfpen_official`
 - **官网**：https://mfpen.com
 - **风格线（品牌级配置，仅供粗筛参考）**：`minimalist, daily_ootd, scandinavian_minimal`
-- **当前素材数**：72 张（精选 `24` · 可用 `3` · 待审 `14` · 已弃 `31` · 归档 `0`）
+- **当前素材数**：72 张（精选 `29` · 可用 `3` · 待审 `0` · 已弃 `40` · 归档 `0`）
 - **季节分布**：`AW26` (72)
 - **性别分布**：`menswear` (72)
-- **构图分布**：`closeup_detail` (29) / `full_body` (24) / `unknown` (14) / `three_quarter` (3) / `flatlay_product` (2)
+- **构图分布**：`closeup_detail` (38) / `full_body` (29) / `three_quarter` (3) / `flatlay_product` (2)
 
 ## 人工 / Agent 观察备注
 <!-- MANUAL_NOTES_START -->
@@ -24,32 +24,34 @@
 
 <!-- BRAND_TRAITS_START -->
 ### 版型与尺码
-- 大衣与风衣普遍采用宽肩或插肩袖落肩廓形、过膝偏长衣长，袖长充裕可容纳多层内搭｜证据：mfpen-aw26-023, mfpen-aw26-025, mfpen-aw26-027, mfpen-aw26-029, mfpen-aw26-033
+- 大衣与风衣普遍采用宽肩或插肩袖落肩廓形、过膝偏长衣长，袖长充裕可容纳多层内搭｜证据：mfpen-aw26-023, mfpen-aw26-025, mfpen-aw26-027, mfpen-aw26-029, mfpen-aw26-033, mfpen-aw26-060
 - 夹克类单品多为齐腰短宽箱型剪裁，与高腰宽腿裤形成上短下长比例｜证据：mfpen-aw26-001, mfpen-aw26-022, mfpen-aw26-038
-- 下装以高腰前褶宽松直筒西裤与垂坠直筒牛仔裤为主，裤脚微堆鞋面｜证据：mfpen-aw26-001, mfpen-aw26-043, mfpen-aw26-045, mfpen-aw26-051, mfpen-aw26-053
+- 下装以高腰前褶宽松直筒西裤与垂坠直筒牛仔裤为主，裤脚微堆鞋面｜证据：mfpen-aw26-001, mfpen-aw26-043, mfpen-aw26-045, mfpen-aw26-051, mfpen-aw26-053, mfpen-aw26-062, mfpen-aw26-064
 - 衬衫与长袖T恤多为落肩宽松版型，常将下摆束入西裤并搭配多孔气眼皮带或外露针织腰边｜证据：mfpen-aw26-017, mfpen-aw26-043, mfpen-aw26-047, mfpen-aw26-053, mfpen-aw26-058
+- 针织衫与针织开衫多采用落肩宽松版型、略短于臀线的箱型衣长与加长袖筒，常内搭细条纹或格纹衬衫露出领口及下摆层次｜证据：mfpen-aw26-062, mfpen-aw26-064, mfpen-aw26-070, mfpen-aw26-072
 
 ### 常用面料
-- 秋冬外套高频使用厚实粗纺/斜纹毛呢与暗格羊毛面料｜证据：mfpen-aw26-001, mfpen-aw26-023, mfpen-aw26-027, mfpen-aw26-029, mfpen-aw26-033
+- 秋冬外套高频使用厚实粗纺/斜纹毛呢与暗格羊毛面料｜证据：mfpen-aw26-001, mfpen-aw26-023, mfpen-aw26-027, mfpen-aw26-029, mfpen-aw26-033, mfpen-aw26-060
 - 西装与西裤以精纺羊毛斜纹及竖条纹西装面料为主，垂坠线条顺直｜证据：mfpen-aw26-006, mfpen-aw26-043, mfpen-aw26-049, mfpen-aw26-053, mfpen-aw26-054
+- 针织品类涵盖粗针绞花毛衣、竖坑条粗纺开衫及细密平纹横竖条纹针织面料，部分款式带卷边或毛边做旧细节｜证据：mfpen-aw26-051, mfpen-aw26-062, mfpen-aw26-064, mfpen-aw26-070, mfpen-aw26-072
 - 休闲外衣与裤装多见水洗做旧牛仔布、重磅棉布派克风衣以及灯芯绒、泡泡纱暗格提花等肌理面料｜证据：mfpen-aw26-003, mfpen-aw26-012, mfpen-aw26-016, mfpen-aw26-022, mfpen-aw26-038, mfpen-aw26-041
-- 包袋与配饰高频使用哑光麂皮、水洗炭黑帆布及压花或多孔气眼皮革｜证据：mfpen-aw26-001, mfpen-aw26-003, mfpen-aw26-006, mfpen-aw26-012, mfpen-aw26-017, mfpen-aw26-043
+- 包袋与配饰高频使用哑光麂皮、水洗炭黑帆布及压花或多孔气眼皮革，斜挎包常配金属气眼长肩带｜证据：mfpen-aw26-001, mfpen-aw26-003, mfpen-aw26-006, mfpen-aw26-012, mfpen-aw26-017, mfpen-aw26-043, mfpen-aw26-060, mfpen-aw26-062, mfpen-aw26-070
 
 ### 色板
-- 主色盘以黑色系与灰色系（炭灰、深灰竖条纹、水洗炭黑）为基底，集中用于大衣、西装套装与宽松西裤｜证据：mfpen-aw26-023, mfpen-aw26-029, mfpen-aw26-033, mfpen-aw26-049, mfpen-aw26-051, mfpen-aw26-054
-- 辅助深色高频使用棕色系（深咖、灰棕、焦糖棕）与藏青色系，用于夹克、派克外套、针织衫、斜纹西裤及皮鞋｜证据：mfpen-aw26-001, mfpen-aw26-012, mfpen-aw26-022, mfpen-aw26-025, mfpen-aw26-043, mfpen-aw26-053
-- 内搭衬衫、水洗丹宁与鞋履配饰多以米色系（米白、浅米）、白色系、蓝色系（浅灰蓝、蓝白细条纹）以及少量黄色系（淡奶油黄）与绿色系（灰绿水洗丹宁）调和｜证据：mfpen-aw26-003, mfpen-aw26-017, mfpen-aw26-038, mfpen-aw26-041, mfpen-aw26-043, mfpen-aw26-045, mfpen-aw26-047, mfpen-aw26-058
+- 主色盘以黑色系与灰色系（炭灰、深灰竖条纹、水洗炭黑）为基底，集中用于大衣、西装套装、针织衫与宽松西裤｜证据：mfpen-aw26-023, mfpen-aw26-029, mfpen-aw26-033, mfpen-aw26-049, mfpen-aw26-051, mfpen-aw26-054, mfpen-aw26-060, mfpen-aw26-064
+- 辅助深色高频使用棕色系（深咖、灰棕、焦糖棕）与藏青色系，用于夹克、派克外套、粗针及条纹针织衫、斜纹西裤及皮鞋｜证据：mfpen-aw26-001, mfpen-aw26-012, mfpen-aw26-022, mfpen-aw26-025, mfpen-aw26-043, mfpen-aw26-053, mfpen-aw26-062, mfpen-aw26-072
+- 内搭衬衫、条纹针织、水洗丹宁与鞋履配饰多以米色系（米白、浅米）、白色系、蓝色系（浅灰蓝、蓝白细条纹）以及少量黄色系（淡奶油黄）与绿色系（灰绿水洗丹宁）调和｜证据：mfpen-aw26-003, mfpen-aw26-017, mfpen-aw26-038, mfpen-aw26-041, mfpen-aw26-043, mfpen-aw26-045, mfpen-aw26-047, mfpen-aw26-058, mfpen-aw26-060, mfpen-aw26-062, mfpen-aw26-070
 
 ### 价格带
 _待梳理_
 
 ### 拍摄惯例
-- 官网商品页统一采用纯白无影棚背景与均匀中性棚光，无明显偏色，色彩可信度高｜证据：mfpen-aw26-001, mfpen-aw26-012, mfpen-aw26-023, mfpen-aw26-049, mfpen-aw26-054
-- 商品列表页高度规律地成对呈现“1张模特上身穿搭图 + 1张领口/口袋/缝线局部特写图”，局部特写占比超过半数，质检时需批量过滤｜证据：mfpen-aw26-001, mfpen-aw26-002, mfpen-aw26-023, mfpen-aw26-024, mfpen-aw26-049, mfpen-aw26-050
-- 上身穿搭图以正面直立全身含鞋构图为主，少数上衣/包袋款采用大腿或膝盖以上四分之三构图；配饰类（包袋、皮带）会单独附纯白底静物单品图｜证据：mfpen-aw26-005, mfpen-aw26-006, mfpen-aw26-008, mfpen-aw26-016, mfpen-aw26-022
+- 官网商品页统一采用纯白无影棚背景与均匀中性棚光，无明显偏色，色彩可信度高｜证据：mfpen-aw26-001, mfpen-aw26-012, mfpen-aw26-023, mfpen-aw26-049, mfpen-aw26-054, mfpen-aw26-060, mfpen-aw26-062
+- 商品列表页高度规律地成对呈现“1张模特上身穿搭图 + 1张领口/下摆/拉链/缝线局部特写图”，局部特写占比超过半数，质检时需批量过滤｜证据：mfpen-aw26-001, mfpen-aw26-002, mfpen-aw26-023, mfpen-aw26-024, mfpen-aw26-049, mfpen-aw26-050, mfpen-aw26-062, mfpen-aw26-063, mfpen-aw26-070, mfpen-aw26-071
+- 上身穿搭图以正面直立全身含鞋构图为主，少数上衣/包袋款采用大腿或膝盖以上四分之三构图；配饰类（包袋、皮带）会单独附纯白底静物单品图｜证据：mfpen-aw26-005, mfpen-aw26-006, mfpen-aw26-008, mfpen-aw26-016, mfpen-aw26-022, mfpen-aw26-064, mfpen-aw26-072
 <!-- BRAND_TRAITS_END -->
 
-## 可供 FitMVP 选用清单（`approved` + `featured`：27 张）
+## 可供 FitMVP 选用清单（`approved` + `featured`：32 张）
 
 | ID | sha256 | 状态 | 构图 | 评分 | 季节 | 性别 | FitMVP 相对路径 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -76,12 +78,17 @@ _待梳理_
 | `mfpen-aw26-053` | `cef8f8ef0b0e` | `featured` | `full_body` | 5 | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-053.jpg` | 纯白棚拍正面全身，深咖色明线宽松长袖T恤+炭灰双褶垂坠宽西裤+黑色多孔气眼皮带+做旧黑皮鞋，光线清晰比例完整 |
 | `mfpen-aw26-054` | `d83ecbdfc22e` | `featured` | `full_body` | 5 | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-054.jpg` | 纯白棚拍正面全身，黑色双排扣宽肩枪驳领西装外套+浅米细条纹衬衫+蓝色波点领带+黑色宽松西裤+做旧黑系带皮鞋+手提棕色木珠手拿包，造型完整清晰 |
 | `mfpen-aw26-058` | `a2ca735e7230` | `featured` | `full_body` | 5 | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-058.jpg` | 纯白棚拍正面全身，浅米白宽松衬衫+黑色直筒微锥西裤（腰间外露米白针织腰边与黑色多孔气眼皮带）+黑色德比皮鞋，光线均匀清晰 |
+| `mfpen-aw26-060` | `6207f0914132` | `featured` | `full_body` | 5 | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-060.jpg` | 纯白棚拍正面全身，黑色双排扣宽肩过膝毛呢大衣+白色翻领衬衫+黑色宽松直筒西裤+深棕黑方头皮鞋+手提水洗炭黑帆布单肩包，光线均匀、廓形与鞋履完整清晰 |
+| `mfpen-aw26-062` | `bb8e2802fbf1` | `featured` | `full_body` | 5 | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-062.jpg` | 纯白棚拍正面全身，深棕粗针绞花圆领毛衣（做旧毛边领口与下摆）+浅米细条纹衬衫+炭黑竖条纹水洗直筒牛仔裤+米白皮鞋+手提水洗炭黑多孔气眼肩带斜挎包，叠穿层次与鞋履比例完整清晰 |
+| `mfpen-aw26-064` | `8a9184a9d94b` | `featured` | `full_body` | 5 | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-064.jpg` | 纯白棚拍正面全身，黑色下胸暗灰横条纹宽松圆领针织衫（卷边领口与加长袖筒）+水洗炭灰宽松直筒长裤+腰间黑色皮革钥匙挂饰+米白系带皮鞋，光线清晰、廓形与鞋履完整 |
+| `mfpen-aw26-070` | `d32a6fc776d6` | `featured` | `full_body` | 5 | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-070.jpg` | 纯白棚拍正面全身，米白与黑色细横条纹翻领套头针织衫+黑色宽松直筒长裤+米白皮鞋+手提水洗炭黑多孔气眼肩带斜挎包，光线均匀、比例与鞋履完整清晰 |
+| `mfpen-aw26-072` | `9efd5b18538b` | `featured` | `full_body` | 5 | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-072.jpg` | 纯白棚拍正面全身，深棕与浅灰竖条纹落肩翻领针织开衫+深灰细格纹衬衫+黑色领带+水洗炭黑直筒牛仔裤+米白方头系带皮鞋，层次、光线与鞋履完整清晰 |
 | `mfpen-aw26-051` | `ffcff7f8e182` | `featured` | `full_body` | 4 | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-051.jpg` | 纯白棚拍四分之三侧身全身，黑色微肌理圆领长袖针织衫+黑色双褶宽腿西裤+黑色多孔气眼皮带+深棕方头皮鞋，侧身垂坠廓形清晰完整 |
 | `mfpen-aw26-006` | `56b67f8a8eb1` | `approved` | `three_quarter` | 4 | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-006.jpg` | 纯白棚拍四分之三侧身至大腿中段，炭灰竖条纹单排扣西装外套+浅雾蓝衬衫+水洗灰绿牛仔裤+黑色麂皮单肩大包，光线清晰，小腿与鞋履未入框 |
 | `mfpen-aw26-016` | `c7a3658afa70` | `approved` | `three_quarter` | 4 | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-016.jpg` | 纯白棚拍正面至膝盖构图，炭灰深色泡泡纱提花暗格宽松长袖衬衫+水洗做旧灰绿破洞直筒牛仔裤，面料肌理清晰，小腿与鞋履未入框 |
 | `mfpen-aw26-022` | `3319749335bd` | `approved` | `three_quarter` | 4 | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-022.jpg` | 纯白棚拍正面至大腿中段，深咖灯芯绒立领双向拉链短夹克+灰褐斜纹双褶宽腿西裤+手提水洗黑帆布包，面料肌理清晰，小腿与鞋履未入框 |
 
-## 已废弃素材（`rejected`：31 张）
+## 已废弃素材（`rejected`：40 张）
 
 | ID | sha256 | 废弃原因 | 构图 | 备注 |
 |---|---|---|---|---|
@@ -116,8 +123,16 @@ _待梳理_
 | `mfpen-aw26-055` | `6f6230aa6f47` | `closeup_only` | `closeup_detail` | 炭灰精纺斜纹西裤后腰带袢与尖角袋盖后袋局部特写 |
 | `mfpen-aw26-056` | `b348fbbe5884` | `closeup_only` | `closeup_detail` | 深灰西装驳领与内搭领口局部特写 |
 | `mfpen-aw26-057` | `3dc5e1b17d8e` | `closeup_only` | `closeup_detail` | 黑色双排扣西装前襟纽扣、袋盖与条纹衬衫袖口局部特写 |
+| `mfpen-aw26-059` | `8e49fa2c64cf` | `closeup_only` | `closeup_detail` | 深棕黑暗横条纹针织上衣圆领与外翻肩缝局部特写，无全身穿搭 |
+| `mfpen-aw26-061` | `273a2a3e9927` | `closeup_only` | `closeup_detail` | 深棕细斜纹西裤腰头纽扣、裤袢与前褶局部特写，无全身穿搭 |
+| `mfpen-aw26-063` | `ce40f06cc44a` | `closeup_only` | `closeup_detail` | 深棕粗针绞花毛衣做旧领口与内搭浅米细条纹衬衫领口局部特写，无全身穿搭 |
+| `mfpen-aw26-065` | `d1d9be966294` | `closeup_only` | `closeup_detail` | 黑色暗灰横条纹针织衫下摆、袖口卷边与水洗炭灰长裤腰间皮革钥匙挂饰局部特写，无全身穿搭 |
+| `mfpen-aw26-066` | `f791c47765bd` | `closeup_only` | `closeup_detail` | 黑色竖坑条针织开衫门襟纽扣与内搭浅米细条纹衬衫领口局部特写，无全身穿搭 |
+| `mfpen-aw26-067` | `c26a977ec6a7` | `closeup_only` | `closeup_detail` | 浅米灰粗针双向银色金属拉链针织开衫前襟与深灰细条纹衬衫领口局部特写，无全身穿搭 |
+| `mfpen-aw26-068` | `0eadb68a088a` | `closeup_only` | `closeup_detail` | 深炭灰粗针双向金属拉链立领针织开衫前襟与内搭浅米衬衫、棕灰格纹针织领带局部特写，无全身穿搭 |
+| `mfpen-aw26-069` | `8f8dce75d959` | `closeup_only` | `closeup_detail` | 深棕与浅灰竖条纹翻领针织开衫领口与罗纹针织肌理局部特写，无全身穿搭 |
+| `mfpen-aw26-071` | `66a0f7202a62` | `closeup_only` | `closeup_detail` | 米白黑细横条纹针织衫下摆、袖口与黑色长裤前袋花形铆钉及白色皮挂环局部特写，无全身穿搭 |
 
-## 待审队列（`unreviewed`：14 张）
+## 待审队列（`unreviewed`：0 张）
 
-- 下一批待审 ID：`mfpen-aw26-059`, `mfpen-aw26-060`, `mfpen-aw26-061`, `mfpen-aw26-062`, `mfpen-aw26-063`, `mfpen-aw26-064`, `mfpen-aw26-065`, `mfpen-aw26-066`, `mfpen-aw26-067`, `mfpen-aw26-068`, `mfpen-aw26-069`, `mfpen-aw26-070` 等共 14 张
-- 快速打开画廊质检：`http://127.0.0.1:8000/` 筛选 Brand=`mfpen` + Status=`unreviewed`
+_全部已审毕。_

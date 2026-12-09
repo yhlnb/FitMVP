@@ -1,6 +1,6 @@
 # FitMVP 可用素材总表（Approved & Featured Catalog）
 
-> 自动同步时间：`2026-12-09T16:28:48Z` · 共 **250** 张可用（`featured`: 154，`approved`: 96）。
+> 自动同步时间：`2026-12-09T16:29:34Z` · 共 **255** 张可用（`featured`: 159，`approved`: 96）。
 > 下游 FitMVP 应**仅从此表或 SQLite 视图 `fitmvp_ready_looks` 选图**，禁止从未审或已弃池中抽图。
 
 | ID | sha256 | 状态 | 构图 | 评分 | 来源语境 | 视角 | 可见品类 | 颜色 | 品牌 | 季节 | 性别 | FitMVP 相对路径 | 质检备注 | 来源页 |
@@ -111,6 +111,11 @@
 | `mfpen-aw26-053` | `cef8f8ef0b0e` | `featured` | `full_body` | 5 | `pdp_on_model` | `front` | 内搭/下装/鞋履/包袋配饰 | 可信·none | mfpen | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-053.jpg` | 纯白棚拍正面全身，深咖色明线宽松长袖T恤+炭灰双褶垂坠宽西裤+黑色多孔气眼皮带+做旧黑皮鞋，光线清晰比例完整 | https://mfpen.com/collections/suiting |
 | `mfpen-aw26-054` | `d83ecbdfc22e` | `featured` | `full_body` | 5 | `pdp_on_model` | `front` | 外套/内搭/下装/鞋履/包袋配饰 | 可信·none | mfpen | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-054.jpg` | 纯白棚拍正面全身，黑色双排扣宽肩枪驳领西装外套+浅米细条纹衬衫+蓝色波点领带+黑色宽松西裤+做旧黑系带皮鞋+手提棕色木珠手拿包，造型完整清晰 | https://mfpen.com/collections/suiting |
 | `mfpen-aw26-058` | `a2ca735e7230` | `featured` | `full_body` | 5 | `pdp_on_model` | `front` | 内搭/下装/鞋履/包袋配饰 | 可信·none | mfpen | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-058.jpg` | 纯白棚拍正面全身，浅米白宽松衬衫+黑色直筒微锥西裤（腰间外露米白针织腰边与黑色多孔气眼皮带）+黑色德比皮鞋，光线均匀清晰 | https://mfpen.com/collections/suiting |
+| `mfpen-aw26-060` | `6207f0914132` | `featured` | `full_body` | 5 | `pdp_on_model` | `front` | 外套/内搭/下装/鞋履/包袋配饰 | 可信·none | mfpen | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-060.jpg` | 纯白棚拍正面全身，黑色双排扣宽肩过膝毛呢大衣+白色翻领衬衫+黑色宽松直筒西裤+深棕黑方头皮鞋+手提水洗炭黑帆布单肩包，光线均匀、廓形与鞋履完整清晰 | https://mfpen.com/collections/outerwear |
+| `mfpen-aw26-062` | `bb8e2802fbf1` | `featured` | `full_body` | 5 | `pdp_on_model` | `front` | 内搭/下装/鞋履/包袋配饰 | 可信·none | mfpen | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-062.jpg` | 纯白棚拍正面全身，深棕粗针绞花圆领毛衣（做旧毛边领口与下摆）+浅米细条纹衬衫+炭黑竖条纹水洗直筒牛仔裤+米白皮鞋+手提水洗炭黑多孔气眼肩带斜挎包，叠穿层次与鞋履比例完整清晰 | https://mfpen.com/collections/knitwear |
+| `mfpen-aw26-064` | `8a9184a9d94b` | `featured` | `full_body` | 5 | `pdp_on_model` | `front` | 内搭/下装/鞋履/包袋配饰 | 可信·none | mfpen | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-064.jpg` | 纯白棚拍正面全身，黑色下胸暗灰横条纹宽松圆领针织衫（卷边领口与加长袖筒）+水洗炭灰宽松直筒长裤+腰间黑色皮革钥匙挂饰+米白系带皮鞋，光线清晰、廓形与鞋履完整 | https://mfpen.com/collections/knitwear |
+| `mfpen-aw26-070` | `d32a6fc776d6` | `featured` | `full_body` | 5 | `pdp_on_model` | `front` | 内搭/下装/鞋履/包袋配饰 | 可信·none | mfpen | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-070.jpg` | 纯白棚拍正面全身，米白与黑色细横条纹翻领套头针织衫+黑色宽松直筒长裤+米白皮鞋+手提水洗炭黑多孔气眼肩带斜挎包，光线均匀、比例与鞋履完整清晰 | https://mfpen.com/collections/knitwear |
+| `mfpen-aw26-072` | `9efd5b18538b` | `featured` | `full_body` | 5 | `pdp_on_model` | `front` | 外套/内搭/下装/鞋履/包袋配饰 | 可信·none | mfpen | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-072.jpg` | 纯白棚拍正面全身，深棕与浅灰竖条纹落肩翻领针织开衫+深灰细格纹衬衫+黑色领带+水洗炭黑直筒牛仔裤+米白方头系带皮鞋，层次、光线与鞋履完整清晰 | https://mfpen.com/collections/knitwear |
 | `our_legacy-aw25-002` | `d2a383a0881d` | `featured` | `full_body` | 5 | `lookbook` | `front` | 外套/内搭/下装/鞋履/包袋配饰 | 可信·none | Our Legacy | AW25 | `unisex` | `DATA/data/images/our_legacy/aw25/our_legacy-aw25-002.jpg` | 棚拍正面全身，灰黑拼袖开衫叠穿深格纹衬衫与橄榄卡其百褶半裙，配黑丝袜、棕色堆堆袜、深棕皮鞋与深棕手提包，光线自然细节清晰 | https://www.ourlegacy.com/fall-2025 |
 | `our_legacy-aw25-006` | `9b086388567f` | `featured` | `full_body` | 5 | `lookbook` | `front` | 外套/内搭/下装/鞋履 | 可信·none | Our Legacy | AW25 | `unisex` | `DATA/data/images/our_legacy/aw25/our_legacy-aw25-006.jpg` | 棚拍正面全身，中灰色宽松毛呢西装套装内搭深灰格纹大领衬衫与黑色针织开衫，配驼色麂皮系带短靴，版型与垂坠细节清晰 | https://www.ourlegacy.com/fall-2025 |
 | `our_legacy-aw25-009` | `80d18ed995f0` | `featured` | `full_body` | 5 | `lookbook` | `three_quarter` | 内搭/下装/鞋履/包袋配饰 | 可信·none | Our Legacy | AW25 | `unisex` | `DATA/data/images/our_legacy/aw25/our_legacy-aw25-009.jpg` | 棚拍微侧全身，深棕黑菱格针织开衫配橄榄绿流苏羊毛围巾、黑铆钉腰带与浅灰绿直筒微喇长裤，脚穿深棕厚底皮鞋，光线自然细节清晰 | https://www.ourlegacy.com/fall-2025 |
