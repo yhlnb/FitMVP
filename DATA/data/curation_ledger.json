@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09T16:30:02Z",
-  "total_curated": 570,
+  "updated_at": "2026-12-09T16:31:19Z",
+  "total_curated": 602,
   "entries": {
     "0087c946d58d5b853bd63f34a1e55ff926c099299ae953bc3b6158e3703736b9": {
       "last_known_id": "mfpen-aw26-004",
@@ -53,6 +53,28 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "0173e2301611efe66698b84e7fa0de7d3d6a98c1a71a76fedd7631af25a834bb": {
+      "last_known_id": "graphpaper-aw25-003",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰棚拍正面全身，浅米灰羊羔毛滚边立领拉链皮毛一体短夹克叠穿浅冰蓝长衬衫，配浅米灰宽翻边直筒长裤与焦糖棕皮靴，层次与比例清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "0215b13e1906dae35fe51aae2e03e1d7793a13f8ad3774785eee8faf3edeaa5e": {
       "last_known_id": "drakes-curated-052",
@@ -573,6 +595,28 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "0c22949050568e71a9df6cb0effb293ea1d1b2996e542435503a73eda7e7ba54": {
+      "last_known_id": "graphpaper-ss26-012",
+      "brand_slug": "graphpaper",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "纯白棚拍正面行走全身，浅灰宽松圆领卫衣配腰系炭灰衬衫、炭灰垂坠阔腿长裤、黑色单肩包与深灰帆布鞋，行进中后脚被裤腿遮挡但整体层次清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "0c6aaf2728037e8d2e11785e87aa375da59381af47d5433492afdab0ecb3a436": {
       "last_known_id": "our_legacy-ss27-008",
@@ -1188,6 +1232,29 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "1b1cf95f7a512f1bdd4a525a0a231ac25ab6f5262f560d69b16d2d395941f210": {
+      "last_known_id": "graphpaper-aw25-014",
+      "brand_slug": "graphpaper",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "浅灰棚拍微侧全身，浅灰卡其短款工装外套配同色棒球帽、肩系炭灰长袖与宝蓝内搭，下搭墨绿双褶阔腿长裤垂鹅黄织带与棕色休闲鞋，裤脚微遮鞋面但整体清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "three_quarter",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "1bc1f12b2a26392ce8398d6d244907479882a5a487dda54fc2498507ea2976fb": {
       "last_known_id": "auralee-2025-005",
@@ -4043,6 +4110,50 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "582824dafda6a1fb75199936805f3658a0eab1eaeeb54e85fa65a88fa81c7cbe": {
+      "last_known_id": "graphpaper-aw25-008",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰棚拍正面全身，浅卡其短袖宽松小马甲叠穿同色圆领短袖与白色长袖衬衫，配浅水洗蓝阔腿直筒牛仔裤与米色麂皮鞋，叠穿层次与比例清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "5923d39d4bc3cba08125a665aea5993a6dcf43592ed673c78acd80ea11fa13dd": {
+      "last_known_id": "graphpaper-aw25-013",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰棚拍正面全身，墨绿宽松五分袖圆领长连衣裙配同色细系带收腰，头戴黑白条纹头巾，配黑色踝带粗跟单鞋，剪裁与比例清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "59a8fdf00689bd08fea61e26c25970137cf8272bb3f05c7ed1dd2feaf48676b2": {
       "last_known_id": "graphpaper-aw26-006",
       "brand_slug": "graphpaper",
@@ -4765,6 +4876,28 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "69a511467f3ea132f0277441a2e257715877eaf45529011b8cc7f3bb956f7370": {
+      "last_known_id": "graphpaper-ss25-006",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "棚拍正面全身含水泥雕塑置景，浅冰蓝宽松长袖连衣裙肩系浅灰绿衬衫，内叠同色阔腿长裤配黑色皮鞋，叠穿层次与悬垂廓形清晰完整",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "6a4045b832d404993f616a2e23c84d36142c0dc34de7c9af1c1d2f573001b541": {
       "last_known_id": "ssstein-curated-056",
       "brand_slug": "ssstein",
@@ -5454,6 +5587,28 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "7a8973a866fc3e1b04b3a2660336226ddbc189f5861a9275520505727c9ccbff": {
+      "last_known_id": "graphpaper-ss26-014",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面行走全身，橄榄灰双排扣系腰带宽松长风衣内搭浅驼棕衬衫，下配浅驼色宽直筒长裤与黑色德比皮鞋，剪裁垂感与配色清晰完整",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "7b3e45492f799fb6fc349630f175c0c4b9fae36085474c3233374bccd9bd7e26": {
       "last_known_id": "ssstein-curated-068",
       "brand_slug": "ssstein",
@@ -5969,6 +6124,29 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "87e697faa153938d11de9c6b0678fcefc94ff828e9025ad03c72ec354e28a3f6": {
+      "last_known_id": "graphpaper-aw25-012",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰棚拍正面全身，深墨绿落肩宽松毛呢大衣叠穿同色上衣与过膝半裙，颈系黑白条纹丝巾，配黑色高筒粗跟皮靴，同色系廓形清晰完整",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "87fce371eb024897ba9bf54a5af5db63bfdcdfafed162cf7918cb867ab794b8e": {
       "last_known_id": "aime_leon_dore-curated-001",
       "brand_slug": "aime_leon_dore",
@@ -6002,6 +6180,28 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "8891501932826f02a46ffb742f7b84dd92ea029ec6441298bbfaf0a463e3ed42": {
+      "last_known_id": "graphpaper-aw25-009",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰棚拍正面全身，浅灰卡其短款V领宽松长袖叠穿墨绿V领打底，下配浅灰卡其过膝叠片半裙垂宝蓝织带与焦糖棕高筒皮靴，色彩与层次清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "899805b65e218e88567e5b72fd4cfe62bfa63126237e1ada89a11130a06cabc2": {
       "last_known_id": "ssstein-curated-004",
@@ -6069,6 +6269,23 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "8aa618ee6bacbb02b13ced029fb74ac13642004900ddd640967e2d901947ec53": {
+      "last_known_id": "graphpaper-ss26-016",
+      "brand_slug": "graphpaper",
+      "curation_status": "rejected",
+      "shot_type": "editorial_mood",
+      "reject_reason": "text_overlay",
+      "quality_score": 1,
+      "curation_notes": "画册封面图，炭灰西装大衣中景局部叠加满屏半透明大字与Graphpaper 2026春夏男装REMNANT系列标题文字",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "8aea8eb5203276759d34e6c78e61f7d4e822228fc68e73cfdf384033f3ce2a4a": {
       "last_known_id": "j_press-curated-025",
       "brand_slug": "j_press",
@@ -6085,6 +6302,28 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "8af87256245ea0db46717acededd67b84b01cb290c28a08a1e5e741eec3abe49": {
+      "last_known_id": "graphpaper-aw25-004",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰棚拍正面全身，浅米灰无领宽松双排扣西装叠穿同色V领马甲，配同色单褶宽直筒西裤与黑色方头跟鞋，同色系剪裁与廓形极清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "8b2ff48773cb5c15deba9253c6c72ea7c790b8d8bc9a49c8513adc3235a92600": {
       "last_known_id": "mfpen-aw26-023",
@@ -6148,6 +6387,28 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "8bc19c047b29488b55395c1c7d537e9d2968a9a0c119d4987efa2c7bd58000ce": {
+      "last_known_id": "graphpaper-aw25-007",
+      "brand_slug": "graphpaper",
+      "curation_status": "approved",
+      "shot_type": "three_quarter",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "浅灰棚拍正面站姿，深棕落肩宽松衬衫外套叠穿鹅黄V领上衣与同色棒球帽，腰系宝蓝织带腰带，下搭浅灰卡其超长拖地阔腿裤，鞋履被裤脚完全遮挡不可见",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "8cdbb4f81fc26962910cb7b3d61f146f9d4fa3920d4c34d555a60288d072635a": {
       "last_known_id": "ssstein-curated-063",
@@ -6409,6 +6670,29 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "93c356181783111ce085af2898448d2ef8223d9f5203d93e49c58bd10355492c": {
+      "last_known_id": "graphpaper-aw25-016",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰棚拍正面全身，黑色摇粒绒立领拉链宽松夹克叠穿墨绿长连衣裙，配炭灰斜挎包、深色充绒连指手套与黑色坡跟皮短靴，材质层次清晰完整",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "94b9647dd75ad7aaea5a9258f8cd5d9e69cea0f8ac3520073208b6dfe96bc7a0": {
       "last_known_id": "drakes-curated-049",
@@ -7309,6 +7593,28 @@
       ],
       "color_reliable": false,
       "color_cast": "bw"
+    },
+    "a800db3639129ebc906ab660cd22a3f785822ea411408e9ab747de6d5d9b7da6": {
+      "last_known_id": "graphpaper-ss25-003",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "棚拍正面全身含水泥雕塑置景，红棕色大翻领双排扣系腰带宽松长风衣内搭米白立领衬衫，配米白阔腿长裤与深棕红尖头跟鞋，配色与版型清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "a80db42172ccb586ef50a2d7608dc5b21492fa1561778a76bd736c5cd40263b4": {
       "last_known_id": "graphpaper-aw26-001",
@@ -8233,6 +8539,28 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "bac22e59c7b2bd1ddd630c0bfa16a475f897c140d9e20430ff530d93f72caacd": {
+      "last_known_id": "graphpaper-ss25-002",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "棚拍正面全身含水泥雕塑置景，浅卡其宽松长风衣单袖不对称叠穿米白立领长袖衬衫，配米白阔腿长裤与黑色皮鞋，光线自然轮廓清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "bae74d0f186ebcbd7f5203f7464a54b6f3682c4bfb3915aa2e8c8441e7a46c8a": {
       "last_known_id": "j_press-curated-026",
       "brand_slug": "j_press",
@@ -8327,6 +8655,28 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "bd2dea4e94df9c488e313002eba4e64ee421689e9db7f922b7affeabd0d6c253": {
+      "last_known_id": "graphpaper-ss26-013",
+      "brand_slug": "graphpaper",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "浅灰棚拍正面全身，炭黑渐变米白宽松高领毛衣配渐变露指手套，下搭炭灰垂坠毛呢阔腿长裤与黑色皮鞋，裤脚微遮鞋面但渐变色彩与廓形清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "bd84aec243e2e052d1970fbab27c62e9b09c5ef20f0c97a9fb5487988a902459": {
       "last_known_id": "lemaire-aw26-043",
@@ -8710,6 +9060,51 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "c6d4a083db7ccc4ed6f47c54f6392bf5c8df6c0cf78d876e923438da10c1a14a": {
+      "last_known_id": "graphpaper-ss26-018",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面行走全身，炭灰细条纹宽松双排扣长大衣叠穿同色西装外套与浅灰驼立领衬衫，配同色双褶阔腿西裤与黑色德比皮鞋，廓形与垂感极清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "c711df0b1bdc38826b2eeb95ef488c51a801ddf31fa75fc8e1d078f307fba5a7": {
+      "last_known_id": "graphpaper-ss26-015",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面行走全身，中灰单排扣宽松长风衣叠穿浅灰网眼针织、浅蓝衬衫与灰领带，配中灰垂坠阔腿长裤与黑色皮鞋，同色系层次清晰完整",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "c75b951c64a951face93b4b5a149f54ffa341ec49b4df2ef7b5b624059ee3263": {
       "last_known_id": "drakes-curated-043",
       "brand_slug": "drakes",
@@ -9022,6 +9417,29 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "ce8f3418654e6bfc2b221ff1ccdd9bb76bbbe852aef0731f3150b242a00dfd57": {
+      "last_known_id": "graphpaper-aw25-002",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰棚拍正面全身，灰卡其落肩宽松针织开衫配织带插扣腰带、浅灰绿高领内搭与针织手套，下搭浅灰卡其长裙与焦糖棕粗跟皮短靴，光线均匀完整清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "ce9842f53b1c7237006ef3680e1f49cf31f93186a28ea0dd8a101bc7a0505b48": {
       "last_known_id": "j_press_jp-curated-009",
       "brand_slug": "j_press_jp",
@@ -9038,6 +9456,29 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "cef37d10d55ae9f24236c6b48f0071ca543b186a165444415bdc87537460c9ba": {
+      "last_known_id": "graphpaper-ss25-005",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "棚拍正面全身含水泥雕塑置景，浅米灰宽松西装外套叠穿米白衬衫、浅米领带与黑色细皮带，配浅米驼阔腿西裤与深棕红尖头鞋，同色系比例极清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "cef3ac958a83be5727c9314288656c5a9d1d42d5d370e511400a8810ecd72d4c": {
       "last_known_id": "our_legacy-ss25-002",
@@ -9560,6 +10001,23 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "dbdc7f7442395a128fdc2cb0176c91bbe6f4d2a5908311a0db55f2f4da34981b": {
+      "last_known_id": "graphpaper-aw25-001",
+      "brand_slug": "graphpaper",
+      "curation_status": "rejected",
+      "shot_type": "editorial_mood",
+      "reject_reason": "blog_cover",
+      "quality_score": 1,
+      "curation_notes": "画册视觉拼贴封面页，蓝黄黑抽象几何色块叠加ARRANGEMENT与系列标题文字，无人物及服装",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "dc4226e73faefba17e454db8bba97c21473067f24d2ba1b701a7d0c2ce055fa7": {
       "last_known_id": "drakes-ss26-001",
       "brand_slug": "drakes",
@@ -9681,6 +10139,28 @@
       "view_angle": "front",
       "visible_categories": [
         "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "df224597d8db2775fccfb07b0978856ddd53d939578d8a25d3abc2f91c8ef1bd": {
+      "last_known_id": "graphpaper-aw25-015",
+      "brand_slug": "graphpaper",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "浅灰棚拍微侧全身，浅冰蓝微光泽深V套头宽松衬衫叠穿炭黑打底与黑白条纹丝巾，下搭鹅黄超宽阔腿长裤与黑色皮鞋，裤脚微遮鞋面但配色与廓形清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "three_quarter",
+      "visible_categories": [
         "top",
         "bottom",
         "footwear",
@@ -10045,6 +10525,28 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "e95e1b16f35521832b24df6e399ab255b3be6119107896b2bb80255927ee1408": {
+      "last_known_id": "graphpaper-aw25-006",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰棚拍正面全身，灰卡其粗针大V领翻袖宽松毛衣叠穿黑色衬衫与同色针织围脖，下搭黑色微光泽长裙拼接浅冰蓝内摆与黑色方头跟鞋，完整清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "e9d955b10e8c098ac0c623a5916358e3b96e47c21c67051cdfb176bd9d35a239": {
       "last_known_id": "ssstein-curated-023",
       "brand_slug": "ssstein",
@@ -10142,6 +10644,27 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "ecc13cf3857bdb221fa9dc20942f7e35e4246f90371ff5920ad589307ccac009": {
+      "last_known_id": "graphpaper-ss25-004",
+      "brand_slug": "graphpaper",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "棚拍侧面全身含水泥雕塑置景，浅薄荷绿宽松抽绳长袖衬衫配肩披同色单品，下搭红棕色细百褶长裙与深棕红细跟鞋，抱臂姿势略遮前襟但垂感清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "side",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "ecf14e7c4e8eaa32308948c0beb8cbe833851de00728195e1bcab5535f0bbf4a": {
       "last_known_id": "j_press-curated-007",
@@ -10338,6 +10861,29 @@
       "color_reliable": false,
       "color_cast": "none"
     },
+    "f093f67c546166e0de1788f7e91dbd1762793af40b794ff74255a1e623fcd9bb": {
+      "last_known_id": "graphpaper-aw25-011",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰棚拍正面全身，浅米灰V领宽松长袖连衣裙外披墨绿拉绒毛呢披肩并以黑色细皮带束腰，配黑色高筒皮靴，廓形与材质对比清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "f095d0f876ef1011322f5f52a94912cb7fdae5137285b94d7912a65bf73c93a4": {
       "last_known_id": "aime_leon_dore-curated-042",
       "brand_slug": "aime_leon_dore",
@@ -10371,6 +10917,29 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "f0c8f23ddc764d8556a985ed42a237d2a8b463bd0bd261d10b4197bd2f417469": {
+      "last_known_id": "graphpaper-aw25-017",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰棚拍正面全身，黑色单排扣宽松长大衣叠穿炭灰连帽卫衣、鹅黄针织围脖与黑白条纹衬衫，下配炭黑水洗翻边阔腿牛仔裤与米白生胶底运动鞋，层次清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "f169cc983e22edf30c16eb9fd556c10c1cc2507fd993a61b43cb2ca59f4580bb": {
       "last_known_id": "our_legacy-aw26-013",
@@ -10441,6 +11010,29 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "f1db853af39a82597f3a22ba83e2c16e7ac13cd2e6fb672e1d95ae60bfd7dd17": {
+      "last_known_id": "graphpaper-aw25-010",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰棚拍正面全身，浅米灰宽松短款羽绒服内搭墨绿上衣、深绿充绒围脖与手套，下配黑色过膝叠片A字半裙与黑色高筒皮靴，层次与比例清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "f281fd38d9b4ef9e51339608f619fc6b55e9f53f080f0a943a60dd2711f74b7c": {
       "last_known_id": "ssstein-curated-014",
       "brand_slug": "ssstein",
@@ -10455,6 +11047,29 @@
       "source_context": "runway",
       "view_angle": "front",
       "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "f2eb465475102dda4ed709fc5ec9e336a9326ebeb19b02a2b42e935152637093": {
+      "last_known_id": "graphpaper-aw25-018",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰棚拍正面全身，黑色配米色羊羔毛滚边皮毛一体飞行夹克内搭米白上衣与黑色针织头套，下配黑色宽阔腿灯芯绒长裤与黑色皮鞋，材质对比清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
         "top",
         "bottom",
         "footwear",
@@ -10686,6 +11301,28 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "f6d92644b0893300effd3740c28e7154ecdb36d24f469d1ac000bedd35a2fea5": {
+      "last_known_id": "graphpaper-ss25-007",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "棚拍微侧全身含水泥雕塑置景，炭灰宽松西装外套内搭炭灰短款露腰罗纹背心，配同色高腰双褶垂坠阔腿西裤与黑色露跟皮鞋，比例清晰完整",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "three_quarter",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "f6db647360b40fdd9e5e7fc560a682901bcd22c684b9d59ba8c600442da38b62": {
       "last_known_id": "j_press-curated-002",
       "brand_slug": "j_press",
@@ -10816,6 +11453,29 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "f8f25c14a3bbe452ee889dbd2e392a9d715f680dc4fb44a7179adbd7f9733c0f": {
+      "last_known_id": "graphpaper-aw25-005",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰棚拍正面全身，焦糖棕立领拉链宽松毛呢夹克内搭灰绿渐变米白高领针织与针织长手套，下配浅米灰过膝叠片半裙与焦糖棕高筒皮靴，色彩与层次清晰",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "fa7af37eb9c4933f148277d285635095289dc7f61c8f1645be3d40ba801ac394": {
       "last_known_id": "drakes-curated-020",
@@ -11012,6 +11672,45 @@
       ],
       "color_reliable": true,
       "color_cast": "none"
+    },
+    "fe01898207a47226d1a55b8b94b47ad49399aa5e7296facf416ac124c9fd5d43": {
+      "last_known_id": "graphpaper-ss26-017",
+      "brand_slug": "graphpaper",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面行走全身，浅橄榄卡其翻领单排扣宽松长风衣配白色翻袖内里，叠穿深棕衬衫外套与白T恤，下配灰绿直筒西裤与黑色德比皮鞋，层次清晰完整",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "feb2e5a727d36ed27d311e3d44a1c741343e99a6efc54d534232f64fb3d19c37": {
+      "last_known_id": "graphpaper-ss25-001",
+      "brand_slug": "graphpaper",
+      "curation_status": "rejected",
+      "shot_type": "editorial_mood",
+      "reject_reason": "blog_cover",
+      "quality_score": 1,
+      "curation_notes": "画册静物封面页，沙漏形水泥雕塑局部特写叠加Graphpaper 2025春夏女装ALTERATION系列标题文字，无人物及服装",
+      "curated_at": "2026-12-09T16:31:19Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "fec09b5bde43e70fc60d9f695c2f1f5f894a601fa862f13e7ffb19389a4d397a": {
       "last_known_id": "auralee-2025-049",

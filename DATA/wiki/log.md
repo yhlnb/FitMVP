@@ -229,3 +229,10 @@
 
 ## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
 - 总计 656 张（可用 266 · 待审 86），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 32 张（rejected=3, featured=23, approved=6）
+- by=llm_triage
+- ids=graphpaper-aw25-001, graphpaper-aw25-002, graphpaper-aw25-003, graphpaper-aw25-004, graphpaper-aw25-005, graphpaper-aw25-006, graphpaper-aw25-007, graphpaper-aw25-008, graphpaper-aw25-009, graphpaper-aw25-010, graphpaper-aw25-011, graphpaper-aw25-012...
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 656 张（可用 295 · 待审 54），错误 0 项，警告 0 项

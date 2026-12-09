@@ -1,6 +1,6 @@
 # 已废弃素材表（Rejected Ledger）
 
-> 自动同步时间：`2026-12-09T16:30:02Z` · 共 **304** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
+> 自动同步时间：`2026-12-09T16:31:19Z` · 共 **307** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
 
 | ID | sha256 | 品牌 | 季节 | 废弃原因 | 构图 | 备注 | 审核时间 |
 |---|---|---|---|---|---|---|---|
@@ -20,7 +20,9 @@
 | `aime_leon_dore-curated-045` | `627466722fa6` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 手球赛活动宣传海报，人物背影弯腰奔跑且画面四周与底部带活动文字，非穿搭展示 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-047` | `8287a3b7eb45` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 歌单封面复古儿童老照片，中央覆盖白色文字，非品牌服装穿搭 | `2026-12-09T16:15:43Z` |
 | `drakes-curated-005` | `567f17303631` | Drake's | curated | `blog_cover` | `multi_person` | 博客专题封面海报图，四周大白边并叠加紫色大号手写标题文字，画面为便利店内双人半身照 | `2026-12-09T16:09:31Z` |
+| `graphpaper-aw25-001` | `dbdc7f744239` | Graphpaper | AW25 | `blog_cover` | `editorial_mood` | 画册视觉拼贴封面页，蓝黄黑抽象几何色块叠加ARRANGEMENT与系列标题文字，无人物及服装 | `2026-12-09T16:31:19Z` |
 | `graphpaper-aw26-001` | `a80db42172cc` | Graphpaper | AW26 | `blog_cover` | `editorial_mood` | 画册文字封面页，卡其网格底纹配黑色标题与系列说明文案，无人物及服装 | `2026-12-09T15:01:46Z` |
+| `graphpaper-ss25-001` | `feb2e5a727d3` | Graphpaper | SS25 | `blog_cover` | `editorial_mood` | 画册静物封面页，沙漏形水泥雕塑局部特写叠加Graphpaper 2025春夏女装ALTERATION系列标题文字，无人物及服装 | `2026-12-09T16:31:19Z` |
 | `aime_leon_dore-curated-008` | `f5c95c7855f7` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 藏青半拉链卫衣胸口刺绣局部特写，无下装与全身比例 | `2026-12-08T14:31:28Z` |
 | `aime_leon_dore-curated-012` | `31d6acbb3f4a` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 男性头肩近景特写，仅见红色冷帽、灰卫衣帽檐及牛仔夹克领口，无完整穿搭比例 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-024` | `16fde94834fc` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 白色渔夫帽与格纹肩背特写，无完整穿搭 | `2026-12-08T14:31:28Z` |
@@ -304,6 +306,7 @@
 | `aime_leon_dore-curated-056` | `3f80c2ea667e` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后女性半身肖像，胸口覆盖白色活动文字且无下装 | `2026-12-09T16:15:43Z` |
 | `aime_leon_dore-curated-059` | `0a64ddd96fa8` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后男性半身肖像，胸口覆盖白色活动文字且无下装 | `2026-12-09T16:15:43Z` |
 | `graphpaper-ss26-001` | `18c8d2bb4675` | Graphpaper | SS26 | `text_overlay` | `editorial_mood` | 画册封面图，卡其风衣侧面局部叠加满屏大字与品牌文案 | `2026-12-08T14:31:28Z` |
+| `graphpaper-ss26-016` | `8aa618ee6bac` | Graphpaper | SS26 | `text_overlay` | `editorial_mood` | 画册封面图，炭灰西装大衣中景局部叠加满屏半透明大字与Graphpaper 2026春夏男装REMNANT系列标题文字 | `2026-12-09T16:31:19Z` |
 | `j_press_jp-curated-001` | `1e07f073351b` | J.Press Originals | curated | `text_overlay` | `editorial_mood` | 暗光室内宣传封面图，灰绿花呢西装肩披紫针织衫配深色长裤与红棒球帽，画面正中覆盖大片日英文产品文字遮挡服装主体，大腿以下裁切 | `2026-12-09T15:01:00Z` |
 | `j_press_jp-curated-002` | `392eba94ca5d` | J.Press Originals | curated | `text_overlay` | `editorial_mood` | 坐姿暗光侧面宣传图，中央覆盖大片日英文产品介绍文字 | `2026-12-08T14:31:28Z` |
 | `j_press_jp-curated-004` | `4dcd5006ea28` | J.Press Originals | curated | `text_overlay` | `flatlay_product` | 衣架挂拍深灰羽绒大衣，中央覆盖大片宣传文字，无模特上身 | `2026-12-08T14:31:28Z` |
