@@ -121,3 +121,10 @@
 - [warning] `fitmvp_card_not_linked_in_data` `arch-peter_zumthor-001`: FitMVP 卡片 ARC-005 (arch_db/ARC-005_沃尔斯温泉浴场.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步
 - [warning] `fitmvp_card_not_linked_in_data` `arch-peter_zumthor-002`: FitMVP 卡片 ARC-006 (arch_db/ARC-006_布雷根茨美术馆.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步
 - [warning] `fitmvp_card_not_linked_in_data` `arch-tadao_ando-001`: FitMVP 卡片 ARC-007 (arch_db/ARC-007_光之教会.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步
+
+## [2026-12-09] lint | 发现 0 项（err=0, warn=0）
+- 总计 540 张（可用 39 · 待审 440），错误 0 项，警告 0 项
+
+## [2026-12-09] note | 更正第 107 行那条 lint 记录的来源
+- 上方「lint | 发现 46 项（err=1, warn=45）」由 FitMVP 联调测试产生：当时 `--fitmvp-root` 指向一个临时目录，里面是 44 张未入库的演练卡，HOM-001 的错误 sha256、ARC-001 的 `arch-nope-001` 都是为了测试拦截而故意写错的。
+- 这些卡片不存在于 FitMVP 仓库，记录里的告警不代表真实数据问题。以本条之上那条 `lint | 发现 0 项` 为准。
