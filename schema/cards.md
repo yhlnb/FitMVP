@@ -212,7 +212,7 @@ DATA 按领域供数（`domain-export`，契约见 `DATA/wiki/contracts/fitmvp-i
 | `别名` | — | — | `aliases` | — | `aliases` |
 | 事实字段 | `creator` ← `designer` / `brand`；`year` ← `year`；`材料` ← `materials` 用顿号连接；`类别` ← `home_category`（furniture 家具 / object 器物 / lighting 灯具 / textile 织物 / space 空间） | `建筑师` ← 有对应人物卡写 `PER-` 编号（按 `architect_slug` 找 `per-{slug}`），没有写 `architect` 原文；`地点` ← `location_city`，`location_country`；`材料` ← `materials`；`year` ← `year_completed` | — | `一句话释义` ← `factual_summary`（**需要自己压缩成一句**） | `领域` ← `primary_domain`（arch 建筑 / home 家居 / fashion 穿搭 / music 音乐 / art 艺术 / film 电影 / philosophy 概念） |
 | `source` / `原图` / `许可` | `source_page_url` / `image_path` / `license_note` | 同左 | `source_urls` 第一条 | 同左 | 同左 |
-| 关联（草稿） | `tags` 和概念的 slug、别名对得上的，作为 `concepts` 候选 | 同左 | `related_concept_ids` 里的 `idea-` → `roots`；`aes-` → `近邻` 候选（**关系 相近 / 对立 自己判断**） | `related_concept_ids` 里的 `aes-` → `衍生出的审美` | `related_concept_ids` 里的 `aes-` → `concepts` 候选（`idea-` 不挂）；`notable_works` 和库内家居、建筑标题对得上的 → `代表作` |
+| 关联（草稿） | `concept_candidates` 里的 `aes-` 作为 `concepts` 候选（`idea-` 不挂；DATA 已按概念 `tag_aliases` 把 `tags` 归一好） | 同左 | `related_concept_ids` 里的 `idea-` → `roots`；`aes-` → `近邻` 候选（**关系 相近 / 对立 自己判断**） | `related_concept_ids` 里的 `aes-` → `衍生出的审美` | `related_concept_ids` 里的 `aes-` → `concepts` 候选（`idea-` 不挂）；`notable_works` 和库内家居、建筑标题对得上的 → `代表作` |
 | 维度提示（**只作参考**） | `curation_notes` 是一句客观视觉事实，可作 `依据` 的素材 | 同左 | `origin_era` → 时代、`origin_region` → 文化源 的候选；`domain_manifestations` → 正文「在各领域长什么样」 | — | `factual_bio` 可作正文和 `依据` 的素材 |
 | 正文 | 自己写 | 自己写 | `factual_summary` + `domain_manifestations` 改写 | `factual_summary` 展开 | `factual_bio` 改写 |
 
@@ -220,12 +220,22 @@ DATA 按领域供数（`domain-export`，契约见 `DATA/wiki/contracts/fitmvp-i
 
 - `color_cast`：是**照片的偏色**（暖光、冷光），不是物体本身的色温，不能填进 `色温`。
 - `dominant_colors` / `color_families`：整张照片的像素统计，含背景，只能作参考。
-- `tags`：DATA 自己说明是粗标；只用来找概念候选，对不上的（如 `bauhaus` 对不上 `aes-bauhaus_functionalism`）按概念别名人工匹配。
+- `tags`：DATA 自己说明是粗标，不要直接用；概念候选改用 `concept_candidates`（2026-12-09 起 DATA 的 `lint` 会拦下没有任何审美概念候选的可用家居 / 建筑）。候选只是候选，挂不挂、经由哪些维度仍要自己判断。
 - `quality_score`、`curation_status`：DATA 的质检结论，不映射到 `tier`。卡片一律从「草稿」起步，按评测第一层升档。
 
 ### 7.2 入库后体检
 
 `lint` 会按 `源ID` 读 `DATA/data/*_snapshot.json` 核对四件事：ID 存在、sha256 一致、DATA 状态是 approved / featured、同一条素材没有入库两次。DATA 目录不存在时跳过这项核对。
+
+入库并通过体检后，在 DATA 侧把 FitMVP 编号写回去，两边就能互相对账：
+
+```bash
+cd DATA
+.venv/bin/python -m src.wiki.manager lint --fitmvp-root ..           # 只读：DATA 反向核对 FitMVP 卡片
+.venv/bin/python -m src.wiki.manager link-fitmvp --from-fitmvp-root ..   # 写回 DATA 的 downstream_refs
+```
+
+DATA 读卡片只解析顶层的 `键: 值`，所以 `id`、`源ID`、`sha256` 必须写在 frontmatter 顶层、单行。
 
 ## 八、示例（不入库）
 

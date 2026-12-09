@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## V4 · 2026-12-09 · DATA 三项修复复核
+
+- DATA 修复了联调提出的三件事，复核结果：①39 张可用穿搭图的 v2 视觉字段全部补齐，DATA `lint` 0 警告（抽查 3 张看图，2 张完全准确，1 张备注的「墨绿」看起来更像炭灰）；②新增 `link-fitmvp` 写回 FitMVP 编号、`lint --fitmvp-root` 只读反向核对，用 44 张演练卡验证可识别 sha256 不符与 ID 漂移；③标签统一为概念 slug 并维护 `tag_aliases`，`domain-export` 输出 `concept_candidates`，13 件家居 / 建筑全部有审美概念候选。DATA 测试 17 项通过。
+- `schema/cards.md` 第七节改用 `concept_candidates` 取概念候选，补充 DATA 侧对账命令。演练卡未入库，未向 DATA 写回编号。
+
 ## V4 · 2026-12-09 · 与 DATA 多域供数联调
 
 - DATA 新增家居、建筑、概念（审美 / 思想）、人物锚点四个供数池（契约第四节）。联调结果：`export-fitmvp`、`lint`、`domain-export` 均可用；DATA 测试 16 项通过；DATA `lint` 0 错误、39 条警告（可用穿搭图缺 v2 视觉字段，DATA 侧待回填）。
