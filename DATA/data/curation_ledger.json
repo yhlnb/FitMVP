@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09T16:09:31Z",
-  "total_curated": 175,
+  "updated_at": "2026-12-09T16:10:04Z",
+  "total_curated": 226,
   "entries": {
     "009c008c32983cb4e0e3124a87dd7463442768d10510cbb52b4c90fb1e2b491c": {
       "last_known_id": "drakes-curated-032",
@@ -61,6 +61,73 @@
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "03c99ddd4046c2f44e7119fe1c7cf92958ec6716a38bb8467666d0ca4a49c6c6": {
+      "last_known_id": "auralee-2025-046",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，米白色胸前系带短袖针织衫配深蓝腰带、卡其色高腰双褶阔腿棉裤与深棕皮鞋，光线明亮均匀、版型比例清晰",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "06b996ee13dc4aab55dbca6a31880b08843f7eda9cd2b2be9a9fc6c4e9f09625": {
+      "last_known_id": "auralee-2025-019",
+      "brand_slug": "auralee",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，中灰摇粒绒立领半拉链套头衫内叠白绿棕条纹T恤，手搭深藏青西装，下配深藏青细条纹西裤与奶黄运动鞋；左后方有前位模特背影",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "071a6a4f49958a520159abc8a5ef9b01a325055e9464a44573e67c925f905e35": {
+      "last_known_id": "auralee-2025-010",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，浅灰超短款拉链连帽卫衣叠淡粉衬衫与白条纹领带，手搭中灰西装外套，下配黑腰带、中灰多褶阔腿西裤与黑皮鞋，层次比例完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
       "view_angle": "front",
       "visible_categories": [
         "outerwear",
@@ -188,6 +255,28 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "0f29482be29628c33f25e444e65da6ce4ad91d0ad600c73e481bca1594055819": {
+      "last_known_id": "auralee-2025-013",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，中灰羊毛大口袋短夹克内叠浅粉翻领针织与淡黄打底，腰系条纹针织衫，下配同色中灰直筒西裤与米白麂皮乐福鞋，构图干净完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "0f4153ac877997e7828e23db847bfa2b77fd838c636505511694c6ad1715a1e1": {
       "last_known_id": "auralee-2025-059",
       "brand_slug": "auralee",
@@ -260,6 +349,51 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "14598506cb12c3e23cbdf27c07ddacbabe87c52d62ca76b8d45db8316a42f87c": {
+      "last_known_id": "auralee-2025-041",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，灰蓝宽松长款单排扣大衣叠穿蓝白维希格纹衬衫与抽绳宽松长裤套装，配黑色人字夹脚皮凉鞋，自然光下色彩与全身廓形清晰",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "162006d01c355c476e8ffa39d3be0bb84c3340cc8176575b508a23f71ebd8193": {
+      "last_known_id": "auralee-2025-027",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，深棕毛绒护耳帽配深棕立领短皮夹克与棕色皮手套，内叠棕黄白费尔岛提花开衫露下摆，下配米白垂坠长半裙与深棕双扣皮靴，层次丰富完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "16fde94834fce9fd1dd7320e053238c4f93b3badcbe8f9760857a443590a4553": {
       "last_known_id": "aime_leon_dore-curated-024",
       "brand_slug": "aime_leon_dore",
@@ -284,6 +418,28 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "19eed0aa7c77e849971d19e1085b36f6dfc0d12b272d98574583a833521991cc": {
+      "last_known_id": "auralee-2025-018",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，驼卡其色皮毛一体羊羔毛翻毛皮夹克配草绿色针织围巾，下搭米白色毛呢直筒长半裙与黑色平底乐福鞋，材质与亮色点缀清晰",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "19f41817a41ab3b3de377b38985ba6882f5bdfa3c2e8c5734e73bd3d473ba85c": {
       "last_known_id": "aime_leon_dore-2025-002",
       "brand_slug": "aime_leon_dore",
@@ -295,6 +451,29 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "1bc1f12b2a26392ce8398d6d244907479882a5a487dda54fc2498507ea2976fb": {
+      "last_known_id": "auralee-2025-005",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，灰蓝棒球帽配深藏青宽松西装套装，内搭浅黄绞花针织衫、浅蓝衬衫与深绿斜纹领带，配黑色系带皮鞋，色彩层次与全身完整",
+      "curated_at": "2026-12-09T16:10:03Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "1d1b45c95259b56c1159808f8e78a812ee5339229266ff5f0c2e007a13e8bf6b": {
       "last_known_id": "j_press_jp-curated-007",
@@ -349,6 +528,29 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "21d472b9b61f5b74cb20df6a960d336f675571278025908d69add47f2852276e": {
+      "last_known_id": "auralee-2025-007",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，炭灰双排扣长款羊毛大衣配中灰毛呢套装与淡薄荷绿衬衫，手提红蓝黑拼色双肩包配黑皮鞋，层次与色彩点缀清晰完整",
+      "curated_at": "2026-12-09T16:10:03Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "24c39eb527812bd6cdceb193d144d0885a14b96617f4a168e320d49c7a1b2d07": {
       "last_known_id": "drakes-curated-035",
       "brand_slug": "drakes",
@@ -365,6 +567,29 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "26469eeb902acb3d707956a7d6d7602572241e30423206bb4eac4cfd9633ea9a": {
+      "last_known_id": "auralee-2025-015",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，米白深灰条纹圆领拉绒毛衣叠蓝白细条纹衬衫，手搭驼色毛呢大衣，配棕腰带、驼卡其直筒西裤与深棕麂皮鞋，色彩与版型清晰完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "26b519e9a85618eeba8bb21c95df7985cb1dede7b929980da9229667c6c984d7": {
       "last_known_id": "our_legacy-aw26-006",
@@ -405,6 +630,29 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "2971303a0a05807ee8c32ce07d7506f9b154ebce8427620d7c3cd423afe4e6ac": {
+      "last_known_id": "auralee-2025-001",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，深灰宽松长羊毛大衣叠穿黑色斜拉链短皮夹克、白衬衫与深棕条纹领带，配深灰双褶宽松西裤与黑皮鞋，层次与鞋履完整",
+      "curated_at": "2026-12-09T16:10:03Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "29a7918189a6a67b8e0e45afeca0eae1b43452f4f17ca7fc4e068af72de4909d": {
       "last_known_id": "graphpaper-aw26-011",
@@ -517,6 +765,27 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "2fa3140240793d257e5c7a6a6fc7914ab75faa8751a24310ccecefda2502e489": {
+      "last_known_id": "auralee-2025-008",
+      "brand_slug": "auralee",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，雾霾蓝拉链连帽卫衣外叠深藏青收腰无袖长连衣裙（覆盖上下身），配黑色平底皮鞋，光线自然、廓形简洁完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "32e3e44d255c3c6e185d469ad774882ed83d56a8caa75e6fc11d47d09135522b": {
       "last_known_id": "drakes-curated-026",
       "brand_slug": "drakes",
@@ -545,6 +814,29 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "34cb1a60f3259c1eb0ca7e8cae4f15ea6ba44bc466daf8871659b6aed05faf5f": {
+      "last_known_id": "auralee-2025-021",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，米卡其长款风衣派克外套叠穿焦糖棕麂皮毛领短夹克、淡薄荷绿衬衫与深棕条纹领带，下配卡其灯芯绒卷边直筒裤与深棕皮靴，大地色叠穿清晰",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "3522e8c10b70c1e67160794451578a908cb9569030f27fccbed3ba6ef6207ebb": {
       "last_known_id": "noah-curated-001",
@@ -597,6 +889,29 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "382b05f3b7d7c74e0673b0f3d039aeb7e1105b3f95b6704f262087a568ee7da5": {
+      "last_known_id": "auralee-2025-003",
+      "brand_slug": "auralee",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，藏青拼棕领宽松中长派克外套叠棕色超短针织开衫、浅蓝衬衫配红棕领带，下搭藏青宽松西裤与棕底运动鞋；左后方有前位红衣模特背影",
+      "curated_at": "2026-12-09T16:10:03Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "3899b81abf6f4c74a8ecde237b039af6dbede8043ce7e95d581b831b998c4c31": {
       "last_known_id": "graphpaper-aw26-009",
       "brand_slug": "graphpaper",
@@ -615,6 +930,28 @@
         "top",
         "bottom",
         "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "392d57a254d2780ed59a4afbd19ba375eee43558597d8ba06e1db14f0da2e34e": {
+      "last_known_id": "auralee-2025-057",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，极浅薄荷绿修身长款短袖针织T恤配亮天蓝绒面麂皮直筒中长半裙，手提系黑白格纹布巾的白色托特包，配黑人字凉鞋，色彩还原准确",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
       ],
       "color_reliable": true,
       "color_cast": "none"
@@ -649,6 +986,29 @@
         "top",
         "bottom",
         "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "3a56cdb31747fc6fefd7212b6d0cfbeb7ffecfb34eb58364472063aa39ef4005": {
+      "last_known_id": "auralee-2025-054",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，浅卡其橄榄色光面尼龙宽松飞行员夹克叠卡其棕衬衫与同色短裤，手提白色方盒小包，配米白堆堆中筒袜与灰米运动鞋，全身完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
       ],
       "color_reliable": true,
       "color_cast": "none"
@@ -726,6 +1086,52 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "44e5ac4230d4b2d6c298b0dd91b90a0cfd4b3f5358c3721a78ade6af20569705": {
+      "last_known_id": "auralee-2025-033",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，草绿粗针冷帽配深灰棕粗花呢插肩袖长大衣，内叠米白粗针开衫与白衬衫，下配黑腰带、黑皮手套、米白卷边工装裤与黑皮靴，层次完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "45d2cce84597e5c2f6930031c591bc580b8761dc77e6bad4d306439804855e58": {
+      "last_known_id": "auralee-2025-047",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，深枣棕色宽松西装套装内叠卡其黄拉链短夹克与格纹衬衫，配深色腰带与黑皮鞋，暖色层次与鞋履完整清晰",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "473929ce5ad47223597d36537ab63141fc34cd87585d968bd97a153933811c59": {
       "last_known_id": "our_legacy-ss26-012",
       "brand_slug": "our_legacy",
@@ -766,6 +1172,29 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "4a2521c4f58d63914fce9993f755c1866af2631beac515164c45899ca03038fe": {
+      "last_known_id": "auralee-2025-028",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，深咖啡棕双排扣宽松羊毛长大衣内搭棕黄白费尔岛提花毛衣与浅色衬衫，下配卡其灯芯绒卷边长裤、手提藏青双肩包与黑双扣皮靴，全身完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "4c15bc8551803e1cbc94c85bb72f77b1815845f0524383186b0cfad62ca832e9": {
       "last_known_id": "drakes-curated-024",
@@ -1327,6 +1756,28 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "6df014ded0bcb9695cc6a3dcda7d8c2ebe5cd5c1305609c9064149d40bb3ba9a": {
+      "last_known_id": "auralee-2025-051",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，米白V领无袖针织背心叠浅薄荷绿短袖翻领Polo衫，配纯白双褶宽松直筒长裤、棕色手拿皮包与灰棕麂皮乐福鞋，浅色配色清爽完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "701e60c72b663861aeb1df310480e158f16141e96a27c036510acb177544bdaf": {
       "last_known_id": "lemaire-aw26-038",
       "brand_slug": "lemaire",
@@ -1367,6 +1818,29 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "734d2e0a02439976ae2bca04763a310ca5c537d73bfe4f2d62c794cc16b54559": {
+      "last_known_id": "auralee-2025-045",
+      "brand_slug": "auralee",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，深藏青宽松长风衣内搭灰豆绿衬衫与同色宽松工装裤套装、棕白格纹小丝巾，配黑皮鞋；右侧边缘有前位模特残影，主体清晰完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "73a4ee921bbd1035cb0ac8e846c369f70ceabbffcad8215756452e44eae1292e": {
       "last_known_id": "j_press_jp-curated-005",
@@ -1461,6 +1935,28 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "79677a8aaf2b43326949520ff206949fe3d6911d7ba91ae63e1247db3e9a3f3c": {
+      "last_known_id": "auralee-2025-017",
+      "brand_slug": "auralee",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，浅米燕麦色粗针圆领扣子开衫内叠浅蓝条纹衬衫，配黑腰带、深靛蓝原色直筒牛仔裤与黑皮鞋；左后方有前位模特背影",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "7d38e89d102648dcfbbe948c55248cd7146d140deaae045e4273935f642200e7": {
       "last_known_id": "graphpaper-ss26-006",
       "brand_slug": "graphpaper",
@@ -1478,6 +1974,52 @@
         "top",
         "bottom",
         "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "7ee4e87d1d63c3ce3a3b542db7261a3ee63f5eae73e418d502436746952f7ac1": {
+      "last_known_id": "auralee-2025-055",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，米白哈灵顿拉链短夹克叠浅灰翻领针织、白衬衫与浅色领带，配焦糖棕麂皮抽绳短裤、米白堆堆袜与黑皮鞋，层次比例完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "8068166b91bb7310369e8fe0bfca5378560e24c6fe6fa3509ef928c6d7196927": {
+      "last_known_id": "auralee-2025-009",
+      "brand_slug": "auralee",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，做旧脏粉色短款连帽拉链工装夹克叠深蓝V领针织马甲、浅粉紫衬衫与绿棕领带，配深灰条纹西裤与黑皮鞋；左后方有前位模特背影",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
       ],
       "color_reliable": true,
       "color_cast": "none"
@@ -1593,6 +2135,44 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "8e9483f8f3b52317d7b74728ec6204927692266ca9d479102a9ac72d97c61fc4": {
+      "last_known_id": "auralee-2025-039",
+      "brand_slug": "auralee",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "裤脚与鞋履局部特写图，仅见深蓝西裤脚与深棕联名运动鞋（对应 auralee-2025-003 的鞋履细节）",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "907e007bd827390f99c16008014bc3a8efb7c40984a1365b20b2fd79d332e79f": {
+      "last_known_id": "auralee-2025-023",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，米白色粗针宽松圆领毛衣内露淡粉紫衬衫领，下搭翠绿色宽松直筒灯芯绒长裤与黑皮鞋，配色鲜明、面料纹路清晰",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "90810f327791360cd62023d02ca60e7226faea3b9b02b0e54b2ba1971bef6aa4": {
       "last_known_id": "j_press_jp-curated-008",
       "brand_slug": "j_press_jp",
@@ -1673,6 +2253,28 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "9532e0ea932fdf2be2418ed3e658bc8204b9fb18a44079cbcb52005cb0a21ae8": {
+      "last_known_id": "auralee-2025-020",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，驼色灯芯绒棒球帽配酒红色立领短羽绒服与蓝棕格纹流苏围巾，下搭炭灰毛呢裹身长半裙与深棕双扣中筒皮靴，秋冬层次完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "955619d2f591550b40e1b0ca0af99933a44ca4e99c9e9eab302cee2a90b49a39": {
       "last_known_id": "graphpaper-ss26-005",
       "brand_slug": "graphpaper",
@@ -1685,6 +2287,28 @@
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "lookbook",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "96806534ebafed8c9b2c4284c827d17d9c6a9853adc19f1386c51ba21daf7e99": {
+      "last_known_id": "auralee-2025-014",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，米绿细条纹船领长袖针织衫，腰间系深蓝米白宽条纹针织并束棕腰带，配深藏青直筒中长半裙、棕色肩背包与黑系带皮鞋，层次清晰",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
       "view_angle": "front",
       "visible_categories": [
         "top",
@@ -1758,6 +2382,28 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "9d3c1a3dd67a52cfe3ede944362b0d3f1a5aad8cb631c5d30c533da197939af7": {
+      "last_known_id": "auralee-2025-026",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，鹅黄色拉绒修身短款针织开衫内搭白蓝细条纹衬衫，配深棕腰带、驼米色人字纹粗花呢高腰阔腿长裤、棕色肩背包与黑皮鞋，柔和清晰",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "9e21c920c7c8d36f248145e80bc72edc11953b78d2f663070b006db05875fbe8": {
       "last_known_id": "drakes-curated-040",
       "brand_slug": "drakes",
@@ -1827,6 +2473,28 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "a1e81e9065f6f11217574996cd1fea9e7cd3e23c6631540da73ef5568f7a191c": {
+      "last_known_id": "auralee-2025-024",
+      "brand_slug": "auralee",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，军绿拼棕皮领短羽绒夹克叠穿松石绿羽绒马甲与蓝绿格纹衬衫，下配军绿羊毛直筒西裤与黑皮鞋；左后方有前位模特背影",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "a3c4566dfee7f8e00759efea40ce43e9172e8bcb40bb9e9bc5eb9a82cdd7dd91": {
       "last_known_id": "drakes-curated-029",
       "brand_slug": "drakes",
@@ -1860,6 +2528,28 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "a5423e4a01688e74a834040e38bf5be0785e50aff8035f2329351c0d2fb07dda": {
+      "last_known_id": "auralee-2025-002",
+      "brand_slug": "auralee",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，正红色插肩袖宽松长羊毛大衣全扣覆盖下身，配深棕毛绒护耳帽、红皮斜挎带、红袜与深棕双扣中筒皮靴，内搭与下装被大衣遮盖",
+      "curated_at": "2026-12-09T16:10:03Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "a80db42172ccb586ef50a2d7608dc5b21492fa1561778a76bd736c5cd40263b4": {
       "last_known_id": "graphpaper-aw26-001",
@@ -1951,6 +2641,28 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "ad2a3e2534a710e7c7fe9217c8e61f5df793509d01734027689635af8b6c4322": {
+      "last_known_id": "auralee-2025-022",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，亮松石绿摇粒绒半拉链套头衫内叠米白细条纹打底，下配深棕灰杂色粗花呢直筒长半裙、米白拼色肩背包与黑系带皮靴，全身清晰完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "ade284b07c2681f8609be9100d28a8e886bd110f8e07db4142a2f0402016c287": {
       "last_known_id": "j_press-curated-027",
       "brand_slug": "j_press",
@@ -1985,6 +2697,28 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "aef15974c658f7b0b3314ce59f38fe4ef0833e4e227e5aae43b7dbb441b5b510": {
+      "last_known_id": "auralee-2025-037",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，深藏青无袖毛呢极简长连衣裙（覆盖上下身）配炭灰针织短围巾、黑色手提方盒皮包与深棕针织袜配平底凉鞋，构图干净完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "af0c9ed1c8123ac67b02512614911212b4b85edef7d362350e1ecc5787079420": {
       "last_known_id": "ssstein-curated-011",
       "brand_slug": "ssstein",
@@ -2003,6 +2737,45 @@
         "top",
         "bottom",
         "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "af449ec6d20d93e0025abbb61fa49057f466400be8af527c8e00b2283b5a8c1a": {
+      "last_known_id": "auralee-2025-038",
+      "brand_slug": "auralee",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 1,
+      "curation_notes": "脚部与鞋靴局部特写图，仅见红大衣下摆、红袜与深棕双扣皮靴（对应 auralee-2025-002 的鞋履细节）",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "af5f07e977c1a9194ec942e7a6f02d44f0ad8e16019be69dfaee2a048dafb3ad": {
+      "last_known_id": "auralee-2025-032",
+      "brand_slug": "auralee",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，焦糖棕毛绒双排扣短夹克配同材质棕色短半裙、棕皮手套与灰袜黑双扣皮靴；左后方有前位模特背影",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "bottom",
+        "footwear",
+        "bag_accessory"
       ],
       "color_reliable": true,
       "color_cast": "none"
@@ -2077,6 +2850,29 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "b5ccf6861db7ca281c9c851f003a373183df08c56d660aca2b35091c6bb45192": {
+      "last_known_id": "auralee-2025-048",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，浅灰绿拼卡其翻领中长风衣配棕白格纹高领内搭、浅灰针织与腰系鹅黄针织衫，下配纯白垂坠长半裙与棕色人字皮凉鞋，全身清晰",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "b6d69d3f4ca5e078bd54af1ac562922016f2feea74f77ae621b2c9d314b37384": {
       "last_known_id": "j_press-curated-029",
       "brand_slug": "j_press",
@@ -2088,6 +2884,29 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "b714668db3c30f3f7b2bd9df565409b287b349bd532637960b5a004a21cb90f9": {
+      "last_known_id": "auralee-2025-036",
+      "brand_slug": "auralee",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，炭灰单排扣羊毛短外套叠白衬衫，颈挂浅驼毛线连指手套，下配深藏青直筒西裤与黑皮鞋；左后方有前位亮绿外套模特背影",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "b7a5d1f299d5b74fd93f25355f2fb51db3af6cef1b6768a58b4b6f4b80940962": {
       "last_known_id": "drakes-curated-023",
@@ -2265,6 +3084,27 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "c5b17f7e1be57e2252984d0e868fbbde04039a000b0fc142c1c270b2d64f15d5": {
+      "last_known_id": "auralee-2025-011",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，冰蓝色拉绒翻领长袖针织衫外叠正红色拉绒针织细肩带长连衣裙（覆盖上下身），配深棕双扣中筒皮靴，撞色与毛绒肌理清晰",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "c65d61a4158e23abe3c93c0a581e31356c2b8e40fbcd9d45173e139f889b44aa": {
       "last_known_id": "j_press-curated-018",
       "brand_slug": "j_press",
@@ -2393,6 +3233,72 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "cd1c5fba1a798998ca74c0ed37b8e1d6cd053a6252b68e81f57553034bd7fdac": {
+      "last_known_id": "auralee-2025-029",
+      "brand_slug": "auralee",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，奶白色宽松双排扣长羊毛大衣（真空穿着）配蓝棕格纹流苏围巾，下搭同色米白直筒西裤与黑皮鞋，造型偏秀场但廓形与鞋履完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "cd6ea741c5cbb906f22bd1102bfec31a229c6b6819a358ca66977fb40e354a33": {
+      "last_known_id": "auralee-2025-016",
+      "brand_slug": "auralee",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，米黄杂色粗纺无袖V领长连衣裙（覆盖上下身），腰间系淡灰紫色针织衫，配黑色中筒皮靴，光线自然、全身完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "ce190b92121ec679b7a2df0ee01b7869622885fb89e76e32757ebd29ff464bce": {
+      "last_known_id": "auralee-2025-006",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，深灰细条纹宽松双排扣西装外套内叠灰针织与白领衬衫，下搭深藏青裹身开叉长半裙、颈挂宝蓝连指手套与黑双扣皮靴，全身清晰",
+      "curated_at": "2026-12-09T16:10:03Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "ce9842f53b1c7237006ef3680e1f49cf31f93186a28ea0dd8a101bc7a0505b48": {
       "last_known_id": "j_press_jp-curated-009",
       "brand_slug": "j_press_jp",
@@ -2404,6 +3310,51 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "cf9fa0bd635a578ec10e2af48c4a134aef46cbf217344f98d437d6eb791163e7": {
+      "last_known_id": "auralee-2025-031",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，深咖棕毛呢长大衣内叠深棕斜拉链短皮衣与细条纹针织，下配橄榄绿泼墨做旧直筒工装裤与灰棕麂皮鞋，层次与鞋履完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "d2265525e6cb7c679a62bdaa30edd404863f9cd3e56c074d50cb9cdfe569408b": {
+      "last_known_id": "auralee-2025-030",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，灰卡其拼棕领中长派克外套叠穿焦糖棕毛绒马甲与浅蓝衬衫，配棕色皮手套、中灰蓝双褶宽松西裤与深棕麂皮鞋，多材质层次清晰",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "d327b497ee6cc32e3d3183ae1639ed349df09f873d9c8bad932a1c4038cb57c7": {
       "last_known_id": "graphpaper-ss26-004",
@@ -2529,6 +3480,23 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "daf911d5baabed008e0663368e5cc2111083ab587fc2281f159758c9f4db6a3c": {
+      "last_known_id": "auralee-2025-040",
+      "brand_slug": "auralee",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 1,
+      "curation_notes": "上半身半身特写图，仅见深灰细条纹西装上半身与宝蓝连指手套，下装完全不可见（对应 auralee-2025-006 的局部细节）",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "dc4226e73faefba17e454db8bba97c21473067f24d2ba1b701a7d0c2ce055fa7": {
       "last_known_id": "drakes-ss26-001",
       "brand_slug": "drakes",
@@ -2562,6 +3530,29 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "ded9213c7ed8bb081443996ca92b58017ced6337782b23cd9dcef635f785f4ef": {
+      "last_known_id": "auralee-2025-058",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，纯黑宽松立领哈灵顿拉链短夹克内叠蓝灰条纹衬衫与深灰领带，斜挎黑皮包带，下配黑色双褶阔腿西裤与黑皮鞋，全黑廓形清晰完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "dfae0a7069f1d3a4cd7b01f52e0890cc9c745dd2a1a9236ac7c0f6235bcc6994": {
       "last_known_id": "j_press-curated-020",
@@ -2619,6 +3610,27 @@
       "color_reliable": true,
       "color_cast": "warm"
     },
+    "e41549bbc33a1eeddc8d35980c695ea8989242d219fcc1a345025232115abcb8": {
+      "last_known_id": "auralee-2025-012",
+      "brand_slug": "auralee",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，浅粉短款拉绒针织开衫内叠冰蓝与姜黄薄针织，配水洗浅蓝做旧宽松直筒牛仔裤与黑皮鞋；左后方有前位模特背影",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "e44ad5742d4a01195ec8b376d863f83ec4ddfa7cc9ddf62093bd475797572b05": {
       "last_known_id": "aime_leon_dore-curated-004",
       "brand_slug": "aime_leon_dore",
@@ -2671,6 +3683,29 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "e4cb055e15a218685174060d8804d5a17d65068f26f5eb0c0d2dfca1d10e7a3e": {
+      "last_known_id": "auralee-2025-004",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，黑色立领斜拉链修身短皮夹克叠黑高领打底，配黑腰带、深灰细条纹高腰多褶阔腿西裤、黑色肩背包与黑皮鞋，比例与廓形清晰",
+      "curated_at": "2026-12-09T16:10:03Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "e8cdfb98103e1d47c24ba114c264dd586057631fd8de929637e03bf7928d9be7": {
       "last_known_id": "noah-curated-010",
       "brand_slug": "noah",
@@ -2687,6 +3722,28 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "ead29ede3acd2636126a28a7860557ff04aa4f2db1ff62dd77ede6297f6c2d33": {
+      "last_known_id": "auralee-2025-025",
+      "brand_slug": "auralee",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，灰橄榄绿毛领短款飞行员夹克叠米驼V领针织与淡薄荷绿衬衫，配驼卡其直筒西裤与黑皮鞋；右后方远处有前位模特虚影",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "ec05a923fe38fcf6b27516d50bf7d1fa7c0f04197f25ec75e03b3a9edc863be5": {
       "last_known_id": "noah-curated-011",
@@ -2805,6 +3862,29 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "f3eca3890bd17e016a5d04dc5d331b8ccda1ef484494491e7285a1e89dffe255": {
+      "last_known_id": "auralee-2025-050",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，浅卡其无领宽松长衬衫外套束黑细腰带，内叠亮绿白格纹衬衫露领口袖口，配同色卡其直筒裤与黑色人字凉鞋，清晰完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "f4609a15c78206f9ef79e3d2dafd7d55976fc648d0465acd4b43473cb0f35e21": {
       "last_known_id": "noah-curated-012",
@@ -2978,6 +4058,50 @@
         "bottom",
         "footwear",
         "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "fdf76d733e779653800e525ce9b68432a5491a12485ab961b1af6d5eaca8db46": {
+      "last_known_id": "auralee-2025-053",
+      "brand_slug": "auralee",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，焦糖驼绒面麂皮拉链短夹克外叠浅灰棕西装外套与米白Polo内搭，下配同色浅灰棕直筒西裤与黑系带皮鞋，材质与层次清晰完整",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "fec09b5bde43e70fc60d9f695c2f1f5f894a601fa862f13e7ffb19389a4d397a": {
+      "last_known_id": "auralee-2025-049",
+      "brand_slug": "auralee",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，浅橄榄卡其尼龙短款飞行员夹克叠灰白杂色针织与白T恤，下配卡其色宽松直筒裤与棕皮鞋；左侧边缘有前位模特残影，主体清晰",
+      "curated_at": "2026-12-09T16:10:04Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
       ],
       "color_reliable": true,
       "color_cast": "none"

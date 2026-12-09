@@ -159,3 +159,10 @@
 
 ## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
 - 总计 540 张（可用 60 · 待审 365），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 51 张（featured=33, approved=15, rejected=3）
+- by=llm_triage
+- ids=auralee-2025-001, auralee-2025-002, auralee-2025-003, auralee-2025-004, auralee-2025-005, auralee-2025-006, auralee-2025-007, auralee-2025-008, auralee-2025-009, auralee-2025-010, auralee-2025-011, auralee-2025-012...
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 540 张（可用 108 · 待审 314），错误 0 项，警告 0 项

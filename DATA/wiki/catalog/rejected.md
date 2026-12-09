@@ -1,6 +1,6 @@
 # 已废弃素材表（Rejected Ledger）
 
-> 自动同步时间：`2026-12-09T16:09:31Z` · 共 **115** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
+> 自动同步时间：`2026-12-09T16:10:04Z` · 共 **118** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
 
 | ID | sha256 | 品牌 | 季节 | 废弃原因 | 构图 | 备注 | 审核时间 |
 |---|---|---|---|---|---|---|---|
@@ -11,6 +11,8 @@
 | `graphpaper-aw26-001` | `a80db42172cc` | Graphpaper | AW26 | `blog_cover` | `editorial_mood` | 画册文字封面页，卡其网格底纹配黑色标题与系列说明文案，无人物及服装 | `2026-12-09T15:01:46Z` |
 | `aime_leon_dore-curated-008` | `f5c95c7855f7` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 藏青半拉链卫衣胸口刺绣局部特写，无下装与全身比例 | `2026-12-08T14:31:28Z` |
 | `aime_leon_dore-curated-024` | `16fde94834fc` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 白色渔夫帽与格纹肩背特写，无完整穿搭 | `2026-12-08T14:31:28Z` |
+| `auralee-2025-038` | `af449ec6d20d` | Auralee | 2025 | `closeup_only` | `closeup_detail` | 脚部与鞋靴局部特写图，仅见红大衣下摆、红袜与深棕双扣皮靴（对应 auralee-2025-002 的鞋履细节） | `2026-12-09T16:10:04Z` |
+| `auralee-2025-039` | `8e9483f8f3b5` | Auralee | 2025 | `closeup_only` | `closeup_detail` | 裤脚与鞋履局部特写图，仅见深蓝西裤脚与深棕联名运动鞋（对应 auralee-2025-003 的鞋履细节） | `2026-12-09T16:10:04Z` |
 | `drakes-curated-002` | `ab7963251327` | Drake's | curated | `closeup_only` | `closeup_detail` | 胸腰部局部特写，棕色双排扣工装夹克配彩色横条纹针织Polo与米白裤腰，头部与大腿以下出框 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-003` | `5d14995e0010` | Drake's | curated | `closeup_only` | `closeup_detail` | 胸胯部局部特写，深炭灰外套配白细竖条纹立领衬衫与深灰西裤腰头，头部与下半身出框 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-018` | `a53c17ff43f7` | Drake's | curated | `closeup_only` | `closeup_detail` | 胸部局部特写，展示深橄榄灰字母贴布教练夹克格纹内衬与中蓝丹宁衬衫领口，头部与下装全部出框 | `2026-12-09T16:09:31Z` |
@@ -69,6 +71,7 @@
 | `noah-curated-012` | `f4609a15c782` | Noah | curated | `flatlay_product` | `flatlay_product` | 浅灰口袋长袖T恤白底单品平铺图 | `2026-12-08T14:31:28Z` |
 | `noah-curated-013` | `b877bc511161` | Noah | curated | `flatlay_product` | `flatlay_product` | 黑色短袖圆领T恤白底单品平铺图，左下摆带品牌刺绣标识，非真人穿搭图 | `2026-12-09T15:00:15Z` |
 | `aime_leon_dore-curated-051` | `d34bf7cff75c` | Aimé Leon Dore | curated | `heavy_crop` | `half_body` | 渔夫帽与亮黄上衣肩胸近景肖像，缺下装与廓形比例 | `2026-12-08T14:31:28Z` |
+| `auralee-2025-040` | `daf911d5baab` | Auralee | 2025 | `heavy_crop` | `half_body` | 上半身半身特写图，仅见深灰细条纹西装上半身与宝蓝连指手套，下装完全不可见（对应 auralee-2025-006 的局部细节） | `2026-12-09T16:10:04Z` |
 | `drakes-curated-001` | `093633b89702` | Drake's | curated | `heavy_crop` | `half_body` | 深灰背景半身棚拍，橄榄灰斜纹棉西装外套配浅蓝衬衫与姜黄几何领带，下装被腰部系挂蓝衫遮挡且膝上出框 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-006` | `2705cccc4122` | Drake's | curated | `heavy_crop` | `half_body` | 室内弧形木护栏后方胸上人像，穿深蓝西装配绿印花领带与粉色口袋巾，腰部以下完全被遮挡 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-007` | `1dfd9ad10ba7` | Drake's | curated | `heavy_crop` | `half_body` | 咖啡馆坐姿半身人物照，仅见深棕外套上半身，缺下装与鞋履 | `2026-12-08T14:31:28Z` |
