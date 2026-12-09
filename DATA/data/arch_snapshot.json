@@ -16,7 +16,7 @@
     "year_completed": 1933,
     "tags": [
       "scandinavian_modern",
-      "functionalism",
+      "bauhaus_functionalism",
       "aalto",
       "finland"
     ],
@@ -205,7 +205,7 @@
     "tags": [
       "brutalism",
       "concrete",
-      "modernism",
+      "minimalism",
       "corbusier",
       "france"
     ],
@@ -264,7 +264,6 @@
     ],
     "year_completed": 1931,
     "tags": [
-      "modernism",
       "minimalism",
       "corbusier",
       "france"
@@ -328,8 +327,7 @@
     "year_completed": 1929,
     "tags": [
       "minimalism",
-      "bauhaus",
-      "modernism",
+      "bauhaus_functionalism",
       "mies",
       "marble"
     ],
@@ -391,7 +389,7 @@
     "year_completed": 1996,
     "tags": [
       "stone",
-      "phenomenology",
+      "phenomenology_of_space",
       "critical_regionalism",
       "zumthor",
       "switzerland"

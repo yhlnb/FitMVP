@@ -189,6 +189,7 @@ class ConceptAssetRecord(BaseModel):
     concept_kind: ConceptKind
     title: str
     aliases: List[str] = Field(default_factory=list)
+    tag_aliases: List[str] = Field(default_factory=list)
     origin_era: str = ""
     origin_region: str = ""
     primary_domains: List[str] = Field(default_factory=list)

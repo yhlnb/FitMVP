@@ -1,6 +1,6 @@
 # J.Press Originals（`j_press_jp`）
 
-> 自动同步时间：`2026-12-09T13:41:27Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-09T14:38:08Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：J.Press Originals

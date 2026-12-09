@@ -91,3 +91,33 @@
 - [warning] `ready_missing_v2_fields` `graphpaper-aw26-004`: needs re-look backfill: source_context, view_angle, visible_categories, color_cast, color_reliable
 - [warning] `ready_missing_v2_fields` `graphpaper-aw26-012`: needs re-look backfill: source_context, view_angle, visible_categories, color_cast, color_reliable
 - [warning] `ready_missing_v2_fields` `graphpaper-aw26-013`: needs re-look backfill: source_context, view_angle, visible_categories, color_cast, color_reliable
+
+## [2026-12-09] curate | 39 张（featured=33, approved=6）
+- by=llm_triage
+- ids=auralee-2025-034, auralee-2025-035, auralee-2025-042, auralee-2025-043, auralee-2025-044, auralee-2025-052, auralee-2025-056, auralee-2025-059, auralee-2025-060, drakes-curated-045, drakes-curated-048, graphpaper-aw26-002...
+
+## [2026-12-09] sync | 刷新 Wiki（共 540 张，可用 39 张）
+
+## [2026-12-09] lint | 发现 0 项（err=0, warn=0）
+- 总计 540 张（可用 39 · 待审 440），错误 0 项，警告 0 项
+
+## [2026-12-09] lint | 发现 0 项（err=0, warn=0）
+- 总计 540 张（可用 39 · 待审 440），错误 0 项，警告 0 项
+
+## [2026-12-09] lint | 发现 46 项（err=1, warn=45）
+- 总计 540 张（可用 39 · 待审 440），错误 1 项，警告 45 项
+- [error] `fitmvp_card_sha256_mismatch` `HOM-001`: home_db/HOM-001_Stool_60_三腿圆凳.md 写 sha256='000000000000'，DATA (home-artek-001) 实际为 'ebb17f321edc'
+- [warning] `fitmvp_card_not_linked_in_data` `home-artek-001`: FitMVP 卡片 HOM-001 (home_db/HOM-001_Stool_60_三腿圆凳.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步
+- [warning] `fitmvp_card_not_linked_in_data` `home-bauhaus_breuer-001`: FitMVP 卡片 HOM-002 (home_db/HOM-002_Wassily_Chair_B3_瓦西里椅.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步
+- [warning] `fitmvp_card_not_linked_in_data` `home-carl_hansen-001`: FitMVP 卡片 HOM-003 (home_db/HOM-003_Wishbone_Chair_CH24_Y字椅.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步
+- [warning] `fitmvp_card_not_linked_in_data` `home-knoll_mies-001`: FitMVP 卡片 HOM-004 (home_db/HOM-004_Barcelona_Chair_巴塞罗那椅.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步
+- [warning] `fitmvp_card_not_linked_in_data` `home-raku_pottery-001`: FitMVP 卡片 HOM-005 (home_db/HOM-005_赤乐烧茶碗.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步
+- [warning] `fitmvp_card_not_linked_in_data` `home-tendo_mokko-001`: FitMVP 卡片 HOM-006 (home_db/HOM-006_Butterfly_Stool_蝴蝶凳.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步
+- [warning] `fitmvp_card_id_drift` `ARC-001`: arch_db/ARC-001_帕米奥疗养院.md 写 源ID='arch-nope-001'，但按 sha256 在 DATA 对应 'arch-alvar_aalto-001'
+- [warning] `fitmvp_card_not_linked_in_data` `arch-alvar_aalto-001`: FitMVP 卡片 ARC-001 (arch_db/ARC-001_帕米奥疗养院.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步
+- [warning] `fitmvp_card_not_linked_in_data` `arch-frank_lloyd_wright-001`: FitMVP 卡片 ARC-002 (arch_db/ARC-002_流水别墅.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步
+- [warning] `fitmvp_card_not_linked_in_data` `arch-katsura_traditional-001`: FitMVP 卡片 ARC-003 (arch_db/ARC-003_桂离宫.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步
+- [warning] `fitmvp_card_not_linked_in_data` `arch-mies_van_der_rohe-001`: FitMVP 卡片 ARC-004 (arch_db/ARC-004_巴塞罗那德国馆.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步
+- [warning] `fitmvp_card_not_linked_in_data` `arch-peter_zumthor-001`: FitMVP 卡片 ARC-005 (arch_db/ARC-005_沃尔斯温泉浴场.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步
+- [warning] `fitmvp_card_not_linked_in_data` `arch-peter_zumthor-002`: FitMVP 卡片 ARC-006 (arch_db/ARC-006_布雷根茨美术馆.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步
+- [warning] `fitmvp_card_not_linked_in_data` `arch-tadao_ando-001`: FitMVP 卡片 ARC-007 (arch_db/ARC-007_光之教会.md) 尚未写回 DATA downstream_refs.fitmvp（当前='-'），可运行 link-fitmvp --from-fitmvp-root 同步

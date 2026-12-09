@@ -361,6 +361,7 @@ def ingest_concepts(
             concept_kind=kind,  # type: ignore[arg-type]
             title=title,
             aliases=list(entry.get("aliases") or []),
+            tag_aliases=list(entry.get("tag_aliases") or []),
             origin_era=str(entry.get("origin_era") or ""),
             origin_region=str(entry.get("origin_region") or ""),
             primary_domains=list(entry.get("primary_domains") or []),

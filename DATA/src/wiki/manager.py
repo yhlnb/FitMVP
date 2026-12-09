@@ -52,13 +52,18 @@ from src.domain_db import (
     export_domain_snapshots,
     find_domain_records_by_sha256,
     get_domain_record_by_id,
+    load_all_concepts,
     update_domain_curation,
 )
 from src.models import LookRecord
 from src.wiki.domain_manager import (
     export_domain_for_fitmvp,
+    link_fitmvp_id,
     lint_domains,
+    lint_fitmvp_frontmatter,
+    resolve_tags_to_concepts,
     sync_domain_wiki,
+    sync_links_from_fitmvp_root,
     validate_domain_curation_item,
 )
 from src.wiki.eval_runner import (
@@ -572,6 +577,7 @@ def lint_data_and_wiki(
     thumbs_dir: Path = THUMBS_DIR,
     ledger_path: Path = CURATION_LEDGER_PATH,
     fitmvp_sources_path: Optional[Path] = None,
+    fitmvp_root_path: Optional[Path] = None,
     verify_sha256: bool = False,
     log_path: Optional[Path] = WIKI_LOG_PATH,
     wiki_dir: Optional[Path] = WIKI_DIR,
@@ -729,6 +735,15 @@ def lint_data_and_wiki(
                         }
                     )
 
+    # Optional read-only cross-repo check against FitMVP card frontmatter (源ID / sha256)
+    fitmvp_cards_checked = 0
+    fitmvp_id_map: Dict[str, str] = {}
+    if fitmvp_root_path is not None and fitmvp_root_path.exists():
+        fm_report = lint_fitmvp_frontmatter(fitmvp_root_path, db_path=db_path)
+        fitmvp_cards_checked = fm_report["cards_checked"]
+        fitmvp_id_map = fm_report["id_map"]
+        issues.extend(fm_report["issues"])
+
     errors = [i for i in issues if i["severity"] == "error"]
     warnings = [i for i in issues if i["severity"] == "warning"]
     unreviewed_cnt = sum(1 for r in looks if r.curation_status == "unreviewed")
@@ -741,6 +756,8 @@ def lint_data_and_wiki(
         "unreviewed_looks": unreviewed_cnt,
         "domain_counts": domain_lint["counts"],
         "fitmvp_sources_checked": fitmvp_checked,
+        "fitmvp_cards_checked": fitmvp_cards_checked,
+        "fitmvp_id_map": fitmvp_id_map,
         "error_count": len(errors),
         "warning_count": len(warnings),
         "issues": issues,
@@ -1021,8 +1038,10 @@ def _cmd_curate(args: argparse.Namespace) -> None:
 
 def _cmd_lint(args: argparse.Namespace) -> None:
     fitmvp_path = Path(args.fitmvp_sources) if args.fitmvp_sources else None
+    fitmvp_root = Path(args.fitmvp_root) if args.fitmvp_root else None
     report = lint_data_and_wiki(
         fitmvp_sources_path=fitmvp_path,
+        fitmvp_root_path=fitmvp_root,
         verify_sha256=args.verify_sha256,
         log_path=None if args.no_log else WIKI_LOG_PATH,
     )
@@ -1184,13 +1203,24 @@ def _cmd_domain_export(args: argparse.Namespace) -> None:
         limit=args.limit,
         mark_exported=args.mark_exported,
     )
+    concepts = load_all_concepts(DB_PATH) if args.domain in ("home", "arch") else []
     if args.format == "json":
-        print(json.dumps([r.model_dump() for r in records], ensure_ascii=False, indent=2))
+        payload = []
+        for r in records:
+            d = r.model_dump()
+            if args.domain in ("home", "arch"):
+                d["concept_candidates"] = resolve_tags_to_concepts(getattr(r, "tags", []), concepts)
+            payload.append(d)
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
     else:
         for r in records:
             label = getattr(r, "name", None) or getattr(r, "title", "")
             rec_flag = "可推荐" if getattr(r, "recommendable", False) else "非推荐"
-            print(f"{r.id:30s} | {r.sha256[:12]} | {r.curation_status:8s} | {rec_flag} | {label}")
+            extra = ""
+            if args.domain in ("home", "arch"):
+                cands = resolve_tags_to_concepts(getattr(r, "tags", []), concepts)
+                extra = f" | concepts={','.join(cands) or '-'}"
+            print(f"{r.id:30s} | {r.sha256[:12]} | {r.curation_status:8s} | {rec_flag} | {label}{extra}")
 
 
 def _cmd_eval_check(args: argparse.Namespace) -> None:
@@ -1232,6 +1262,53 @@ def _cmd_badcase(args: argparse.Namespace) -> None:
     print(json.dumps(res, ensure_ascii=False, indent=2))
 
 
+def _cmd_link_fitmvp(args: argparse.Namespace) -> None:
+    if args.from_fitmvp_root:
+        res = sync_links_from_fitmvp_root(Path(args.from_fitmvp_root), db_path=DB_PATH)
+        if res["linked_count"] > 0:
+            append_wiki_log(
+                "link-fitmvp",
+                f"从 FitMVP frontmatter 同步 {res['linked_count']} 条编号映射",
+                [f"fitmvp_root={args.from_fitmvp_root}"],
+            )
+            if not args.no_sync:
+                sync_wiki()
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return
+
+    linked: List[Dict[str, str]] = []
+    if args.batch_json:
+        items = json.loads(Path(args.batch_json).read_text(encoding="utf-8"))
+        if not isinstance(items, list):
+            raise SystemExit("batch-json must contain a JSON array of {domain, id, fitmvp_id}")
+        for entry in items:
+            dom = str(entry["domain"]).strip()
+            rid = str(entry["id"]).strip()
+            fid = str(entry["fitmvp_id"]).strip()
+            rec = link_fitmvp_id(dom, rid, fid, db_path=DB_PATH, export_snapshots=False, looks_json_path=None)
+            if rec is not None:
+                linked.append({"domain": dom, "data_id": rid, "fitmvp_id": fid})
+        export_json_snapshot(DB_PATH, JSON_SNAPSHOT_PATH)
+        export_domain_snapshots(DB_PATH)
+    else:
+        if not (args.domain and args.id and args.fitmvp_id):
+            raise SystemExit("Provide --from-fitmvp-root, --batch-json, or (--domain, --id, --fitmvp-id)")
+        rec = link_fitmvp_id(args.domain, args.id, args.fitmvp_id, db_path=DB_PATH)
+        if rec is None:
+            raise SystemExit(f"Record not found: {args.domain}:{args.id}")
+        linked.append({"domain": args.domain, "data_id": args.id, "fitmvp_id": args.fitmvp_id})
+
+    if linked:
+        append_wiki_log(
+            "link-fitmvp",
+            f"写入 {len(linked)} 条 DATA ↔ FitMVP 编号映射",
+            [f"{x['data_id']} -> {x['fitmvp_id']}" for x in linked[:12]],
+        )
+        if not args.no_sync:
+            sync_wiki()
+    print(json.dumps({"linked_count": len(linked), "linked": linked}, ensure_ascii=False, indent=2))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="DATA LLM Wiki Manager & FitMVP Data Supply CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -1259,11 +1336,21 @@ def main() -> None:
     p_curate.add_argument("--no-sync", action="store_true", help="Skip automatic wiki/ sync after curating")
     p_curate.set_defaults(func=_cmd_curate)
 
-    p_lint = sub.add_parser("lint", help="Check DB, images, thumbs, ledger, and optional FitMVP sources.md")
+    p_lint = sub.add_parser("lint", help="Check DB, images, thumbs, ledger, and optional FitMVP sources/cards")
     p_lint.add_argument("--verify-sha256", action="store_true", help="Re-hash every JPEG on disk to verify sha256")
     p_lint.add_argument("--fitmvp-sources", help="Path to FitMVP/looks_db/sources.md for cross-repo check")
+    p_lint.add_argument("--fitmvp-root", help="Path to FitMVP root directory for read-only card frontmatter (源ID/sha256) verification")
     p_lint.add_argument("--no-log", action="store_true", help="Do not append lint result to wiki/log.md")
     p_lint.set_defaults(func=_cmd_lint)
+
+    p_link = sub.add_parser("link-fitmvp", help="Write assigned FitMVP card IDs (HOM-/ARC-/AES-/IDEA-/PER-/Look) into DATA downstream_refs")
+    p_link.add_argument("--domain", choices=["looks", *DOMAIN_NAMES], help="Asset domain")
+    p_link.add_argument("--id", help="DATA asset ID (e.g. home-artek-001)")
+    p_link.add_argument("--fitmvp-id", help="Assigned FitMVP card ID (e.g. HOM-001)")
+    p_link.add_argument("--batch-json", help="Path to JSON array of {domain, id, fitmvp_id}")
+    p_link.add_argument("--from-fitmvp-root", help="Read-only scan FitMVP card frontmatter (源ID/sha256) and sync all verified IDs")
+    p_link.add_argument("--no-sync", action="store_true", help="Skip automatic wiki/ sync")
+    p_link.set_defaults(func=_cmd_link_fitmvp)
 
     p_export = sub.add_parser("export-fitmvp", help="Select FitMVP-ready curated looks (approved/featured)")
     p_export.add_argument("--brands", nargs="*", help="Brand names or slugs")
