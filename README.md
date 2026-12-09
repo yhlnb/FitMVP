@@ -73,6 +73,11 @@ cd DATA && .venv/bin/python -m uvicorn src.api.main:app --host 127.0.0.1 --port 
 
 # 导购结果校验（仅需 Python 标准库）
 python3 scripts/validate_ids.py check eval/cases/R1.json
+
+# V4：卡片体检、从 frontmatter 重建索引、意图识别评测
+python3 scripts/validate_ids.py lint
+python3 scripts/validate_ids.py index --write
+python3 scripts/validate_ids.py intent eval/cases/intent/<轮次>/ --all
 ```
 
 ## Roadmap
