@@ -2,18 +2,21 @@
 
 ## 一、定位与上下游关系
 
-`DATA/`（FitMVP 仓库的子目录）是穿搭项目的**上游素材资产层（Data Asset & Triage Layer）**，负责素材采集、去重落盘、逐图质检筛选、品牌档案沉淀与稳定供数；上层 FitMVP 根目录是**下游应用层（Routing, Look/Item Knowledge & Styling Guide）**。
+`DATA/`（FitMVP 仓库的子目录）是项目的**上游多域素材资产层（Data Asset & Triage Layer）**，负责穿搭、家居、建筑、书目概念与独立人物锚点的素材采集、去重落盘、本地逐条质检筛选与稳定供数；既服务个人「第二大脑」持续沉淀，也作为未来产品与下游 FitMVP 知识图谱的干净上游池。
 
 参照 Karpathy「LLM Wiki」三层结构，本仓库内部划分为：
 
-1. **原始数据层（`data/`）**：只读原图 `images/`、缩略图 `thumbs/`、元数据库 `snapshot.db`、快照导出 `snapshot.json`、构建统计 `manifest.json`、以及按 `sha256` 持久化的质检账本 `curation_ledger.json`。
+1. **原始数据层（`data/`）**：只读原图 `images/`（含 `home/`、`arch/`）、缩略图 `thumbs/`、元数据库 `snapshot.db`（含 `looks`、`home_assets`、`arch_assets`、`concept_assets`、`person_assets` 五张表与对应 `fitmvp_ready_*` 视图）、JSON 快照导出与按 `sha256` 持久化的质检账本（`curation_ledger.json` + `domain_curation_ledger.json`）。
 2. **知识与索引层（`wiki/`）**：
-   - `wiki/index.md`：素材池总仪表盘与品牌索引
-   - `wiki/catalog/approved.md`：**FitMVP 可用素材总表**（仅 `approved` / `featured`）
-   - `wiki/catalog/unreviewed_queue.md`：待质检队列
-   - `wiki/catalog/rejected.md`：软废弃账本
-   - `wiki/brands/{brand_slug}.md`：逐品牌档案、人工观察备注与「品牌规律」区块（5 个固定小节，须附证据，sync 保留）
-   - `wiki/schema/curation.md`：质检受控词表与判别标准
+   - `wiki/index.md`：全资产池总仪表盘（穿搭 + 家居 + 建筑 + 概念 + 人物锚点）
+   - `wiki/catalog/approved.md`：**穿搭可用素材总表**（`approved` / `featured`）
+   - `wiki/catalog/home_approved.md` / `arch_approved.md`：**家居与建筑可用实体总表**
+   - `wiki/catalog/concepts_approved.md`：**按书目整理的审美与哲学概念总表**（不独立推荐）
+   - `wiki/catalog/persons_anchor_approved.md`：**独立人物意象锚点总表**（`recommendable=false`，严禁独立推荐）
+   - `wiki/catalog/unreviewed_queue.md` / `domain_unreviewed_queue.md`：待质检队列
+   - `wiki/catalog/rejected.md` / `domain_rejected.md`：软废弃账本
+   - `wiki/brands/{brand_slug}.md`：穿搭品牌档案与「品牌规律」区块
+   - `wiki/schema/curation.md` / `wiki/schema/domain-curation.md`：质检受控词表与判别标准
    - `wiki/contracts/fitmvp-interface.md`：与 FitMVP 的正式对接契约
    - `wiki/log.md`：只追加操作日志
 3. **规则与操作层（本文件 + `src/wiki/` + `src/pipeline/` + `eval/`）**：所有写库、同步、质检、体检、供数、评测与 Badcase 记录都通过标准 CLI 或 API 执行，禁止手改 `snapshot.db` 绕过账本。

@@ -1,24 +1,32 @@
 # DATA LLM Wiki — 素材资产总索引
 
-> 上游素材资产层与质检知识库（为下游 `FitMVP` 提供干净、稳定、零 ID 漂移的数据支持）。
-> 最近同步：`2026-12-09T03:36:46Z` · 快照版本：`2026-12-08T13:24:26Z`
+> 上游素材资产层与质检知识库（为下游 `FitMVP` 提供干净、稳定、零 ID 漂移的多域数据支持，兼作个人外置大脑与产品上游池）。
+> 最近同步：`2026-12-09T13:41:27Z` · 快照版本：`2026-12-08T13:24:26Z`
 
 ## 一、资产池概览（Dashboard）
 
 | 指标 | 数值 | 说明 |
 |---|---|---|
-| 总素材数 | **540** | 覆盖 **12** 个品牌 |
-| FitMVP 可用池（`approved` + `featured`） | **39** | 精选 `33` + 可用 `6`（对应 SQLite 视图 `fitmvp_ready_looks`） |
-| 待质检（`unreviewed`） | **440** | 质检完成率 `18.5%` |
-| 已软废弃（`rejected`） | **61** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |
+| 总素材数（穿搭 Looks） | **540** | 覆盖 **12** 个品牌 |
+| FitMVP 穿搭可用池（`approved` + `featured`） | **39** | 精选 `33` + 可用 `6`（对应 SQLite 视图 `fitmvp_ready_looks`） |
+| 穿搭待质检（`unreviewed`） | **440** | 质检完成率 `18.5%` |
+| 穿搭已软废弃（`rejected`） | **61** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |
 | 历史归档（`archived`） | **0** | 暂不推送给下游 |
+| 家居可用池（`home` · 可推荐实体） | **6** / 8 | 精选 `6` · 可用 `0` · 待审 `0`（视图 `fitmvp_ready_home`） |
+| 建筑可用池（`arch` · 可推荐实体） | **7** / 9 | 精选 `5` · 可用 `2` · 待审 `0`（视图 `fitmvp_ready_arch`） |
+| 概念与哲学可用池（`concepts` · 书目整理） | **20** / 20 | 审美枢纽 `12` + 思想概念 `8`（不作独立推荐） |
+| 人物意象锚点池（`persons` · 独立非推荐） | **10** / 10 | 精选 `7` · 可用 `3`（`recommendable=false`，视图 `fitmvp_ready_persons_anchor_only`） |
 
 ## 二、核心导航
 
-- **下游供数总表（FitMVP 入口）**：[catalog/approved.md](catalog/approved.md)
-- **待质检队列**：[catalog/unreviewed_queue.md](catalog/unreviewed_queue.md)
-- **已废弃账本**：[catalog/rejected.md](catalog/rejected.md)
-- **质检标准与枚举词表**：[schema/curation.md](schema/curation.md)
+- **穿搭下游供数总表（FitMVP 入口）**：[catalog/approved.md](catalog/approved.md)
+- **家居可用总表（`HOM-` 上游）**：[catalog/home_approved.md](catalog/home_approved.md)
+- **建筑可用总表（`ARC-` 上游）**：[catalog/arch_approved.md](catalog/arch_approved.md)
+- **概念与哲学书目总表（`AES-` / `IDEA-` 上游）**：[catalog/concepts_approved.md](catalog/concepts_approved.md)
+- **人物意象锚点总表（`PER-` 上游 · 不可独立推荐）**：[catalog/persons_anchor_approved.md](catalog/persons_anchor_approved.md)
+- **待质检队列**：[catalog/unreviewed_queue.md](catalog/unreviewed_queue.md) · 多域待审：[catalog/domain_unreviewed_queue.md](catalog/domain_unreviewed_queue.md)
+- **已废弃账本**：[catalog/rejected.md](catalog/rejected.md) · 多域已弃：[catalog/domain_rejected.md](catalog/domain_rejected.md)
+- **质检标准与枚举词表**：穿搭 [schema/curation.md](schema/curation.md) · 多域 [schema/domain-curation.md](schema/domain-curation.md)
 - **上游 ↔ FitMVP 对接契约**：[contracts/fitmvp-interface.md](contracts/fitmvp-interface.md)
 - **LLM 质检评估标准与 Badcase 台账**：[../eval/eval-log.md](../eval/eval-log.md)
 - **未采集 / 受阻品牌探活记录**：[brands/_unreachable.md](brands/_unreachable.md)

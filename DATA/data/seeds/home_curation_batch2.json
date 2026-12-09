@@ -1,0 +1,43 @@
+[
+  {
+    "id": "home-artek-001",
+    "curation_status": "featured",
+    "shot_type": "full_product",
+    "color_cast": "warm",
+    "color_reliable": true,
+    "fact_verified": true,
+    "quality_score": 5,
+    "curation_notes": "展台多件叠放与单件正面同框，弯曲桦木L形三腿结构、原木色与黄/红/绿漆面圆凳清晰完整"
+  },
+  {
+    "id": "home-artek-002",
+    "curation_status": "rejected",
+    "shot_type": "editorial_mood",
+    "color_cast": "none",
+    "color_reliable": true,
+    "fact_verified": true,
+    "reject_reason": "off_domain",
+    "quality_score": 1,
+    "curation_notes": "画面主体为赫尔辛基Artek门店石材拱窗外立面，未拍摄Paimio Chair 41帕米奥扶手椅本体"
+  },
+  {
+    "id": "home-carl_hansen-001",
+    "curation_status": "featured",
+    "shot_type": "full_product",
+    "color_cast": "none",
+    "color_reliable": true,
+    "fact_verified": true,
+    "quality_score": 5,
+    "curation_notes": "室内自然光四分之三正面完整单品，白色漆面蒸汽弯木Y字靠背、弧形扶手与天然本色纸绳编织坐面清晰"
+  },
+  {
+    "id": "home-raku_pottery-001",
+    "curation_status": "featured",
+    "shot_type": "full_product",
+    "color_cast": "none",
+    "color_reliable": true,
+    "fact_verified": true,
+    "quality_score": 5,
+    "curation_notes": "博物馆正面完整器物，赤乐烧手工捏塑粗陶胎、开片橘红白釉面与底部未施釉切口圈足纹理清晰"
+  }
+]

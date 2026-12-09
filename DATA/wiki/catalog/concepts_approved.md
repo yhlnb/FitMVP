@@ -1,0 +1,34 @@
+# FitMVP 概念与思想可用素材总表（Book-Curated Concepts Catalog）
+
+> 自动同步时间：`2026-12-09T13:41:27Z` · 审美概念 **12** 条（枢纽 → `AES-`），思想/哲学概念 **8** 条（只作解释、**不可独立推荐** → `IDEA-`）。
+> 全部按书籍/原典整理，入池均须通过书目核查（`source_books` 非空且 `fact_verified=true`）。
+
+## 一、审美概念枢纽（`fitmvp_ready_aesthetic_concepts` → `AES-`）
+
+| ID | sha256 | 状态 | 名称 | 别名 | 源起年代/地域 | 核心书目来源 | 客观摘要 |
+|---|---|---|---|---|---|---|---|
+| `aes-bauhaus_functionalism` | `8ad0afb392e8` | `featured` | 包豪斯功能主义 | Bauhaus, 包豪斯, Functionalism | 1919–1933 · 德国 | 《The New Architecture and the Bauhaus》— Walter Gropius (1935); 《Bauhaus 1919–1933》— Magdalena Droste (1990) | 由德国包豪斯学院推动的设计体系，强调艺术与工业技术统一、基本几何形体（圆/方/三角）、标准化生产与材料构造透明。 |
+| `aes-brutalism` | `067473d3c1a9` | `featured` | 粗野主义 | Brutalism, New Brutalism, Béton Brut | 1950–1970 年代 · 英国 / 法国 | 《The New Brutalism: Ethic or Aesthetic?》— Reyner Banham (1966) | 名称源于法语 béton brut（清水/毛面混凝土），主张裸露承重结构、粗犷未修饰材料表面与沉重雕塑感体块，反对粉饰与伪装。 |
+| `aes-ivy_trad` | `bee56b1ca27a` | `featured` | 常春藤学院派 | Ivy Style, Ivy League, Trad, Ametora | 1950–1960 年代 · 美国 / 日本（二次体系化） | 《Take Ivy》— Teruyoshi Hayashida（林田昭庆）, Shosuke Ishizu, Toshiyuki Kurosu, Hajime Hasegawa (1965); 《Ametora: How Japan Saved American Style》— W. David Marx (2015) | 发源于美国东海岸高校校园并在日本被系统归档的着装与生活语言，特征为自然肩软西装、牛津纺扣领衬衫、斜纹卡其裤、乐福鞋与红砖常春藤校园空间质感。 |
+| `aes-minimalism` | `4bfd7a219198` | `featured` | 极简主义 | Minimalism, 极简, Minimalist | 20 世纪 60 年代（渊源可溯至 20 世纪初现代主义） · 欧美 / 日本 | 《Minimum》— John Pawson (1996); 《Minimalism: Art of Circumstance》— Kenneth Baker (1988) | 通过删减一切非必要装饰与视觉干扰，使比例、几何秩序、光线与材料表面本身成为视觉主体。 |
+| `aes-quiet_utilitarian` | `4301aed53f51` | `featured` | 克制实用主义 | Good Design, Utilitarian Minimal, 克制机能, 实用极简 | 1950 年代至当代 · 德国 / 日本 | 《Less and More: The Design Ethos of Dieter Rams》— Klaus Klemp & Keiko Ueki-Polet (2009); 《Designing Design（设计中的设计）》— Kenya Hara（原研哉） (2007) | 以迪特·拉姆斯「好设计十原则」与日本实用设计脉络为代表：产品退居背景服务使用者，操作与穿脱逻辑清晰、比例克制、耐看且不追逐短期潮流。 |
+| `aes-scandinavian_modern` | `129343c61ffd` | `featured` | 北欧现代主义 | Scandinavian Modern, Nordic Modernism, 斯堪的纳维亚现代 | 1930–1960 年代 · 北欧（丹麦 / 芬兰 / 瑞典） | 《Scandinavian Design》— Charlotte Fiell & Peter Fiell (2002); 《Experiencing Architecture（体验建筑）》— Steen Eiler Rasmussen (1959) | 将功能主义与温和人性化尺度结合，善用浅色天然木材（桦木、橡木、松木）、柔和曲木工艺与高采光低对比色调来应对高纬度冬季。 |
+| `aes-wabi_sabi` | `cea53e593418` | `featured` | 侘寂 | wabi-sabi, 侘び寂び, Wabi Sabi | 15–16 世纪（室町至桃山时代） · 日本 | 《Wabi-Sabi: for Artists, Designers, Poets & Philosophers》— Leonard Koren (1994); 《The Book of Tea（茶之书）》— Okakura Kakuzō（冈仓天心） (1906) | 源自日本茶道美学体系，强调不完美、非对称、自然老化与质朴材料本色；排斥工业抛光的完美表面，重视时间在器物与空间中留下的磨损痕迹。 |
+| `aes-critical_regionalism` | `6a54a67dd4fa` | `approved` | 批判性地域主义 | Critical Regionalism, 地域现代主义 | 1980 年代起 · 国际（理论成型于欧美与日本/瑞士实践） | 《Modern Architecture: A Critical History（现代建筑：一部批判的历史）》— Kenneth Frampton (1980) | 抵制全球同质化玻璃盒子，同时拒绝复古仿古，主张用现代构造语言回应具体场所的地形、气候、光线与地方石木材料。 |
+| `aes-mingei` | `f510b04ba99c` | `approved` | 民艺 | Mingei, 民藝, Folk Craft | 1920–1930 年代 · 日本 | 《The Unknown Craftsman: A Japanese Insight into Beauty（工艺之道）》— Sōetsu Yanagi（柳宗悦） (1972) | 由柳宗悦发起的民众工艺运动，推崇无名工匠为日常实用而作、取材当地天然原料、经反复使用而耐久耐看的器物与织物。 |
+| `aes-shibui` | `958e0560c3bc` | `approved` | 涩味 | Shibui, Shibusa, 渋い | 江户时代起（20 世纪由柳宗悦理论化） · 日本 | 《The Unknown Craftsman（工艺之道）》— Sōetsu Yanagi（柳宗悦） (1972); 《In Praise of Shadows（阴翳礼赞）》— Jun'ichirō Tanizaki（谷崎润一郎） (1933) | 指表面素净、低饱和、初看并不抢眼，但在近看纹理、织法、釉面或光影过渡时显现丰富细节与克制层次的审美品质。 |
+| `aes-deconstructivism` | `da1efc75bee4` | `approved` | 解构主义 | Deconstructivism, Deconstruction, 解构 | 1980–1990 年代 · 欧洲 / 日本 | 《Deconstructivist Architecture》— Philip Johnson & Mark Wigley (1988) | 主动打破传统对称、完整收边与结构隐藏规则，通过错位拼接、外露缝线、反穿重组与非正交体块暴露制作过程本身。 |
+| `aes-mid_century_modern` | `c7229dca753e` | `approved` | 中世纪现代 | Mid-Century Modern, MCM, 中世纪现代主义 | 1945–1969 · 美国 / 北欧 | 《Mid-Century Modern: Furniture of the 1950s》— Cara Greenberg (1984) | 战后融合胶合板热弯、玻璃纤维与轻型钢材的现代设计潮流，以有机曲线结合利落斜细腿、大面玻璃窗与明快克制的色彩比例为标志。 |
+
+## 二、哲学与思想概念（`fitmvp_ready_idea_concepts` → `IDEA-` · 严禁独立推荐，只作解释）
+
+| ID | sha256 | 状态 | 名称 | 别名 | 源起年代/地域 | 核心书目来源 | 关联审美 | 客观摘要 |
+|---|---|---|---|---|---|---|---|---|
+| `idea-form_follows_function` | `4bf3640f2fac` | `featured` | 形式追随功能 | Form Follows Function, 功能决定形式 | 1896 年起（芝加哥学派至包豪斯） · 美国 / 德国 | 《The Tall Office Building Artistically Considered（Kindergarten Chats 收录）》— Louis H. Sullivan (1896); 《The New Architecture and the Bauhaus》— Walter Gropius (1935) | aes-bauhaus_functionalism, aes-quiet_utilitarian, aes-scandinavian_modern | 由建筑师路易斯·沙利文提出的设计命题：器物与建筑的外形应当直接由其使用目的与结构需求推导而出，而非套用历史装饰外壳。 |
+| `idea-impermanence` | `004a985313a3` | `featured` | 无常 | Mujō, 無常, Impermanence, Anicca | 古代佛教思想（日本镰仓/室町时代深刻影响审美） · 印度 / 日本 | 《徒然草（Tsurezuregusa / Essays in Idleness）》— 吉田兼好（Yoshida Kenkō） (1330); 《Wabi-Sabi: for Artists, Designers, Poets & Philosophers》— Leonard Koren (1994) | aes-wabi_sabi, aes-shibui | 万事万物处于持续生成与衰变之中，没有恒久静止的完美状态；在审美中衍生出接纳磨损、褪色、老旧与短暂之美的观念。 |
+| `idea-less_is_more` | `1040174c580f` | `featured` | 少即是多 | Less is More, 减法原则 | 20 世纪初现代主义建筑 · 德国 / 美国 | 《The Artless Word: Mies van der Rohe on the Building Art》— Fritz Neumeyer (1991); 《Minimum》— John Pawson (1996) | aes-minimalism, aes-bauhaus_functionalism, aes-quiet_utilitarian | 由密斯·凡·德·罗在现代建筑语境中发扬的原则：削减次要构图与装饰后，剩余的比例、结构交接与材料质地会获得更高的表现密度。 |
+| `idea-ma` | `893798b12c59` | `featured` | 间 | Ma, 間, Negative Space, 留白 | 日本传统空间与艺道观念 · 日本 | 《Ma: Space-Time in Japan》— Arata Isozaki（矶崎新） (1979) | aes-wabi_sabi, aes-minimalism | 「间」并非单纯的空洞，而是两物之间、声音之间或结构之间刻意留出的张力与停顿；它让留白本身成为构成节奏的积极元素。 |
+| `idea-phenomenology_of_space` | `dab13e5b1d05` | `featured` | 空间现象学 | Architectural Phenomenology, 空间的诗学, 身体知觉 | 1958 年至当代 · 法国 / 芬兰 / 瑞士 | 《The Poetics of Space（空间的诗学）》— Gaston Bachelard（加斯东·巴什拉） (1958); 《The Eyes of the Skin: Architecture and the Senses（肌肤之目）》— Juhani Pallasmaa (1996); 《Thinking Architecture（思考建筑）》— Peter Zumthor (1998) | aes-critical_regionalism, aes-brutalism | 把建筑与器物视为全身感官（触觉、温度、回声、气味与光线移动）的经验场，而不只是平面摄影上的视觉构图。 |
+| `idea-truth_to_materials` | `e5454526294e` | `featured` | 忠于材料 | Truth to Materials, 材料诚实性 | 19 世纪中叶至 20 世纪现代主义 · 英国 / 欧洲 | 《The Seven Lamps of Architecture（建筑的七盏明灯）》— John Ruskin (1849); 《The New Brutalism: Ethic or Aesthetic?》— Reyner Banham (1966) | aes-brutalism, aes-critical_regionalism, aes-deconstructivism | 主张任何材料都应依其真实物理特性被使用和显现，不把木材涂成石材、不隐藏承重结构，以此建立视觉与触觉上的诚实感。 |
+| `idea-use_beauty` | `811da09ff1f5` | `approved` | 用之美 | Beauty of Utility, 实用之美 | 1920 年代（民艺理论核心） · 日本 | 《工艺之道（Kōgei no Michi / The Unknown Craftsman）》— Sōetsu Yanagi（柳宗悦） (1928) | aes-mingei, aes-scandinavian_modern, aes-quiet_utilitarian | 日常器物与衣着的美诞生于反复使用与贴合人手/身体尺度的过程中，脱离使用而纯粹供奉陈列的饰品反而会失去生命力。 |
+| `idea-yoin_shadow` | `4324c7db3259` | `approved` | 阴翳美学 | In Praise of Shadows, 阴翳礼赞, 幽玄微光 | 1933 年（总结日本传统光影经验） · 日本 | 《In Praise of Shadows（阴翳礼赞）》— Jun'ichirō Tanizaki（谷崎润一郎） (1933) | aes-shibui, aes-wabi_sabi | 认为美并不必然诞生于强光直射的明艳物体，而常藏在微暗阴影、漫射纸光与哑光深色表面之间；弱光能放大材质的微弱起伏与深沉色调。 |

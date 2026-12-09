@@ -11,15 +11,20 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from src.config import (
+    ARCH_SHOT_TYPES,
     BANNED_FLUFF_WORDS,
     BRAND_MAP,
     COLOR_CASTS,
+    CONCEPT_KINDS,
     CURATION_LEDGER_PATH,
     CURATION_STATUSES,
     DATA_DIR,
     DB_PATH,
+    DOMAIN_CURATION_LEDGER_PATH,
+    DOMAIN_NAMES,
     EVAL_CASES_DIR,
     EVAL_LOG_PATH,
+    HOME_SHOT_TYPES,
     IMAGES_DIR,
     JSON_SNAPSHOT_PATH,
     MANIFEST_PATH,
@@ -43,7 +48,19 @@ from src.db import (
     sync_ledger_from_db,
     update_look_curation,
 )
+from src.domain_db import (
+    export_domain_snapshots,
+    find_domain_records_by_sha256,
+    get_domain_record_by_id,
+    update_domain_curation,
+)
 from src.models import LookRecord
+from src.wiki.domain_manager import (
+    export_domain_for_fitmvp,
+    lint_domains,
+    sync_domain_wiki,
+    validate_domain_curation_item,
+)
 from src.wiki.eval_runner import (
     append_badcase,
     evaluate_case_file,
@@ -444,31 +461,42 @@ def sync_wiki(
         queue_lines.append("| - | - | 0 | - | 全部素材均已质检完毕 |")
     (catalog_dir / "unreviewed_queue.md").write_text("\n".join(queue_lines) + "\n", encoding="utf-8")
 
+    # 5.5 Multi-domain catalogs (home, arch, concepts, persons)
+    domain_summary = sync_domain_wiki(db_path=db_path, wiki_dir=wiki_dir)
+
     # 6. Master index: wiki/index.md
     reviewed_total = len(looks) - status_counts["unreviewed"]
     progress_pct = round((reviewed_total / len(looks)) * 100, 1) if looks else 0.0
     index_lines = [
         "# DATA LLM Wiki — 素材资产总索引",
         "",
-        f"> 上游素材资产层与质检知识库（为下游 `FitMVP` 提供干净、稳定、零 ID 漂移的数据支持）。",
+        f"> 上游素材资产层与质检知识库（为下游 `FitMVP` 提供干净、稳定、零 ID 漂移的多域数据支持，兼作个人外置大脑与产品上游池）。",
         f"> 最近同步：`{synced_at}` · 快照版本：`{snapshot_at}`",
         "",
         "## 一、资产池概览（Dashboard）",
         "",
         "| 指标 | 数值 | 说明 |",
         "|---|---|---|",
-        f"| 总素材数 | **{len(looks)}** | 覆盖 **{len(by_brand)}** 个品牌 |",
-        f"| FitMVP 可用池（`approved` + `featured`） | **{len(ready_looks)}** | 精选 `{status_counts['featured']}` + 可用 `{status_counts['approved']}`（对应 SQLite 视图 `fitmvp_ready_looks`） |",
-        f"| 待质检（`unreviewed`） | **{status_counts['unreviewed']}** | 质检完成率 `{progress_pct}%` |",
-        f"| 已软废弃（`rejected`） | **{status_counts['rejected']}** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |",
+        f"| 总素材数（穿搭 Looks） | **{len(looks)}** | 覆盖 **{len(by_brand)}** 个品牌 |",
+        f"| FitMVP 穿搭可用池（`approved` + `featured`） | **{len(ready_looks)}** | 精选 `{status_counts['featured']}` + 可用 `{status_counts['approved']}`（对应 SQLite 视图 `fitmvp_ready_looks`） |",
+        f"| 穿搭待质检（`unreviewed`） | **{status_counts['unreviewed']}** | 质检完成率 `{progress_pct}%` |",
+        f"| 穿搭已软废弃（`rejected`） | **{status_counts['rejected']}** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |",
         f"| 历史归档（`archived`） | **{status_counts['archived']}** | 暂不推送给下游 |",
+        f"| 家居可用池（`home` · 可推荐实体） | **{domain_summary['home']['ready']}** / {domain_summary['home']['total']} | 精选 `{domain_summary['home']['featured']}` · 可用 `{domain_summary['home']['approved']}` · 待审 `{domain_summary['home']['unreviewed']}`（视图 `fitmvp_ready_home`） |",
+        f"| 建筑可用池（`arch` · 可推荐实体） | **{domain_summary['arch']['ready']}** / {domain_summary['arch']['total']} | 精选 `{domain_summary['arch']['featured']}` · 可用 `{domain_summary['arch']['approved']}` · 待审 `{domain_summary['arch']['unreviewed']}`（视图 `fitmvp_ready_arch`） |",
+        f"| 概念与哲学可用池（`concepts` · 书目整理） | **{domain_summary['concepts']['ready']}** / {domain_summary['concepts']['total']} | 审美枢纽 `{domain_summary['concepts_aesthetic_ready']}` + 思想概念 `{domain_summary['concepts_idea_ready']}`（不作独立推荐） |",
+        f"| 人物意象锚点池（`persons` · 独立非推荐） | **{domain_summary['persons']['ready']}** / {domain_summary['persons']['total']} | 精选 `{domain_summary['persons']['featured']}` · 可用 `{domain_summary['persons']['approved']}`（`recommendable=false`，视图 `fitmvp_ready_persons_anchor_only`） |",
         "",
         "## 二、核心导航",
         "",
-        "- **下游供数总表（FitMVP 入口）**：[catalog/approved.md](catalog/approved.md)",
-        "- **待质检队列**：[catalog/unreviewed_queue.md](catalog/unreviewed_queue.md)",
-        "- **已废弃账本**：[catalog/rejected.md](catalog/rejected.md)",
-        "- **质检标准与枚举词表**：[schema/curation.md](schema/curation.md)",
+        "- **穿搭下游供数总表（FitMVP 入口）**：[catalog/approved.md](catalog/approved.md)",
+        "- **家居可用总表（`HOM-` 上游）**：[catalog/home_approved.md](catalog/home_approved.md)",
+        "- **建筑可用总表（`ARC-` 上游）**：[catalog/arch_approved.md](catalog/arch_approved.md)",
+        "- **概念与哲学书目总表（`AES-` / `IDEA-` 上游）**：[catalog/concepts_approved.md](catalog/concepts_approved.md)",
+        "- **人物意象锚点总表（`PER-` 上游 · 不可独立推荐）**：[catalog/persons_anchor_approved.md](catalog/persons_anchor_approved.md)",
+        "- **待质检队列**：[catalog/unreviewed_queue.md](catalog/unreviewed_queue.md) · 多域待审：[catalog/domain_unreviewed_queue.md](catalog/domain_unreviewed_queue.md)",
+        "- **已废弃账本**：[catalog/rejected.md](catalog/rejected.md) · 多域已弃：[catalog/domain_rejected.md](catalog/domain_rejected.md)",
+        "- **质检标准与枚举词表**：穿搭 [schema/curation.md](schema/curation.md) · 多域 [schema/domain-curation.md](schema/domain-curation.md)",
         "- **上游 ↔ FitMVP 对接契约**：[contracts/fitmvp-interface.md](contracts/fitmvp-interface.md)",
         "- **LLM 质检评估标准与 Badcase 台账**：[../eval/eval-log.md](../eval/eval-log.md)",
         "- **未采集 / 受阻品牌探活记录**：[brands/_unreachable.md](brands/_unreachable.md)",
@@ -505,6 +533,7 @@ def sync_wiki(
         "unreviewed": status_counts["unreviewed"],
         "rejected": status_counts["rejected"],
         "brands": len(by_brand),
+        "domains": domain_summary,
         "wiki_dir": str(wiki_dir),
     }
 
@@ -617,6 +646,18 @@ def lint_data_and_wiki(
                     }
                 )
 
+    # Multi-domain integrity & ledger checks (home, arch, concepts, persons)
+    domain_ledger_path = ledger_path.parent / "domain_curation_ledger.json"
+    domain_lint = lint_domains(
+        db_path=db_path,
+        data_dir=data_dir,
+        ledger_path=domain_ledger_path,
+        verify_sha256=verify_sha256,
+    )
+    tracked_images.update(domain_lint["tracked_images"])
+    tracked_thumbs.update(domain_lint["tracked_thumbs"])
+    issues.extend(domain_lint["issues"])
+
     # Check orphan files on disk
     if images_dir.exists():
         for p in images_dir.rglob("*.jpg"):
@@ -698,6 +739,7 @@ def lint_data_and_wiki(
         "total_looks": len(looks),
         "ready_looks": ready_cnt,
         "unreviewed_looks": unreviewed_cnt,
+        "domain_counts": domain_lint["counts"],
         "fitmvp_sources_checked": fitmvp_checked,
         "error_count": len(errors),
         "warning_count": len(warnings),
@@ -1025,7 +1067,130 @@ def _cmd_resolve(args: argparse.Namespace) -> None:
         rec = get_look_by_id(args.sha256)
         if rec:
             matches = [rec]
-    print(json.dumps([m.model_dump() for m in matches], ensure_ascii=False, indent=2))
+    if matches:
+        print(json.dumps([m.model_dump() for m in matches], ensure_ascii=False, indent=2))
+        return
+    dom_matches = find_domain_records_by_sha256(args.sha256)
+    if not dom_matches:
+        for dom in DOMAIN_NAMES:
+            drec = get_domain_record_by_id(dom, args.sha256)
+            if drec is not None:
+                dom_matches.append((dom, drec))
+    print(
+        json.dumps(
+            [{"domain": dom, **rec.model_dump()} for dom, rec in dom_matches],
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+
+
+def _cmd_domain_curate(args: argparse.Namespace) -> None:
+    domain = args.domain
+    updated = []
+    if args.batch_json:
+        batch_data = json.loads(Path(args.batch_json).read_text(encoding="utf-8"))
+        if not isinstance(batch_data, list):
+            raise SystemExit("batch-json must contain a JSON array")
+        if not args.no_strict_eval:
+            failures = []
+            for entry in batch_data:
+                chk = validate_domain_curation_item(domain, entry, db_path=DB_PATH)
+                if not chk["passed"]:
+                    failures.append(chk)
+            if failures:
+                print(
+                    json.dumps(
+                        {"error": "domain_eval_gate_failed", "domain": domain, "failures": failures},
+                        ensure_ascii=False,
+                        indent=2,
+                    )
+                )
+                raise SystemExit(2)
+        for entry in batch_data:
+            rec = update_domain_curation(
+                domain,
+                entry["id"],
+                curation_status=entry.get("curation_status") or entry.get("status"),
+                shot_type=entry.get("shot_type"),
+                color_cast=entry.get("color_cast"),
+                color_reliable=entry.get("color_reliable"),
+                fact_verified=entry.get("fact_verified"),
+                reject_reason=entry.get("reject_reason"),
+                quality_score=entry.get("quality_score"),
+                curation_notes=entry.get("curation_notes") if "curation_notes" in entry else entry.get("notes"),
+                curated_by=entry.get("curated_by") or args.by,
+                export_snapshots=False,
+            )
+            if rec is not None:
+                updated.append(rec)
+        export_domain_snapshots(DB_PATH)
+    else:
+        if not args.ids:
+            raise SystemExit("Provide --ids or --batch-json")
+        for rid in args.ids:
+            payload = {
+                "id": rid,
+                "curation_status": args.status,
+                "shot_type": args.shot_type,
+                "color_cast": args.color_cast,
+                "color_reliable": None if args.color_reliable is None else args.color_reliable == "true",
+                "fact_verified": True if args.fact_verified else None,
+                "reject_reason": args.reject_reason,
+                "quality_score": args.score,
+                "curation_notes": args.notes or "",
+            }
+            if not args.no_strict_eval and args.status:
+                chk = validate_domain_curation_item(domain, payload, db_path=DB_PATH)
+                if not chk["passed"]:
+                    print(json.dumps(chk, ensure_ascii=False, indent=2))
+                    raise SystemExit(2)
+            rec = update_domain_curation(
+                domain,
+                rid,
+                curation_status=args.status,
+                shot_type=args.shot_type,
+                color_cast=args.color_cast,
+                color_reliable=payload["color_reliable"],
+                fact_verified=payload["fact_verified"],
+                reject_reason=args.reject_reason,
+                quality_score=args.score,
+                curation_notes=args.notes,
+                curated_by=args.by,
+                export_snapshots=False,
+            )
+            if rec is not None:
+                updated.append(rec)
+        export_domain_snapshots(DB_PATH)
+
+    if updated:
+        counts = Counter(r.curation_status for r in updated)
+        append_wiki_log(
+            f"domain-curate:{domain}",
+            f"{len(updated)} 条（{', '.join(f'{k}={v}' for k, v in counts.items())}）",
+            [f"by={args.by}", "ids=" + ", ".join(r.id for r in updated[:12])],
+        )
+        if not args.no_sync:
+            sync_wiki()
+
+    print(json.dumps({"domain": domain, "updated": len(updated), "ids": [r.id for r in updated]}, ensure_ascii=False, indent=2))
+
+
+def _cmd_domain_export(args: argparse.Namespace) -> None:
+    records = export_domain_for_fitmvp(
+        args.domain,
+        concept_kind=args.concept_kind,
+        featured_only=args.featured_only,
+        limit=args.limit,
+        mark_exported=args.mark_exported,
+    )
+    if args.format == "json":
+        print(json.dumps([r.model_dump() for r in records], ensure_ascii=False, indent=2))
+    else:
+        for r in records:
+            label = getattr(r, "name", None) or getattr(r, "title", "")
+            rec_flag = "可推荐" if getattr(r, "recommendable", False) else "非推荐"
+            print(f"{r.id:30s} | {r.sha256[:12]} | {r.curation_status:8s} | {rec_flag} | {label}")
 
 
 def _cmd_eval_check(args: argparse.Namespace) -> None:
@@ -1119,9 +1284,35 @@ def main() -> None:
     p_export.add_argument("--format", choices=["sources-md", "json", "table"], default="sources-md")
     p_export.set_defaults(func=_cmd_export_fitmvp)
 
-    p_res = sub.add_parser("resolve", help="Resolve a look by sha256 prefix or ID")
-    p_res.add_argument("sha256", help="Full or prefix sha256 (e.g. 12 chars) or Look ID")
+    p_res = sub.add_parser("resolve", help="Resolve a look or multi-domain asset by sha256 prefix or ID")
+    p_res.add_argument("sha256", help="Full or prefix sha256 (e.g. 12 chars) or Asset ID")
     p_res.set_defaults(func=_cmd_resolve)
+
+    p_dcur = sub.add_parser("domain-curate", help="Curate home, arch, concepts, or persons with quality gate")
+    p_dcur.add_argument("--domain", required=True, choices=list(DOMAIN_NAMES))
+    p_dcur.add_argument("--ids", nargs="*", help="Asset IDs to update")
+    p_dcur.add_argument("--batch-json", help="Path to JSON array of domain curation updates")
+    p_dcur.add_argument("--status", choices=list(CURATION_STATUSES))
+    p_dcur.add_argument("--shot-type", help="Shot type for home/arch")
+    p_dcur.add_argument("--color-cast", choices=list(COLOR_CASTS))
+    p_dcur.add_argument("--color-reliable", choices=["true", "false"])
+    p_dcur.add_argument("--fact-verified", action="store_true")
+    p_dcur.add_argument("--reject-reason", help="Reject reason code")
+    p_dcur.add_argument("--score", type=int, choices=[1, 2, 3, 4, 5])
+    p_dcur.add_argument("--notes", help="Objective curation note (no fluff words)")
+    p_dcur.add_argument("--by", default="cli")
+    p_dcur.add_argument("--no-strict-eval", action="store_true")
+    p_dcur.add_argument("--no-sync", action="store_true")
+    p_dcur.set_defaults(func=_cmd_domain_curate)
+
+    p_dexp = sub.add_parser("domain-export", help="Export ready home/arch/concepts/persons assets for FitMVP")
+    p_dexp.add_argument("--domain", required=True, choices=list(DOMAIN_NAMES))
+    p_dexp.add_argument("--concept-kind", choices=list(CONCEPT_KINDS), default=None)
+    p_dexp.add_argument("--featured-only", action="store_true")
+    p_dexp.add_argument("--limit", type=int, default=30)
+    p_dexp.add_argument("--mark-exported", action="store_true")
+    p_dexp.add_argument("--format", choices=["json", "table"], default="json")
+    p_dexp.set_defaults(func=_cmd_domain_export)
 
     p_ec = sub.add_parser("eval-check", help="Validate a triage batch JSON or eval case JSON against DATA rules")
     p_ec.add_argument("case_path", help="Path to JSON file to validate")

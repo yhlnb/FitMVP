@@ -133,6 +133,9 @@ def ensure_schema(conn: sqlite3.Connection) -> bool:
             conn.execute(f"ALTER TABLE looks ADD COLUMN {col_name} {col_def}")
             migrated = True
     conn.executescript(POST_MIGRATION_SQL)
+    from src.domain_db import ensure_domain_schema
+
+    ensure_domain_schema(conn)
     conn.commit()
     return migrated
 
