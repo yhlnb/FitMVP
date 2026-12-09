@@ -1,16 +1,16 @@
 # DATA LLM Wiki — 素材资产总索引
 
 > 上游素材资产层与质检知识库（为下游 `FitMVP` 提供干净、稳定、零 ID 漂移的多域数据支持，兼作个人外置大脑与产品上游池）。
-> 最近同步：`2026-12-09T16:11:45Z` · 快照版本：`2026-12-08T13:24:26Z`
+> 最近同步：`2026-12-09T16:15:43Z` · 快照版本：`2026-12-08T13:24:26Z`
 
 ## 一、资产池概览（Dashboard）
 
 | 指标 | 数值 | 说明 |
 |---|---|---|
 | 总素材数（穿搭 Looks） | **540** | 覆盖 **12** 个品牌 |
-| FitMVP 穿搭可用池（`approved` + `featured`） | **194** | 精选 `137` + 可用 `57`（对应 SQLite 视图 `fitmvp_ready_looks`） |
-| 穿搭待质检（`unreviewed`） | **117** | 质检完成率 `78.3%` |
-| 穿搭已软废弃（`rejected`） | **229** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |
+| FitMVP 穿搭可用池（`approved` + `featured`） | **205** | 精选 `145` + 可用 `60`（对应 SQLite 视图 `fitmvp_ready_looks`） |
+| 穿搭待质检（`unreviewed`） | **58** | 质检完成率 `89.3%` |
+| 穿搭已软废弃（`rejected`） | **277** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |
 | 历史归档（`archived`） | **0** | 暂不推送给下游 |
 | 家居可用池（`home` · 可推荐实体） | **6** / 8 | 精选 `6` · 可用 `0` · 待审 `0`（视图 `fitmvp_ready_home`） |
 | 建筑可用池（`arch` · 可推荐实体） | **7** / 9 | 精选 `5` · 可用 `2` · 待审 `0`（视图 `fitmvp_ready_arch`） |
@@ -36,7 +36,7 @@
 
 | 品牌 | 风格线（参考） | 总数 | 精选 | 可用 | 待审 | 已弃 | 档案页 |
 |---|---|---|---|---|---|---|---|
-| Aimé Leon Dore | `ivy_prep, classic_heritage, daily_ootd` | 67 | 0 | 0 | 59 | 8 | [brands/aime_leon_dore.md](brands/aime_leon_dore.md) |
+| Aimé Leon Dore | `ivy_prep, classic_heritage, daily_ootd` | 67 | 8 | 3 | 0 | 56 | [brands/aime_leon_dore.md](brands/aime_leon_dore.md) |
 | Our Legacy | `minimalist, daily_ootd, scandinavian_minimal` | 66 | 1 | 3 | 58 | 4 | [brands/our_legacy.md](brands/our_legacy.md) |
 | ssstein | `minimalist, daily_ootd, japanese_clean` | 64 | 30 | 22 | 0 | 12 | [brands/ssstein.md](brands/ssstein.md) |
 | Auralee | `minimalist, daily_ootd, japanese_clean` | 60 | 42 | 15 | 0 | 3 | [brands/auralee.md](brands/auralee.md) |
@@ -53,12 +53,12 @@
 
 | 构图类型 | 数量 |
 |---|---|
-| `full_body` | 185 |
-| `unknown` | 117 |
-| `flatlay_product` | 74 |
-| `closeup_detail` | 61 |
-| `half_body` | 55 |
-| `three_quarter` | 19 |
-| `editorial_mood` | 13 |
-| `multi_person` | 12 |
+| `full_body` | 195 |
+| `flatlay_product` | 81 |
+| `half_body` | 71 |
+| `closeup_detail` | 65 |
+| `unknown` | 58 |
+| `editorial_mood` | 26 |
+| `three_quarter` | 21 |
+| `multi_person` | 19 |
 | `collage` | 4 |

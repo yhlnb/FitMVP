@@ -1,16 +1,32 @@
 # 已废弃素材表（Rejected Ledger）
 
-> 自动同步时间：`2026-12-09T16:11:45Z` · 共 **229** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
+> 自动同步时间：`2026-12-09T16:15:43Z` · 共 **277** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
 
 | ID | sha256 | 品牌 | 季节 | 废弃原因 | 构图 | 备注 | 审核时间 |
 |---|---|---|---|---|---|---|---|
+| `aime_leon_dore-2025-001` | `bf821987ca8e` | Aimé Leon Dore | 2025 | `blog_cover` | `editorial_mood` | 3x3篮球锦标赛手绘插画文字海报，无人物与服装穿搭 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-2025-002` | `19f41817a41a` | Aimé Leon Dore | 2025 | `blog_cover` | `editorial_mood` | 帆船与自由女神像海景宣传图，非穿搭照 | `2026-12-08T14:31:28Z` |
+| `aime_leon_dore-2026-003` | `20f1a1065b43` | Aimé Leon Dore | 2026 | `blog_cover` | `editorial_mood` | 雪山风景联名预告封面图，中央覆盖白色品牌文字，非穿搭照 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-005` | `ade804657a0e` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 室内篮球场联名海报，中央覆盖白色Logo文字且人物背影过暗 | `2026-12-08T14:31:28Z` |
+| `aime_leon_dore-curated-009` | `a2440d505b3b` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 纽约街景与复古餐厅招牌空镜，中央覆盖白色品牌文字，非穿搭照 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-013` | `43ebaa6dcc3f` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 葡萄园双人坐姿背影风景封面照，中央覆盖白色品牌文字，非穿搭图 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-015` | `72244957e3a1` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 海上黑色帆船航行风景封面图，中央覆盖白色品牌文字，非穿搭图 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-017` | `60cfc48c0102` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 歌单封面复古生活照，画面中央覆盖大面积白色文字，非品牌服装穿搭图 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-020` | `392040f70f7b` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 湖边逆光双人背影风景封面照，中央覆盖白色品牌文字，非穿搭图 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-023` | `5f4a770b8f2e` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 工作室绘墙纪实老照片，中央覆盖白色品牌文字，属博客文化封面非穿搭展示 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-025` | `2c35dc214541` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 门店室内与庭院空镜，中央带白色品牌文字，非穿搭图 | `2026-12-08T14:31:28Z` |
+| `aime_leon_dore-curated-032` | `3cb0f5c36702` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 歌单封面复古雪景老照片，中央覆盖白色文字，非品牌服装穿搭 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-034` | `bfaf986e95ae` | Aimé Leon Dore | curated | `blog_cover` | `multi_person` | LIVE AT 214四人乐队暗光室内演奏宣传照，多人杂乱且乐器遮挡服装 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-045` | `627466722fa6` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 手球赛活动宣传海报，人物背影弯腰奔跑且画面四周与底部带活动文字，非穿搭展示 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-047` | `8287a3b7eb45` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 歌单封面复古儿童老照片，中央覆盖白色文字，非品牌服装穿搭 | `2026-12-09T16:15:43Z` |
 | `drakes-curated-005` | `567f17303631` | Drake's | curated | `blog_cover` | `multi_person` | 博客专题封面海报图，四周大白边并叠加紫色大号手写标题文字，画面为便利店内双人半身照 | `2026-12-09T16:09:31Z` |
 | `graphpaper-aw26-001` | `a80db42172cc` | Graphpaper | AW26 | `blog_cover` | `editorial_mood` | 画册文字封面页，卡其网格底纹配黑色标题与系列说明文案，无人物及服装 | `2026-12-09T15:01:46Z` |
 | `aime_leon_dore-curated-008` | `f5c95c7855f7` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 藏青半拉链卫衣胸口刺绣局部特写，无下装与全身比例 | `2026-12-08T14:31:28Z` |
+| `aime_leon_dore-curated-012` | `31d6acbb3f4a` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 男性头肩近景特写，仅见红色冷帽、灰卫衣帽檐及牛仔夹克领口，无完整穿搭比例 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-024` | `16fde94834fc` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 白色渔夫帽与格纹肩背特写，无完整穿搭 | `2026-12-08T14:31:28Z` |
+| `aime_leon_dore-curated-029` | `84853ef5484f` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 领口叠穿局部特写，展示浅驼斜纹夹克、浅蓝牛仔衬衫与白罗纹背心细节，无全身与下装 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-039` | `4f75e82247e1` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 背面肩颈局部特写，仅展示粗花呢棒球帽与橄榄绿连帽卫衣背部绣字，无下装与全身比例 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-057` | `36e0db66c517` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 腋下深酒红皮质公文包与钩针手套局部特写，无头部及完整上下装比例 | `2026-12-09T16:15:43Z` |
 | `auralee-2025-038` | `af449ec6d20d` | Auralee | 2025 | `closeup_only` | `closeup_detail` | 脚部与鞋靴局部特写图，仅见红大衣下摆、红袜与深棕双扣皮靴（对应 auralee-2025-002 的鞋履细节） | `2026-12-09T16:10:04Z` |
 | `auralee-2025-039` | `8e9483f8f3b5` | Auralee | 2025 | `closeup_only` | `closeup_detail` | 裤脚与鞋履局部特写图，仅见深蓝西裤脚与深棕联名运动鞋（对应 auralee-2025-003 的鞋履细节） | `2026-12-09T16:10:04Z` |
 | `drakes-curated-002` | `ab7963251327` | Drake's | curated | `closeup_only` | `closeup_detail` | 胸腰部局部特写，棕色双排扣工装夹克配彩色横条纹针织Polo与米白裤腰，头部与大腿以下出框 | `2026-12-09T16:09:31Z` |
@@ -75,6 +91,10 @@
 | `ssstein-curated-048` | `1da81f3ac1b6` | ssstein | curated | `duplicate_visual` | `three_quarter` | 与ssstein-curated-054同套同角度的近景裁切重复图，膝下及鞋履出框，保留全身图ssstein-curated-054 | `2026-12-09T16:11:45Z` |
 | `ssstein-curated-052` | `951b244fcb4d` | ssstein | curated | `duplicate_visual` | `full_body` | 与ssstein-curated-037同套白底棚拍重复图，本张大衣闭襟遮挡内搭卫衣与牛仔裤大部分细节，保留敞怀展示更清晰的ssstein-curated-037 | `2026-12-09T16:11:45Z` |
 | `ssstein-curated-056` | `6a4045b832d4` | ssstein | curated | `duplicate_visual` | `full_body` | 与ssstein-curated-036同套同墙面同角度黑白重复图（仅插袋侧首微调），保留正面结构更清晰的ssstein-curated-036 | `2026-12-09T16:11:45Z` |
+| `aime_leon_dore-2026-001` | `2ccf437f36d0` | Aimé Leon Dore | 2026 | `flatlay_product` | `flatlay_product` | Timberland联名浅驼色高帮靴单品静物图，无人物穿搭 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-2026-002` | `303d57961362` | Aimé Leon Dore | 2026 | `flatlay_product` | `flatlay_product` | 黑色皮革拼袖棒球夹克背面单品静物图，无人物穿着 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-001` | `87fce371eb02` | Aimé Leon Dore | curated | `flatlay_product` | `flatlay_product` | New Balance 993棕色与黑色皮革运动鞋双色平铺静物图，无人物穿搭 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-050` | `23707046d2a8` | Aimé Leon Dore | curated | `flatlay_product` | `flatlay_product` | New Balance RC56三色运动鞋堆叠单品静物图，无人物穿搭 | `2026-12-09T16:15:43Z` |
 | `drakes-aw00-001` | `be8266dd6fa6` | Drake's | AW00 | `flatlay_product` | `flatlay_product` | 棕灰底单品平铺图，米白色罗纹半高领粗针毛衣，无模特上身 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-015` | `817b8bac147a` | Drake's | curated | `flatlay_product` | `flatlay_product` | 木墙悬挂单品静物图，梅子红半拉链立领卫衣，无模特上身 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-019` | `0b733cf6ad85` | Drake's | curated | `flatlay_product` | `flatlay_product` | 墨绿教练夹克单品平铺图，无模特上身 | `2026-12-08T14:31:28Z` |
@@ -148,6 +168,12 @@
 | `noah-curated-011` | `ec05a923fe38` | Noah | curated | `flatlay_product` | `flatlay_product` | 白色口袋长袖T恤白底单品平铺图，左胸口袋带品牌刺绣标识，非真人穿搭图 | `2026-12-09T15:00:15Z` |
 | `noah-curated-012` | `f4609a15c782` | Noah | curated | `flatlay_product` | `flatlay_product` | 浅灰口袋长袖T恤白底单品平铺图 | `2026-12-08T14:31:28Z` |
 | `noah-curated-013` | `b877bc511161` | Noah | curated | `flatlay_product` | `flatlay_product` | 黑色短袖圆领T恤白底单品平铺图，左下摆带品牌刺绣标识，非真人穿搭图 | `2026-12-09T15:00:15Z` |
+| `aime_leon_dore-aw25-002` | `5eb610316775` | Aimé Leon Dore | AW25 | `heavy_crop` | `half_body` | 男性半身肖像，穿黑灰人字纹马甲配黑色短袖与皮革棒球帽，下装仅露极少裤腰边缘无法看清裤型与搭配比例 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-aw25-003` | `70d4ba283fda` | Aimé Leon Dore | AW25 | `heavy_crop` | `half_body` | 男性胸像特写海报，戴拼色棒球帽穿深绿冲锋衣，无下装且画面下方带活动文字 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-016` | `dc4fde672da0` | Aimé Leon Dore | curated | `heavy_crop` | `half_body` | 男性背面半身棚拍，展示深绿NB联名连帽卫衣背部印花，正面不可见且下装仅露极少裤腰边缘 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-027` | `516350caa020` | Aimé Leon Dore | curated | `heavy_crop` | `half_body` | 白底棚拍男性半身照，水洗砖红工装夹克配鹅黄T恤及浅黄渔夫帽，仅见极少玫红裤腰上缘无法判断下装版型 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-030` | `abedfd26a4f5` | Aimé Leon Dore | curated | `heavy_crop` | `half_body` | LIVE AT 214暗光坐姿半身海报，深棕皮夹克配米白华夫格上衣，下装裁切严重且画面底部带文字 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-035` | `bc61d228f1f8` | Aimé Leon Dore | curated | `heavy_crop` | `half_body` | 灰底棚拍男性半身照，藏青棉服叠穿牛仔夹克与提花冷帽，下装仅露极少裤腰边缘无法判断版型 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-051` | `d34bf7cff75c` | Aimé Leon Dore | curated | `heavy_crop` | `half_body` | 渔夫帽与亮黄上衣肩胸近景肖像，缺下装与廓形比例 | `2026-12-08T14:31:28Z` |
 | `auralee-2025-040` | `daf911d5baab` | Auralee | 2025 | `heavy_crop` | `half_body` | 上半身半身特写图，仅见深灰细条纹西装上半身与宝蓝连指手套，下装完全不可见（对应 auralee-2025-006 的局部细节） | `2026-12-09T16:10:04Z` |
 | `drakes-curated-001` | `093633b89702` | Drake's | curated | `heavy_crop` | `half_body` | 深灰背景半身棚拍，橄榄灰斜纹棉西装外套配浅蓝衬衫与姜黄几何领带，下装被腰部系挂蓝衫遮挡且膝上出框 | `2026-12-09T16:09:31Z` |
@@ -201,6 +227,7 @@
 | `ssstein-curated-030` | `00e0bab6343f` | ssstein | curated | `heavy_crop` | `half_body` | 与ssstein-curated-029同套的侧面半身裁切图，大腿上部截断，主要展示橄榄绿格纹西装袖肘贴布与立领细节，下装与鞋履缺失 | `2026-12-09T16:11:45Z` |
 | `ssstein-curated-038` | `c136e19a2693` | ssstein | curated | `heavy_crop` | `half_body` | 与ssstein-curated-039同套的侧面半身裁切图，大腿处截断，牛仔裤下段与鞋履缺失，正面叠穿结构不可见 | `2026-12-09T16:11:45Z` |
 | `studio_nicholson-aw26-006` | `7488f9b681a6` | Studio Nicholson | AW26 | `heavy_crop` | `half_body` | 纯白棚拍半身照，黑短外套+白衬衫+黑高腰西裤腰部，大腿以下与鞋履裁切缺失 | `2026-12-08T14:31:28Z` |
+| `aime_leon_dore-curated-014` | `a1dc9901a002` | Aimé Leon Dore | curated | `low_visibility` | `full_body` | LIVE AT 214暗光演出宣传照，男性坐姿怀抱电吉他遮挡腰腹，室内光线过暗致深绿运动套装细节不清且底部带文字 | `2026-12-09T16:15:42Z` |
 | `drakes-curated-011` | `1232abe29187` | Drake's | curated | `low_visibility` | `multi_person` | 林间三人户外合照，前景人物严重失焦虚化，后方两人下装被木质野餐桌遮挡，无法锁定单一清晰穿搭 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-036` | `c7b4cd2968ee` | Drake's | curated | `low_visibility` | `three_quarter` | 户外山林纯背面七分身照，穿藏青羽绒服配灰绿工装裤，正面结构完全不可见且背部被大号橘棕背包大面积遮挡 | `2026-12-09T16:09:31Z` |
 | `our_legacy-ss25-001` | `c9f473e0f823` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃拍摄存在大面积反光遮挡且含多人入镜，服装细节辨识度低 | `2026-12-08T14:31:28Z` |
@@ -209,7 +236,12 @@
 | `studio_nicholson-aw26-001` | `69313b3a63c8` | Studio Nicholson | AW26 | `low_visibility` | `three_quarter` | 暗光斜倚楼梯阴影过重，深色毛衣与裤装色彩和面料不可辨且小腿以下出框 | `2026-12-08T14:31:28Z` |
 | `studio_nicholson-aw26-003` | `32e9daa14ddd` | Studio Nicholson | AW26 | `low_visibility` | `half_body` | 室内强阴影暗光半身照，黑皮夹克细节模糊且缺下装与鞋履 | `2026-12-08T14:31:28Z` |
 | `studio_nicholson-aw26-005` | `753745daf172` | Studio Nicholson | AW26 | `low_visibility` | `closeup_detail` | 俯拍暗光沙发半身局部，大衣与背景融为一体且无下装 | `2026-12-08T14:31:28Z` |
+| `aime_leon_dore-aw25-001` | `bded918a2630` | Aimé Leon Dore | AW25 | `non_outfit` | `flatlay_product` | 戴绿帽系酒红方巾的泰迪熊玩偶假日系列宣传图，非人物穿搭 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-002` | `4396a95c3a16` | Aimé Leon Dore | curated | `non_outfit` | `editorial_mood` | 室内北极熊标本与NB联名标志宣传图，非人物穿搭 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-004` | `e44ad5742d4a` | Aimé Leon Dore | curated | `non_outfit` | `multi_person` | 双人远景坐阶梯街景宣传照，人物过小看不清服装细节 | `2026-12-08T14:31:28Z` |
+| `aime_leon_dore-curated-028` | `da9449bbcbe5` | Aimé Leon Dore | curated | `non_outfit` | `flatlay_product` | Technics联名墨绿金色黑胶唱机单品静物图，非服装穿搭 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-042` | `f095d0f876ef` | Aimé Leon Dore | curated | `non_outfit` | `editorial_mood` | 报纸填字游戏平面图文，无人物与服装穿搭 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-052` | `3945a0a25a29` | Aimé Leon Dore | curated | `non_outfit` | `flatlay_product` | La Marzocco联名墨绿咖啡机静物图，非服装穿搭 | `2026-12-09T16:15:43Z` |
 | `drakes-curated-008` | `6909c0aaf4ff` | Drake's | curated | `non_outfit` | `editorial_mood` | 黑白城市建筑风景空镜（台北101天际线），无人物及服装内容 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-013` | `b1fa38c5aeab` | Drake's | curated | `non_outfit` | `editorial_mood` | 室内工坊缝纫制作环境纪实照，透过内窗拍缝纫作业，无模特穿搭展示 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-029` | `a3c4566dfee7` | Drake's | curated | `non_outfit` | `collage` | 左右拼接双联图，左侧为电梯口人物七分身，右侧为金色电梯楼层牌静物，拼图构图不可用 | `2026-12-09T16:09:31Z` |
@@ -222,12 +254,28 @@
 | `noah-ss22-001` | `d44118039515` | Noah | SS22 | `non_outfit` | `collage` | 左右双图拼图展示两套不同穿搭，非单人独立穿搭图 | `2026-12-08T14:31:28Z` |
 | `our_legacy-ss25-011` | `efa2fa5ff1d4` | Our Legacy | SS25 | `non_outfit` | `multi_person` | 双人同框且有玻璃反光干扰，不符合单人清晰拆解要求 | `2026-12-08T14:31:28Z` |
 | `studio_nicholson-aw26-004` | `af746fcfb1bb` | Studio Nicholson | AW26 | `non_outfit` | `multi_person` | 双人街景远景合照，右侧人物下装裁切、左侧人物过小，不适合单套拆图 | `2026-12-08T14:31:28Z` |
+| `aime_leon_dore-curated-036` | `62e4607c0630` | Aimé Leon Dore | curated | `other` | `multi_person` | Porsche联名双人同等权重全身合影，无法锁定单一穿搭对象，且左侧全黑裤鞋与黑背景融合暗部细节不清 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-049` | `65115626c40d` | Aimé Leon Dore | curated | `other` | `multi_person` | NB联名三名男性与摩托车棚拍合影，多人重叠且右侧人物下装被遮挡，无法锁定单一穿搭对象 | `2026-12-09T16:15:43Z` |
 | `drakes-curated-030` | `55438f948fb9` | Drake's | curated | `other` | `multi_person` | 公园长椅父子双人互动合照，侧身坐姿且包含两名穿着主体，无法锁定单一穿搭对象 | `2026-12-09T16:09:31Z` |
 | `lemaire-aw26-018` | `188cd85f590a` | Lemaire | AW26 | `other` | `multi_person` | 双人棚拍合照，左侧女性模特半身被画面边缘裁切，同框呈现两套不同穿搭，不符合单人拆解标准 | `2026-12-09T16:10:57Z` |
 | `lemaire-aw26-053` | `98cb5bd9b140` | Lemaire | AW26 | `other` | `multi_person` | 男女双人棚拍合照，同框展示燕麦米色V领毛衣搭配不同下装的两套穿搭，不符合单人拆解标准 | `2026-12-09T16:10:57Z` |
 | `lemaire-aw26-055` | `6253ffae484d` | Lemaire | AW26 | `other` | `multi_person` | 男女双人棚拍合照，同框展示深棕系带阔腿裤配皮夹克与炭灰V领毛衣两套穿搭，不符合单人拆解标准 | `2026-12-09T16:10:57Z` |
 | `noah-aw22-001` | `791b1e3295e4` | Noah | AW22 | `other` | `collage` | 左右双图拼图，分别展示两套不同秋冬造型（左侧米白条纹立领外套配深色长裤与棕色绒面皮鞋，右侧灰色人字纹西装套装配针织毛衣与深棕皮鞋），非单人独立穿搭图 | `2026-12-09T15:00:15Z` |
+| `aime_leon_dore-curated-003` | `53680bbddaf6` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后半身肖像，穿米白华夫格上衣，胸口覆盖白色文字且无下装 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-007` | `c62370236712` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后女性半身肖像，胸口覆盖白色活动文字且仅见上衣无下装 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-010` | `81584c439a62` | Aimé Leon Dore | curated | `text_overlay` | `multi_person` | DJ台后双人半身肖像，胸口覆盖白色文字且无下装 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-018` | `4240c6afb313` | Aimé Leon Dore | curated | `text_overlay` | `multi_person` | DJ台后双人半身肖像，胸口覆盖白色活动文字且无下装 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-019` | `d9edeb67a756` | Aimé Leon Dore | curated | `text_overlay` | `multi_person` | 浴室双人女性全身宣传封面照，两名人物同等权重且画面中央覆盖白色品牌Logo文字，难以锁定单一穿搭对象 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-021` | `62a2255e8689` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后男性半身肖像，胸口覆盖白色活动文字且无下装 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-031` | `912136d47234` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后男性半身肖像，胸口覆盖白色活动文字且无下装 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-037` | `181b1fdb18c8` | Aimé Leon Dore | curated | `text_overlay` | `multi_person` | DJ台后三人女性半身肖像，胸口覆盖白色活动文字且无下装 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-038` | `5ee574b161da` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后男性半身肖像，胸口覆盖白色活动文字且无下装 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-043` | `503f029fe1cb` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后半身肖像，胸口覆盖大面积白色文字且无下装 | `2026-12-08T14:31:28Z` |
+| `aime_leon_dore-curated-044` | `16cccd215543` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后男性半身肖像，胸口覆盖白色活动文字且无下装 | `2026-12-09T16:15:42Z` |
+| `aime_leon_dore-curated-048` | `07ac6050b0a7` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后女性半身肖像，胸口覆盖白色活动文字且无下装 | `2026-12-09T16:15:43Z` |
+| `aime_leon_dore-curated-053` | `2833d5dbc9cc` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后男性半身肖像，胸口覆盖白色活动文字且无下装 | `2026-12-09T16:15:43Z` |
+| `aime_leon_dore-curated-056` | `3f80c2ea667e` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后女性半身肖像，胸口覆盖白色活动文字且无下装 | `2026-12-09T16:15:43Z` |
+| `aime_leon_dore-curated-059` | `0a64ddd96fa8` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后男性半身肖像，胸口覆盖白色活动文字且无下装 | `2026-12-09T16:15:43Z` |
 | `graphpaper-ss26-001` | `18c8d2bb4675` | Graphpaper | SS26 | `text_overlay` | `editorial_mood` | 画册封面图，卡其风衣侧面局部叠加满屏大字与品牌文案 | `2026-12-08T14:31:28Z` |
 | `j_press_jp-curated-001` | `1e07f073351b` | J.Press Originals | curated | `text_overlay` | `editorial_mood` | 暗光室内宣传封面图，灰绿花呢西装肩披紫针织衫配深色长裤与红棒球帽，画面正中覆盖大片日英文产品文字遮挡服装主体，大腿以下裁切 | `2026-12-09T15:01:00Z` |
 | `j_press_jp-curated-002` | `392eba94ca5d` | J.Press Originals | curated | `text_overlay` | `editorial_mood` | 坐姿暗光侧面宣传图，中央覆盖大片日英文产品介绍文字 | `2026-12-08T14:31:28Z` |

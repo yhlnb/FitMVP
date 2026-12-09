@@ -194,3 +194,10 @@
 
 ## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
 - 总计 540 张（可用 194 · 待审 117），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 59 张（rejected=48, featured=8, approved=3）
+- by=llm_triage
+- ids=aime_leon_dore-2025-001, aime_leon_dore-2026-001, aime_leon_dore-2026-002, aime_leon_dore-2026-003, aime_leon_dore-aw25-001, aime_leon_dore-aw25-002, aime_leon_dore-aw25-003, aime_leon_dore-curated-001, aime_leon_dore-curated-002, aime_leon_dore-curated-003, aime_leon_dore-curated-006, aime_leon_dore-curated-007...
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 540 张（可用 205 · 待审 58），错误 0 项，警告 0 项
