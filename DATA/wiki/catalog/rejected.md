@@ -1,15 +1,23 @@
 # 已废弃素材表（Rejected Ledger）
 
-> 自动同步时间：`2026-12-09T15:01:46Z` · 共 **76** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
+> 自动同步时间：`2026-12-09T16:09:31Z` · 共 **115** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
 
 | ID | sha256 | 品牌 | 季节 | 废弃原因 | 构图 | 备注 | 审核时间 |
 |---|---|---|---|---|---|---|---|
 | `aime_leon_dore-2025-002` | `19f41817a41a` | Aimé Leon Dore | 2025 | `blog_cover` | `editorial_mood` | 帆船与自由女神像海景宣传图，非穿搭照 | `2026-12-08T14:31:28Z` |
 | `aime_leon_dore-curated-005` | `ade804657a0e` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 室内篮球场联名海报，中央覆盖白色Logo文字且人物背影过暗 | `2026-12-08T14:31:28Z` |
 | `aime_leon_dore-curated-025` | `2c35dc214541` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 门店室内与庭院空镜，中央带白色品牌文字，非穿搭图 | `2026-12-08T14:31:28Z` |
+| `drakes-curated-005` | `567f17303631` | Drake's | curated | `blog_cover` | `multi_person` | 博客专题封面海报图，四周大白边并叠加紫色大号手写标题文字，画面为便利店内双人半身照 | `2026-12-09T16:09:31Z` |
 | `graphpaper-aw26-001` | `a80db42172cc` | Graphpaper | AW26 | `blog_cover` | `editorial_mood` | 画册文字封面页，卡其网格底纹配黑色标题与系列说明文案，无人物及服装 | `2026-12-09T15:01:46Z` |
 | `aime_leon_dore-curated-008` | `f5c95c7855f7` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 藏青半拉链卫衣胸口刺绣局部特写，无下装与全身比例 | `2026-12-08T14:31:28Z` |
 | `aime_leon_dore-curated-024` | `16fde94834fc` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 白色渔夫帽与格纹肩背特写，无完整穿搭 | `2026-12-08T14:31:28Z` |
+| `drakes-curated-002` | `ab7963251327` | Drake's | curated | `closeup_only` | `closeup_detail` | 胸腰部局部特写，棕色双排扣工装夹克配彩色横条纹针织Polo与米白裤腰，头部与大腿以下出框 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-003` | `5d14995e0010` | Drake's | curated | `closeup_only` | `closeup_detail` | 胸胯部局部特写，深炭灰外套配白细竖条纹立领衬衫与深灰西裤腰头，头部与下半身出框 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-018` | `a53c17ff43f7` | Drake's | curated | `closeup_only` | `closeup_detail` | 胸部局部特写，展示深橄榄灰字母贴布教练夹克格纹内衬与中蓝丹宁衬衫领口，头部与下装全部出框 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-022` | `d963bef28d49` | Drake's | curated | `closeup_only` | `closeup_detail` | 胸部局部特写，展示中蓝双袋丹宁工装衬衫胸袋与明线工艺，头部与下装全部出框 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-028` | `d697208a3717` | Drake's | curated | `closeup_only` | `closeup_detail` | 蓝白细竖条纹牛津布面料微距特写，无服装轮廓与模特 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-037` | `ab977b46b18b` | Drake's | curated | `closeup_only` | `closeup_detail` | 林间枯木坐姿躯干局部特写，亮绿羽绒马甲配红藏青横条纹橄榄球衫与炭灰工装裤，头部与膝下均出框 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-049` | `94b9647dd75a` | Drake's | curated | `closeup_only` | `closeup_detail` | 蓝灰背景棚拍头肩领口特写，人字纹粗花呢大衣叠穿格纹衫、红围巾与米白高领毛衣，胸部以下及下装全部出框 | `2026-12-09T16:09:31Z` |
 | `j_press-curated-018` | `c65d61a4158e` | J.Press | curated | `closeup_only` | `closeup_detail` | 油蜡夹克灯芯绒领口与品牌标局部特写 | `2026-12-08T14:31:28Z` |
 | `j_press-curated-039` | `4c32601e6ed5` | J.Press | curated | `closeup_only` | `closeup_detail` | 藏青毛衣胸口文字印花局部特写 | `2026-12-08T14:31:28Z` |
 | `j_press_jp-curated-013` | `9281f5c2b9b3` | J.Press Originals | curated | `closeup_only` | `closeup_detail` | 藏青西装内袋与缝线细节特写 | `2026-12-08T14:31:28Z` |
@@ -18,10 +26,22 @@
 | `mfpen-aw26-030` | `2dc684ce2914` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 炭灰立领毛呢外套领口与袖口局部特写 | `2026-12-08T14:31:28Z` |
 | `mfpen-aw26-056` | `b348fbbe5884` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 深灰西装驳领与内搭领口局部特写 | `2026-12-08T14:31:28Z` |
 | `studio_nicholson-aw26-002` | `4980e2199684` | Studio Nicholson | AW26 | `closeup_only` | `closeup_detail` | 双人背影肩领局部特写，无完整穿搭 | `2026-12-08T14:31:28Z` |
+| `drakes-aw00-001` | `be8266dd6fa6` | Drake's | AW00 | `flatlay_product` | `flatlay_product` | 棕灰底单品平铺图，米白色罗纹半高领粗针毛衣，无模特上身 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-015` | `817b8bac147a` | Drake's | curated | `flatlay_product` | `flatlay_product` | 木墙悬挂单品静物图，梅子红半拉链立领卫衣，无模特上身 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-019` | `0b733cf6ad85` | Drake's | curated | `flatlay_product` | `flatlay_product` | 墨绿教练夹克单品平铺图，无模特上身 | `2026-12-08T14:31:28Z` |
+| `drakes-curated-020` | `fa7af37eb9c4` | Drake's | curated | `flatlay_product` | `flatlay_product` | 浅米布底单品平铺图，中蓝双袋明线丹宁工装衬衫，无模特上身 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-021` | `42f50e25f4d1` | Drake's | curated | `flatlay_product` | `flatlay_product` | 浅米布底单品平铺图，中蓝水洗宽松直筒牛仔裤，无模特上身 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-025` | `721327d48b4e` | Drake's | curated | `flatlay_product` | `flatlay_product` | 墨绿波点领带白底静物平铺图 | `2026-12-08T14:31:28Z` |
+| `drakes-curated-026` | `32e3e44d255c` | Drake's | curated | `flatlay_product` | `flatlay_product` | 浅白底静物平铺图，折叠蓝白条纹扣领衬衫配墨绿几何小方格领带，无模特上身 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-027` | `b7d7ac9b7a0e` | Drake's | curated | `flatlay_product` | `flatlay_product` | 白木板底单品平铺图，浅灰蓝细竖条纹扣领牛津衬衫，无模特上身 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-031` | `5d4d7ae755f1` | Drake's | curated | `flatlay_product` | `flatlay_product` | 浅白底单品静物图，藏青棉质旗帜刺绣棒球帽正面，无模特上身 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-032` | `009c008c3298` | Drake's | curated | `flatlay_product` | `flatlay_product` | 浅白底单品细节图，藏青棒球帽背面刺绣特写，无模特上身 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-034` | `ca487d6ca78a` | Drake's | curated | `flatlay_product` | `flatlay_product` | 深蓝丹宁工装外套木板平铺图，无模特上身 | `2026-12-08T14:31:28Z` |
+| `drakes-curated-035` | `24c39eb52781` | Drake's | curated | `flatlay_product` | `flatlay_product` | 浅白底单品平铺图，深褐底花鸟印花真丝方巾，无模特上身 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-039` | `912bb218fc52` | Drake's | curated | `flatlay_product` | `flatlay_product` | 林地地面配件静物图，迷彩橘色织带托特包及包内针织帽与方巾，无模特穿搭 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-042` | `b060ee86e1fe` | Drake's | curated | `flatlay_product` | `flatlay_product` | 浅布底单品静物图，黑棕拼色字母刺绣棒球帽，无模特上身 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-043` | `c75b951c64a9` | Drake's | curated | `flatlay_product` | `flatlay_product` | 米白红藏青横条纹橄榄球衫单品平铺图 | `2026-12-08T14:31:28Z` |
+| `drakes-curated-052` | `0215b13e1906` | Drake's | curated | `flatlay_product` | `flatlay_product` | 浅白底单品平铺图，藏青驼色格纹长袖套头法兰绒衬衫，无模特上身 | `2026-12-09T16:09:31Z` |
 | `j_press-curated-002` | `f6db647360b4` | J.Press | curated | `flatlay_product` | `flatlay_product` | 叠放棒球帽静物特写，无人物穿搭 | `2026-12-08T14:31:28Z` |
 | `j_press-curated-015` | `4e4a235405d6` | J.Press | curated | `flatlay_product` | `flatlay_product` | 黑底刺绣领带单品静物图 | `2026-12-08T14:31:28Z` |
 | `j_press-curated-020` | `dfae0a7069f1` | J.Press | curated | `flatlay_product` | `flatlay_product` | 墨绿圆领毛衣白底平铺图 | `2026-12-08T14:31:28Z` |
@@ -49,9 +69,22 @@
 | `noah-curated-012` | `f4609a15c782` | Noah | curated | `flatlay_product` | `flatlay_product` | 浅灰口袋长袖T恤白底单品平铺图 | `2026-12-08T14:31:28Z` |
 | `noah-curated-013` | `b877bc511161` | Noah | curated | `flatlay_product` | `flatlay_product` | 黑色短袖圆领T恤白底单品平铺图，左下摆带品牌刺绣标识，非真人穿搭图 | `2026-12-09T15:00:15Z` |
 | `aime_leon_dore-curated-051` | `d34bf7cff75c` | Aimé Leon Dore | curated | `heavy_crop` | `half_body` | 渔夫帽与亮黄上衣肩胸近景肖像，缺下装与廓形比例 | `2026-12-08T14:31:28Z` |
+| `drakes-curated-001` | `093633b89702` | Drake's | curated | `heavy_crop` | `half_body` | 深灰背景半身棚拍，橄榄灰斜纹棉西装外套配浅蓝衬衫与姜黄几何领带，下装被腰部系挂蓝衫遮挡且膝上出框 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-006` | `2705cccc4122` | Drake's | curated | `heavy_crop` | `half_body` | 室内弧形木护栏后方胸上人像，穿深蓝西装配绿印花领带与粉色口袋巾，腰部以下完全被遮挡 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-007` | `1dfd9ad10ba7` | Drake's | curated | `heavy_crop` | `half_body` | 咖啡馆坐姿半身人物照，仅见深棕外套上半身，缺下装与鞋履 | `2026-12-08T14:31:28Z` |
+| `drakes-curated-010` | `c568db5ed37e` | Drake's | curated | `heavy_crop` | `multi_person` | 室内双人半身照，左侧深灰西装与右侧深紫蓝灯芯绒西装均仅见大腿上部，多人且缺完整下装与鞋履 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-014` | `e4714482a21a` | Drake's | curated | `heavy_crop` | `half_body` | 黑白坐姿半身人像，穿菱格针织Polo配浅色棒球帽与墨镜，下装被膝上毛毯遮挡且出框 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-017` | `07d82aa01608` | Drake's | curated | `heavy_crop` | `half_body` | 黑白胸上半身人像，穿翻毛皮系扣外套与菱格针织Polo、戴灯芯绒棒球帽，腰部以下及下装完全出框 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-023` | `b7a5d1f299d5` | Drake's | curated | `heavy_crop` | `half_body` | 室内对镜系领带半身照，背影与镜中仅见炭黑外套、条纹衬衫与墨绿几何领带，下装完全出框 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-024` | `4c15bc855180` | Drake's | curated | `heavy_crop` | `half_body` | 白衬衫配绿波点领带与托特包半身裁切，头与下装均出框 | `2026-12-08T14:31:28Z` |
+| `drakes-curated-038` | `f856ae271e19` | Drake's | curated | `heavy_crop` | `half_body` | 户外山景半身照，米白红绿锯齿提花粗针高领毛衣配绿框墨镜，下装仅见极少量裤腰，缺完整下装与鞋履 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-040` | `9e21c920c7c8` | Drake's | curated | `heavy_crop` | `half_body` | 户外草地半身照，黑色半拉链厚羊毛衫内搭红蓝格纹衬衫配提花冷帽，卡其工装裤仅见大腿根部，缺完整下装与鞋履 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-041` | `9706fe6a9b69` | Drake's | curated | `heavy_crop` | `half_body` | 露营车前户外半身照，米白红紫宽条纹橄榄球衫肩披棕灰粗针毛衣，卡其裤仅见大腿上部，缺完整下装与鞋履 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-044` | `82f9cc9e9342` | Drake's | curated | `heavy_crop` | `half_body` | 湖畔坐姿半身照，棕灰青果领粗针拉链开衫配彩条纹冷帽与绿框墨镜，下装仅见极少量裤腰，缺完整下装与鞋履 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-046` | `fb99e98b6052` | Drake's | curated | `heavy_crop` | `half_body` | 蓝灰背景棚拍半身照，深藏青拉链羊毛短夹克配橘红针织Polo与紫灰费尔岛围巾，白裤仅露腰裆，缺完整下装与鞋履 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-050` | `ee81d2dc6c14` | Drake's | curated | `heavy_crop` | `half_body` | 蓝灰背景棚拍半身侧身照，白衬衫叠穿棕底彩色费尔岛针织开衫背心，牛仔裤仅见腰头极窄边缘，缺完整下装与鞋履 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-051` | `84221316a793` | Drake's | curated | `heavy_crop` | `half_body` | 半身棚拍，格纹半拉链卫衣+白高领+红领巾，仅见大腿上部，缺完整下装与鞋履 | `2026-12-08T14:31:28Z` |
+| `drakes-ss26-001` | `dc4226e73fae` | Drake's | SS26 | `heavy_crop` | `half_body` | 街头半身照，卡其灯芯绒翻领猎装夹克叠穿藏青衬衫与浅灰Polo、配绿色棒球帽，军绿下装仅露裤腰，缺完整下装与鞋履 | `2026-12-09T16:09:31Z` |
 | `j_press_jp-curated-005` | `73a4ee921bbd` | J.Press Originals | curated | `heavy_crop` | `half_body` | 户外横幅半身照，深灰西装内搭藏青华夫格圆领针织衫配同色西裤，仅裁切至腰胯插兜处，下装版型与鞋履完全出框 | `2026-12-09T15:01:00Z` |
 | `j_press_jp-curated-009` | `ce9842f53b1c` | J.Press Originals | curated | `heavy_crop` | `half_body` | 横幅半身照，蓝夹克+浅灰毛衣，仅见腰胯以上且缺下装与鞋履 | `2026-12-08T14:31:28Z` |
 | `lemaire-aw26-001` | `6520bfb6f4c3` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍半身照，橄榄棕西装外套与同色衬衫，大腿以下与鞋履裁切缺失 | `2026-12-08T14:31:28Z` |
@@ -60,6 +93,8 @@
 | `lemaire-aw26-041` | `bcb3d496c301` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍半身照，深棕双排扣粗纺夹克叠穿灰衬衫高领，缺下装与鞋履 | `2026-12-08T14:31:28Z` |
 | `lemaire-aw26-052` | `0937d5fe5353` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍半身照，粉棕圆领针织+咖棕长裤腰部，大腿以下裁切缺失 | `2026-12-08T14:31:28Z` |
 | `studio_nicholson-aw26-006` | `7488f9b681a6` | Studio Nicholson | AW26 | `heavy_crop` | `half_body` | 纯白棚拍半身照，黑短外套+白衬衫+黑高腰西裤腰部，大腿以下与鞋履裁切缺失 | `2026-12-08T14:31:28Z` |
+| `drakes-curated-011` | `1232abe29187` | Drake's | curated | `low_visibility` | `multi_person` | 林间三人户外合照，前景人物严重失焦虚化，后方两人下装被木质野餐桌遮挡，无法锁定单一清晰穿搭 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-036` | `c7b4cd2968ee` | Drake's | curated | `low_visibility` | `three_quarter` | 户外山林纯背面七分身照，穿藏青羽绒服配灰绿工装裤，正面结构完全不可见且背部被大号橘棕背包大面积遮挡 | `2026-12-09T16:09:31Z` |
 | `our_legacy-ss25-001` | `c9f473e0f823` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃拍摄存在大面积反光遮挡且含多人入镜，服装细节辨识度低 | `2026-12-08T14:31:28Z` |
 | `our_legacy-ss26-007` | `40ea5d73ef1e` | Our Legacy | SS26 | `low_visibility` | `full_body` | 蹲姿造型导致上下装版型与裤裙廓形被严重折叠遮挡，难以判断比例 | `2026-12-08T14:31:28Z` |
 | `ssstein-curated-055` | `4cd21f83e94b` | ssstein | curated | `low_visibility` | `half_body` | 黑白照片无法识别真实色彩，且为半身裁切缺下装与鞋履 | `2026-12-08T14:31:28Z` |
@@ -67,12 +102,16 @@
 | `studio_nicholson-aw26-003` | `32e9daa14ddd` | Studio Nicholson | AW26 | `low_visibility` | `half_body` | 室内强阴影暗光半身照，黑皮夹克细节模糊且缺下装与鞋履 | `2026-12-08T14:31:28Z` |
 | `studio_nicholson-aw26-005` | `753745daf172` | Studio Nicholson | AW26 | `low_visibility` | `closeup_detail` | 俯拍暗光沙发半身局部，大衣与背景融为一体且无下装 | `2026-12-08T14:31:28Z` |
 | `aime_leon_dore-curated-004` | `e44ad5742d4a` | Aimé Leon Dore | curated | `non_outfit` | `multi_person` | 双人远景坐阶梯街景宣传照，人物过小看不清服装细节 | `2026-12-08T14:31:28Z` |
+| `drakes-curated-008` | `6909c0aaf4ff` | Drake's | curated | `non_outfit` | `editorial_mood` | 黑白城市建筑风景空镜（台北101天际线），无人物及服装内容 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-013` | `b1fa38c5aeab` | Drake's | curated | `non_outfit` | `editorial_mood` | 室内工坊缝纫制作环境纪实照，透过内窗拍缝纫作业，无模特穿搭展示 | `2026-12-09T16:09:31Z` |
+| `drakes-curated-029` | `a3c4566dfee7` | Drake's | curated | `non_outfit` | `collage` | 左右拼接双联图，左侧为电梯口人物七分身，右侧为金色电梯楼层牌静物，拼图构图不可用 | `2026-12-09T16:09:31Z` |
 | `j_press_jp-curated-014` | `ed18ba71dba1` | J.Press Originals | curated | `non_outfit` | `editorial_mood` | 黑白纺织机储纬器机械特写，画面无人物与服装，属面料工艺专题非穿搭空镜图 | `2026-12-09T15:01:00Z` |
 | `lemaire-aw26-030` | `2038fcbd4b12` | Lemaire | AW26 | `non_outfit` | `multi_person` | 双人棚拍合照，左侧人物被裁切一半，不符合单人拆解标准 | `2026-12-08T14:31:28Z` |
 | `noah-aw21-001` | `6bda6ee6c23f` | Noah | AW21 | `non_outfit` | `collage` | 左右双图拼图，包含两套不同造型与半身裁切，非单张独立穿搭图 | `2026-12-08T14:31:28Z` |
 | `noah-ss22-001` | `d44118039515` | Noah | SS22 | `non_outfit` | `collage` | 左右双图拼图展示两套不同穿搭，非单人独立穿搭图 | `2026-12-08T14:31:28Z` |
 | `our_legacy-ss25-011` | `efa2fa5ff1d4` | Our Legacy | SS25 | `non_outfit` | `multi_person` | 双人同框且有玻璃反光干扰，不符合单人清晰拆解要求 | `2026-12-08T14:31:28Z` |
 | `studio_nicholson-aw26-004` | `af746fcfb1bb` | Studio Nicholson | AW26 | `non_outfit` | `multi_person` | 双人街景远景合照，右侧人物下装裁切、左侧人物过小，不适合单套拆图 | `2026-12-08T14:31:28Z` |
+| `drakes-curated-030` | `55438f948fb9` | Drake's | curated | `other` | `multi_person` | 公园长椅父子双人互动合照，侧身坐姿且包含两名穿着主体，无法锁定单一穿搭对象 | `2026-12-09T16:09:31Z` |
 | `noah-aw22-001` | `791b1e3295e4` | Noah | AW22 | `other` | `collage` | 左右双图拼图，分别展示两套不同秋冬造型（左侧米白条纹立领外套配深色长裤与棕色绒面皮鞋，右侧灰色人字纹西装套装配针织毛衣与深棕皮鞋），非单人独立穿搭图 | `2026-12-09T15:00:15Z` |
 | `aime_leon_dore-curated-043` | `503f029fe1cb` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后半身肖像，胸口覆盖大面积白色文字且无下装 | `2026-12-08T14:31:28Z` |
 | `graphpaper-ss26-001` | `18c8d2bb4675` | Graphpaper | SS26 | `text_overlay` | `editorial_mood` | 画册封面图，卡其风衣侧面局部叠加满屏大字与品牌文案 | `2026-12-08T14:31:28Z` |

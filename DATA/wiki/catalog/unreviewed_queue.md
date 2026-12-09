@@ -1,6 +1,6 @@
 # 待质检素材队列（Unreviewed Queue）
 
-> 自动同步时间：`2026-12-09T15:01:46Z` · 当前积压 **410** / 540 张。
+> 自动同步时间：`2026-12-09T16:09:31Z` · 当前积压 **365** / 540 张。
 > 质检标准见 [schema/curation.md](../schema/curation.md)。推荐使用画廊快捷键（`A` 通过 / `F` 精选 / `R` 废弃）或批量 LLM 视觉质检后执行 `curate --batch-json`。
 
 | 品牌 | Slug | 待审数 | 季节构成 | 示例待审 ID（前 5） |
@@ -11,5 +11,4 @@
 | Auralee | `auralee` | 51 | 2025(51) | `auralee-2025-001`, `auralee-2025-002`, `auralee-2025-003`, `auralee-2025-004`, `auralee-2025-005` |
 | mfpen | `mfpen` | 50 | AW26(50) | `mfpen-aw26-001`, `mfpen-aw26-002`, `mfpen-aw26-003`, `mfpen-aw26-004`, `mfpen-aw26-005` |
 | Lemaire | `lemaire` | 48 | AW26(48) | `lemaire-aw26-002`, `lemaire-aw26-003`, `lemaire-aw26-004`, `lemaire-aw26-005`, `lemaire-aw26-006` |
-| Drake's | `drakes` | 45 | curated(43), AW00(1), SS26(1) | `drakes-aw00-001`, `drakes-ss26-001`, `drakes-curated-001`, `drakes-curated-002`, `drakes-curated-003` |
 | J.Press | `j_press` | 44 | curated(44) | `j_press-curated-001`, `j_press-curated-003`, `j_press-curated-004`, `j_press-curated-005`, `j_press-curated-006` |

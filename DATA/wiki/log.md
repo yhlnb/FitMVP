@@ -152,3 +152,10 @@
 
 ## [2026-12-09] lint | 发现 0 项（err=0, warn=0）
 - 总计 540 张（可用 54 · 待审 410），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 45 张（rejected=39, approved=5, featured=1）
+- by=llm_triage
+- ids=drakes-aw00-001, drakes-curated-001, drakes-curated-002, drakes-curated-003, drakes-curated-004, drakes-curated-005, drakes-curated-006, drakes-curated-008, drakes-curated-009, drakes-curated-010, drakes-curated-011, drakes-curated-012...
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 540 张（可用 60 · 待审 365），错误 0 项，警告 0 项
