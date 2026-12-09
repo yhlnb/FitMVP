@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09T16:29:34Z",
-  "total_curated": 559,
+  "updated_at": "2026-12-09T16:30:02Z",
+  "total_curated": 570,
   "entries": {
     "0087c946d58d5b853bd63f34a1e55ff926c099299ae953bc3b6158e3703736b9": {
       "last_known_id": "mfpen-aw26-004",
@@ -707,6 +707,28 @@
       "quality_score": 4,
       "curation_notes": "正面全身秀场图，深棕宽松皮夹克+粉衬衫+棕短裤+中筒袜配黑皮鞋，比例清晰",
       "curated_at": "2026-12-09T14:33:17Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "0ffdf3ddece659d6b9656f2b7601bf9a76de40adcdb0ed033b3372618621a334": {
+      "last_known_id": "ssstein-curated-070",
+      "brand_slug": "ssstein",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，黑色绒面贴袋宽松落肩单排扣西装叠穿黑深V领针织、浅冰蓝圆领针织与白领边打底，配深灰双褶垂坠阔腿西裤及黑色光面皮鞋，领口层次清晰（左后方有两名虚化走秀模特）",
+      "curated_at": "2026-12-09T16:30:02Z",
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "runway",
@@ -2895,6 +2917,28 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "41300cf264fde3153bf72522cb67b54d98cd6990e96d8e0dad0bfb568a518afc": {
+      "last_known_id": "ssstein-curated-074",
+      "brand_slug": "ssstein",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，深红棕亮面皮革翻领拉链飞行员短夹克叠穿米驼宽条纹亨利领针织衫与纯白尖领衬衫（领摆外露），配黑色宽松及膝工装多袋百慕大短裤、浅卡其罗纹堆堆袜及深棕麂皮乐福鞋，色彩材质与比例完整清晰",
+      "curated_at": "2026-12-09T16:30:02Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "420e57302cd15aa3e3eee0744168cd0e80f95d13f7d67a47dbc0cd031ca39f32": {
       "last_known_id": "auralee-2025-060",
       "brand_slug": "auralee",
@@ -4482,6 +4526,27 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "64ca5f713f69637989fa57aed8c1554e169c360c6f7f14b593d78611c5289990": {
+      "last_known_id": "ssstein-curated-072",
+      "brand_slug": "ssstein",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，米白V领单排扣无袖针织开衫背心叠穿浅灰绿长袖圆领针织衫，配深藏青黑双褶垂坠阔腿西裤及黑色光面皮鞋，浅色叠穿比例清晰（后方左右各有虚化同行模特）",
+      "curated_at": "2026-12-09T16:30:02Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "65115626c40dca6b3646466bb71cf4219ebe19fbc506dd44fb9351c0e9dfc1b1": {
       "last_known_id": "aime_leon_dore-curated-049",
       "brand_slug": "aime_leon_dore",
@@ -4772,6 +4837,28 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "6ce0bbfa8dceae96cf82188b0d98670f938a02cac3eefd401ad82229bad4e98c": {
+      "last_known_id": "ssstein-curated-067",
+      "brand_slug": "ssstein",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，深咖棕麂皮立领拉链短夹克叠穿灰褐斜襟系黑细绳内搭马甲与白衬衫，配浅花灰宽松收口针织卫裤、中灰罗纹堆堆袜及深棕麂皮乐福鞋，主体层次清晰（后方左右有虚化同行模特入镜）",
+      "curated_at": "2026-12-09T16:30:02Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "6d4d04a0b0bd956990e98db5d66e05b78511735b00da5354d81b633a8a993987": {
       "last_known_id": "ssstein-curated-031",
@@ -5367,6 +5454,27 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "7b3e45492f799fb6fc349630f175c0c4b9fae36085474c3233374bccd9bd7e26": {
+      "last_known_id": "ssstein-curated-068",
+      "brand_slug": "ssstein",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，深咖棕V领单排扣无袖西装马甲内叠浅米领摆边与深炭灰罗纹圆领打底，配灰褐双褶垂坠阔腿西裤及沙色麂皮乐福鞋，主体完整清晰（左后方有远景跟走模特及右边缘袖角入框）",
+      "curated_at": "2026-12-09T16:30:02Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "7d38e89d102648dcfbbe948c55248cd7146d140deaae045e4273935f642200e7": {
       "last_known_id": "graphpaper-ss26-006",
       "brand_slug": "graphpaper",
@@ -5404,6 +5512,28 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "7d77e469c0c5467f385c9b861e0a3638835c7cabb4915073f29b40f61173b51a": {
+      "last_known_id": "ssstein-curated-069",
+      "brand_slug": "ssstein",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，黑色落肩宽松短款拉链夹克配可立起棕色皮革与米白羊羔毛翻领，内露灰褐不对称下摆内搭，配灰褐双褶垂坠阔腿西裤及深棕麂皮鞋，主体轮廓清晰（左后方门洞有虚化跟走模特）",
+      "curated_at": "2026-12-09T16:30:02Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "7e5928db3ad5a21bfff062ec8e90d1eeded0eabf39009270526802ab59c676cd": {
       "last_known_id": "lemaire-aw26-005",
@@ -5882,6 +6012,28 @@
       "quality_score": 5,
       "curation_notes": "正面全身秀场走秀图，深藏青黑毛呢长大衣（棕翻领内衬）叠穿灰褐系带斜襟中长夹克与深棕高领，配浅蓝水洗直筒牛仔裤及深棕麂皮鞋，层次与廓形完整",
       "curated_at": "2026-12-09T16:11:45Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "8a8e9106c7060ab0b26f818bd490ab5b0fa36067f8383d03a02dad7163848528": {
+      "last_known_id": "ssstein-curated-073",
+      "brand_slug": "ssstein",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，深棕黑绒面贴袋宽松西装外套内搭卡其棕黑宽条纹针织Polo衫（袖口外露），配深咖棕宽直筒长裤及深棕麂皮鞋，同色系层次清晰（右后方有离场模特背影）",
+      "curated_at": "2026-12-09T16:30:02Z",
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "runway",
@@ -7114,6 +7266,28 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "a665254ad6eb0518559550c2d9dc8fed609ff3982d28e55df2eebb8349ef67d3": {
+      "last_known_id": "ssstein-curated-066",
+      "brand_slug": "ssstein",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，深棕黑光面皮革翻驳领系带中长西装大衣叠穿米白尖领衬衫与白圆领T恤（袖口微露），配米白宽直筒长裤及黑色光面皮鞋，自然光下皮料光泽与黑白米对比清晰完整",
+      "curated_at": "2026-12-09T16:30:02Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "a745bc6b6358300b66be194ddfeb3475c300ee5e29e343e122e64718964c01fe": {
       "last_known_id": "ssstein-curated-042",
       "brand_slug": "ssstein",
@@ -7550,6 +7724,27 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "b087989394327d67ec9b67cb1295905f9856375910aeefe4372c6a433fe265da": {
+      "last_known_id": "ssstein-curated-065",
+      "brand_slug": "ssstein",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，黑色长毛拉绒马海毛圆领宽松毛衣内搭白色T恤露弧形下摆，配黑色双褶超宽垂坠阔腿西裤及黑色光面皮鞋，左臂搭中灰毛呢西装外套，光线自然且毛料肌理与比例清晰",
+      "curated_at": "2026-12-09T16:30:02Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "b12a7e49ab2962d15927ef04d5af834ee6488cb5444faec988e1ed9f22ae5d80": {
       "last_known_id": "ssstein-curated-058",
@@ -9528,6 +9723,27 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "e0f273524c9c24a4bcdc12d00a8791b4195ebf86c173cd6a1c00be4785444fbd": {
+      "last_known_id": "ssstein-curated-071",
+      "brand_slug": "ssstein",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "正面全身秀场走秀图，深咖棕宽松V领针织衫叠穿正红圆领针织与白T恤（领口与下摆三层清晰露边），配灰褐双褶垂坠阔腿西裤及黑色光面皮鞋，自然光下红棕撞色与整体比例完整清晰",
+      "curated_at": "2026-12-09T16:30:02Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "e1397c53be18fa37fee591a5379e468629fc219832bc2082c18336c2d0ec4b59": {
       "last_known_id": "our_legacy-ss27-011",
       "brand_slug": "our_legacy",
@@ -10543,6 +10759,29 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "f79f6554658c378fa58516c6ba5f8ea4220320023fd2bdc82dc45f4d8fdb4eb9": {
+      "last_known_id": "ssstein-curated-075",
+      "brand_slug": "ssstein",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "正面全身秀场走秀图，卡其灰插肩袖立领系带长款风衣叠穿白衬衫，斜挎黑色宽肩带光面皮包，配中蓝水洗直筒阔腿牛仔裤及黑色光面皮鞋，主体轮廓与配饰完整清晰（右后方有离场模特背影）",
+      "curated_at": "2026-12-09T16:30:02Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "runway",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "f7c28b332ddc82035a2c26a29a82982a88381fd5c91e247f53e3af8170a773e3": {
       "last_known_id": "mfpen-aw26-028",

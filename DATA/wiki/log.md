@@ -222,3 +222,10 @@
 
 ## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
 - 总计 656 张（可用 255 · 待审 97），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 11 张（featured=4, approved=7）
+- by=llm_triage
+- ids=ssstein-curated-065, ssstein-curated-066, ssstein-curated-067, ssstein-curated-068, ssstein-curated-069, ssstein-curated-070, ssstein-curated-071, ssstein-curated-072, ssstein-curated-073, ssstein-curated-074, ssstein-curated-075
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 656 张（可用 266 · 待审 86），错误 0 项，警告 0 项

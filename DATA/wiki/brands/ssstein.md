@@ -1,16 +1,16 @@
 # ssstein（`ssstein`）
 
-> 自动同步时间：`2026-12-09T16:29:34Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-09T16:30:02Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：ssstein
 - **Slug / Source**：`ssstein` / `ssstein_official`
 - **官网**：https://ssstein.com
 - **风格线（品牌级配置，仅供粗筛参考）**：`minimalist, daily_ootd, japanese_clean`
-- **当前素材数**：75 张（精选 `30` · 可用 `22` · 待审 `11` · 已弃 `12` · 归档 `0`）
+- **当前素材数**：75 张（精选 `34` · 可用 `29` · 待审 `0` · 已弃 `12` · 归档 `0`）
 - **季节分布**：`curated` (75)
 - **性别分布**：`unisex` (75)
-- **构图分布**：`full_body` (51) / `unknown` (11) / `three_quarter` (7) / `half_body` (4) / `closeup_detail` (2)
+- **构图分布**：`full_body` (62) / `three_quarter` (7) / `half_body` (4) / `closeup_detail` (2)
 
 ## 人工 / Agent 观察备注
 <!-- MANUAL_NOTES_START -->
@@ -24,30 +24,30 @@
 
 <!-- BRAND_TRAITS_START -->
 ### 版型与尺码
-- 外套以大幅落肩与宽肩箱型轮廓为主，大衣衣长普遍过膝至小腿中段，西装与短夹克袖长偏长常覆至虎口，强调垂坠体量｜证据：ssstein-curated-001, ssstein-curated-017, ssstein-curated-025, ssstein-curated-027, ssstein-curated-054
-- 下装高度集中于高腰双褶垂坠阔腿西裤及宽直筒水洗牛仔裤，裤脚普遍呈全长微堆叠覆鞋面；另有少量及膝百慕大短裤与修身针织短裤作上宽下短对比｜证据：ssstein-curated-001, ssstein-curated-007, ssstein-curated-015, ssstein-curated-023, ssstein-curated-058, ssstein-curated-062
-- 高频采用三层以上领口与下摆叠穿结构（大衣+内胆西装/夹克+针织+衬衫，或立领内搭+开领衬衫/深V叠穿），并以针织系腰强化腰线分割｜证据：ssstein-curated-001, ssstein-curated-004, ssstein-curated-007, ssstein-curated-010, ssstein-curated-043, ssstein-curated-064
+- 外套以大幅落肩与宽肩箱型轮廓为主，大衣及系带风衣/皮大衣衣长普遍至大腿中下段或过膝至小腿中段，西装与短夹克袖长偏长常覆至虎口，强调垂坠体量｜证据：ssstein-curated-001, ssstein-curated-017, ssstein-curated-025, ssstein-curated-054, ssstein-curated-066, ssstein-curated-075
+- 下装高度集中于高腰双褶垂坠阔腿西裤及宽直筒水洗牛仔裤，裤脚普遍呈全长微堆叠覆鞋面；另有及膝百慕大/工装短裤、修身针织短裤及收口针织卫裤配中筒堆堆袜作上宽下短或收脚对比｜证据：ssstein-curated-001, ssstein-curated-015, ssstein-curated-023, ssstein-curated-058, ssstein-curated-062, ssstein-curated-065, ssstein-curated-067, ssstein-curated-074
+- 高频采用三层以上领口与下摆叠穿结构（大衣/皮夹克+西装或斜襟系带马甲+针织+白衬衫露领露摆，或V领针织叠穿撞色圆领与白T恤），并常用同材质腰带、细皮绳或针织系腰强化腰线分割｜证据：ssstein-curated-001, ssstein-curated-004, ssstein-curated-010, ssstein-curated-043, ssstein-curated-066, ssstein-curated-067, ssstein-curated-071, ssstein-curated-074
 
 ### 常用面料
-- 秋冬外套与西装大量采用厚实顺毛/双面毛呢与细格纹精纺羊毛，呈现硬挺落肩结构与明显垂坠折痕｜证据：ssstein-curated-001, ssstein-curated-006, ssstein-curated-017, ssstein-curated-025, ssstein-curated-029
-- 皮革与绒面材质出镜率高，涵盖光面立领飞行员皮夹克、羊羔毛领拼接皮夹克、麂皮拉链夹克及漆皮大托特包，鞋履以麂皮乐福鞋/短靴与光面皮乐福鞋为主｜证据：ssstein-curated-012, ssstein-curated-019, ssstein-curated-022, ssstein-curated-046, ssstein-curated-047, ssstein-curated-062
-- 针织单品常见长毛拉绒马海毛（纯色与条纹）与细腻平纹羊毛针织，搭配粗坑灯芯绒、水洗丹宁及薄挺棉质衬衫形成表面肌理反差｜证据：ssstein-curated-010, ssstein-curated-012, ssstein-curated-018, ssstein-curated-020, ssstein-curated-023, ssstein-curated-058
+- 外套与西装大量采用厚实顺毛/双面毛呢、精纺垂坠羊毛与细格纹精纺毛料，呈现硬挺落肩结构与清晰双褶垂坠折痕｜证据：ssstein-curated-001, ssstein-curated-006, ssstein-curated-017, ssstein-curated-025, ssstein-curated-068, ssstein-curated-070
+- 皮革与绒面材质出镜率高，涵盖光面系带皮大衣、光面亮泽飞行员皮夹克、羊羔毛领皮革拼接短夹克、麂皮/绒面拉链夹克与贴袋西装，以及漆皮托特包与宽肩带光面皮斜挎包，鞋履以麂皮乐福鞋/短靴与黑色光面皮鞋为主｜证据：ssstein-curated-012, ssstein-curated-019, ssstein-curated-046, ssstein-curated-062, ssstein-curated-066, ssstein-curated-067, ssstein-curated-069, ssstein-curated-073, ssstein-curated-074, ssstein-curated-075
+- 针织单品常见长毛拉绒马海毛、细腻平纹/绒感V领羊毛针织、无袖开衫背心及宽细条纹Polo/亨利领针织，搭配粗坑灯芯绒、毛圈卫裤、水洗丹宁及薄挺棉质衬衫形成表面肌理反差｜证据：ssstein-curated-010, ssstein-curated-018, ssstein-curated-023, ssstein-curated-058, ssstein-curated-065, ssstein-curated-067, ssstein-curated-071, ssstein-curated-072, ssstein-curated-073, ssstein-curated-074
 
 ### 色板
-- 主基底色以灰色系（中灰、炭灰、灰蓝）、黑色系与棕色系（深咖、灰褐、暗棕）构成，常以同色系深浅叠穿或灰黑/棕灰冷暖中性对撞呈现｜证据：ssstein-curated-001, ssstein-curated-002, ssstein-curated-012, ssstein-curated-025, ssstein-curated-027, ssstein-curated-059
-- 辅助中性色包含白色系（纯白衬衫、T恤露边）、米色系（米白长裤、米驼鞋履、浅奶黄衬衫/针织）与驼卡其色系（卡其灰风衣、沙色麂皮鞋），用于提亮深色大衣或春夏造型｜证据：ssstein-curated-018, ssstein-curated-020, ssstein-curated-040, ssstein-curated-054, ssstein-curated-058, ssstein-curated-062
-- 季节点缀色以蓝色系（水洗浅/中蓝牛仔、浅冰蓝衬衫、原色深靛蓝）、绿色系（祖母绿针织、橄榄绿格纹、芥末黄绿马海毛）及红色系（正红短夹克、正红长毛呢大衣、正红高领针织）作为高饱和局部提亮｜证据：ssstein-curated-005, ssstein-curated-006, ssstein-curated-010, ssstein-curated-020, ssstein-curated-022, ssstein-curated-049, ssstein-curated-054, ssstein-curated-064
+- 主基底色以灰色系（中灰、炭灰、花灰、灰蓝）、黑色系与棕色系（深咖、灰褐、深红棕、暗棕）构成，常以同色系深浅叠穿或灰黑/棕灰冷暖中性对撞呈现｜证据：ssstein-curated-001, ssstein-curated-012, ssstein-curated-025, ssstein-curated-059, ssstein-curated-065, ssstein-curated-068, ssstein-curated-073, ssstein-curated-074
+- 辅助中性色包含白色系（纯白衬衫、T恤领摆露边）、米色系（米白长裤、米白针织背心、沙色麂皮鞋、浅奶黄衬衫/针织）与驼卡其色系（卡其灰风衣、米驼条纹针织、浅卡其堆堆袜），用于提亮深色外套或春夏造型｜证据：ssstein-curated-018, ssstein-curated-040, ssstein-curated-054, ssstein-curated-058, ssstein-curated-062, ssstein-curated-066, ssstein-curated-072, ssstein-curated-074, ssstein-curated-075
+- 季节点缀色以蓝色系（水洗浅/中蓝牛仔、浅冰蓝内搭/衬衫、原色深靛蓝）、绿色系（祖母绿针织、橄榄绿格纹、浅灰绿/鼠尾草绿针织、芥末黄绿马海毛）及红色系（正红短夹克、正红长大衣、正红高领/圆领内搭针织）作为局部提亮｜证据：ssstein-curated-005, ssstein-curated-010, ssstein-curated-020, ssstein-curated-022, ssstein-curated-054, ssstein-curated-064, ssstein-curated-070, ssstein-curated-071, ssstein-curated-072, ssstein-curated-075
 - 金属色系零星出现在黑色针织双向拉链与皮带金属扣件上，为深色上装提供细微纵向分割｜证据：ssstein-curated-021, ssstein-curated-025, ssstein-curated-053
 
 ### 价格带
 _待梳理_
 
 ### 拍摄惯例
-- 26FW 与 26SS 巴黎秀场图（26FW RUNWAY PARIS / 26SS RUNWAY PARIS）均为正面全身直拍，自然光或展厅均匀布光、无偏色且完整包含鞋履，服装轮廓与面料细节辨识度最高，但 26SS 多张构图右后方常带入前一位离场模特背影｜证据：ssstein-curated-001, ssstein-curated-010, ssstein-curated-058, ssstein-curated-061, ssstein-curated-062, ssstein-curated-064
+- 26FW 与 26SS 巴黎秀场图（26FW RUNWAY PARIS / 26SS RUNWAY PARIS）均为正面全身直拍，自然光或展厅均匀布光、无偏色且完整包含鞋履，服装轮廓与面料细节辨识度最高，但 26SS 秀场多张构图右后方或左后方门洞处常带入离场背影或跟走模特｜证据：ssstein-curated-001, ssstein-curated-010, ssstein-curated-058, ssstein-curated-061, ssstein-curated-064, ssstein-curated-065, ssstein-curated-067, ssstein-curated-070, ssstein-curated-072, ssstein-curated-073, ssstein-curated-075
 - 26FW LOOK by Krisztian Eder 造型图混合户外白墙自然光与白底棚拍胶片风格，棚拍图存在轻度胶片柔焦，且大量混杂黑白滤镜图（需标 color_reliable=false）、半身/领口细节裁切图以及同套同角度的全身与七分身成对重复图，入库前需重点去重与过滤裁切｜证据：ssstein-curated-028, ssstein-curated-033, ssstein-curated-036, ssstein-curated-037, ssstein-curated-041, ssstein-curated-048, ssstein-curated-050, ssstein-curated-052, ssstein-curated-056
 <!-- BRAND_TRAITS_END -->
 
-## 可供 FitMVP 选用清单（`approved` + `featured`：52 张）
+## 可供 FitMVP 选用清单（`approved` + `featured`：63 张）
 
 | ID | sha256 | 状态 | 构图 | 评分 | 季节 | 性别 | FitMVP 相对路径 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -80,6 +80,10 @@ _待梳理_
 | `ssstein-curated-059` | `740977c85a23` | `featured` | `full_body` | 5 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-059.jpg` | 正面全身秀场走秀图，灰褐宽肩立领拼色领口双排扣宽松西装内搭浅蓝衬衫（领尖与袖口外露），配深灰打褶阔腿西裤及深棕麂皮鞋，比例与垂坠结构清晰 |
 | `ssstein-curated-060` | `13111d0912a7` | `featured` | `full_body` | 5 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-060.jpg` | 正面全身秀场走秀图，浅奶黄V领宽松针织+卡其内搭+灰褐直筒西裤+深棕皮鞋，自然光清晰 |
 | `ssstein-curated-063` | `8cdbb4f81fc2` | `featured` | `full_body` | 5 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-063.jpg` | 正面全身秀场走秀图，白短袖衬衫叠穿黑针织背心+腰系浅米针织+黑阔腿裤+浅色鞋，层次清晰 |
+| `ssstein-curated-065` | `b08798939432` | `featured` | `full_body` | 5 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-065.jpg` | 正面全身秀场走秀图，黑色长毛拉绒马海毛圆领宽松毛衣内搭白色T恤露弧形下摆，配黑色双褶超宽垂坠阔腿西裤及黑色光面皮鞋，左臂搭中灰毛呢西装外套，光线自然且毛料肌理与比例清晰 |
+| `ssstein-curated-066` | `a665254ad6eb` | `featured` | `full_body` | 5 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-066.jpg` | 正面全身秀场走秀图，深棕黑光面皮革翻驳领系带中长西装大衣叠穿米白尖领衬衫与白圆领T恤（袖口微露），配米白宽直筒长裤及黑色光面皮鞋，自然光下皮料光泽与黑白米对比清晰完整 |
+| `ssstein-curated-071` | `e0f273524c9c` | `featured` | `full_body` | 5 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-071.jpg` | 正面全身秀场走秀图，深咖棕宽松V领针织衫叠穿正红圆领针织与白T恤（领口与下摆三层清晰露边），配灰褐双褶垂坠阔腿西裤及黑色光面皮鞋，自然光下红棕撞色与整体比例完整清晰 |
+| `ssstein-curated-074` | `41300cf264fd` | `featured` | `full_body` | 5 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-074.jpg` | 正面全身秀场走秀图，深红棕亮面皮革翻领拉链飞行员短夹克叠穿米驼宽条纹亨利领针织衫与纯白尖领衬衫（领摆外露），配黑色宽松及膝工装多袋百慕大短裤、浅卡其罗纹堆堆袜及深棕麂皮乐福鞋，色彩材质与比例完整清晰 |
 | `ssstein-curated-029` | `136c6d65a3ef` | `featured` | `full_body` | 4 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-029.jpg` | 正面全身户外造型图，橄榄绿细格纹丝绒拼接领宽松双排扣西装叠穿中灰圆领针织与白边打底，配深棕宽直筒灯芯绒长裤及米白麂皮乐福鞋，自然光下完整清晰 |
 | `ssstein-curated-005` | `9a7f44388d1e` | `approved` | `full_body` | 4 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-005.jpg` | 正面全身秀场走秀图，祖母绿宽松V领针织衫叠穿深灰与灰绿打底衫，配中灰双褶阔腿垂坠西裤及深棕麂皮鞋，主体清晰（右上背景有一名虚化路过模特） |
 | `ssstein-curated-013` | `8254d932cf9b` | `approved` | `full_body` | 4 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-013.jpg` | 正面全身秀场走秀图，灰绿无袖背心叠穿深棕短袖、灰绿长袖与白色内搭下摆，配深藏青黑裹身垂坠阔腿长裤、米色厚袜及深棕麂皮乐福鞋，层次分明（后方有一名虚化跟走模特） |
@@ -96,6 +100,13 @@ _待梳理_
 | `ssstein-curated-061` | `649db8e23886` | `approved` | `full_body` | 4 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-061.jpg` | 正面全身秀场走秀图，深灰撞色立领宽松西装夹克内搭白衬衫，腰配黑色皮革腰包，下配灰棕阔腿垂坠西裤与深棕麂皮乐福鞋，前景主体清晰（右后方有离场模特背影） |
 | `ssstein-curated-062` | `fcfb52ef9341` | `approved` | `full_body` | 4 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-062.jpg` | 正面全身秀场走秀图，卡其灰落肩长风衣叠穿深棕光面拉链皮夹克与米白衬衫，配深棕宽松及膝百慕大短裤、灰褐中筒袜及深棕麂皮乐福鞋，层次清晰（右后方有离场模特背影） |
 | `ssstein-curated-064` | `e9e01ddb464e` | `approved` | `full_body` | 4 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-064.jpg` | 正面全身秀场走秀图，浅冰蓝深V领宽松套头长袖衬衫叠穿灰蓝纽扣衬衫（下摆外露），配中蓝水洗扭缝直筒阔腿牛仔裤及灰驼色麂皮乐福鞋，层次清晰（右后方有离场模特背影） |
+| `ssstein-curated-067` | `6ce0bbfa8dce` | `approved` | `full_body` | 4 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-067.jpg` | 正面全身秀场走秀图，深咖棕麂皮立领拉链短夹克叠穿灰褐斜襟系黑细绳内搭马甲与白衬衫，配浅花灰宽松收口针织卫裤、中灰罗纹堆堆袜及深棕麂皮乐福鞋，主体层次清晰（后方左右有虚化同行模特入镜） |
+| `ssstein-curated-068` | `7b3e45492f79` | `approved` | `full_body` | 4 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-068.jpg` | 正面全身秀场走秀图，深咖棕V领单排扣无袖西装马甲内叠浅米领摆边与深炭灰罗纹圆领打底，配灰褐双褶垂坠阔腿西裤及沙色麂皮乐福鞋，主体完整清晰（左后方有远景跟走模特及右边缘袖角入框） |
+| `ssstein-curated-069` | `7d77e469c0c5` | `approved` | `full_body` | 4 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-069.jpg` | 正面全身秀场走秀图，黑色落肩宽松短款拉链夹克配可立起棕色皮革与米白羊羔毛翻领，内露灰褐不对称下摆内搭，配灰褐双褶垂坠阔腿西裤及深棕麂皮鞋，主体轮廓清晰（左后方门洞有虚化跟走模特） |
+| `ssstein-curated-070` | `0ffdf3ddece6` | `approved` | `full_body` | 4 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-070.jpg` | 正面全身秀场走秀图，黑色绒面贴袋宽松落肩单排扣西装叠穿黑深V领针织、浅冰蓝圆领针织与白领边打底，配深灰双褶垂坠阔腿西裤及黑色光面皮鞋，领口层次清晰（左后方有两名虚化走秀模特） |
+| `ssstein-curated-072` | `64ca5f713f69` | `approved` | `full_body` | 4 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-072.jpg` | 正面全身秀场走秀图，米白V领单排扣无袖针织开衫背心叠穿浅灰绿长袖圆领针织衫，配深藏青黑双褶垂坠阔腿西裤及黑色光面皮鞋，浅色叠穿比例清晰（后方左右各有虚化同行模特） |
+| `ssstein-curated-073` | `8a8e9106c706` | `approved` | `full_body` | 4 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-073.jpg` | 正面全身秀场走秀图，深棕黑绒面贴袋宽松西装外套内搭卡其棕黑宽条纹针织Polo衫（袖口外露），配深咖棕宽直筒长裤及深棕麂皮鞋，同色系层次清晰（右后方有离场模特背影） |
+| `ssstein-curated-075` | `f79f6554658c` | `approved` | `full_body` | 4 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-075.jpg` | 正面全身秀场走秀图，卡其灰插肩袖立领系带长款风衣叠穿白衬衫，斜挎黑色宽肩带光面皮包，配中蓝水洗直筒阔腿牛仔裤及黑色光面皮鞋，主体轮廓与配饰完整清晰（右后方有离场模特背影） |
 | `ssstein-curated-031` | `6d4d04a0b0bd` | `approved` | `three_quarter` | 3 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-031.jpg` | 正面七分身户外造型图，黑色立领宽松拉链皮夹克闭襟配深炭灰打褶宽直筒毛呢西裤，上下装版型清晰但膝下及鞋履出框 |
 | `ssstein-curated-035` | `7822a7d26c52` | `approved` | `full_body` | 3 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-035.jpg` | 黑白全身户外造型图，深色立领落肩长毛呢大衣叠穿白衬衫与深色内搭，配深色宽直筒长裤与黑皮鞋，整体廓形完整但黑白画面无法辨识真实色彩且暗部层次偏平 |
 | `ssstein-curated-036` | `4bdfeef2215c` | `approved` | `full_body` | 3 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-036.jpg` | 黑白正面全身户外造型图，菱格纹圆领针织衫叠穿浅色衬衫，配深色阔腿弯刀牛仔裤及黑皮鞋，版型比例清晰但黑白画面无法识别真实色彩 |
@@ -121,7 +132,6 @@ _待梳理_
 | `ssstein-curated-055` | `4cd21f83e94b` | `low_visibility` | `half_body` | 黑白照片无法识别真实色彩，且为半身裁切缺下装与鞋履 |
 | `ssstein-curated-056` | `6a4045b832d4` | `duplicate_visual` | `full_body` | 与ssstein-curated-036同套同墙面同角度黑白重复图（仅插袋侧首微调），保留正面结构更清晰的ssstein-curated-036 |
 
-## 待审队列（`unreviewed`：11 张）
+## 待审队列（`unreviewed`：0 张）
 
-- 下一批待审 ID：`ssstein-curated-065`, `ssstein-curated-066`, `ssstein-curated-067`, `ssstein-curated-068`, `ssstein-curated-069`, `ssstein-curated-070`, `ssstein-curated-071`, `ssstein-curated-072`, `ssstein-curated-073`, `ssstein-curated-074`, `ssstein-curated-075`
-- 快速打开画廊质检：`http://127.0.0.1:8000/` 筛选 Brand=`ssstein` + Status=`unreviewed`
+_全部已审毕。_
