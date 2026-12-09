@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09T16:27:02Z",
-  "total_curated": 540,
+  "updated_at": "2026-12-09T16:28:48Z",
+  "total_curated": 545,
   "entries": {
     "0087c946d58d5b853bd63f34a1e55ff926c099299ae953bc3b6158e3703736b9": {
       "last_known_id": "mfpen-aw26-004",
@@ -885,6 +885,23 @@
       ],
       "color_reliable": true,
       "color_cast": "none"
+    },
+    "13d74ec6f7f41acb704cf5489b3c1ca91e71d8e17e4d86055cbc8c8a755f1ff8": {
+      "last_known_id": "lemaire-aw26-059",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍下半身裁切图，仅展示058同款深棕弧形扭缝阔腿牛仔裤、黑色平底皮鞋与炭灰针织下摆，头部及上装主体缺失",
+      "curated_at": "2026-12-09T16:28:48Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "143a8c7269084f1d65dbc75d2dbed8b8d231d123579961dbf83d9c73af9cba9f": {
       "last_known_id": "lemaire-aw26-031",
@@ -3233,6 +3250,29 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "4c1f3da368a8e0ade679e243bf318bfa92cd10770cf5dcc313886c540992aa63": {
+      "last_known_id": "lemaire-aw26-061",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，黑色单排扣及胯短风衣外套内搭黑色V领上衣与银色圆柱吊坠项链，下搭黑色打褶阔腿西裤与棕色毛面平底套脚鞋，全身廓形与层次清晰完整",
+      "curated_at": "2026-12-09T16:28:48Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "4c32601e6ed554493e9eab6808bd07438a25fe9db78f752f72377359e6171390": {
       "last_known_id": "j_press-curated-039",
@@ -6826,6 +6866,28 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "a4f83b9c162ba4bc3a00e14944a9cd07ecad87b732bd1b902bc30f5bb0bcec80": {
+      "last_known_id": "lemaire-aw26-058",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍全身3/4侧面，深炭灰修身高领全排扣针织开衫配黑皮金扣腰带、深棕高腰弧形扭缝阔腿牛仔裤与黑色圆头平底皮鞋，廓形与材质对比清晰完整",
+      "curated_at": "2026-12-09T16:28:48Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "three_quarter",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "a53c17ff43f7a4e0f3669e4943cda2434bd96c76e82eaeafa42a40086efad98a": {
       "last_known_id": "drakes-curated-018",
       "brand_slug": "drakes",
@@ -6864,6 +6926,23 @@
       ],
       "color_reliable": true,
       "color_cast": "none"
+    },
+    "a5863afd6d05db8e72cb8916a89cb66e3ea416816580260a56ad8f7481b8d3a5": {
+      "last_known_id": "lemaire-aw26-062",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，灰棕三粒扣收腰西装内搭动物纹印花领口上衣及同色垂坠半裙腰胯部，大腿中段以下与鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:28:48Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "a654dcead33069506fb52d4725d98fa003ef74d7d7b1b895ba618964e304ec2f": {
       "last_known_id": "j_press-curated-009",
@@ -9543,6 +9622,23 @@
       ],
       "color_reliable": true,
       "color_cast": "none"
+    },
+    "eac032b3fce6a77a8fcd0bc9d4325bc8b7d6d496edde4fd79e7cb442e7d104dc": {
+      "last_known_id": "lemaire-aw26-060",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，展示黑色单排扣棉质短风衣外套（翻领带防风扣袢）及黑裤裤腿上部，大腿中段以下与鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:28:48Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "ead29ede3acd2636126a28a7860557ff04aa4f2db1ff62dd77ede6297f6c2d33": {
       "last_known_id": "auralee-2025-025",

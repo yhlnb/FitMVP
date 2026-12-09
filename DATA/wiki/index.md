@@ -1,16 +1,16 @@
 # DATA LLM Wiki — 素材资产总索引
 
 > 上游素材资产层与质检知识库（为下游 `FitMVP` 提供干净、稳定、零 ID 漂移的多域数据支持，兼作个人外置大脑与产品上游池）。
-> 最近同步：`2026-12-09T16:27:14Z` · 快照版本：`2026-12-09T16:21:37Z`
+> 最近同步：`2026-12-09T16:28:48Z` · 快照版本：`2026-12-09T16:21:37Z`
 
 ## 一、资产池概览（Dashboard）
 
 | 指标 | 数值 | 说明 |
 |---|---|---|
 | 总素材数（穿搭 Looks） | **656** | 覆盖 **12** 个品牌 |
-| FitMVP 穿搭可用池（`approved` + `featured`） | **248** | 精选 `152` + 可用 `96`（对应 SQLite 视图 `fitmvp_ready_looks`） |
-| 穿搭待质检（`unreviewed`） | **116** | 质检完成率 `82.3%` |
-| 穿搭已软废弃（`rejected`） | **292** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |
+| FitMVP 穿搭可用池（`approved` + `featured`） | **250** | 精选 `154` + 可用 `96`（对应 SQLite 视图 `fitmvp_ready_looks`） |
+| 穿搭待质检（`unreviewed`） | **111** | 质检完成率 `83.1%` |
+| 穿搭已软废弃（`rejected`） | **295** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |
 | 历史归档（`archived`） | **0** | 暂不推送给下游 |
 | 家居可用池（`home` · 可推荐实体） | **6** / 8 | 精选 `6` · 可用 `0` · 待审 `0`（视图 `fitmvp_ready_home`） |
 | 建筑可用池（`arch` · 可推荐实体） | **7** / 9 | 精选 `5` · 可用 `2` · 待审 `0`（视图 `fitmvp_ready_arch`） |
@@ -41,7 +41,7 @@
 | ssstein | `minimalist, daily_ootd, japanese_clean` | 75 | 30 | 22 | 11 | 12 | [brands/ssstein.md](brands/ssstein.md) |
 | mfpen | `minimalist, daily_ootd, scandinavian_minimal` | 72 | 24 | 3 | 14 | 31 | [brands/mfpen.md](brands/mfpen.md) |
 | Aimé Leon Dore | `ivy_prep, classic_heritage, daily_ootd` | 67 | 8 | 3 | 0 | 56 | [brands/aime_leon_dore.md](brands/aime_leon_dore.md) |
-| Lemaire | `intellectual_luxury, designer_minimal, minimalist, daily_ootd` | 62 | 19 | 2 | 5 | 36 | [brands/lemaire.md](brands/lemaire.md) |
+| Lemaire | `intellectual_luxury, designer_minimal, minimalist, daily_ootd` | 62 | 21 | 2 | 0 | 39 | [brands/lemaire.md](brands/lemaire.md) |
 | Graphpaper | `minimalist, daily_ootd, japanese_clean` | 56 | 19 | 3 | 32 | 2 | [brands/graphpaper.md](brands/graphpaper.md) |
 | Drake's | `ivy_prep, classic_heritage, daily_ootd` | 54 | 2 | 6 | 0 | 46 | [brands/drakes.md](brands/drakes.md) |
 | J.Press | `ivy_prep, classic_heritage, daily_ootd` | 53 | 0 | 3 | 0 | 50 | [brands/j_press.md](brands/j_press.md) |
@@ -53,10 +53,10 @@
 
 | 构图类型 | 数量 |
 |---|---|
-| `full_body` | 241 |
-| `unknown` | 116 |
+| `full_body` | 243 |
+| `unknown` | 111 |
 | `flatlay_product` | 81 |
-| `half_body` | 71 |
+| `half_body` | 74 |
 | `closeup_detail` | 66 |
 | `multi_person` | 30 |
 | `editorial_mood` | 26 |

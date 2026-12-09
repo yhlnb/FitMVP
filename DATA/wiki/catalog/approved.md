@@ -1,6 +1,6 @@
 # FitMVP 可用素材总表（Approved & Featured Catalog）
 
-> 自动同步时间：`2026-12-09T16:27:14Z` · 共 **248** 张可用（`featured`: 152，`approved`: 96）。
+> 自动同步时间：`2026-12-09T16:28:48Z` · 共 **250** 张可用（`featured`: 154，`approved`: 96）。
 > 下游 FitMVP 应**仅从此表或 SQLite 视图 `fitmvp_ready_looks` 选图**，禁止从未审或已弃池中抽图。
 
 | ID | sha256 | 状态 | 构图 | 评分 | 来源语境 | 视角 | 可见品类 | 颜色 | 品牌 | 季节 | 性别 | FitMVP 相对路径 | 质检备注 | 来源页 |
@@ -86,6 +86,8 @@
 | `lemaire-aw26-048` | `b1d841e3bb87` | `featured` | `full_body` | 5 | `pdp_on_model` | `front` | 内搭/下装/鞋履 | 可信·none | Lemaire | AW26 | `unisex` | `DATA/data/images/lemaire/aw26/lemaire-aw26-048.jpg` | 纯白棚拍正面全身，赭黄橄榄棕罗纹领短袖不对称长上衣叠穿藏青开衩裙片、黑色阔腿长裤与黑色圆头皮鞋，裙裤叠穿结构清晰 | https://www.lemaire.fr/collections/new-arrivals-women-unisex |
 | `lemaire-aw26-051` | `4b7e424cac23` | `featured` | `full_body` | 5 | `pdp_on_model` | `front` | 内搭/下装/鞋履/包袋配饰 | 可信·none | Lemaire | AW26 | `unisex` | `DATA/data/images/lemaire/aw26/lemaire-aw26-051.jpg` | 纯白棚拍正面全身，橄榄金绿丝绒高领配银色流苏胸针与黑皮带，下搭红棕直筒皮裤、孔雀蓝麂皮粗跟短靴并手提深棕弯月皮包，色彩层次鲜明完整 | https://www.lemaire.fr/collections/new-arrivals-women-unisex |
 | `lemaire-aw26-057` | `b548af4f93fb` | `featured` | `full_body` | 5 | `pdp_on_model` | `front` | 内搭/下装/鞋履/包袋配饰 | 可信·none | Lemaire | AW26 | `unisex` | `DATA/data/images/lemaire/aw26/lemaire-aw26-057.jpg` | 纯白棚拍正面全身，雾灰薄纱系结高领长袖内搭同色抹胸吊带，配黑色压纹皮带、深炭棕直筒皮裤与深棕麂皮粗跟短靴，全身完整清晰 | https://www.lemaire.fr/collections/new-arrivals-women-unisex |
+| `lemaire-aw26-058` | `a4f83b9c162b` | `featured` | `full_body` | 5 | `pdp_on_model` | `three_quarter` | 内搭/下装/鞋履/包袋配饰 | 可信·none | Lemaire | AW26 | `unisex` | `DATA/data/images/lemaire/aw26/lemaire-aw26-058.jpg` | 纯白棚拍全身3/4侧面，深炭灰修身高领全排扣针织开衫配黑皮金扣腰带、深棕高腰弧形扭缝阔腿牛仔裤与黑色圆头平底皮鞋，廓形与材质对比清晰完整 | https://www.lemaire.fr/collections/ready-to-wear-new-arrivals |
+| `lemaire-aw26-061` | `4c1f3da368a8` | `featured` | `full_body` | 5 | `pdp_on_model` | `front` | 外套/内搭/下装/鞋履/包袋配饰 | 可信·none | Lemaire | AW26 | `menswear` | `DATA/data/images/lemaire/aw26/lemaire-aw26-061.jpg` | 纯白棚拍正面全身，黑色单排扣及胯短风衣外套内搭黑色V领上衣与银色圆柱吊坠项链，下搭黑色打褶阔腿西裤与棕色毛面平底套脚鞋，全身廓形与层次清晰完整 | https://www.lemaire.fr/collections/new-arrivals-men-unisex |
 | `mfpen-aw26-001` | `43039ea39e7f` | `featured` | `full_body` | 5 | `pdp_on_model` | `front` | 外套/内搭/下装/鞋履/包袋配饰 | 可信·none | mfpen | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-001.jpg` | 纯白棚拍正面全身，灰褐细斜纹短款翻领拉链夹克+浅灰棕圆领打底T+深灰炭黑竖条纹直筒牛仔裤+做旧深棕黑皮鞋+手提炭黑帆布袋，版型与比例完整清晰 | https://mfpen.com/collections/mens-new-arrivals |
 | `mfpen-aw26-003` | `4cdd6145716f` | `featured` | `full_body` | 5 | `pdp_on_model` | `front` | 内搭/下装/鞋履/包袋配饰 | 可信·none | mfpen | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-003.jpg` | 纯白棚拍正面全身，深棕黑暗横条纹宽松长袖T+做旧水洗灰绿破洞直筒牛仔裤+黑色压花皮带+深棕黑系带皮鞋，光线自然清晰 | https://mfpen.com/collections/mens-new-arrivals |
 | `mfpen-aw26-009` | `080baaf47d05` | `featured` | `full_body` | 5 | `pdp_on_model` | `front` | 外套/内搭/下装/鞋履/包袋配饰 | 可信·none | mfpen | AW26 | `menswear` | `DATA/data/images/mfpen/aw26/mfpen-aw26-009.jpg` | 纯白棚拍正面全身，炭灰竖条纹宽松西装套装+米白衬衫+深棕皮鞋，比例完整清晰 | https://mfpen.com/collections/mens-new-arrivals |

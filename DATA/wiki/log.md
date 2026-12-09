@@ -208,3 +208,10 @@
 
 ## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
 - 总计 540 张（可用 248 · 待审 0），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 5 张（featured=2, rejected=3）
+- by=llm_triage
+- ids=lemaire-aw26-058, lemaire-aw26-059, lemaire-aw26-060, lemaire-aw26-061, lemaire-aw26-062
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 656 张（可用 250 · 待审 111），错误 0 项，警告 0 项
