@@ -1,0 +1,32 @@
+[
+  {
+    "id": "arch-alvar_aalto-001",
+    "curation_status": "featured",
+    "shot_type": "exterior_full",
+    "color_cast": "none",
+    "color_reliable": true,
+    "fact_verified": true,
+    "quality_score": 5,
+    "curation_notes": "室外阴天自然光全貌，白色抹灰立面重复开窗网格、右侧弧形悬挑阳光廊翼与松林场地关系清晰"
+  },
+  {
+    "id": "arch-frank_lloyd_wright-001",
+    "curation_status": "featured",
+    "shot_type": "exterior_full",
+    "color_cast": "none",
+    "color_reliable": true,
+    "fact_verified": true,
+    "quality_score": 5,
+    "curation_notes": "经典室外斜侧全貌，当地粗砌砂岩核心筒、浅赭石色水平悬挑混凝土露台与下方瀑布山林清晰完整"
+  },
+  {
+    "id": "arch-katsura_traditional-001",
+    "curation_status": "featured",
+    "shot_type": "exterior_full",
+    "color_cast": "none",
+    "color_reliable": true,
+    "fact_verified": true,
+    "quality_score": 5,
+    "curation_notes": "室外正侧全貌，架空深色木柱梁网格、白墙与障子纸模数分割、深挑檐屋面及苔藓庭院边界清晰"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {"id": "per-tadao_ando", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 1995 普利兹克档案与 Dal Co 专著；独立意象锚点（不可推荐），代表冷灰平整清水混凝土与几何光缝"},
+  {"id": "per-peter_zumthor", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 2009 普利兹克档案与自著两部；独立意象锚点（不可推荐），代表厚重石材触觉与克制漫射光"},
+  {"id": "per-alvar_aalto", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 MoMA 专著与阿尔托基金会档案；独立意象锚点（不可推荐），代表热弯桦木与柔和有机现代空间"},
+  {"id": "per-mies_van_der_rohe", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 Neumeyer 专著与 Britannica；独立意象锚点（不可推荐），代表钢玻秩序与极简比例"},
+  {"id": "per-dieter_rams", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 Gestalten 专著与 Vitsœ 档案；独立意象锚点（不可推荐），代表白灰黑网格对齐与克制实用"},
+  {"id": "per-sori_yanagi", "curation_status": "approved", "fact_verified": true, "quality_score": 5, "curation_notes": "核验平凡社专著与 MoMA 档案；独立意象锚点（不可推荐），代表热弯木与日用民艺雕塑线条"},
+  {"id": "per-hans_wegner", "curation_status": "approved", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 Hatje Cantz 专著与 Carl Hansen 档案；独立意象锚点（不可推荐），代表轻盈实木榫卯与纸绳坐面"},
+  {"id": "per-isamu_noguchi", "curation_status": "approved", "fact_verified": true, "quality_score": 5, "curation_notes": "核验自传与 Noguchi Museum 官网；独立意象锚点（不可推荐），代表美浓和纸漫射光与粗石雕塑"},
+  {"id": "per-christophe_lemaire", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 Lemaire 官网档案；独立意象锚点（不可推荐），直接锚定库内 Lemaire 穿搭的低饱和垂坠叠穿语言"},
+  {"id": "per-ryota_iwai", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 Auralee 官网档案；独立意象锚点（不可推荐），直接锚定库内 Auralee 穿搭的细密天然面料与浅灰暖调"}
+]

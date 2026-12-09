@@ -185,6 +185,11 @@ def api_index() -> Dict[str, object]:
             "wiki_sync": "/api/v1/wiki/sync",
             "facets": "/api/v1/facets",
             "stats": "/api/v1/stats",
+            "domains_stats": "/api/v1/domains/stats",
+            "home": "/api/v1/home",
+            "arch": "/api/v1/arch",
+            "concepts": "/api/v1/concepts",
+            "persons": "/api/v1/persons",
             "images": "/images/{path}",
             "thumbs": "/thumbs/{path}",
         },
@@ -458,3 +463,121 @@ def get_stats() -> StatsResponse:
         by_shot_type=dict(by_shot.most_common()),
         snapshot_at=snapshot_at,
     )
+
+
+# ---------------- Multi-Domain Endpoints (V4 Expansion) ----------------
+
+@app.get("/api/v1/domains/stats")
+def get_domains_stats() -> Dict[str, object]:
+    from src.domain_db import load_all_arch, load_all_concepts, load_all_home, load_all_persons
+
+    def _summarize(records: List[object]) -> Dict[str, int]:
+        c = Counter(getattr(r, "curation_status") for r in records)
+        return {
+            "total": len(records),
+            "ready": c["approved"] + c["featured"],
+            "featured": c["featured"],
+            "approved": c["approved"],
+            "unreviewed": c["unreviewed"],
+            "rejected": c["rejected"],
+        }
+
+    return {
+        "home": _summarize(load_all_home(DB_PATH)),
+        "arch": _summarize(load_all_arch(DB_PATH)),
+        "concepts": _summarize(load_all_concepts(DB_PATH)),
+        "persons": _summarize(load_all_persons(DB_PATH)),
+    }
+
+
+@app.get("/api/v1/home")
+def list_home_assets(
+    ready_only: bool = Query(False),
+    category: Optional[str] = Query(None),
+    q: Optional[str] = Query(None),
+) -> Dict[str, object]:
+    from src.domain_db import load_all_home
+
+    items = load_all_home(DB_PATH)
+    if ready_only:
+        items = [r for r in items if r.curation_status in READY_CURATION_STATUSES]
+    if category:
+        items = [r for r in items if r.home_category == category]
+    if q:
+        ql = q.strip().lower()
+        items = [
+            r for r in items
+            if ql in f"{r.id} {r.title} {r.title_en} {r.designer} {r.brand} {' '.join(r.materials)} {r.curation_notes}".lower()
+        ]
+    return {"total": len(items), "items": [r.model_dump() for r in items]}
+
+
+@app.get("/api/v1/arch")
+def list_arch_assets(
+    ready_only: bool = Query(False),
+    building_type: Optional[str] = Query(None),
+    q: Optional[str] = Query(None),
+) -> Dict[str, object]:
+    from src.domain_db import load_all_arch
+
+    items = load_all_arch(DB_PATH)
+    if ready_only:
+        items = [r for r in items if r.curation_status in READY_CURATION_STATUSES]
+    if building_type:
+        items = [r for r in items if r.building_type == building_type]
+    if q:
+        ql = q.strip().lower()
+        items = [
+            r for r in items
+            if ql in f"{r.id} {r.title} {r.title_en} {r.architect} {r.location_city} {r.location_country} {' '.join(r.materials)} {r.curation_notes}".lower()
+        ]
+    return {"total": len(items), "items": [r.model_dump() for r in items]}
+
+
+@app.get("/api/v1/concepts")
+def list_concept_assets(
+    ready_only: bool = Query(False),
+    concept_kind: Optional[str] = Query(None, pattern="^(aesthetic|idea)$"),
+    q: Optional[str] = Query(None),
+) -> Dict[str, object]:
+    from src.domain_db import load_all_concepts
+
+    items = load_all_concepts(DB_PATH)
+    if ready_only:
+        items = [r for r in items if r.curation_status in READY_CURATION_STATUSES]
+    if concept_kind:
+        items = [r for r in items if r.concept_kind == concept_kind]
+    if q:
+        ql = q.strip().lower()
+        items = [
+            r for r in items
+            if ql in f"{r.id} {r.title} {' '.join(r.aliases)} {r.factual_summary}".lower()
+        ]
+    return {"total": len(items), "items": [r.model_dump() for r in items]}
+
+
+@app.get("/api/v1/persons")
+def list_person_assets(
+    ready_only: bool = Query(False),
+    primary_domain: Optional[str] = Query(None),
+    q: Optional[str] = Query(None),
+) -> Dict[str, object]:
+    from src.domain_db import load_all_persons
+
+    items = load_all_persons(DB_PATH)
+    if ready_only:
+        items = [r for r in items if r.curation_status in READY_CURATION_STATUSES]
+    if primary_domain:
+        items = [r for r in items if r.primary_domain == primary_domain]
+    if q:
+        ql = q.strip().lower()
+        items = [
+            r for r in items
+            if ql in f"{r.id} {r.name} {' '.join(r.aliases)} {r.factual_bio} {' '.join(r.notable_works)}".lower()
+        ]
+    return {
+        "total": len(items),
+        "recommendable": False,
+        "role_in_graph": "imagery_anchor",
+        "items": [r.model_dump() for r in items],
+    }

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "home-tendo_mokko-001",
+    "curation_status": "featured",
+    "shot_type": "full_product",
+    "color_cast": "warm",
+    "color_reliable": true,
+    "fact_verified": true,
+    "quality_score": 5,
+    "curation_notes": "展台完整单品，两片对称热弯成型胶合板弧面、木纹及底部黄铜横杆清晰可辨"
+  },
+  {
+    "id": "home-bauhaus_breuer-001",
+    "curation_status": "featured",
+    "shot_type": "in_situ_space",
+    "color_cast": "none",
+    "color_reliable": true,
+    "fact_verified": true,
+    "quality_score": 5,
+    "curation_notes": "德绍包豪斯室内实景，三张镀铬弯管钢架配黑色皮带瓦西里椅与窗格光影投影完整清晰"
+  },
+  {
+    "id": "home-knoll_mies-001",
+    "curation_status": "featured",
+    "shot_type": "full_product",
+    "color_cast": "none",
+    "color_reliable": true,
+    "fact_verified": true,
+    "quality_score": 5,
+    "curation_notes": "博物馆展台四分之三侧面完整单品，黑色方块缝线皮革坐垫与抛光弧形X钢架结构清晰"
+  },
+  {
+    "id": "home-louis_poulsen-001",
+    "curation_status": "rejected",
+    "shot_type": "editorial_mood",
+    "color_cast": "bw",
+    "color_reliable": false,
+    "fact_verified": true,
+    "reject_reason": "off_domain",
+    "quality_score": 1,
+    "curation_notes": "黑白历史室外文字展牌照片，主体为PH lampen标牌而非PH 5多层防眩吊灯本体"
+  }
+]

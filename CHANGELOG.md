@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## V4 · 2026-12-09 · 与 DATA 多域供数联调
+
+- DATA 新增家居、建筑、概念（审美 / 思想）、人物锚点四个供数池（契约第四节）。联调结果：`export-fitmvp`、`lint`、`domain-export` 均可用；DATA 测试 16 项通过；DATA `lint` 0 错误、39 条警告（可用穿搭图缺 v2 视觉字段，DATA 侧待回填）。
+- 用一次性转换把 DATA 当前可用池（12 审美概念、8 思想概念、10 人物、6 家居、7 建筑）转成草稿卡做演练：43 张卡「字段完整」「取值合法」全部通过；未通过的只剩需要人工判断的部分（概念挂接的 via 与依据、近邻关系、2 张 tags 对不上任何概念的卡）。演练卡片未入库。
+- `schema/cards.md`：通用字段新增 `源ID`、`sha256`、`原图`、`许可`；新增第七节「从 DATA 入库：字段映射」，写明哪些字段能直接搬、哪些不能（`color_cast` 是照片偏色，不是色温）；示例顺延为第八节。
+- `scripts/validate_ids.py lint`：卡片写了 `源ID` 时只读核对 `DATA/data/*_snapshot.json`：ID 存在、sha256 一致、状态为 approved / featured、概念种类一致、同一素材不重复入库；没有 DATA 目录时跳过。其余子命令回归无差异。
+
+## V4 · 2026-12-09 · 审美探索图谱（设计已确认，P1 完成）
+
+- P2：`scripts/validate_ids.py` 新增三个子命令，仍只用标准库（自带 YAML 子集解析器）：
+  - `lint`：逐卡体检，输出评测第一层四个脚本项（字段完整、取值合法、关联有据、情绪有托底）。
+  - `index`：从卡片 frontmatter 生成各库 `index.md`；没有 V4 卡片的库跳过；现有索引里有行找不到卡片时拒绝写入（`--force` 跳过）。
+  - `intent`：意图块对金标准逐字段比对，颜色和维度按词表同义词归一。
+  - `check` 新增可选键 `entity_ids` / `origin` / `copy` / `copy_anchors`：不可推荐类型拦截、tier 检查、关联可追溯、文案禁用词、文案锚点在库。不带这些键时行为与 V3 完全一致（6 个历史用例和 `match` / `candidates` 输出逐字节对比无差异）。
+  - 全局参数 `--root`，用于在临时目录里测试。
+- `schema/dimensions.md` 同义词格子去掉括号注释（脚本按顿号切分）。
+
+- 定位从穿搭导购扩展为审美与生活方式探索工具：实体层（穿搭、家居、建筑，之后音乐、艺术、电影）经审美概念层互联，思想概念只作解释，人物只作意象锚点。设计稿：`docs/design-v4-aesthetic-graph.md`。
+- P1 新增：`schema/dimensions.md`（10 个审美维度的受控词表与扩展规则）、`schema/cards.md`（各类卡片 frontmatter 字段定义，单品改为一件一个文件）、`eval/intent-gold.md`（意图识别金标准 30 条，待用户确认）、`eval/eval-log.md` 第六节（四层二元评测模板）。
+- 尚未改动：`CLAUDE.md`、`skills/`、`scripts/`、库文件。表达红线的修订（允许库内意象锚点）在 P4 落到 `CLAUDE.md` 和 `skills/03`。
+
 ## 2026-12-08 · 并掉 `raw_images/`
 
 - LLM Wiki 的素材层已迁到 `DATA/`（采集、质检、品牌档案、操作日志都在 `DATA/wiki/`），FitMVP 的 `raw_images/` 只剩一张登记表，目录不再需要。

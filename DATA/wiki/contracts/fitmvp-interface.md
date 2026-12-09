@@ -57,3 +57,36 @@ DATA 严格保持以下字段与路径永不破坏性变更：
    .venv/bin/python -m src.wiki.manager lint --fitmvp-sources ../looks_db/sources.md
    ```
    可一次性核对 FitMVP 已登记的每一张图是否存在 ID 漂移、文件缺失或被上游后期废弃。
+
+---
+
+## 四、V4 多域扩展对接契约（家居 / 建筑 / 概念 / 独立人物锚点）
+
+为对齐 FitMVP V4 审美探索图谱，`DATA/` 在完全保留 `looks` 契约的前提下，新增 4 个独立上游资产池（所有质检均按 `sha256` 持久化到 `data/domain_curation_ledger.json`，同步生成 JSON 快照与 Wiki 目录）：
+
+| 资产域 | SQLite 就绪视图 | Wiki 入口 | 下游目标 | 是否可推荐实体 |
+|---|---|---|---|---|
+| 家居 `home` | `fitmvp_ready_home` | `wiki/catalog/home_approved.md` | `home_db/` (`HOM-`) | ✅ 是 |
+| 建筑 `arch` | `fitmvp_ready_arch` | `wiki/catalog/arch_approved.md` | `arch_db/` (`ARC-`) | ✅ 是 |
+| 审美概念 `concepts (aesthetic)` | `fitmvp_ready_aesthetic_concepts` | `wiki/catalog/concepts_approved.md` | `concepts_db/` (`AES-`) | ❌ 否（枢纽） |
+| 思想概念 `concepts (idea)` | `fitmvp_ready_idea_concepts` | `wiki/catalog/concepts_approved.md` | `concepts_db/` (`IDEA-`) | ❌ 否（只作解释） |
+| 人物锚点 `persons` | `fitmvp_ready_persons_anchor_only` | `wiki/catalog/persons_anchor_approved.md` | `concepts_db/` (`PER-`) | ❌ 否（独立意象锚点，严禁独立推荐） |
+
+常用供数与质检命令：
+```bash
+# 按域导出可用素材给 FitMVP（json 或 table）
+.venv/bin/python -m src.wiki.manager domain-export --domain home --format json
+.venv/bin/python -m src.wiki.manager domain-export --domain arch --format json
+.venv/bin/python -m src.wiki.manager domain-export --domain concepts --concept-kind idea --format json
+.venv/bin/python -m src.wiki.manager domain-export --domain persons --format json
+
+# 按域批量质检（默认过严苛门禁：书目出处 / fact_verified / 视觉一致性 / 禁用词 / 非推荐锁死）
+.venv/bin/python -m src.wiki.manager domain-curate --domain arch --batch-json /path/to/batch.json --by llm_triage
+```
+
+本地 HTTP API 只读接口：
+- `GET /api/v1/domains/stats`
+- `GET /api/v1/home?ready_only=true`
+- `GET /api/v1/arch?ready_only=true`
+- `GET /api/v1/concepts?ready_only=true&concept_kind=aesthetic|idea`
+- `GET /api/v1/persons?ready_only=true`（响应显式返回 `recommendable: false, role_in_graph: "imagery_anchor"`）

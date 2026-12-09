@@ -1,0 +1,324 @@
+from __future__ import annotations
+
+import sqlite3
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+from PIL import Image, ImageDraw
+
+from src.api import main as api_main
+from src.db import init_db
+from src.domain_db import (
+    load_all_arch,
+    load_all_concepts,
+    load_all_home,
+    load_all_persons,
+    load_domain_ledger,
+    update_domain_curation,
+)
+from src.pipeline.ingest_domains import ingest_concepts, ingest_persons, ingest_visual_domain
+from src.wiki.domain_manager import export_domain_for_fitmvp, validate_domain_curation_item
+from src.wiki.manager import lint_data_and_wiki, sync_wiki
+
+
+def _make_test_jpg(path: Path, color: tuple[int, int, int], size: tuple[int, int] = (900, 1200)) -> None:
+    img = Image.new("RGB", size, color)
+    draw = ImageDraw.Draw(img)
+    draw.rectangle([120, 140, size[0] - 120, size[1] - 140], fill=(200, 195, 185))
+    img.save(path, format="JPEG", quality=92)
+
+
+def test_multidomain_schema_views_and_non_recommendable_invariants(tmp_path: Path) -> None:
+    db_path = tmp_path / "snapshot.db"
+    init_db(db_path)
+
+    with sqlite3.connect(str(db_path)) as conn:
+        views = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='view'").fetchall()}
+        assert {
+            "fitmvp_ready_looks",
+            "fitmvp_ready_home",
+            "fitmvp_ready_arch",
+            "fitmvp_ready_aesthetic_concepts",
+            "fitmvp_ready_idea_concepts",
+            "fitmvp_ready_persons_anchor_only",
+        }.issubset(views)
+
+        # Hard DB constraint: persons cannot ever be inserted with recommendable=1
+        try:
+            conn.execute(
+                """
+                INSERT INTO person_assets (id, name, primary_domain, factual_bio, sha256, snapshot_at, recommendable)
+                VALUES ('per-bad', 'Bad', 'arch', 'bio', 'abc', '2026-12-09T00:00:00Z', 1)
+                """
+            )
+            assert False, "Expected sqlite3.IntegrityError for person_assets recommendable=1"
+        except sqlite3.IntegrityError:
+            pass
+
+
+def test_multidomain_ingest_curation_gate_wiki_and_lint(tmp_path: Path) -> None:
+    db_path = tmp_path / "snapshot.db"
+    data_dir = tmp_path / "data"
+    wiki_dir = tmp_path / "wiki"
+    ledger_path = data_dir / "domain_curation_ledger.json"
+    init_db(db_path)
+
+    src_imgs = tmp_path / "src_imgs"
+    src_imgs.mkdir()
+    home_jpg = src_imgs / "stool60.jpg"
+    arch_jpg = src_imgs / "church.jpg"
+    _make_test_jpg(home_jpg, (185, 160, 120), size=(900, 1100))
+    _make_test_jpg(arch_jpg, (110, 115, 120), size=(1200, 800))
+
+    # 1. Ingest home + arch + book-curated concepts + independent person
+    res_home = ingest_visual_domain(
+        "home",
+        [
+            {
+                "title": "Stool 60 三腿圆凳",
+                "title_en": "Stool 60",
+                "home_category": "furniture",
+                "designer": "Alvar Aalto",
+                "brand": "Artek",
+                "brand_slug": "artek",
+                "materials": ["芬兰桦木"],
+                "year": 1933,
+                "origin_country": "Finland",
+                "local_image_path": str(home_jpg),
+                "source_page_url": "https://www.artek.fi/en/products/stool-60",
+                "source": "artek_official",
+                "license_note": "Test sample",
+            }
+        ],
+        db_path=db_path,
+        data_dir=data_dir,
+        ledger_path=ledger_path,
+        export_snapshots=False,
+    )
+    assert res_home["imported"] == 1
+    home_id = res_home["imported_ids"][0]
+
+    res_arch = ingest_visual_domain(
+        "arch",
+        [
+            {
+                "title": "光之教会",
+                "title_en": "Church of the Light",
+                "architect": "安藤忠雄",
+                "architect_slug": "tadao_ando",
+                "location_city": "茨木市",
+                "location_country": "日本",
+                "building_type": "religious",
+                "materials": ["清水混凝土", "玻璃"],
+                "year_completed": 1989,
+                "local_image_path": str(arch_jpg),
+                "source_page_url": "https://commons.wikimedia.org/wiki/File:Church_of_the_Light.jpg",
+                "source": "wikimedia_commons",
+                "license_note": "CC-BY-SA-4.0",
+            }
+        ],
+        db_path=db_path,
+        data_dir=data_dir,
+        ledger_path=ledger_path,
+        export_snapshots=False,
+    )
+    assert res_arch["imported"] == 1
+    arch_id = res_arch["imported_ids"][0]
+
+    res_concepts = ingest_concepts(
+        [
+            {
+                "id": "aes-wabi_sabi",
+                "concept_kind": "aesthetic",
+                "title": "侘寂",
+                "aliases": ["wabi-sabi", "侘び寂び"],
+                "origin_era": "15–16 世纪",
+                "origin_region": "日本",
+                "primary_domains": ["fashion", "home", "arch"],
+                "factual_summary": "源自日本茶道传统，关注自然材料随时间推移呈现的粗糙表面、不对称形态与使用痕迹。",
+                "source_books": [
+                    {
+                        "title": "Wabi-Sabi: for Artists, Designers, Poets & Philosophers",
+                        "author": "Leonard Koren",
+                        "year": 1994,
+                        "key_takeaway": "系统界定侘寂的材料质地与非对称视觉特征",
+                    }
+                ],
+            },
+            {
+                "id": "idea-no_book",
+                "concept_kind": "idea",
+                "title": "无书目测试概念",
+                "factual_summary": "缺少书籍出处的概念应被质检门禁拦截。",
+                "source_books": [],
+            },
+        ],
+        db_path=db_path,
+        ledger_path=ledger_path,
+        export_snapshots=False,
+    )
+    assert res_concepts["imported"] == 2
+
+    res_persons = ingest_persons(
+        [
+            {
+                "id": "per-tadao_ando",
+                "name": "安藤忠雄",
+                "aliases": ["Tadao Ando"],
+                "primary_domain": "arch",
+                "nationality": "日本",
+                "active_era": "1969–present",
+                "factual_bio": "日本自学成才建筑师，以平整浇筑的清水混凝土墙面、几何轴线与狭缝自然采光著称。",
+                "notable_works": ["光之教会", "住吉的长屋"],
+                "related_concept_ids": ["aes-minimalism"],
+                "source_books": [
+                    {"title": "Tadao Ando: Complete Works", "author": "Francesco Dal Co", "year": 1995}
+                ],
+                "source_urls": ["https://www.pritzkerprize.com/laureates/1995"],
+            }
+        ],
+        db_path=db_path,
+        ledger_path=ledger_path,
+        export_snapshots=False,
+    )
+    assert res_persons["imported"] == 1
+
+    # 2. Quality gate checks (must catch missing book, banned fluff, person recommendable=True, bw+reliable conflict)
+    bad_concept = validate_domain_curation_item(
+        "concepts",
+        {"id": "idea-no_book", "curation_status": "approved", "fact_verified": True, "curation_notes": "测试"},
+        db_path=db_path,
+    )
+    assert not bad_concept["passed"]
+    assert "concept_missing_book_source" in [e["code"] for e in bad_concept["errors"]]
+
+    bad_person = validate_domain_curation_item(
+        "persons",
+        {
+            "id": "per-tadao_ando",
+            "curation_status": "approved",
+            "fact_verified": True,
+            "recommendable": True,
+            "curation_notes": "高级感建筑师",
+        },
+        db_path=db_path,
+    )
+    assert not bad_person["passed"]
+    bad_codes = {e["code"] for e in bad_person["errors"]}
+    assert {"person_not_recommendable", "banned_fluff_word"}.issubset(bad_codes)
+
+    bad_arch = validate_domain_curation_item(
+        "arch",
+        {
+            "id": arch_id,
+            "curation_status": "approved",
+            "shot_type": "interior_space",
+            "color_cast": "bw",
+            "color_reliable": True,
+            "fact_verified": True,
+            "curation_notes": "黑白建筑内景",
+        },
+        db_path=db_path,
+    )
+    assert not bad_arch["passed"]
+    assert "color_cast_reliable_conflict" in [e["code"] for e in bad_arch["errors"]]
+
+    # 3. Curate valid records into featured/approved
+    update_domain_curation(
+        "home",
+        home_id,
+        curation_status="featured",
+        shot_type="full_product",
+        color_cast="none",
+        color_reliable=True,
+        fact_verified=True,
+        quality_score=5,
+        curation_notes="完整单品正面，弯曲桦木L形腿结构与自然木纹清晰",
+        curated_by="test",
+        db_path=db_path,
+        ledger_path=ledger_path,
+        export_snapshots=False,
+    )
+    update_domain_curation(
+        "arch",
+        arch_id,
+        curation_status="featured",
+        shot_type="interior_space",
+        color_cast="none",
+        color_reliable=True,
+        fact_verified=True,
+        quality_score=5,
+        curation_notes="清水混凝土圣坛十字切缝采光与暗部层次清晰",
+        curated_by="test",
+        db_path=db_path,
+        ledger_path=ledger_path,
+        export_snapshots=False,
+    )
+    update_domain_curation(
+        "concepts",
+        "aes-wabi_sabi",
+        curation_status="featured",
+        fact_verified=True,
+        quality_score=5,
+        curation_notes="书目作者与年代核验完成，涵盖材质与非对称特征",
+        curated_by="test",
+        db_path=db_path,
+        ledger_path=ledger_path,
+        export_snapshots=False,
+    )
+    update_domain_curation(
+        "persons",
+        "per-tadao_ando",
+        curation_status="featured",
+        fact_verified=True,
+        quality_score=5,
+        curation_notes="普利兹克奖官网与专著核验完成，仅作建筑冷灰秩序意象锚点",
+        curated_by="test",
+        db_path=db_path,
+        ledger_path=ledger_path,
+        export_snapshots=False,
+    )
+
+    assert len(load_domain_ledger(ledger_path)) == 4
+
+    # 4. Sync Wiki & Lint (verify home/arch images are NOT flagged as orphan_image!)
+    summary = sync_wiki(db_path=db_path, wiki_dir=wiki_dir)
+    assert summary["domains"]["home"]["ready"] == 1
+    assert summary["domains"]["arch"]["ready"] == 1
+    assert summary["domains"]["concepts_aesthetic_ready"] == 1
+    assert summary["domains"]["persons"]["ready"] == 1
+    assert (wiki_dir / "catalog" / "home_approved.md").exists()
+    assert (wiki_dir / "catalog" / "arch_approved.md").exists()
+    assert (wiki_dir / "catalog" / "concepts_approved.md").exists()
+    assert (wiki_dir / "catalog" / "persons_anchor_approved.md").exists()
+    assert "绝不作为独立推荐结果输出" in (wiki_dir / "catalog" / "persons_anchor_approved.md").read_text(encoding="utf-8")
+
+    lint_report = lint_data_and_wiki(
+        db_path=db_path,
+        data_dir=data_dir,
+        images_dir=data_dir / "images",
+        thumbs_dir=data_dir / "thumbs",
+        ledger_path=data_dir / "curation_ledger.json",
+        verify_sha256=True,
+        log_path=None,
+        wiki_dir=wiki_dir,
+    )
+    assert lint_report["error_count"] == 0
+    assert lint_report["warning_count"] == 0
+
+    # 5. Export & API check
+    ready_persons = export_domain_for_fitmvp("persons", db_path=db_path, ledger_path=ledger_path)
+    assert len(ready_persons) == 1
+    assert ready_persons[0].recommendable is False
+
+    orig_db = api_main.DB_PATH
+    try:
+        api_main.DB_PATH = db_path
+        client = TestClient(api_main.app)
+        assert client.get("/api/v1/domains/stats").json()["home"]["ready"] == 1
+        p_resp = client.get("/api/v1/persons?ready_only=true").json()
+        assert p_resp["recommendable"] is False
+        assert p_resp["role_in_graph"] == "imagery_anchor"
+        assert p_resp["total"] == 1
+    finally:
+        api_main.DB_PATH = orig_db

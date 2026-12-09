@@ -1,0 +1,64 @@
+[
+  {
+    "id": "arch-tadao_ando-001",
+    "curation_status": "featured",
+    "shot_type": "interior_space",
+    "color_cast": "none",
+    "color_reliable": true,
+    "fact_verified": true,
+    "quality_score": 5,
+    "curation_notes": "正面室内圣坛视角，平整清水混凝土墙面与规则拉杆孔清晰，十字形采光切缝与深色木长椅明暗对比完整"
+  },
+  {
+    "id": "arch-mies_van_der_rohe-001",
+    "curation_status": "approved",
+    "shot_type": "exterior_full",
+    "color_cast": "warm",
+    "color_reliable": true,
+    "fact_verified": true,
+    "quality_score": 4,
+    "curation_notes": "黄昏室外正面视角，洞石长墙、薄平板屋檐、落地玻璃与倒影浅池清晰，暖色洗墙灯轻微偏暖但石材本色可辨"
+  },
+  {
+    "id": "arch-le_corbusier-001",
+    "curation_status": "rejected",
+    "shot_type": "interior_space",
+    "color_cast": "none",
+    "color_reliable": true,
+    "fact_verified": true,
+    "reject_reason": "other",
+    "quality_score": 1,
+    "curation_notes": "360度球面全景展开图导致建筑曲面与地面严重畸变，不适合空间视觉参考，待补正常透视照片"
+  },
+  {
+    "id": "arch-le_corbusier-002",
+    "curation_status": "rejected",
+    "shot_type": "interior_space",
+    "color_cast": "none",
+    "color_reliable": true,
+    "fact_verified": true,
+    "reject_reason": "off_domain",
+    "quality_score": 2,
+    "curation_notes": "画面主体为室内前景的 LC4 黑色皮革躺椅家具，未展示萨伏伊别墅架空底层与水平带窗建筑本体"
+  },
+  {
+    "id": "arch-peter_zumthor-001",
+    "curation_status": "featured",
+    "shot_type": "exterior_full",
+    "color_cast": "none",
+    "color_reliable": true,
+    "fact_verified": true,
+    "quality_score": 5,
+    "curation_notes": "室外斜侧全貌，层叠瓦尔斯灰绿石英岩片麻岩立面、深凹大开口与阿尔卑斯山谷场地关系清晰"
+  },
+  {
+    "id": "arch-peter_zumthor-002",
+    "curation_status": "approved",
+    "shot_type": "exterior_full",
+    "color_cast": "cool",
+    "color_reliable": true,
+    "fact_verified": true,
+    "quality_score": 4,
+    "curation_notes": "日间建筑正面全貌，蚀刻磨砂玻璃鳞片立方体网格清晰，整体光线微偏冷蓝且底部含街道车辆前景"
+  }
+]

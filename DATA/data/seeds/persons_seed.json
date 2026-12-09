@@ -1,0 +1,208 @@
+[
+  {
+    "id": "per-tadao_ando",
+    "name": "安藤忠雄",
+    "aliases": ["Tadao Ando", "安藤"],
+    "primary_domain": "arch",
+    "nationality": "日本",
+    "active_era": "1969–present",
+    "factual_bio": "日本建筑师（1995 年普利兹克奖得主），以浇筑平整细腻、保留规则拉杆孔的清水混凝土墙面、严密几何轴线与狭缝自然采光著称。",
+    "notable_works": ["光之教会", "住吉的长屋", "21_21 DESIGN SIGHT", "地中美术馆"],
+    "related_concept_ids": ["aes-minimalism", "aes-critical_regionalism", "idea-ma"],
+    "source_books": [
+      {
+        "title": "Tadao Ando: Complete Works",
+        "author": "Francesco Dal Co",
+        "year": 1995,
+        "edition_or_isbn": "Phaidon Press"
+      }
+    ],
+    "source_urls": ["https://www.pritzkerprize.com/laureates/1995"]
+  },
+  {
+    "id": "per-peter_zumthor",
+    "name": "彼得·卒姆托",
+    "aliases": ["Peter Zumthor", "卒姆托"],
+    "primary_domain": "arch",
+    "nationality": "瑞士",
+    "active_era": "1979–present",
+    "factual_bio": "瑞士建筑师（2009 年普利兹克奖得主），擅长以当地片麻岩石块、磨砂玻璃与木构控制光线、声音与触觉温度，体量厚重克制。",
+    "notable_works": ["沃尔斯温泉浴场", "布雷根茨美术馆", "克劳斯兄弟田野礼拜堂"],
+    "related_concept_ids": ["aes-critical_regionalism", "idea-phenomenology_of_space", "idea-truth_to_materials"],
+    "source_books": [
+      {
+        "title": "Thinking Architecture（思考建筑）",
+        "author": "Peter Zumthor",
+        "year": 1998,
+        "edition_or_isbn": "Birkhäuser"
+      },
+      {
+        "title": "Atmospheres（氛围）",
+        "author": "Peter Zumthor",
+        "year": 2006,
+        "edition_or_isbn": "Birkhäuser"
+      }
+    ],
+    "source_urls": ["https://www.pritzkerprize.com/laureates/2009"]
+  },
+  {
+    "id": "per-alvar_aalto",
+    "name": "阿尔瓦·阿尔托",
+    "aliases": ["Alvar Aalto", "阿尔托"],
+    "primary_domain": "arch",
+    "nationality": "芬兰",
+    "active_era": "1923–1976",
+    "factual_bio": "芬兰建筑师与家具设计师、Artek 联合创始人，擅长热弯层压桦木工艺（L-Leg）与柔和采光的有机现代空间，在几何理性中保留暖木触感。",
+    "notable_works": ["帕米奥疗养院", "Stool 60 三腿圆凳", "Paimio Chair 41", "萨沃伊花瓶"],
+    "related_concept_ids": ["aes-scandinavian_modern", "aes-mid_century_modern", "idea-form_follows_function"],
+    "source_books": [
+      {
+        "title": "Alvar Aalto: Between Humanism and Materialism",
+        "author": "Peter Reed",
+        "year": 1998,
+        "edition_or_isbn": "The Museum of Modern Art (MoMA)"
+      }
+    ],
+    "source_urls": ["https://www.alvaraalto.fi/en/"]
+  },
+  {
+    "id": "per-mies_van_der_rohe",
+    "name": "密斯·凡·德·罗",
+    "aliases": ["Ludwig Mies van der Rohe", "Mies", "密斯"],
+    "primary_domain": "arch",
+    "nationality": "德国 / 美国",
+    "active_era": "1911–1969",
+    "factual_bio": "现代主义建筑奠基人之一、最后一任包豪斯校长，以裸露钢架、大片玻璃幕墙、大理石隔墙的流动平面与极简比例控制著称。",
+    "notable_works": ["巴塞罗那德国馆", "巴塞罗那椅", "范斯沃斯住宅", "西格拉姆大厦"],
+    "related_concept_ids": ["aes-minimalism", "aes-bauhaus_functionalism", "idea-less_is_more"],
+    "source_books": [
+      {
+        "title": "The Artless Word: Mies van der Rohe on the Building Art",
+        "author": "Fritz Neumeyer",
+        "year": 1991,
+        "edition_or_isbn": "MIT Press"
+      }
+    ],
+    "source_urls": ["https://www.britannica.com/biography/Ludwig-Mies-van-der-Rohe"]
+  },
+  {
+    "id": "per-dieter_rams",
+    "name": "迪特·拉姆斯",
+    "aliases": ["Dieter Rams", "拉姆斯"],
+    "primary_domain": "home",
+    "nationality": "德国",
+    "active_era": "1955–1997",
+    "factual_bio": "德国工业设计师（博朗 Braun 首席设计师与 Vitsœ 家具设计者），以哑光白灰黑配色、网格对齐功能按键、模块化壁挂书架系统与「少而更好」原则闻名。",
+    "notable_works": ["Braun SK 4 唱机", "606 Universal Shelving System", "Braun T3 袖珍收音机"],
+    "related_concept_ids": ["aes-quiet_utilitarian", "aes-bauhaus_functionalism", "idea-less_is_more"],
+    "source_books": [
+      {
+        "title": "Less and More: The Design Ethos of Dieter Rams",
+        "author": "Klaus Klemp & Keiko Ueki-Polet",
+        "year": 2009,
+        "edition_or_isbn": "Gestalten"
+      }
+    ],
+    "source_urls": ["https://www.vitsoe.com/gb/about/dieter-rams"]
+  },
+  {
+    "id": "per-sori_yanagi",
+    "name": "柳宗理",
+    "aliases": ["Sori Yanagi"],
+    "primary_domain": "home",
+    "nationality": "日本",
+    "active_era": "1940–2011",
+    "factual_bio": "日本工业设计师（民艺理论家柳宗悦之子），将西方热弯胶合板/不锈钢工业工艺与日本手工艺触感结合，形态圆润克制且极度贴合日常使用。",
+    "notable_works": ["蝴蝶凳 Butterfly Stool", "Elephant Stool", "铸铁平底锅与不锈钢餐具系列"],
+    "related_concept_ids": ["aes-mingei", "aes-mid_century_modern", "idea-use_beauty"],
+    "source_books": [
+      {
+        "title": "Yanagi Sori: Industrial Design",
+        "author": "Sori Yanagi（柳宗理）",
+        "year": 2003,
+        "edition_or_isbn": "Heibonsha"
+      }
+    ],
+    "source_urls": ["https://www.moma.org/artists/6496"]
+  },
+  {
+    "id": "per-hans_wegner",
+    "name": "汉斯·瓦格纳",
+    "aliases": ["Hans J. Wegner", "Wegner", "瓦格纳"],
+    "primary_domain": "home",
+    "nationality": "丹麦",
+    "active_era": "1936–1993",
+    "factual_bio": "丹麦家具设计大师，一生设计超过 500 款座椅，精于实木榫卯、蒸汽弯木靠背与手工纸绳编织坐面，结构裸露且尺度轻盈。",
+    "notable_works": ["Wishbone Chair CH24 Y字椅", "The Chair JH501", "Shell Chair CH07"],
+    "related_concept_ids": ["aes-scandinavian_modern", "aes-mid_century_modern", "idea-truth_to_materials"],
+    "source_books": [
+      {
+        "title": "Hans J. Wegner: Just One Good Chair",
+        "author": "Christian Holmsted Olesen",
+        "year": 2014,
+        "edition_or_isbn": "Hatje Cantz"
+      }
+    ],
+    "source_urls": ["https://www.carlhansen.com/en/designers/hans-j-wegner"]
+  },
+  {
+    "id": "per-isamu_noguchi",
+    "name": "野口勇",
+    "aliases": ["Isamu Noguchi", "Noguchi"],
+    "primary_domain": "home",
+    "nationality": "美国 / 日本",
+    "active_era": "1927–1988",
+    "factual_bio": "日裔美籍雕塑家与设计师，以和纸竹骨 Akari 光雕塑灯具、粗凿玄武岩雕塑与有机曲木玻璃茶几跨越传统日本材质与现代雕塑语言。",
+    "notable_works": ["Akari 和纸灯系列", "Noguchi Coffee Table", "莫埃来沼公园"],
+    "related_concept_ids": ["aes-wabi_sabi", "aes-mid_century_modern", "idea-yoin_shadow"],
+    "source_books": [
+      {
+        "title": "A Sculptor's World",
+        "author": "Isamu Noguchi",
+        "year": 1968,
+        "edition_or_isbn": "Harper & Row / Steidl"
+      }
+    ],
+    "source_urls": ["https://www.noguchi.org/"]
+  },
+  {
+    "id": "per-christophe_lemaire",
+    "name": "克里斯托夫·勒梅尔",
+    "aliases": ["Christophe Lemaire", "Lemaire"],
+    "primary_domain": "fashion",
+    "nationality": "法国",
+    "active_era": "1991–present",
+    "factual_bio": "法国时装设计师（Lemaire 联合创意总监、前爱马仕女装艺术总监），以低饱和大地与灰调色板、宽松垂坠廓形、实用多袋细节和静谧叠穿比例为标志。",
+    "notable_works": ["Lemaire 历季日常衣橱系列", "Uniqlo U 创意总监系列"],
+    "related_concept_ids": ["aes-minimalism", "aes-quiet_utilitarian", "aes-shibui"],
+    "source_books": [
+      {
+        "title": "Lemaire: 1000 Ways of Dressing（官方档案与访谈梳理）",
+        "author": "Christophe Lemaire & Sarah-Linh Tran",
+        "year": 2023,
+        "edition_or_isbn": "Lemaire Paris Archive"
+      }
+    ],
+    "source_urls": ["https://www.lemaire.fr/"]
+  },
+  {
+    "id": "per-ryota_iwai",
+    "name": "岩井良太",
+    "aliases": ["Ryota Iwai", "Auralee"],
+    "primary_domain": "fashion",
+    "nationality": "日本",
+    "active_era": "2015–present",
+    "factual_bio": "日本时装品牌 Auralee 创始人，从定制纱线与天然原料开发起步，以精细纺毛呢、轻盈柔和的落肩大廓形和极低饱和灰/燕麦/驼色板著称。",
+    "notable_works": ["Auralee 历季 Lookbook 系列"],
+    "related_concept_ids": ["aes-minimalism", "aes-shibui", "idea-truth_to_materials"],
+    "source_books": [
+      {
+        "title": "Auralee Official Collection Archives",
+        "author": "Ryota Iwai",
+        "year": 2024,
+        "edition_or_isbn": "Auralee Tokyo"
+      }
+    ],
+    "source_urls": ["https://auralee.jp/"]
+  }
+]

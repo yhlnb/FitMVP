@@ -1,0 +1,22 @@
+[
+  {"id": "aes-wabi_sabi", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 Leonard Koren (1994) 与冈仓天心 (1906) 两本原著，覆盖穿搭/家居/建筑三域客观落点"},
+  {"id": "aes-minimalism", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 John Pawson (1996) 与 Kenneth Baker (1988) 书目，界定减法、几何秩序与表面控制"},
+  {"id": "aes-brutalism", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 Reyner Banham (1966) 原著三大标准，覆盖清水混凝土、结构外露与厚重体量"},
+  {"id": "aes-bauhaus_functionalism", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 Gropius (1935) 与 Droste (1990) 专著，对应弯管钢架、几何灯具与玻璃幕墙"},
+  {"id": "aes-scandinavian_modern", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 Fiell (2002) 与 Rasmussen (1959) 书目，覆盖浅色曲木、漫射采光与柔和低饱和色板"},
+  {"id": "aes-mingei", "curation_status": "approved", "fact_verified": true, "quality_score": 5, "curation_notes": "核验柳宗悦《工艺之道》(1928/1972)，界定地方天然材料与日常实用耐久特征"},
+  {"id": "aes-ivy_trad", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 Take Ivy (1965) 与 Ametora (2015)，直接衔接库内 J.Press/Drake's/ALD 学院穿搭线"},
+  {"id": "aes-deconstructivism", "curation_status": "approved", "fact_verified": true, "quality_score": 4, "curation_notes": "核验 MoMA 1988 年展录，涵盖外露缝线、错位拼接与打破中轴对称的构造特征"},
+  {"id": "aes-critical_regionalism", "curation_status": "approved", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 Kenneth Frampton (1980/1983) 专著，衔接卒姆托、安藤等地方材料与光线实践"},
+  {"id": "aes-quiet_utilitarian", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验拉姆斯《Less and More》(2009) 与原研哉《设计中的设计》(2007)，衔接 Lemaire/Graphpaper/Braun"},
+  {"id": "aes-shibui", "curation_status": "approved", "fact_verified": true, "quality_score": 5, "curation_notes": "核验柳宗悦与谷崎润一郎原著，界定低饱和复合色与近看细密纹理的内敛层次"},
+  {"id": "aes-mid_century_modern", "curation_status": "approved", "fact_verified": true, "quality_score": 4, "curation_notes": "核验 Cara Greenberg (1984) 专著，覆盖 1950 年代热弯胶合板、斜细腿与有机现代家具"},
+  {"id": "idea-impermanence", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验《徒然草》(1330) 与 Koren (1994)，只作解释用底层思想，推导侘寂与涩味"},
+  {"id": "idea-ma", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验矶崎新《Ma: Space-Time in Japan》(1979)，只作解释用底层思想，解释留白与空间停顿"},
+  {"id": "idea-less_is_more", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 Neumeyer (1991) 与 Pawson (1996)，只作解释用底层思想，推导极简与包豪斯减法"},
+  {"id": "idea-truth_to_materials", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 Ruskin (1849) 与 Banham (1966)，只作解释用底层思想，推导粗野主义与材料本貌"},
+  {"id": "idea-form_follows_function", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验 Louis Sullivan (1896) 与 Gropius (1935)，只作解释用底层思想，推导功能主义"},
+  {"id": "idea-yoin_shadow", "curation_status": "approved", "fact_verified": true, "quality_score": 5, "curation_notes": "核验谷崎润一郎《阴翳礼赞》(1933)，只作解释用底层思想，解释暗光与哑光肌理"},
+  {"id": "idea-phenomenology_of_space", "curation_status": "featured", "fact_verified": true, "quality_score": 5, "curation_notes": "核验巴什拉 (1958)、Pallasmaa (1996) 与卒姆托 (1998)，只作解释用底层思想，解释身体触觉空间"},
+  {"id": "idea-use_beauty", "curation_status": "approved", "fact_verified": true, "quality_score": 5, "curation_notes": "核验柳宗悦《工艺之道》(1928)，只作解释用底层思想，推导民艺与实用器物美"}
+]

@@ -14,6 +14,96 @@ JSON_SNAPSHOT_PATH = DATA_DIR / "snapshot.json"
 MANIFEST_PATH = DATA_DIR / "manifest.json"
 PROBE_REPORT_PATH = DATA_DIR / "probe_report.json"
 CURATION_LEDGER_PATH = DATA_DIR / "curation_ledger.json"
+DOMAIN_CURATION_LEDGER_PATH = DATA_DIR / "domain_curation_ledger.json"
+HOME_SNAPSHOT_PATH = DATA_DIR / "home_snapshot.json"
+ARCH_SNAPSHOT_PATH = DATA_DIR / "arch_snapshot.json"
+CONCEPTS_SNAPSHOT_PATH = DATA_DIR / "concepts_snapshot.json"
+PERSONS_SNAPSHOT_PATH = DATA_DIR / "persons_snapshot.json"
+
+# --- Multi-domain upstream asset vocabularies (V4 expansion) ---
+DOMAIN_NAMES = ("home", "arch", "concepts", "persons")
+
+HOME_CATEGORIES = ("furniture", "object", "lighting", "textile", "space")
+HOME_CATEGORY_TO_FITMVP = {
+    "furniture": "家具",
+    "object": "器物",
+    "lighting": "灯具",
+    "textile": "织物",
+    "space": "空间",
+}
+HOME_SHOT_TYPES = (
+    "unknown",
+    "full_product",
+    "in_situ_space",
+    "detail_closeup",
+    "editorial_mood",
+    "collage",
+)
+
+ARCH_BUILDING_TYPES = (
+    "residence",
+    "museum",
+    "religious",
+    "public",
+    "commercial",
+    "pavilion",
+    "cultural",
+    "other",
+)
+ARCH_SHOT_TYPES = (
+    "unknown",
+    "exterior_full",
+    "interior_space",
+    "facade_detail",
+    "aerial_context",
+    "collage",
+)
+
+CONCEPT_KINDS = ("aesthetic", "idea")
+CONCEPT_KIND_TO_FITMVP = {
+    "aesthetic": "审美概念 (AES)",
+    "idea": "思想概念 (IDEA · 只作解释)",
+}
+CONCEPT_SOURCE_TIERS = (
+    "primary_book",
+    "academic_encyclopedia",
+    "museum_archive",
+    "curated_media",
+)
+
+PERSON_DOMAINS = ("arch", "home", "fashion", "music", "art", "film", "philosophy", "multi")
+PERSON_DOMAIN_TO_FITMVP = {
+    "arch": "建筑",
+    "home": "家居",
+    "fashion": "穿搭",
+    "music": "音乐",
+    "art": "艺术",
+    "film": "电影",
+    "philosophy": "哲学",
+    "multi": "跨领域",
+}
+
+DOMAIN_REJECT_REASONS = (
+    "",
+    "low_visibility",
+    "heavy_crop",
+    "duplicate_visual",
+    "text_overlay",
+    "watermark",
+    "unverifiable_fact",
+    "missing_book_reference",
+    "marketing_buzzword",
+    "too_vague",
+    "duplicate_concept",
+    "off_domain",
+    "other",
+)
+
+# Wider aspect tolerance for landscape architecture & interior space photography
+DOMAIN_MIN_LONG_EDGE = 700
+DOMAIN_MIN_SHORT_EDGE = 400
+DOMAIN_MAX_ASPECT_RATIO = 2.60
+DOMAIN_MIN_ASPECT_RATIO = 0.35
 
 WIKI_DIR = ROOT_DIR / "wiki"
 WIKI_LOG_PATH = WIKI_DIR / "log.md"
