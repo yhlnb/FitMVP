@@ -1,6 +1,6 @@
 # 已废弃素材表（Rejected Ledger）
 
-> 自动同步时间：`2026-12-09T16:31:39Z` · 共 **312** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
+> 自动同步时间：`2026-12-09T16:32:41Z` · 共 **316** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
 
 | ID | sha256 | 品牌 | 季节 | 废弃原因 | 构图 | 备注 | 审核时间 |
 |---|---|---|---|---|---|---|---|
@@ -260,6 +260,9 @@
 | `our_legacy-ss25-008` | `d326e20eeb8e` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃橱窗拍摄的多人同框照，右侧前景人物与玻璃反光干扰主体，且裤装被横向反光遮挡 | `2026-12-09T16:20:12Z` |
 | `our_legacy-ss25-009` | `96ac2b121a35` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃橱窗拍摄的三人同框照，画面泛雾并有玻璃反光干扰，不符合单人清晰拆解要求 | `2026-12-09T16:20:12Z` |
 | `our_legacy-ss25-010` | `08801a3842c1` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃拍摄的双人同框照，裤脚与地面存在玻璃反光干扰且大衣搭肩遮挡一侧廓形，不符合单人清晰拆解要求 | `2026-12-09T16:20:12Z` |
+| `our_legacy-ss25-012` | `4f65b769aeee` | Our Legacy | SS25 | `low_visibility` | `full_body` | 隔玻璃橱窗拍摄，整画面存在明显玻璃雾感降低面料与色彩清晰度，浅灰阔腿裤腿部有白色反光条纹、背景含人影倒影且左右边缘均有相邻模特局部入镜 | `2026-12-09T16:32:41Z` |
+| `our_legacy-ss25-013` | `bd3f2b175cfd` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃橱窗拍摄的三人同框照，左侧前景大衣人物遮挡画面边缘，腿部与深色服装表面有明显白色玻璃反光与雾感，不符合单人清晰拆解标准 | `2026-12-09T16:32:41Z` |
+| `our_legacy-ss25-014` | `236a868026d3` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃橱窗拍摄的三人同框照，整画面泛白起雾且中部存在横向反光带、裤脚叠加椅背白色反光，同时多人入镜干扰单一穿搭主体 | `2026-12-09T16:32:41Z` |
 | `our_legacy-ss26-003` | `b0207ef66147` | Our Legacy | SS26 | `low_visibility` | `full_body` | 棚拍抱膝坐地造型，双腿与高筒靴大面积遮挡下装且外套廓形严重折叠，难以辨识完整上下装搭配与比例 | `2026-12-09T16:20:12Z` |
 | `our_legacy-ss26-007` | `40ea5d73ef1e` | Our Legacy | SS26 | `low_visibility` | `full_body` | 蹲姿造型导致上下装版型与裤裙廓形被严重折叠遮挡，难以判断比例 | `2026-12-08T14:31:28Z` |
 | `our_legacy-ss26-011` | `5d925ac78d7c` | Our Legacy | SS26 | `low_visibility` | `full_body` | 棚拍屈膝坐地造型，下装裤型与内搭下摆被大幅折叠遮挡，难以判断完整上下装比例 | `2026-12-09T16:20:12Z` |
@@ -315,4 +318,5 @@
 | `j_press_jp-curated-001` | `1e07f073351b` | J.Press Originals | curated | `text_overlay` | `editorial_mood` | 暗光室内宣传封面图，灰绿花呢西装肩披紫针织衫配深色长裤与红棒球帽，画面正中覆盖大片日英文产品文字遮挡服装主体，大腿以下裁切 | `2026-12-09T15:01:00Z` |
 | `j_press_jp-curated-002` | `392eba94ca5d` | J.Press Originals | curated | `text_overlay` | `editorial_mood` | 坐姿暗光侧面宣传图，中央覆盖大片日英文产品介绍文字 | `2026-12-08T14:31:28Z` |
 | `j_press_jp-curated-004` | `4dcd5006ea28` | J.Press Originals | curated | `text_overlay` | `flatlay_product` | 衣架挂拍深灰羽绒大衣，中央覆盖大片宣传文字，无模特上身 | `2026-12-08T14:31:28Z` |
+| `our_legacy-ss24-004` | `66f2da0ab0a0` | Our Legacy | SS24 | `unwearable_runway` | `full_body` | 户外白墙秀场正面全身，赤脚无鞋履且为破洞锯齿下摆印花背心、链条项圈、单臂缠绕袖套与裙裤多层解构造型，偏概念秀场装束且缺少鞋履搭配参考 | `2026-12-09T16:32:41Z` |
 | `our_legacy-ss26-012` | `473929ce5ad4` | Our Legacy | SS26 | `unwearable_runway` | `full_body` | 裸上身蹲姿披黑长围巾概念造型，无日常穿搭参考价值 | `2026-12-08T14:31:28Z` |

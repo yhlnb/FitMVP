@@ -243,3 +243,10 @@
 
 ## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
 - 总计 656 张（可用 320 · 待审 24），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 24 张（approved=18, featured=2, rejected=4）
+- by=llm_triage
+- ids=our_legacy-aw24-001, our_legacy-aw24-002, our_legacy-aw24-003, our_legacy-aw24-004, our_legacy-aw24-005, our_legacy-aw24-006, our_legacy-aw24-007, our_legacy-aw24-008, our_legacy-aw24-009, our_legacy-aw24-010, our_legacy-aw24-011, our_legacy-aw24-012...
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 656 张（可用 340 · 待审 0），错误 0 项，警告 0 项
