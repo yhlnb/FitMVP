@@ -1,16 +1,16 @@
 # DATA LLM Wiki — 素材资产总索引
 
 > 上游素材资产层与质检知识库（为下游 `FitMVP` 提供干净、稳定、零 ID 漂移的多域数据支持，兼作个人外置大脑与产品上游池）。
-> 最近同步：`2026-12-09T15:01:00Z` · 快照版本：`2026-12-08T13:24:26Z`
+> 最近同步：`2026-12-09T15:01:46Z` · 快照版本：`2026-12-08T13:24:26Z`
 
 ## 一、资产池概览（Dashboard）
 
 | 指标 | 数值 | 说明 |
 |---|---|---|
 | 总素材数（穿搭 Looks） | **540** | 覆盖 **12** 个品牌 |
-| FitMVP 穿搭可用池（`approved` + `featured`） | **39** | 精选 `33` + 可用 `6`（对应 SQLite 视图 `fitmvp_ready_looks`） |
-| 穿搭待质检（`unreviewed`） | **426** | 质检完成率 `21.1%` |
-| 穿搭已软废弃（`rejected`） | **75** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |
+| FitMVP 穿搭可用池（`approved` + `featured`） | **54** | 精选 `45` + 可用 `9`（对应 SQLite 视图 `fitmvp_ready_looks`） |
+| 穿搭待质检（`unreviewed`） | **410** | 质检完成率 `24.1%` |
+| 穿搭已软废弃（`rejected`） | **76** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |
 | 历史归档（`archived`） | **0** | 暂不推送给下游 |
 | 家居可用池（`home` · 可推荐实体） | **6** / 8 | 精选 `6` · 可用 `0` · 待审 `0`（视图 `fitmvp_ready_home`） |
 | 建筑可用池（`arch` · 可推荐实体） | **7** / 9 | 精选 `5` · 可用 `2` · 待审 `0`（视图 `fitmvp_ready_arch`） |
@@ -44,7 +44,7 @@
 | Lemaire | `intellectual_luxury, designer_minimal, minimalist, daily_ootd` | 57 | 3 | 0 | 48 | 6 | [brands/lemaire.md](brands/lemaire.md) |
 | Drake's | `ivy_prep, classic_heritage, daily_ootd` | 54 | 1 | 1 | 45 | 7 | [brands/drakes.md](brands/drakes.md) |
 | J.Press | `ivy_prep, classic_heritage, daily_ootd` | 53 | 0 | 1 | 44 | 8 | [brands/j_press.md](brands/j_press.md) |
-| Graphpaper | `minimalist, daily_ootd, japanese_clean` | 24 | 7 | 0 | 16 | 1 | [brands/graphpaper.md](brands/graphpaper.md) |
+| Graphpaper | `minimalist, daily_ootd, japanese_clean` | 24 | 19 | 3 | 0 | 2 | [brands/graphpaper.md](brands/graphpaper.md) |
 | Noah | `ivy_prep, classic_heritage, daily_ootd` | 16 | 0 | 0 | 0 | 16 | [brands/noah.md](brands/noah.md) |
 | J.Press Originals | `ivy_prep, classic_heritage, daily_ootd` | 15 | 0 | 0 | 0 | 15 | [brands/j_press_jp.md](brands/j_press_jp.md) |
 | Studio Nicholson | `minimalist, daily_ootd, scandinavian_minimal` | 6 | 0 | 0 | 0 | 6 | [brands/studio_nicholson.md](brands/studio_nicholson.md) |
@@ -53,12 +53,12 @@
 
 | 构图类型 | 数量 |
 |---|---|
-| `unknown` | 426 |
-| `full_body` | 40 |
+| `unknown` | 410 |
+| `full_body` | 55 |
 | `flatlay_product` | 31 |
 | `half_body` | 15 |
 | `closeup_detail` | 11 |
-| `editorial_mood` | 7 |
+| `editorial_mood` | 8 |
 | `multi_person` | 5 |
 | `collage` | 3 |
 | `three_quarter` | 2 |

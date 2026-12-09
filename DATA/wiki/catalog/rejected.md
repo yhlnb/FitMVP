@@ -1,12 +1,13 @@
 # 已废弃素材表（Rejected Ledger）
 
-> 自动同步时间：`2026-12-09T15:01:00Z` · 共 **75** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
+> 自动同步时间：`2026-12-09T15:01:46Z` · 共 **76** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
 
 | ID | sha256 | 品牌 | 季节 | 废弃原因 | 构图 | 备注 | 审核时间 |
 |---|---|---|---|---|---|---|---|
 | `aime_leon_dore-2025-002` | `19f41817a41a` | Aimé Leon Dore | 2025 | `blog_cover` | `editorial_mood` | 帆船与自由女神像海景宣传图，非穿搭照 | `2026-12-08T14:31:28Z` |
 | `aime_leon_dore-curated-005` | `ade804657a0e` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 室内篮球场联名海报，中央覆盖白色Logo文字且人物背影过暗 | `2026-12-08T14:31:28Z` |
 | `aime_leon_dore-curated-025` | `2c35dc214541` | Aimé Leon Dore | curated | `blog_cover` | `editorial_mood` | 门店室内与庭院空镜，中央带白色品牌文字，非穿搭图 | `2026-12-08T14:31:28Z` |
+| `graphpaper-aw26-001` | `a80db42172cc` | Graphpaper | AW26 | `blog_cover` | `editorial_mood` | 画册文字封面页，卡其网格底纹配黑色标题与系列说明文案，无人物及服装 | `2026-12-09T15:01:46Z` |
 | `aime_leon_dore-curated-008` | `f5c95c7855f7` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 藏青半拉链卫衣胸口刺绣局部特写，无下装与全身比例 | `2026-12-08T14:31:28Z` |
 | `aime_leon_dore-curated-024` | `16fde94834fc` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 白色渔夫帽与格纹肩背特写，无完整穿搭 | `2026-12-08T14:31:28Z` |
 | `j_press-curated-018` | `c65d61a4158e` | J.Press | curated | `closeup_only` | `closeup_detail` | 油蜡夹克灯芯绒领口与品牌标局部特写 | `2026-12-08T14:31:28Z` |

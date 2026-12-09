@@ -145,3 +145,10 @@
 
 ## [2026-12-09] lint | 发现 0 项（err=0, warn=0）
 - 总计 540 张（可用 39 · 待审 426），错误 0 项，警告 0 项
+
+## [2026-12-09] curate | 16 张（rejected=1, featured=12, approved=3）
+- by=llm_triage
+- ids=graphpaper-aw26-001, graphpaper-aw26-003, graphpaper-aw26-005, graphpaper-aw26-006, graphpaper-aw26-007, graphpaper-aw26-008, graphpaper-aw26-009, graphpaper-aw26-010, graphpaper-aw26-011, graphpaper-ss26-002, graphpaper-ss26-004, graphpaper-ss26-005...
+
+## [2026-12-09] lint | 发现 0 项（err=0, warn=0）
+- 总计 540 张（可用 54 · 待审 410），错误 0 项，警告 0 项
