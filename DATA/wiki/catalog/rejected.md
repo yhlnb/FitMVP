@@ -1,6 +1,6 @@
 # 已废弃素材表（Rejected Ledger）
 
-> 自动同步时间：`2026-12-09T16:10:04Z` · 共 **118** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
+> 自动同步时间：`2026-12-09T16:10:28Z` · 共 **160** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
 
 | ID | sha256 | 品牌 | 季节 | 废弃原因 | 构图 | 备注 | 审核时间 |
 |---|---|---|---|---|---|---|---|
@@ -20,8 +20,20 @@
 | `drakes-curated-028` | `d697208a3717` | Drake's | curated | `closeup_only` | `closeup_detail` | 蓝白细竖条纹牛津布面料微距特写，无服装轮廓与模特 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-037` | `ab977b46b18b` | Drake's | curated | `closeup_only` | `closeup_detail` | 林间枯木坐姿躯干局部特写，亮绿羽绒马甲配红藏青横条纹橄榄球衫与炭灰工装裤，头部与膝下均出框 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-049` | `94b9647dd75a` | Drake's | curated | `closeup_only` | `closeup_detail` | 蓝灰背景棚拍头肩领口特写，人字纹粗花呢大衣叠穿格纹衫、红围巾与米白高领毛衣，胸部以下及下装全部出框 | `2026-12-09T16:09:31Z` |
+| `j_press-curated-001` | `0618a9e2b172` | J.Press | curated | `closeup_only` | `closeup_detail` | 男模特胸部以上近景肖像，浅蓝扣领衬衫叠穿彩色费尔岛针织马甲并肩搭格纹外套，无腰部与下装 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-004` | `b6809d09ee17` | J.Press | curated | `closeup_only` | `closeup_detail` | 脚踝以下局部特写，卡其斜纹裤脚搭配棕色翻毛皮系带短靴，无上半身穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-005` | `e6c3071539f7` | J.Press | curated | `closeup_only` | `closeup_detail` | 草地背景鞋袜局部特写，深色裤脚配条纹白袜与深棕色皮质登山靴，无上半身 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-006` | `7d62ab6055bf` | J.Press | curated | `closeup_only` | `closeup_detail` | Barbour x J.Press 联名格纹衬里与领标局部特写，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-010` | `f57a735ac8d4` | J.Press | curated | `closeup_only` | `closeup_detail` | 男模特胸部以上近景肖像，灰底粉笔条纹西装搭浅蓝衬衫与深色刺绣领带，仅见肩胸局部无下装 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-011` | `306aaba683e7` | J.Press | curated | `closeup_only` | `closeup_detail` | 胸口局部特写，黄棕千鸟格粗花呢外套配条纹扣领衬衫、藏青纹章领带与金属领带夹，无人物全身与下装 | `2026-12-09T16:10:28Z` |
 | `j_press-curated-018` | `c65d61a4158e` | J.Press | curated | `closeup_only` | `closeup_detail` | 油蜡夹克灯芯绒领口与品牌标局部特写 | `2026-12-08T14:31:28Z` |
+| `j_press-curated-021` | `d886a34e0924` | J.Press | curated | `closeup_only` | `closeup_detail` | 灰白人字纹粗花呢西装门襟与牛角扣面料局部特写，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-023` | `460795c80317` | J.Press | curated | `closeup_only` | `closeup_detail` | 棕色格纹粗花呢西装门襟与纽扣面料局部特写，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-024` | `accd587e9376` | J.Press | curated | `closeup_only` | `closeup_detail` | 深色带红点粗花呢西装门襟与纽扣面料局部特写，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-026` | `bae74d0f186e` | J.Press | curated | `closeup_only` | `closeup_detail` | 棕灰人字纹粗花呢西装门襟与纽扣面料局部特写，无人物穿搭 | `2026-12-09T16:10:28Z` |
 | `j_press-curated-039` | `4c32601e6ed5` | J.Press | curated | `closeup_only` | `closeup_detail` | 藏青毛衣胸口文字印花局部特写 | `2026-12-08T14:31:28Z` |
+| `j_press-curated-040` | `e05b8f6848d6` | J.Press | curated | `closeup_only` | `closeup_detail` | 藏青色针织毛衣胸口白色字母刺绣局部特写，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-042` | `1f5c791b1b38` | J.Press | curated | `closeup_only` | `closeup_detail` | 深藏青色针织毛衣面料褶皱微距特写，无人物穿搭 | `2026-12-09T16:10:28Z` |
 | `j_press_jp-curated-013` | `9281f5c2b9b3` | J.Press Originals | curated | `closeup_only` | `closeup_detail` | 藏青西装内袋与缝线细节特写 | `2026-12-08T14:31:28Z` |
 | `j_press_jp-curated-015` | `10c1e05dd0dd` | J.Press Originals | curated | `closeup_only` | `closeup_detail` | 西装领口与内里走线局部特写 | `2026-12-08T14:31:28Z` |
 | `mfpen-aw26-013` | `f399be81e8c5` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 灰棕派克外套腰部抽绳与口袋局部特写 | `2026-12-08T14:31:28Z` |
@@ -45,10 +57,36 @@
 | `drakes-curated-043` | `c75b951c64a9` | Drake's | curated | `flatlay_product` | `flatlay_product` | 米白红藏青横条纹橄榄球衫单品平铺图 | `2026-12-08T14:31:28Z` |
 | `drakes-curated-052` | `0215b13e1906` | Drake's | curated | `flatlay_product` | `flatlay_product` | 浅白底单品平铺图，藏青驼色格纹长袖套头法兰绒衬衫，无模特上身 | `2026-12-09T16:09:31Z` |
 | `j_press-curated-002` | `f6db647360b4` | J.Press | curated | `flatlay_product` | `flatlay_product` | 叠放棒球帽静物特写，无人物穿搭 | `2026-12-08T14:31:28Z` |
+| `j_press-curated-003` | `6cbde07a76e4` | J.Press | curated | `flatlay_product` | `flatlay_product` | 多条条纹与刺绣图纹领带密集平铺静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-008` | `37a43b415c53` | J.Press | curated | `flatlay_product` | `flatlay_product` | 蓝白条纹、浅黄与红白条纹牛津纺衬衫叠放静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
 | `j_press-curated-015` | `4e4a235405d6` | J.Press | curated | `flatlay_product` | `flatlay_product` | 黑底刺绣领带单品静物图 | `2026-12-08T14:31:28Z` |
+| `j_press-curated-016` | `80d19ac63f52` | J.Press | curated | `flatlay_product` | `flatlay_product` | 黑底寿司刺绣领带白底平铺静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-017` | `b47e07cfa487` | J.Press | curated | `flatlay_product` | `flatlay_product` | Barbour 联名深色灯芯绒领油蜡长风衣白底平铺静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-019` | `da889d535422` | J.Press | curated | `flatlay_product` | `flatlay_product` | 墨绿色拉毛羊毛圆领毛衣白底折叠静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
 | `j_press-curated-020` | `dfae0a7069f1` | J.Press | curated | `flatlay_product` | `flatlay_product` | 墨绿圆领毛衣白底平铺图 | `2026-12-08T14:31:28Z` |
+| `j_press-curated-022` | `3f091e2a827b` | J.Press | curated | `flatlay_product` | `flatlay_product` | 人台假模展示棕色窗格人字纹粗花呢西装、条纹衬衫与刺绣领带，无真人与下装 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-025` | `8aea8eb52032` | J.Press | curated | `flatlay_product` | `flatlay_product` | 人台假模展示焦糖棕灯芯绒西装、浅蓝扣领衬衫与深蓝图纹领带，无真人与下装 | `2026-12-09T16:10:28Z` |
 | `j_press-curated-029` | `b6d69d3f4ca5` | J.Press | curated | `flatlay_product` | `flatlay_product` | 人台假模展示灰西装与领带，无真人全身与下装 | `2026-12-08T14:31:28Z` |
+| `j_press-curated-030` | `a1293dc7d60d` | J.Press | curated | `flatlay_product` | `flatlay_product` | 中灰色细条纹羊毛西裤白底平铺静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-031` | `9c9a2130c837` | J.Press | curated | `flatlay_product` | `flatlay_product` | 人台假模展示藏青窗格西装、浅蓝衬衫与蓝黄宽条纹领带，无真人与下装 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-032` | `b33370a087a6` | J.Press | curated | `flatlay_product` | `flatlay_product` | 人台假模展示蓝灰色单排扣西装、白衬衫与红黑横条纹针织领带，无真人与下装 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-033` | `5fb2bf6e37ad` | J.Press | curated | `flatlay_product` | `flatlay_product` | 藏青色拉毛羊毛圆领毛衣白底折叠静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-034` | `1cfcf398cb60` | J.Press | curated | `flatlay_product` | `flatlay_product` | 浅灰绿色拉毛羊毛圆领毛衣白底折叠静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-035` | `efb1e46aabe6` | J.Press | curated | `flatlay_product` | `flatlay_product` | 浅灰绿色拉毛羊毛圆领毛衣白底展开平铺静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
 | `j_press-curated-036` | `9e4989c9b380` | J.Press | curated | `flatlay_product` | `flatlay_product` | 燕麦色圆领毛衣白底折叠静物图 | `2026-12-08T14:31:28Z` |
+| `j_press-curated-037` | `b233088e3aea` | J.Press | curated | `flatlay_product` | `flatlay_product` | 燕麦米色拉毛羊毛圆领毛衣白底展开平铺静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-038` | `51daaf054f9d` | J.Press | curated | `flatlay_product` | `flatlay_product` | 藏青色白色字母提花圆领毛衣白底平铺静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-041` | `84ef1f808e8e` | J.Press | curated | `flatlay_product` | `flatlay_product` | 藏青色白色字母提花圆领毛衣白底平铺静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-043` | `9d81373de46e` | J.Press | curated | `flatlay_product` | `flatlay_product` | 米白色粗针罗纹圆领毛衣白底折叠静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-044` | `39c4afd9a177` | J.Press | curated | `flatlay_product` | `flatlay_product` | 米白底红绿蓝多色细格纹扣领衬衫白底折叠静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-045` | `175f7effd243` | J.Press | curated | `flatlay_product` | `flatlay_product` | 米白底绿棕蓝细格纹扣领衬衫白底折叠静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-046` | `02954d43e9bb` | J.Press | curated | `flatlay_product` | `flatlay_product` | 米白底绿棕蓝细格纹扣领长袖衬衫白底展开平铺静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-047` | `a09085882dde` | J.Press | curated | `flatlay_product` | `flatlay_product` | 米白底红绿蓝多色细格纹扣领长袖衬衫白底展开平铺静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-048` | `554e22a430d9` | J.Press | curated | `flatlay_product` | `flatlay_product` | 白底红蓝细格纹扣领衬衫白底折叠静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-049` | `fd15cee08edb` | J.Press | curated | `flatlay_product` | `flatlay_product` | 绿白藏青苏格兰格纹扣领衬衫白底折叠静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-050` | `b92c424c4547` | J.Press | curated | `flatlay_product` | `flatlay_product` | 绿白藏青苏格兰格纹扣领长袖衬衫白底展开平铺静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-051` | `a483a28edaff` | J.Press | curated | `flatlay_product` | `flatlay_product` | 红绿苏格兰格纹扣领衬衫白底折叠静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-052` | `21f37b2119f4` | J.Press | curated | `flatlay_product` | `flatlay_product` | 绿棕迷彩印花长裤白底折叠静物图，无人物穿搭 | `2026-12-09T16:10:28Z` |
 | `j_press-curated-053` | `026014d8dc02` | J.Press | curated | `flatlay_product` | `flatlay_product` | 迷彩直筒长裤白底平铺图 | `2026-12-08T14:31:28Z` |
 | `j_press_jp-curated-003` | `dd433daf341a` | J.Press Originals | curated | `flatlay_product` | `flatlay_product` | 木质背景衣架挂拍深藏青灯芯绒领羽绒大衣，无真人模特上身且正中覆盖大片日英文宣传文字 | `2026-12-09T15:01:00Z` |
 | `j_press_jp-curated-006` | `47e8396bc964` | J.Press Originals | curated | `flatlay_product` | `flatlay_product` | 白底藏青西装套装内搭深色针织衫与深灰运动鞋平铺搭配图，无真人上身廓形 | `2026-12-09T15:01:00Z` |
@@ -88,6 +126,7 @@
 | `drakes-curated-050` | `ee81d2dc6c14` | Drake's | curated | `heavy_crop` | `half_body` | 蓝灰背景棚拍半身侧身照，白衬衫叠穿棕底彩色费尔岛针织开衫背心，牛仔裤仅见腰头极窄边缘，缺完整下装与鞋履 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-051` | `84221316a793` | Drake's | curated | `heavy_crop` | `half_body` | 半身棚拍，格纹半拉链卫衣+白高领+红领巾，仅见大腿上部，缺完整下装与鞋履 | `2026-12-08T14:31:28Z` |
 | `drakes-ss26-001` | `dc4226e73fae` | Drake's | SS26 | `heavy_crop` | `half_body` | 街头半身照，卡其灯芯绒翻领猎装夹克叠穿藏青衬衫与浅灰Polo、配绿色棒球帽，军绿下装仅露裤腰，缺完整下装与鞋履 | `2026-12-09T16:09:31Z` |
+| `j_press-curated-014` | `ddaadc0e4cb2` | J.Press | curated | `heavy_crop` | `half_body` | 木质室内暗光半身像，灰棕千鸟格西装叠穿驼色V领针织与条纹衬衫，仅露出裤腰边缘与织带腰带，下装被严重裁切 | `2026-12-09T16:10:28Z` |
 | `j_press_jp-curated-005` | `73a4ee921bbd` | J.Press Originals | curated | `heavy_crop` | `half_body` | 户外横幅半身照，深灰西装内搭藏青华夫格圆领针织衫配同色西裤，仅裁切至腰胯插兜处，下装版型与鞋履完全出框 | `2026-12-09T15:01:00Z` |
 | `j_press_jp-curated-009` | `ce9842f53b1c` | J.Press Originals | curated | `heavy_crop` | `half_body` | 横幅半身照，蓝夹克+浅灰毛衣，仅见腰胯以上且缺下装与鞋履 | `2026-12-08T14:31:28Z` |
 | `lemaire-aw26-001` | `6520bfb6f4c3` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍半身照，橄榄棕西装外套与同色衬衫，大腿以下与鞋履裁切缺失 | `2026-12-08T14:31:28Z` |
@@ -108,6 +147,9 @@
 | `drakes-curated-008` | `6909c0aaf4ff` | Drake's | curated | `non_outfit` | `editorial_mood` | 黑白城市建筑风景空镜（台北101天际线），无人物及服装内容 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-013` | `b1fa38c5aeab` | Drake's | curated | `non_outfit` | `editorial_mood` | 室内工坊缝纫制作环境纪实照，透过内窗拍缝纫作业，无模特穿搭展示 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-029` | `a3c4566dfee7` | Drake's | curated | `non_outfit` | `collage` | 左右拼接双联图，左侧为电梯口人物七分身，右侧为金色电梯楼层牌静物，拼图构图不可用 | `2026-12-09T16:09:31Z` |
+| `j_press-curated-009` | `a654dcead330` | J.Press | curated | `non_outfit` | `editorial_mood` | J.Press 线下门店木质货架、折叠毛衣墙与假模陈列空镜，无真人穿搭 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-012` | `a9c6d6a65cfa` | J.Press | curated | `non_outfit` | `editorial_mood` | 黑底三人卡通穿搭插画，非真人实拍照片 | `2026-12-09T16:10:28Z` |
+| `j_press-curated-013` | `4ea9bc6a8014` | J.Press | curated | `non_outfit` | `editorial_mood` | 黑底三人卡通穿搭插画，非真人实拍照片 | `2026-12-09T16:10:28Z` |
 | `j_press_jp-curated-014` | `ed18ba71dba1` | J.Press Originals | curated | `non_outfit` | `editorial_mood` | 黑白纺织机储纬器机械特写，画面无人物与服装，属面料工艺专题非穿搭空镜图 | `2026-12-09T15:01:00Z` |
 | `lemaire-aw26-030` | `2038fcbd4b12` | Lemaire | AW26 | `non_outfit` | `multi_person` | 双人棚拍合照，左侧人物被裁切一半，不符合单人拆解标准 | `2026-12-08T14:31:28Z` |
 | `noah-aw21-001` | `6bda6ee6c23f` | Noah | AW21 | `non_outfit` | `collage` | 左右双图拼图，包含两套不同造型与半身裁切，非单张独立穿搭图 | `2026-12-08T14:31:28Z` |

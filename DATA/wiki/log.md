@@ -166,3 +166,10 @@
 
 ## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
 - 总计 540 张（可用 108 · 待审 314），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 44 张（rejected=42, approved=2）
+- by=llm_triage
+- ids=j_press-curated-001, j_press-curated-003, j_press-curated-004, j_press-curated-005, j_press-curated-006, j_press-curated-007, j_press-curated-008, j_press-curated-009, j_press-curated-010, j_press-curated-011, j_press-curated-012, j_press-curated-013...
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 540 张（可用 110 · 待审 270），错误 0 项，警告 0 项
