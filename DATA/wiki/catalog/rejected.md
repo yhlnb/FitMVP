@@ -1,6 +1,6 @@
 # 已废弃素材表（Rejected Ledger）
 
-> 自动同步时间：`2026-12-09T16:15:43Z` · 共 **277** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
+> 自动同步时间：`2026-12-09T16:20:13Z` · 共 **292** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
 
 | ID | sha256 | 品牌 | 季节 | 废弃原因 | 构图 | 备注 | 审核时间 |
 |---|---|---|---|---|---|---|---|
@@ -82,6 +82,7 @@
 | `mfpen-aw26-055` | `6f6230aa6f47` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 炭灰精纺斜纹西裤后腰带袢与尖角袋盖后袋局部特写 | `2026-12-09T16:11:21Z` |
 | `mfpen-aw26-056` | `b348fbbe5884` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 深灰西装驳领与内搭领口局部特写 | `2026-12-08T14:31:28Z` |
 | `mfpen-aw26-057` | `3dc5e1b17d8e` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 黑色双排扣西装前襟纽扣、袋盖与条纹衬衫袖口局部特写 | `2026-12-09T16:11:21Z` |
+| `our_legacy-ss27-014` | `3969c97fa51e` | Our Legacy | SS27 | `closeup_only` | `closeup_detail` | 面部与拉链条纹高领局部特写，无下装与全身搭配关系 | `2026-12-09T16:20:13Z` |
 | `ssstein-curated-033` | `0dca67888153` | ssstein | curated | `closeup_only` | `closeup_detail` | 黑白肩部以上人像特写，仅露白T恤与黑背心领口，缺失下装与鞋履且无法识别色彩 | `2026-12-09T16:11:45Z` |
 | `ssstein-curated-050` | `0b92822d1bef` | ssstein | curated | `closeup_only` | `closeup_detail` | 与ssstein-curated-049同套的无头上半身局部特写，仅见正红大衣领襟、白衬衫领与交叠双袖，缺失头部、下装与鞋履 | `2026-12-09T16:11:45Z` |
 | `studio_nicholson-aw26-002` | `4980e2199684` | Studio Nicholson | AW26 | `closeup_only` | `closeup_detail` | 双人背影肩领局部特写，无完整穿搭 | `2026-12-08T14:31:28Z` |
@@ -231,7 +232,19 @@
 | `drakes-curated-011` | `1232abe29187` | Drake's | curated | `low_visibility` | `multi_person` | 林间三人户外合照，前景人物严重失焦虚化，后方两人下装被木质野餐桌遮挡，无法锁定单一清晰穿搭 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-036` | `c7b4cd2968ee` | Drake's | curated | `low_visibility` | `three_quarter` | 户外山林纯背面七分身照，穿藏青羽绒服配灰绿工装裤，正面结构完全不可见且背部被大号橘棕背包大面积遮挡 | `2026-12-09T16:09:31Z` |
 | `our_legacy-ss25-001` | `c9f473e0f823` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃拍摄存在大面积反光遮挡且含多人入镜，服装细节辨识度低 | `2026-12-08T14:31:28Z` |
+| `our_legacy-ss25-002` | `cef3ac958a83` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃橱窗拍摄的三人同框照，存在玻璃反光雾感遮挡且多人并列，不符合单人清晰拆解要求 | `2026-12-09T16:20:12Z` |
+| `our_legacy-ss25-003` | `5cbdda3250ce` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃橱窗拍摄的三人同框照，画面泛雾并有玻璃反光遮挡，且多人入镜干扰主体 | `2026-12-09T16:20:12Z` |
+| `our_legacy-ss25-004` | `99d17872d3a6` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃橱窗拍摄的三人同框照，下装与腿部存在明显玻璃反光遮挡且多人入镜，不符合单人清晰拆解要求 | `2026-12-09T16:20:12Z` |
+| `our_legacy-ss25-005` | `6fcdb9c667e4` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃橱窗拍摄的三人同框照，存在玻璃反光与雾感遮挡且多人并列，无法锁定单一清晰穿搭主体 | `2026-12-09T16:20:12Z` |
+| `our_legacy-ss25-006` | `96787fede4aa` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃拍摄存在大面积人影反光覆盖主体上衣且前景多人遮挡，服装细节辨识度低 | `2026-12-09T16:20:12Z` |
+| `our_legacy-ss25-007` | `8e7e992c661e` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃橱窗拍摄的三人同框照，存在明显竖条玻璃反光遮挡裤装且多人入镜干扰主体 | `2026-12-09T16:20:12Z` |
+| `our_legacy-ss25-008` | `d326e20eeb8e` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃橱窗拍摄的多人同框照，右侧前景人物与玻璃反光干扰主体，且裤装被横向反光遮挡 | `2026-12-09T16:20:12Z` |
+| `our_legacy-ss25-009` | `96ac2b121a35` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃橱窗拍摄的三人同框照，画面泛雾并有玻璃反光干扰，不符合单人清晰拆解要求 | `2026-12-09T16:20:12Z` |
+| `our_legacy-ss25-010` | `08801a3842c1` | Our Legacy | SS25 | `low_visibility` | `multi_person` | 隔玻璃拍摄的双人同框照，裤脚与地面存在玻璃反光干扰且大衣搭肩遮挡一侧廓形，不符合单人清晰拆解要求 | `2026-12-09T16:20:12Z` |
+| `our_legacy-ss26-003` | `b0207ef66147` | Our Legacy | SS26 | `low_visibility` | `full_body` | 棚拍抱膝坐地造型，双腿与高筒靴大面积遮挡下装且外套廓形严重折叠，难以辨识完整上下装搭配与比例 | `2026-12-09T16:20:12Z` |
 | `our_legacy-ss26-007` | `40ea5d73ef1e` | Our Legacy | SS26 | `low_visibility` | `full_body` | 蹲姿造型导致上下装版型与裤裙廓形被严重折叠遮挡，难以判断比例 | `2026-12-08T14:31:28Z` |
+| `our_legacy-ss26-011` | `5d925ac78d7c` | Our Legacy | SS26 | `low_visibility` | `full_body` | 棚拍屈膝坐地造型，下装裤型与内搭下摆被大幅折叠遮挡，难以判断完整上下装比例 | `2026-12-09T16:20:12Z` |
+| `our_legacy-ss27-010` | `27818e37b38f` | Our Legacy | SS27 | `low_visibility` | `full_body` | 户外街拍全身，未穿着的浅灰长风衣搭挂右肩垂落至地面，大面积遮挡右侧身形、橄榄绿短裙版型及鞋履，无法清晰拆解完整穿搭 | `2026-12-09T16:20:13Z` |
 | `ssstein-curated-055` | `4cd21f83e94b` | ssstein | curated | `low_visibility` | `half_body` | 黑白照片无法识别真实色彩，且为半身裁切缺下装与鞋履 | `2026-12-08T14:31:28Z` |
 | `studio_nicholson-aw26-001` | `69313b3a63c8` | Studio Nicholson | AW26 | `low_visibility` | `three_quarter` | 暗光斜倚楼梯阴影过重，深色毛衣与裤装色彩和面料不可辨且小腿以下出框 | `2026-12-08T14:31:28Z` |
 | `studio_nicholson-aw26-003` | `32e9daa14ddd` | Studio Nicholson | AW26 | `low_visibility` | `half_body` | 室内强阴影暗光半身照，黑皮夹克细节模糊且缺下装与鞋履 | `2026-12-08T14:31:28Z` |
@@ -261,6 +274,8 @@
 | `lemaire-aw26-053` | `98cb5bd9b140` | Lemaire | AW26 | `other` | `multi_person` | 男女双人棚拍合照，同框展示燕麦米色V领毛衣搭配不同下装的两套穿搭，不符合单人拆解标准 | `2026-12-09T16:10:57Z` |
 | `lemaire-aw26-055` | `6253ffae484d` | Lemaire | AW26 | `other` | `multi_person` | 男女双人棚拍合照，同框展示深棕系带阔腿裤配皮夹克与炭灰V领毛衣两套穿搭，不符合单人拆解标准 | `2026-12-09T16:10:57Z` |
 | `noah-aw22-001` | `791b1e3295e4` | Noah | AW22 | `other` | `collage` | 左右双图拼图，分别展示两套不同秋冬造型（左侧米白条纹立领外套配深色长裤与棕色绒面皮鞋，右侧灰色人字纹西装套装配针织毛衣与深棕皮鞋），非单人独立穿搭图 | `2026-12-09T15:00:15Z` |
+| `our_legacy-ss27-008` | `0c6aaf272803` | Our Legacy | SS27 | `other` | `multi_person` | 户外双人等比同框照，左侧人物完全背对镜头且右侧人物倚靠窗台，无法锁定单一穿搭主体 | `2026-12-09T16:20:13Z` |
+| `our_legacy-ss27-013` | `23c31436ac51` | Our Legacy | SS27 | `other` | `multi_person` | 户外公交站叙事街拍，左侧路人背影占据近半画面且玻璃白条与文字杂乱，模特胸前捧书遮挡黑夹克细节，不符合单人清晰穿搭标准 | `2026-12-09T16:20:13Z` |
 | `aime_leon_dore-curated-003` | `53680bbddaf6` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后半身肖像，穿米白华夫格上衣，胸口覆盖白色文字且无下装 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-007` | `c62370236712` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后女性半身肖像，胸口覆盖白色活动文字且仅见上衣无下装 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-010` | `81584c439a62` | Aimé Leon Dore | curated | `text_overlay` | `multi_person` | DJ台后双人半身肖像，胸口覆盖白色文字且无下装 | `2026-12-09T16:15:42Z` |
