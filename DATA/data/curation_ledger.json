@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09T15:00:15Z",
-  "total_curated": 107,
+  "updated_at": "2026-12-09T15:01:00Z",
+  "total_curated": 114,
   "entries": {
     "026014d8dc02d835c23ad778638ffd1492e0ec7af7951f1502f0fe9d86c99636": {
       "last_known_id": "j_press-curated-053",
@@ -212,6 +212,23 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "1e07f073351b50d2f30febe100f82b2ad8132d43ea7fcce3710411945245fa8b": {
+      "last_known_id": "j_press_jp-curated-001",
+      "brand_slug": "j_press_jp",
+      "curation_status": "rejected",
+      "shot_type": "editorial_mood",
+      "reject_reason": "text_overlay",
+      "quality_score": 1,
+      "curation_notes": "暗光室内宣传封面图，灰绿花呢西装肩披紫针织衫配深色长裤与红棒球帽，画面正中覆盖大片日英文产品文字遮挡服装主体，大腿以下裁切",
+      "curated_at": "2026-12-09T15:01:00Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "2038fcbd4b12fdf7f87540ba7068b1cfdef3074bcdb211d4819138b733626f79": {
       "last_known_id": "lemaire-aw26-030",
       "brand_slug": "lemaire",
@@ -414,6 +431,23 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "47e8396bc9641c6f427fe73a415685be2e5ca48602214565a4a2c7fb11804bb2": {
+      "last_known_id": "j_press_jp-curated-006",
+      "brand_slug": "j_press_jp",
+      "curation_status": "rejected",
+      "shot_type": "flatlay_product",
+      "reject_reason": "flatlay_product",
+      "quality_score": 1,
+      "curation_notes": "白底藏青西装套装内搭深色针织衫与深灰运动鞋平铺搭配图，无真人上身廓形",
+      "curated_at": "2026-12-09T15:01:00Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "4980e2199684abd2a6c594760340e32ab6a1ccd51b9f0acc7f9054763726cd68": {
       "last_known_id": "studio_nicholson-aw26-002",
@@ -760,6 +794,23 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "71b80e718ca9ebcca563f0d1ec2bdb3bc59d65974a4254fe02b94ac9fb2348ad": {
+      "last_known_id": "j_press_jp-curated-010",
+      "brand_slug": "j_press_jp",
+      "curation_status": "rejected",
+      "shot_type": "flatlay_product",
+      "reject_reason": "flatlay_product",
+      "quality_score": 1,
+      "curation_notes": "白底卡其工装夹克叠穿绿针织衫与浅蓝衬衫配深蓝长裤与黑麂皮鞋平铺搭配图，无真人上身廓形",
+      "curated_at": "2026-12-09T15:01:00Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "721327d48b4e20601464fc6884612104787418cf9fec1a5cb11b230fc7c2e01b": {
       "last_known_id": "drakes-curated-025",
       "brand_slug": "drakes",
@@ -771,6 +822,23 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "73a4ee921bbd1035cb0ac8e846c369f70ceabbffcad8215756452e44eae1292e": {
+      "last_known_id": "j_press_jp-curated-005",
+      "brand_slug": "j_press_jp",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "户外横幅半身照，深灰西装内搭藏青华夫格圆领针织衫配同色西裤，仅裁切至腰胯插兜处，下装版型与鞋履完全出框",
+      "curated_at": "2026-12-09T15:01:00Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "7488f9b681a6e944b894d76cd012997a99b608a098b9a39235f28e19de5c6c3f": {
       "last_known_id": "studio_nicholson-aw26-006",
@@ -1072,6 +1140,23 @@
       ],
       "color_reliable": true,
       "color_cast": "none"
+    },
+    "9f6ef2c7da06ea7050db1383faa2e0e5b382c851dbacd4a350b3c1ebfd4ee354": {
+      "last_known_id": "j_press_jp-curated-011",
+      "brand_slug": "j_press_jp",
+      "curation_status": "rejected",
+      "shot_type": "flatlay_product",
+      "reject_reason": "flatlay_product",
+      "quality_score": 1,
+      "curation_notes": "白底深藏青多口袋夹克内搭米白针织衫、藏青长裤与黑麂皮鞋平铺搭配图，无真人上身廓形",
+      "curated_at": "2026-12-09T15:01:00Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "a82064da97ed0c7b6d46aaa2caf240208664ad66e96e50eb94ccd3df3bdc1f9a": {
       "last_known_id": "noah-curated-006",
@@ -1493,6 +1578,23 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "dd433daf341af4e3e1f631de8ba4a060feb44c2cc75f17b348aacd65039a4417": {
+      "last_known_id": "j_press_jp-curated-003",
+      "brand_slug": "j_press_jp",
+      "curation_status": "rejected",
+      "shot_type": "flatlay_product",
+      "reject_reason": "flatlay_product",
+      "quality_score": 1,
+      "curation_notes": "木质背景衣架挂拍深藏青灯芯绒领羽绒大衣，无真人模特上身且正中覆盖大片日英文宣传文字",
+      "curated_at": "2026-12-09T15:01:00Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "dfae0a7069f1d3a4cd7b01f52e0890cc9c745dd2a1a9236ac7c0f6235bcc6994": {
       "last_known_id": "j_press-curated-020",
       "brand_slug": "j_press",
@@ -1565,6 +1667,23 @@
       "quality_score": 1,
       "curation_notes": "白色口袋长袖T恤白底单品平铺图，左胸口袋带品牌刺绣标识，非真人穿搭图",
       "curated_at": "2026-12-09T15:00:15Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "ed18ba71dba14e746fd93b2e64a010832b34074ef557ac5ab273eec197f206e1": {
+      "last_known_id": "j_press_jp-curated-014",
+      "brand_slug": "j_press_jp",
+      "curation_status": "rejected",
+      "shot_type": "editorial_mood",
+      "reject_reason": "non_outfit",
+      "quality_score": 1,
+      "curation_notes": "黑白纺织机储纬器机械特写，画面无人物与服装，属面料工艺专题非穿搭空镜图",
+      "curated_at": "2026-12-09T15:01:00Z",
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "unknown",

@@ -138,3 +138,10 @@
 
 ## [2026-12-09] lint | 发现 0 项（err=0, warn=0）
 - 总计 540 张（可用 39 · 待审 433），错误 0 项，警告 0 项
+
+## [2026-12-09] curate | 7 张（rejected=7）
+- by=llm_triage
+- ids=j_press_jp-curated-001, j_press_jp-curated-003, j_press_jp-curated-005, j_press_jp-curated-006, j_press_jp-curated-010, j_press_jp-curated-011, j_press_jp-curated-014
+
+## [2026-12-09] lint | 发现 0 项（err=0, warn=0）
+- 总计 540 张（可用 39 · 待审 426），错误 0 项，警告 0 项

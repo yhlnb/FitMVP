@@ -1,6 +1,6 @@
 # 已废弃素材表（Rejected Ledger）
 
-> 自动同步时间：`2026-12-09T15:00:15Z` · 共 **68** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
+> 自动同步时间：`2026-12-09T15:01:00Z` · 共 **75** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
 
 | ID | sha256 | 品牌 | 季节 | 废弃原因 | 构图 | 备注 | 审核时间 |
 |---|---|---|---|---|---|---|---|
@@ -27,8 +27,12 @@
 | `j_press-curated-029` | `b6d69d3f4ca5` | J.Press | curated | `flatlay_product` | `flatlay_product` | 人台假模展示灰西装与领带，无真人全身与下装 | `2026-12-08T14:31:28Z` |
 | `j_press-curated-036` | `9e4989c9b380` | J.Press | curated | `flatlay_product` | `flatlay_product` | 燕麦色圆领毛衣白底折叠静物图 | `2026-12-08T14:31:28Z` |
 | `j_press-curated-053` | `026014d8dc02` | J.Press | curated | `flatlay_product` | `flatlay_product` | 迷彩直筒长裤白底平铺图 | `2026-12-08T14:31:28Z` |
+| `j_press_jp-curated-003` | `dd433daf341a` | J.Press Originals | curated | `flatlay_product` | `flatlay_product` | 木质背景衣架挂拍深藏青灯芯绒领羽绒大衣，无真人模特上身且正中覆盖大片日英文宣传文字 | `2026-12-09T15:01:00Z` |
+| `j_press_jp-curated-006` | `47e8396bc964` | J.Press Originals | curated | `flatlay_product` | `flatlay_product` | 白底藏青西装套装内搭深色针织衫与深灰运动鞋平铺搭配图，无真人上身廓形 | `2026-12-09T15:01:00Z` |
 | `j_press_jp-curated-007` | `1d1b45c95259` | J.Press Originals | curated | `flatlay_product` | `flatlay_product` | 白底整套黑西装与黑皮鞋平铺搭配图，无真人上身廓形 | `2026-12-08T14:31:28Z` |
 | `j_press_jp-curated-008` | `90810f327791` | J.Press Originals | curated | `flatlay_product` | `flatlay_product` | 白底藏青西装+卡其裤+黑鞋平铺搭配图，无真人上身廓形 | `2026-12-08T14:31:28Z` |
+| `j_press_jp-curated-010` | `71b80e718ca9` | J.Press Originals | curated | `flatlay_product` | `flatlay_product` | 白底卡其工装夹克叠穿绿针织衫与浅蓝衬衫配深蓝长裤与黑麂皮鞋平铺搭配图，无真人上身廓形 | `2026-12-09T15:01:00Z` |
+| `j_press_jp-curated-011` | `9f6ef2c7da06` | J.Press Originals | curated | `flatlay_product` | `flatlay_product` | 白底深藏青多口袋夹克内搭米白针织衫、藏青长裤与黑麂皮鞋平铺搭配图，无真人上身廓形 | `2026-12-09T15:01:00Z` |
 | `j_press_jp-curated-012` | `b34dd6314ff6` | J.Press Originals | curated | `flatlay_product` | `flatlay_product` | 藏青西装内里平铺展示图 | `2026-12-08T14:31:28Z` |
 | `noah-curated-001` | `3522e8c10b70` | Noah | curated | `flatlay_product` | `flatlay_product` | 浅灰连帽卫衣白底单品平铺图 | `2026-12-08T14:31:28Z` |
 | `noah-curated-002` | `977804fea285` | Noah | curated | `flatlay_product` | `flatlay_product` | 藏青连帽卫衣白底单品平铺图 | `2026-12-08T14:31:28Z` |
@@ -47,6 +51,7 @@
 | `drakes-curated-007` | `1dfd9ad10ba7` | Drake's | curated | `heavy_crop` | `half_body` | 咖啡馆坐姿半身人物照，仅见深棕外套上半身，缺下装与鞋履 | `2026-12-08T14:31:28Z` |
 | `drakes-curated-024` | `4c15bc855180` | Drake's | curated | `heavy_crop` | `half_body` | 白衬衫配绿波点领带与托特包半身裁切，头与下装均出框 | `2026-12-08T14:31:28Z` |
 | `drakes-curated-051` | `84221316a793` | Drake's | curated | `heavy_crop` | `half_body` | 半身棚拍，格纹半拉链卫衣+白高领+红领巾，仅见大腿上部，缺完整下装与鞋履 | `2026-12-08T14:31:28Z` |
+| `j_press_jp-curated-005` | `73a4ee921bbd` | J.Press Originals | curated | `heavy_crop` | `half_body` | 户外横幅半身照，深灰西装内搭藏青华夫格圆领针织衫配同色西裤，仅裁切至腰胯插兜处，下装版型与鞋履完全出框 | `2026-12-09T15:01:00Z` |
 | `j_press_jp-curated-009` | `ce9842f53b1c` | J.Press Originals | curated | `heavy_crop` | `half_body` | 横幅半身照，蓝夹克+浅灰毛衣，仅见腰胯以上且缺下装与鞋履 | `2026-12-08T14:31:28Z` |
 | `lemaire-aw26-001` | `6520bfb6f4c3` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍半身照，橄榄棕西装外套与同色衬衫，大腿以下与鞋履裁切缺失 | `2026-12-08T14:31:28Z` |
 | `lemaire-aw26-028` | `c289a1911889` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍半身照，黑色双排扣毛呢短大衣，腰胯以下与鞋履裁切缺失 | `2026-12-08T14:31:28Z` |
@@ -61,6 +66,7 @@
 | `studio_nicholson-aw26-003` | `32e9daa14ddd` | Studio Nicholson | AW26 | `low_visibility` | `half_body` | 室内强阴影暗光半身照，黑皮夹克细节模糊且缺下装与鞋履 | `2026-12-08T14:31:28Z` |
 | `studio_nicholson-aw26-005` | `753745daf172` | Studio Nicholson | AW26 | `low_visibility` | `closeup_detail` | 俯拍暗光沙发半身局部，大衣与背景融为一体且无下装 | `2026-12-08T14:31:28Z` |
 | `aime_leon_dore-curated-004` | `e44ad5742d4a` | Aimé Leon Dore | curated | `non_outfit` | `multi_person` | 双人远景坐阶梯街景宣传照，人物过小看不清服装细节 | `2026-12-08T14:31:28Z` |
+| `j_press_jp-curated-014` | `ed18ba71dba1` | J.Press Originals | curated | `non_outfit` | `editorial_mood` | 黑白纺织机储纬器机械特写，画面无人物与服装，属面料工艺专题非穿搭空镜图 | `2026-12-09T15:01:00Z` |
 | `lemaire-aw26-030` | `2038fcbd4b12` | Lemaire | AW26 | `non_outfit` | `multi_person` | 双人棚拍合照，左侧人物被裁切一半，不符合单人拆解标准 | `2026-12-08T14:31:28Z` |
 | `noah-aw21-001` | `6bda6ee6c23f` | Noah | AW21 | `non_outfit` | `collage` | 左右双图拼图，包含两套不同造型与半身裁切，非单张独立穿搭图 | `2026-12-08T14:31:28Z` |
 | `noah-ss22-001` | `d44118039515` | Noah | SS22 | `non_outfit` | `collage` | 左右双图拼图展示两套不同穿搭，非单人独立穿搭图 | `2026-12-08T14:31:28Z` |
@@ -69,6 +75,7 @@
 | `noah-aw22-001` | `791b1e3295e4` | Noah | AW22 | `other` | `collage` | 左右双图拼图，分别展示两套不同秋冬造型（左侧米白条纹立领外套配深色长裤与棕色绒面皮鞋，右侧灰色人字纹西装套装配针织毛衣与深棕皮鞋），非单人独立穿搭图 | `2026-12-09T15:00:15Z` |
 | `aime_leon_dore-curated-043` | `503f029fe1cb` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后半身肖像，胸口覆盖大面积白色文字且无下装 | `2026-12-08T14:31:28Z` |
 | `graphpaper-ss26-001` | `18c8d2bb4675` | Graphpaper | SS26 | `text_overlay` | `editorial_mood` | 画册封面图，卡其风衣侧面局部叠加满屏大字与品牌文案 | `2026-12-08T14:31:28Z` |
+| `j_press_jp-curated-001` | `1e07f073351b` | J.Press Originals | curated | `text_overlay` | `editorial_mood` | 暗光室内宣传封面图，灰绿花呢西装肩披紫针织衫配深色长裤与红棒球帽，画面正中覆盖大片日英文产品文字遮挡服装主体，大腿以下裁切 | `2026-12-09T15:01:00Z` |
 | `j_press_jp-curated-002` | `392eba94ca5d` | J.Press Originals | curated | `text_overlay` | `editorial_mood` | 坐姿暗光侧面宣传图，中央覆盖大片日英文产品介绍文字 | `2026-12-08T14:31:28Z` |
 | `j_press_jp-curated-004` | `4dcd5006ea28` | J.Press Originals | curated | `text_overlay` | `flatlay_product` | 衣架挂拍深灰羽绒大衣，中央覆盖大片宣传文字，无模特上身 | `2026-12-08T14:31:28Z` |
 | `our_legacy-ss26-012` | `473929ce5ad4` | Our Legacy | SS26 | `unwearable_runway` | `full_body` | 裸上身蹲姿披黑长围巾概念造型，无日常穿搭参考价值 | `2026-12-08T14:31:28Z` |
