@@ -1,6 +1,6 @@
 # Drake's（`drakes`）
 
-> 自动同步时间：`2026-12-09T16:10:28Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-09T16:10:57Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：Drake's

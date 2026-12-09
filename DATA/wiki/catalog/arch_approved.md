@@ -1,6 +1,6 @@
 # FitMVP 建筑可用素材总表（Architecture Approved & Featured Catalog）
 
-> 自动同步时间：`2026-12-09T16:10:28Z` · 共 **7** 条可用（可推荐实体 → 下游 `arch_db/` `ARC-`；SQLite 视图 `fitmvp_ready_arch`）。
+> 自动同步时间：`2026-12-09T16:10:57Z` · 共 **7** 条可用（可推荐实体 → 下游 `arch_db/` `ARC-`；SQLite 视图 `fitmvp_ready_arch`）。
 
 | ID | FitMVP 编号 | sha256 | 状态 | 评分 | 建筑名称 | 建筑师 | 地点 | 材料 | 建成年份 | 概念候选 | FitMVP 相对路径 | 授权说明 | 质检备注 | 来源页 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

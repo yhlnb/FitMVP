@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09T16:10:28Z",
-  "total_curated": 270,
+  "updated_at": "2026-12-09T16:10:57Z",
+  "total_curated": 318,
   "entries": {
     "009c008c32983cb4e0e3124a87dd7463442768d10510cbb52b4c90fb1e2b491c": {
       "last_known_id": "drakes-curated-032",
@@ -88,6 +88,29 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "036af14795662f363640e9a6313e16e4eb06038fca8cc0f3b45a6a63e4c59158": {
+      "last_known_id": "lemaire-aw26-042",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，深棕单排扣毛呢大衣叠穿深灰V领毛衣、淡粉衬衫与颈饰，配橄榄棕打褶阔腿西裤、黑皮鞋及黑色软皮大号拉链手提包，多层次搭配完整",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "03c99ddd4046c2f44e7119fe1c7cf92958ec6716a38bb8467666d0ca4a49c6c6": {
       "last_known_id": "auralee-2025-046",
@@ -265,6 +288,23 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "0acfe04078fa0897de2a57051bebdde68d781da630656a9d2b8d3162e5ebb55a": {
+      "last_known_id": "lemaire-aw26-022",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，深棕毛呢系带短大衣立领扣合，腰胯以下下装与靴子裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "0b733cf6ad85916fef55ca136fca5ff2d53a55e88944e326e3e71c687f62d93a": {
       "last_known_id": "drakes-curated-019",
       "brand_slug": "drakes",
@@ -276,6 +316,23 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "0c6fdd141994db9528ea294b95488ca81a8336758d45b0fae3bef41b304e9bf0": {
+      "last_known_id": "lemaire-aw26-033",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，深棕圆领毛衣叠穿高领针织与深色皮裤腰部，大腿以下及鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "0eadd51d6bea15f3bfdf5f1ba9d10ad2c8d9c924eb326a3c8b8f3e3805e67519": {
       "last_known_id": "noah-curated-009",
@@ -345,6 +402,28 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "11425cbdee20b3787dc2b7f64a38c3304980d94070f5295fb8a889517beac3ab": {
+      "last_known_id": "lemaire-aw26-023",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍全身3/4侧面，黑色双排扣粗纺毛呢长大衣内搭黑衬衫，下搭炭黑直筒原色牛仔裤与黑色圆头皮靴，全身完整光线中性",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "three_quarter",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "1232abe291876707ebf23f1635ac10d5ace6f451d0fdec5d841e6c15c64813fb": {
       "last_known_id": "drakes-curated-011",
       "brand_slug": "drakes",
@@ -354,6 +433,23 @@
       "quality_score": 1,
       "curation_notes": "林间三人户外合照，前景人物严重失焦虚化，后方两人下装被木质野餐桌遮挡，无法锁定单一清晰穿搭",
       "curated_at": "2026-12-09T16:09:31Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "12c4b19f939537ba9d58eb1d47308a0bb3e8b029a662a0cfbe19c343430d5f48": {
+      "last_known_id": "lemaire-aw26-008",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍下半身裁切图，仅见棕色皮夹克下摆、驼棕斜纹阔腿工装裤与深棕皮鞋，头部及上装主体裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "unknown",
@@ -382,6 +478,23 @@
       ],
       "color_reliable": true,
       "color_cast": "none"
+    },
+    "143a8c7269084f1d65dbc75d2dbed8b8d231d123579961dbf83d9c73af9cba9f": {
+      "last_known_id": "lemaire-aw26-031",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍侧面半身照，深棕翻领宽松工装夹克内搭橄榄绿丝绒高领，腰胯以下下装与鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "14598506cb12c3e23cbdf27c07ddacbabe87c52d62ca76b8d45db8316a42f87c": {
       "last_known_id": "auralee-2025-041",
@@ -449,6 +562,23 @@
       "quality_score": 1,
       "curation_notes": "米白底绿棕蓝细格纹扣领衬衫白底折叠静物图，无人物穿搭",
       "curated_at": "2026-12-09T16:10:28Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "188cd85f590a5eca16f28a4cf098a1b0d4f378e61aa72229994a67aaf646a5a9": {
+      "last_known_id": "lemaire-aw26-018",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "multi_person",
+      "reject_reason": "other",
+      "quality_score": 2,
+      "curation_notes": "双人棚拍合照，左侧女性模特半身被画面边缘裁切，同框呈现两套不同穿搭，不符合单人拆解标准",
+      "curated_at": "2026-12-09T16:10:57Z",
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "unknown",
@@ -525,6 +655,23 @@
       ],
       "color_reliable": true,
       "color_cast": "none"
+    },
+    "1c2054ebad48132196304e9400eec38fb1b062f7f79444e1e510393845dd9379": {
+      "last_known_id": "lemaire-aw26-016",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，展示014同款黑色三粒扣西装与米白立领衬衫，大腿以上裁切且无完整下装与鞋履",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "1cfcf398cb60088f4ef862be491353b96500ba6030f978f614dc9e6c87fe2e7e": {
       "last_known_id": "j_press-curated-034",
@@ -653,6 +800,68 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "22ed72ff9fd6828d8556c8ba12b58912df0208b8894d912754fb584f5dcd17e5": {
+      "last_known_id": "lemaire-aw26-037",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，深棕罗纹高领毛衣配黑色压纹皮带、炭黑涂层立体弧形阔腿裤与黑色平底皮鞋，廓形与材质对比清晰完整",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "239c9867484af3ad09e757f51c80d88dd8479146202e06bad1884c47a9ccffe5": {
+      "last_known_id": "lemaire-aw26-036",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，深棕罗纹高领针织毛衣与炭黑涂层宽腿裤裤腰，大腿以下与鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "2401247247334e44843cdf128281e25702f2b129d79bbeba5f0173719e17318d": {
+      "last_known_id": "lemaire-aw26-045",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，可可红棕双排扣宽松西装叠穿深棕衬衫与吊坠项链，配同色打褶阔腿西裤与黑色平底皮鞋，全身廓形与垂坠线条清晰",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "24c39eb527812bd6cdceb193d144d0885a14b96617f4a168e320d49c7a1b2d07": {
       "last_known_id": "drakes-curated-035",
       "brand_slug": "drakes",
@@ -669,6 +878,29 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "25a4629859b65b6d327d41f082bb3bee288b29a85aa5533576e03844d39dd5f2": {
+      "last_known_id": "lemaire-aw26-009",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，深棕系带垂坠长大衣叠穿同色衬衫、条纹高领针织与吊坠项链，配深棕阔腿裤与黑色圆头皮鞋，层次完整清晰",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "26469eeb902acb3d707956a7d6d7602572241e30423206bb4eac4cfd9633ea9a": {
       "last_known_id": "auralee-2025-015",
@@ -777,6 +1009,23 @@
       ],
       "color_reliable": true,
       "color_cast": "none"
+    },
+    "2b50f7731df9c772c0d8b352da368a2a5e890439af32d424cbe1781a64bff85d": {
+      "last_known_id": "lemaire-aw26-039",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，黑色毛呢按扣工装短夹克内搭深棕高领打底，大腿以下下装与鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "2b9f66c6b9f4a18d04060197aa5684796ed11571219dff2492f31e6c5ab929b3": {
       "last_known_id": "graphpaper-aw26-005",
@@ -904,6 +1153,28 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "3159bbaab190167d98743a665672ad2be2f2ba392cadfa31cb07a7d562197dc7": {
+      "last_known_id": "lemaire-aw26-002",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，橄榄棕三粒扣直筒西装叠穿深棕立领衬衫，下搭同色打褶阔腿西裤与浅棕麂皮平底鞋，构图完整光线均匀",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "32e3e44d255c3c6e185d469ad774882ed83d56a8caa75e6fc11d47d09135522b": {
       "last_known_id": "drakes-curated-026",
@@ -1166,6 +1437,23 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "3b013095727d65ed6697b3626be0268f3f0944c27c41c7dfe656df6c6d02166b": {
+      "last_known_id": "lemaire-aw26-015",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍下半身裁切图，仅展示浅鹅黄不对称垂坠荷叶摆半身裙与米色绑带高跟鞋，上装主体与头部裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "3ba1d387b15fd61781c83ff2935d90b50d7338aa267205af127baf0520c1d1fd": {
       "last_known_id": "drakes-curated-004",
       "brand_slug": "drakes",
@@ -1248,6 +1536,23 @@
       "quality_score": 1,
       "curation_notes": "浅米布底单品平铺图，中蓝水洗宽松直筒牛仔裤，无模特上身",
       "curated_at": "2026-12-09T16:09:31Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "43d9da447709c85b6afa2e536667d7cdb49c4c2adcd1424c7336cc945f288805": {
+      "last_known_id": "lemaire-aw26-020",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "closeup_detail",
+      "reject_reason": "closeup_only",
+      "quality_score": 2,
+      "curation_notes": "腰部局部特写，仅展示蓝灰西装下摆、米色罗纹打底、黑皮金扣腰带与西裤裤腰，非完整穿搭图",
+      "curated_at": "2026-12-09T16:10:57Z",
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "unknown",
@@ -1348,6 +1653,29 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "48d13c5c8763e5217db6eafda7f13a4c83f95489a14c162b1dd556f6196a3f68": {
+      "last_known_id": "lemaire-aw26-027",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，深棕毛呢直筒夹克叠穿深色波点衬衫、针织内搭与吊坠项链，配金扣黑皮带、黑色直筒牛仔裤与黑色皮靴，细节完整",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "4980e2199684abd2a6c594760340e32ab6a1ccd51b9f0acc7f9054763726cd68": {
       "last_known_id": "studio_nicholson-aw26-002",
       "brand_slug": "studio_nicholson",
@@ -1375,6 +1703,28 @@
       "view_angle": "front",
       "visible_categories": [
         "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "4b7e424cac235ddd151a9d8bbf64f3e47693508640a62c0c02d48856efa08c28": {
+      "last_known_id": "lemaire-aw26-051",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，橄榄金绿丝绒高领配银色流苏胸针与黑皮带，下搭红棕直筒皮裤、孔雀蓝麂皮粗跟短靴并手提深棕弯月皮包，色彩层次鲜明完整",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
         "top",
         "bottom",
         "footwear",
@@ -1488,6 +1838,23 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "4e741f07d20bdfc6efe7351f42c239677062d61f9a4d41ca990f4354fc380094": {
+      "last_known_id": "lemaire-aw26-029",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍下半身裁切图，仅展示深棕松紧腰宽松长裤与米棕纹理平底鞋，头部与上装主体缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "4ea9bc6a8014cb3fb2952f9c7e6aa0d6eb8795e8f3895e1ed1cce6a9b631f1b0": {
       "last_known_id": "j_press-curated-013",
@@ -1720,6 +2087,40 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "5804c2bd68bec6622558d9fc4ddf85042450d46a0654a0f86288189feabfb315": {
+      "last_known_id": "lemaire-aw26-049",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，赭黄橄榄棕短袖上衣腰部系深色绞绳腰带配黑裤裤腰，大腿以下及鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "580db99e2b3686e17bdf8cbb363a65cc1b7962dfef33bcd927edc88a2379b106": {
+      "last_known_id": "lemaire-aw26-032",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍下半身裁切图，仅展示黑色裤脚排扣修身长裤与黑色高跟鞋，上装主体与头部裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "59a8fdf00689bd08fea61e26c25970137cf8272bb3f05c7ed1dd2feaf48676b2": {
       "last_known_id": "graphpaper-aw26-006",
       "brand_slug": "graphpaper",
@@ -1859,6 +2260,23 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "6253ffae484db1fc138aff422594291dfb2bf594be63e403707a73912d6db57a": {
+      "last_known_id": "lemaire-aw26-055",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "multi_person",
+      "reject_reason": "other",
+      "quality_score": 2,
+      "curation_notes": "男女双人棚拍合照，同框展示深棕系带阔腿裤配皮夹克与炭灰V领毛衣两套穿搭，不符合单人拆解标准",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "625a9341c1f9615469d562ad04bfa352577337f646450b957752085415d8b463": {
       "last_known_id": "noah-curated-007",
       "brand_slug": "noah",
@@ -1923,6 +2341,28 @@
         "top",
         "bottom",
         "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "6787ca507527a9842208355e62ff87b2c52305358b7f812717cf992b95d5285d": {
+      "last_known_id": "lemaire-aw26-006",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，深棕双胸袋长袖衬衫叠穿同色高领打底与挂饰项链，下搭深棕打褶阔腿裤及黑色平底皮鞋，廓形清晰完整",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
       ],
       "color_reliable": true,
       "color_cast": "none"
@@ -2062,6 +2502,29 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "704416377b80d281e3ea95e177d0f911d3327136e457bdb0aa992b3088aa2f20": {
+      "last_known_id": "lemaire-aw26-014",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，黑色三粒扣宽松西装内搭米白立领衬衫与吊坠项链，下搭黑色打褶阔腿西裤与深色平底皮鞋，廓形完整清晰",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "71b80e718ca9ebcca563f0d1ec2bdb3bc59d65974a4254fe02b94ac9fb2348ad": {
       "last_known_id": "j_press_jp-curated-010",
       "brand_slug": "j_press_jp",
@@ -2078,6 +2541,29 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "721152e51be64e626ef6b8cbe270cb2c9823d9688e450ad8f10f1c0682af2f6e": {
+      "last_known_id": "lemaire-aw26-047",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，深棕皮夹克叠穿皮马甲与橄榄灰丝绒高领，下搭深棕七分阔腿皮裤、黑色粗跟长筒皮靴并肩背黑皮包，造型完整清晰",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "721327d48b4e20601464fc6884612104787418cf9fec1a5cb11b230fc7c2e01b": {
       "last_known_id": "drakes-curated-025",
@@ -2267,6 +2753,23 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "7e5928db3ad5a21bfff062ec8e90d1eeded0eabf39009270526802ab59c676cd": {
+      "last_known_id": "lemaire-aw26-005",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，深棕翻领双袋衬衫内搭深棕高领与打褶西裤腰部，大腿以下及鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "7ee4e87d1d63c3ce3a3b542db7261a3ee63f5eae73e418d502436746952f7ac1": {
       "last_known_id": "auralee-2025-055",
       "brand_slug": "auralee",
@@ -2415,6 +2918,62 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "8602a86908778497958eaf956a506d6d66e57228e00c35c54ea34db19b4cf510": {
+      "last_known_id": "lemaire-aw26-021",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，深棕毛呢系带大翻领短大衣内搭淡粉衬衫与条纹高领，下搭灰棕七分阔腿皮裤与橄榄灰棕及膝皮靴，比例与层次清晰",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "86e1dcdf4e917f89791e793c32fa20d17895aa9040ccd692e961b390aaa36014": {
+      "last_known_id": "lemaire-aw26-026",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，深棕四粒扣粗纺羊毛夹克内搭波点印花衬衫与黑裤腰部，大腿以下与鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "88144dc23b6f12d70d5cfe63d1cb2b3202d97c1f006c0ee0c46389b41f8b366a": {
+      "last_known_id": "lemaire-aw26-044",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，红棕双排扣西装内搭深棕衬衫与同色西裤腰部，大腿以下及鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "8aea8eb5203276759d34e6c78e61f7d4e822228fc68e73cfdf384033f3ce2a4a": {
       "last_known_id": "j_press-curated-025",
       "brand_slug": "j_press",
@@ -2424,6 +2983,23 @@
       "quality_score": 1,
       "curation_notes": "人台假模展示焦糖棕灯芯绒西装、浅蓝扣领衬衫与深蓝图纹领带，无真人与下装",
       "curated_at": "2026-12-09T16:10:28Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "8b7b1aa51567e8efb17e5586d859e7e1d2d3383cd6e84d15345b274d44308fd8": {
+      "last_known_id": "lemaire-aw26-011",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，展示010同款奶油米白长袖针织上衣及系带腰头，大腿中段以下与鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "unknown",
@@ -2710,6 +3286,23 @@
       "color_reliable": false,
       "color_cast": "warm"
     },
+    "98cb5bd9b14072436aa0247c68f3f8d9ac6e8d45c0da745cea70329a2264d392": {
+      "last_known_id": "lemaire-aw26-053",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "multi_person",
+      "reject_reason": "other",
+      "quality_score": 2,
+      "curation_notes": "男女双人棚拍合照，同框展示燕麦米色V领毛衣搭配不同下装的两套穿搭，不符合单人拆解标准",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "9c9a2130c837dd541c68ef04c2a50ae534fcc789f139431d03aa4a5b1e13fdda": {
       "last_known_id": "j_press-curated-031",
       "brand_slug": "j_press",
@@ -2847,6 +3440,23 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "a0192b64906d0aacd38f84068866f892e97dd766d8fe46a99e5dde4107db21b8": {
+      "last_known_id": "lemaire-aw26-013",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "flatlay_product",
+      "reject_reason": "flatlay_product",
+      "quality_score": 1,
+      "curation_notes": "白底单品静物图，仅展示单只米色褶皱鞋头绑带粗跟凉鞋，无真人穿搭",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "a09085882dde9513f00f96eeed61975704f07616691c26578b7356de93309eae": {
       "last_known_id": "j_press-curated-047",
       "brand_slug": "j_press",
@@ -2896,6 +3506,27 @@
       "view_angle": "front",
       "visible_categories": [
         "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "a39c27eb29cc9442d40c87556e8d0902b88fd7a286282705128cd9058c962c5b": {
+      "last_known_id": "lemaire-aw26-010",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，奶油米白修身长袖针织上衣搭配同色系腰带不对称斜裁中长裙（连衣裙式顺色搭配）与米色绑带粗跟鞋，全身清晰无偏色",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
         "top",
         "bottom",
         "footwear"
@@ -3139,6 +3770,23 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "ad9e4b5dfacb2e28d65b7c4a3b64da957708f18079c7db42c2dad9c83d03e8c2": {
+      "last_known_id": "lemaire-aw26-050",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，橄榄金绿丝绒修身高领长袖上衣配红棕皮裤腰部，大腿以下及鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "ade284b07c2681f8609be9100d28a8e886bd110f8e07db4142a2f0402016c287": {
       "last_known_id": "j_press-curated-027",
       "brand_slug": "j_press",
@@ -3285,6 +3933,27 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "b1d841e3bb8747a34d9ca15a9871f455ddb888f39bbb7c4d918727ad95ca9e0d": {
+      "last_known_id": "lemaire-aw26-048",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，赭黄橄榄棕罗纹领短袖不对称长上衣叠穿藏青开衩裙片、黑色阔腿长裤与黑色圆头皮鞋，裙裤叠穿结构清晰",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "b1fa38c5aeab5aa7eb0753d1e62f48dc2671f391f19a72770367aa5c1bdb7c98": {
       "last_known_id": "drakes-curated-013",
       "brand_slug": "drakes",
@@ -3376,6 +4045,28 @@
       "visible_categories": [],
       "color_reliable": null,
       "color_cast": "unknown"
+    },
+    "b548af4f93fbbabfb86a0959c1e77402f18938f8b2786c35066e561fecc56d6a": {
+      "last_known_id": "lemaire-aw26-057",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，雾灰薄纱系结高领长袖内搭同色抹胸吊带，配黑色压纹皮带、深炭棕直筒皮裤与深棕麂皮粗跟短靴，全身完整清晰",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
     },
     "b5ccf6861db7ca281c9c851f003a373183df08c56d660aca2b35091c6bb45192": {
       "last_known_id": "auralee-2025-048",
@@ -3559,6 +4250,28 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "bb70e0160e9996fcbff5d21c9054ea19e1074af1e29085c077ba0eece3610a1d": {
+      "last_known_id": "lemaire-aw26-040",
+      "brand_slug": "lemaire",
+      "curation_status": "featured",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白棚拍正面全身，黑色毛呢按扣工装夹克内搭深棕高领与黑T，下搭炭黑卷边九分阔腿裤及黑色软皮中缝短靴，全身完整清晰",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
     "bcb3d496c30161fb0f6c054aa5f8e2fb9a57c62ffae051bbdaebecc29cc10bea": {
       "last_known_id": "lemaire-aw26-041",
       "brand_slug": "lemaire",
@@ -3570,6 +4283,23 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "bd84aec243e2e052d1970fbab27c62e9b09c5ef20f0c97a9fb5487988a902459": {
+      "last_known_id": "lemaire-aw26-043",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍近景上半身照，展示深棕毛呢大衣立领扣合细节，腰部以下及下装鞋履完全裁切",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "be360ee0fcbf8e4de7a8daf446a0990b10f0a599eb4a9d93fc28b7b2af6df7d3": {
       "last_known_id": "graphpaper-ss26-010",
@@ -3724,6 +4454,23 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "c7701337a0e5cb6eed3bd2bc671f968a0c70a8feba7ecf6cb50e4b3fa31cee8f": {
+      "last_known_id": "lemaire-aw26-017",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "flatlay_product",
+      "reject_reason": "flatlay_product",
+      "quality_score": 1,
+      "curation_notes": "白底单品静物图，仅展示单条黑色压纹皮带配黄铜方扣，无真人穿搭",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "c7b4cd2968ee1160b449a3f697d3d8ab7b40fd7cdc6b0fd4428e38d02fbb2314": {
       "last_known_id": "drakes-curated-036",
       "brand_slug": "drakes",
@@ -3753,6 +4500,23 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "ca40fdc2fc1d2c459b033286988109062ea82f2dc898a98c3539cc02a83be14e": {
+      "last_known_id": "lemaire-aw26-024",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，黑色毛呢系带短外套叠穿炭灰立领扣饰打底，大腿以下裙装及鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "ca487d6ca78aa25e1694caa9ff1cf2fa5d390a1665b0e3b83d559f59738ea910": {
       "last_known_id": "drakes-curated-034",
       "brand_slug": "drakes",
@@ -3764,6 +4528,23 @@
       "curated_at": "2026-12-08T14:31:28Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "ca66c3ad0385733114ffb7fdb4fe2687b0b488b3d0ee89e1145f4959b04bed19": {
+      "last_known_id": "lemaire-aw26-054",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，燕麦米色V领毛衣叠穿米白衬衫与橄榄棕皮裤腰部，大腿以下及鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
     },
     "ca9c15880978d425fb4dbeee54ad077d5bf979b288a8201cf9482c9bd42025de": {
       "last_known_id": "j_press-curated-028",
@@ -3933,6 +4714,44 @@
       "color_reliable": true,
       "color_cast": "none"
     },
+    "d0698f6c2033d742396587b0496cbe573e3afd9a84ab4ddd4bc9ffa06c7f7e08": {
+      "last_known_id": "lemaire-aw26-012",
+      "brand_slug": "lemaire",
+      "curation_status": "approved",
+      "shot_type": "three_quarter",
+      "reject_reason": "",
+      "quality_score": 3,
+      "curation_notes": "纯白棚拍正面七分身，深棕插肩袖方扣腰带风衣内搭条纹高领针织，下摆下方可见同色深棕阔腿长裤，小腿中下段以下裁切",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "d18d5dd21240eeb053da92fdf16ad8143f545898f1f34fa02c50e62fe658ed1f": {
+      "last_known_id": "lemaire-aw26-056",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，雾灰薄纱系结高领长袖上衣叠穿灰色吊带与深棕皮裤腰部，大腿以下及鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "d2265525e6cb7c679a62bdaa30edd404863f9cd3e56c074d50cb9cdfe569408b": {
       "last_known_id": "auralee-2025-030",
       "brand_slug": "auralee",
@@ -4034,6 +4853,23 @@
       "quality_score": 1,
       "curation_notes": "蓝白细竖条纹牛津布面料微距特写，无服装轮廓与模特",
       "curated_at": "2026-12-09T16:09:31Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "d712e5722d372d596fd03d0cf0884d95b29fca18d3014175414670aef4569332": {
+      "last_known_id": "lemaire-aw26-046",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍上半身照，深棕翻领皮夹克内搭橄榄灰丝绒高领与皮裤裤腰，大腿以下及鞋履裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "unknown",
@@ -4553,6 +5389,46 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "f06fb1051c0165d05539674590a69ecfc47bbddc32b9d04c87bd1af7188c15f5": {
+      "last_known_id": "lemaire-aw26-003",
+      "brand_slug": "lemaire",
+      "curation_status": "approved",
+      "shot_type": "full_body",
+      "reject_reason": "",
+      "quality_score": 4,
+      "curation_notes": "纯白棚拍正面全身，不同模特演绎与002同款橄榄棕西装套装与深棕衬衫，胸前增加吊坠项链配饰，配浅棕麂皮平底鞋，全身完整清晰",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "pdp_on_model",
+      "view_angle": "front",
+      "visible_categories": [
+        "outerwear",
+        "top",
+        "bottom",
+        "footwear",
+        "bag_accessory"
+      ],
+      "color_reliable": true,
+      "color_cast": "none"
+    },
+    "f0a9a1e6086b88534b208017c9d3a4aff1bd1657a77a5e73741cecf3b41fc600": {
+      "last_known_id": "lemaire-aw26-004",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍下半身裁切图，仅展示腰部以下橄榄棕打褶阔腿西裤与浅棕麂皮鞋，头部与上装主体缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "f281fd38d9b4ef9e51339608f619fc6b55e9f53f080f0a943a60dd2711f74b7c": {
       "last_known_id": "ssstein-curated-014",
       "brand_slug": "ssstein",
@@ -4763,6 +5639,23 @@
       "color_reliable": null,
       "color_cast": "unknown"
     },
+    "fb67be0791d9bbcf60a75dfaae001576a750d937fc7a1bd8e03aa44d72c1ff69": {
+      "last_known_id": "lemaire-aw26-007",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "flatlay_product",
+      "reject_reason": "flatlay_product",
+      "quality_score": 1,
+      "curation_notes": "白底单品静物图，仅展示单只深棕光滑皮革套脚皮鞋，无真人穿搭",
+      "curated_at": "2026-12-09T16:10:57Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
     "fb99e98b6052620c8fc32ed050f14e94db39e7a6c3d9f1f2fe484a14cbf2050e": {
       "last_known_id": "drakes-curated-046",
       "brand_slug": "drakes",
@@ -4812,6 +5705,23 @@
       "quality_score": 1,
       "curation_notes": "绿白藏青苏格兰格纹扣领衬衫白底折叠静物图，无人物穿搭",
       "curated_at": "2026-12-09T16:10:28Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "source_context": "unknown",
+      "view_angle": "unknown",
+      "visible_categories": [],
+      "color_reliable": null,
+      "color_cast": "unknown"
+    },
+    "fda0b6de39e1c6a709b5e3a94fb04dc477405dfe2d83480bd0983c909be1b6d0": {
+      "last_known_id": "lemaire-aw26-035",
+      "brand_slug": "lemaire",
+      "curation_status": "rejected",
+      "shot_type": "half_body",
+      "reject_reason": "heavy_crop",
+      "quality_score": 2,
+      "curation_notes": "棚拍侧面下半身裁切图，仅展示黑色排扣裤脚修身长裤与黑鞋，上装主体与头部裁切缺失",
+      "curated_at": "2026-12-09T16:10:57Z",
       "curated_by": "llm_triage",
       "downstream_refs": {},
       "source_context": "unknown",

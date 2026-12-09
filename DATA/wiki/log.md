@@ -173,3 +173,10 @@
 
 ## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
 - 总计 540 张（可用 110 · 待审 270），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 48 张（featured=16, approved=2, rejected=30）
+- by=llm_triage
+- ids=lemaire-aw26-002, lemaire-aw26-003, lemaire-aw26-004, lemaire-aw26-005, lemaire-aw26-006, lemaire-aw26-007, lemaire-aw26-008, lemaire-aw26-009, lemaire-aw26-010, lemaire-aw26-011, lemaire-aw26-012, lemaire-aw26-013...
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 540 张（可用 128 · 待审 222），错误 0 项，警告 0 项

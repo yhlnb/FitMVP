@@ -1,6 +1,6 @@
 # 已废弃素材表（Rejected Ledger）
 
-> 自动同步时间：`2026-12-09T16:10:28Z` · 共 **160** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
+> 自动同步时间：`2026-12-09T16:10:57Z` · 共 **190** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
 
 | ID | sha256 | 品牌 | 季节 | 废弃原因 | 构图 | 备注 | 审核时间 |
 |---|---|---|---|---|---|---|---|
@@ -36,6 +36,7 @@
 | `j_press-curated-042` | `1f5c791b1b38` | J.Press | curated | `closeup_only` | `closeup_detail` | 深藏青色针织毛衣面料褶皱微距特写，无人物穿搭 | `2026-12-09T16:10:28Z` |
 | `j_press_jp-curated-013` | `9281f5c2b9b3` | J.Press Originals | curated | `closeup_only` | `closeup_detail` | 藏青西装内袋与缝线细节特写 | `2026-12-08T14:31:28Z` |
 | `j_press_jp-curated-015` | `10c1e05dd0dd` | J.Press Originals | curated | `closeup_only` | `closeup_detail` | 西装领口与内里走线局部特写 | `2026-12-08T14:31:28Z` |
+| `lemaire-aw26-020` | `43d9da447709` | Lemaire | AW26 | `closeup_only` | `closeup_detail` | 腰部局部特写，仅展示蓝灰西装下摆、米色罗纹打底、黑皮金扣腰带与西裤裤腰，非完整穿搭图 | `2026-12-09T16:10:57Z` |
 | `mfpen-aw26-013` | `f399be81e8c5` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 灰棕派克外套腰部抽绳与口袋局部特写 | `2026-12-08T14:31:28Z` |
 | `mfpen-aw26-030` | `2dc684ce2914` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 炭灰立领毛呢外套领口与袖口局部特写 | `2026-12-08T14:31:28Z` |
 | `mfpen-aw26-056` | `b348fbbe5884` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 深灰西装驳领与内搭领口局部特写 | `2026-12-08T14:31:28Z` |
@@ -95,6 +96,9 @@
 | `j_press_jp-curated-010` | `71b80e718ca9` | J.Press Originals | curated | `flatlay_product` | `flatlay_product` | 白底卡其工装夹克叠穿绿针织衫与浅蓝衬衫配深蓝长裤与黑麂皮鞋平铺搭配图，无真人上身廓形 | `2026-12-09T15:01:00Z` |
 | `j_press_jp-curated-011` | `9f6ef2c7da06` | J.Press Originals | curated | `flatlay_product` | `flatlay_product` | 白底深藏青多口袋夹克内搭米白针织衫、藏青长裤与黑麂皮鞋平铺搭配图，无真人上身廓形 | `2026-12-09T15:01:00Z` |
 | `j_press_jp-curated-012` | `b34dd6314ff6` | J.Press Originals | curated | `flatlay_product` | `flatlay_product` | 藏青西装内里平铺展示图 | `2026-12-08T14:31:28Z` |
+| `lemaire-aw26-007` | `fb67be0791d9` | Lemaire | AW26 | `flatlay_product` | `flatlay_product` | 白底单品静物图，仅展示单只深棕光滑皮革套脚皮鞋，无真人穿搭 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-013` | `a0192b64906d` | Lemaire | AW26 | `flatlay_product` | `flatlay_product` | 白底单品静物图，仅展示单只米色褶皱鞋头绑带粗跟凉鞋，无真人穿搭 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-017` | `c7701337a0e5` | Lemaire | AW26 | `flatlay_product` | `flatlay_product` | 白底单品静物图，仅展示单条黑色压纹皮带配黄铜方扣，无真人穿搭 | `2026-12-09T16:10:57Z` |
 | `noah-curated-001` | `3522e8c10b70` | Noah | curated | `flatlay_product` | `flatlay_product` | 浅灰连帽卫衣白底单品平铺图 | `2026-12-08T14:31:28Z` |
 | `noah-curated-002` | `977804fea285` | Noah | curated | `flatlay_product` | `flatlay_product` | 藏青连帽卫衣白底单品平铺图 | `2026-12-08T14:31:28Z` |
 | `noah-curated-003` | `74f96d0f7921` | Noah | curated | `flatlay_product` | `flatlay_product` | 浅灰圆领卫衣白底单品平铺图 | `2026-12-08T14:31:28Z` |
@@ -130,10 +134,33 @@
 | `j_press_jp-curated-005` | `73a4ee921bbd` | J.Press Originals | curated | `heavy_crop` | `half_body` | 户外横幅半身照，深灰西装内搭藏青华夫格圆领针织衫配同色西裤，仅裁切至腰胯插兜处，下装版型与鞋履完全出框 | `2026-12-09T15:01:00Z` |
 | `j_press_jp-curated-009` | `ce9842f53b1c` | J.Press Originals | curated | `heavy_crop` | `half_body` | 横幅半身照，蓝夹克+浅灰毛衣，仅见腰胯以上且缺下装与鞋履 | `2026-12-08T14:31:28Z` |
 | `lemaire-aw26-001` | `6520bfb6f4c3` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍半身照，橄榄棕西装外套与同色衬衫，大腿以下与鞋履裁切缺失 | `2026-12-08T14:31:28Z` |
+| `lemaire-aw26-004` | `f0a9a1e6086b` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍下半身裁切图，仅展示腰部以下橄榄棕打褶阔腿西裤与浅棕麂皮鞋，头部与上装主体缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-005` | `7e5928db3ad5` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，深棕翻领双袋衬衫内搭深棕高领与打褶西裤腰部，大腿以下及鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-008` | `12c4b19f9395` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍下半身裁切图，仅见棕色皮夹克下摆、驼棕斜纹阔腿工装裤与深棕皮鞋，头部及上装主体裁切缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-011` | `8b7b1aa51567` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，展示010同款奶油米白长袖针织上衣及系带腰头，大腿中段以下与鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-015` | `3b013095727d` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍下半身裁切图，仅展示浅鹅黄不对称垂坠荷叶摆半身裙与米色绑带高跟鞋，上装主体与头部裁切缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-016` | `1c2054ebad48` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，展示014同款黑色三粒扣西装与米白立领衬衫，大腿以上裁切且无完整下装与鞋履 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-022` | `0acfe04078fa` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，深棕毛呢系带短大衣立领扣合，腰胯以下下装与靴子裁切缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-024` | `ca40fdc2fc1d` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，黑色毛呢系带短外套叠穿炭灰立领扣饰打底，大腿以下裙装及鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-026` | `86e1dcdf4e91` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，深棕四粒扣粗纺羊毛夹克内搭波点印花衬衫与黑裤腰部，大腿以下与鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
 | `lemaire-aw26-028` | `c289a1911889` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍半身照，黑色双排扣毛呢短大衣，腰胯以下与鞋履裁切缺失 | `2026-12-08T14:31:28Z` |
+| `lemaire-aw26-029` | `4e741f07d20b` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍下半身裁切图，仅展示深棕松紧腰宽松长裤与米棕纹理平底鞋，头部与上装主体缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-031` | `143a8c726908` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍侧面半身照，深棕翻领宽松工装夹克内搭橄榄绿丝绒高领，腰胯以下下装与鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-032` | `580db99e2b36` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍下半身裁切图，仅展示黑色裤脚排扣修身长裤与黑色高跟鞋，上装主体与头部裁切缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-033` | `0c6fdd141994` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，深棕圆领毛衣叠穿高领针织与深色皮裤腰部，大腿以下及鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-035` | `fda0b6de39e1` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍侧面下半身裁切图，仅展示黑色排扣裤脚修身长裤与黑鞋，上装主体与头部裁切缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-036` | `239c9867484a` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，深棕罗纹高领针织毛衣与炭黑涂层宽腿裤裤腰，大腿以下与鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
 | `lemaire-aw26-038` | `701e60c72b66` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍半身照，灰紫长袖套头上衣与黑裤腰部，缺完整下装与鞋履 | `2026-12-08T14:31:28Z` |
+| `lemaire-aw26-039` | `2b50f7731df9` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，黑色毛呢按扣工装短夹克内搭深棕高领打底，大腿以下下装与鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
 | `lemaire-aw26-041` | `bcb3d496c301` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍半身照，深棕双排扣粗纺夹克叠穿灰衬衫高领，缺下装与鞋履 | `2026-12-08T14:31:28Z` |
+| `lemaire-aw26-043` | `bd84aec243e2` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍近景上半身照，展示深棕毛呢大衣立领扣合细节，腰部以下及下装鞋履完全裁切 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-044` | `88144dc23b6f` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，红棕双排扣西装内搭深棕衬衫与同色西裤腰部，大腿以下及鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-046` | `d712e5722d37` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，深棕翻领皮夹克内搭橄榄灰丝绒高领与皮裤裤腰，大腿以下及鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-049` | `5804c2bd68be` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，赭黄橄榄棕短袖上衣腰部系深色绞绳腰带配黑裤裤腰，大腿以下及鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-050` | `ad9e4b5dfacb` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，橄榄金绿丝绒修身高领长袖上衣配红棕皮裤腰部，大腿以下及鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
 | `lemaire-aw26-052` | `0937d5fe5353` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍半身照，粉棕圆领针织+咖棕长裤腰部，大腿以下裁切缺失 | `2026-12-08T14:31:28Z` |
+| `lemaire-aw26-054` | `ca66c3ad0385` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，燕麦米色V领毛衣叠穿米白衬衫与橄榄棕皮裤腰部，大腿以下及鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-056` | `d18d5dd21240` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，雾灰薄纱系结高领长袖上衣叠穿灰色吊带与深棕皮裤腰部，大腿以下及鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
 | `studio_nicholson-aw26-006` | `7488f9b681a6` | Studio Nicholson | AW26 | `heavy_crop` | `half_body` | 纯白棚拍半身照，黑短外套+白衬衫+黑高腰西裤腰部，大腿以下与鞋履裁切缺失 | `2026-12-08T14:31:28Z` |
 | `drakes-curated-011` | `1232abe29187` | Drake's | curated | `low_visibility` | `multi_person` | 林间三人户外合照，前景人物严重失焦虚化，后方两人下装被木质野餐桌遮挡，无法锁定单一清晰穿搭 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-036` | `c7b4cd2968ee` | Drake's | curated | `low_visibility` | `three_quarter` | 户外山林纯背面七分身照，穿藏青羽绒服配灰绿工装裤，正面结构完全不可见且背部被大号橘棕背包大面积遮挡 | `2026-12-09T16:09:31Z` |
@@ -157,6 +184,9 @@
 | `our_legacy-ss25-011` | `efa2fa5ff1d4` | Our Legacy | SS25 | `non_outfit` | `multi_person` | 双人同框且有玻璃反光干扰，不符合单人清晰拆解要求 | `2026-12-08T14:31:28Z` |
 | `studio_nicholson-aw26-004` | `af746fcfb1bb` | Studio Nicholson | AW26 | `non_outfit` | `multi_person` | 双人街景远景合照，右侧人物下装裁切、左侧人物过小，不适合单套拆图 | `2026-12-08T14:31:28Z` |
 | `drakes-curated-030` | `55438f948fb9` | Drake's | curated | `other` | `multi_person` | 公园长椅父子双人互动合照，侧身坐姿且包含两名穿着主体，无法锁定单一穿搭对象 | `2026-12-09T16:09:31Z` |
+| `lemaire-aw26-018` | `188cd85f590a` | Lemaire | AW26 | `other` | `multi_person` | 双人棚拍合照，左侧女性模特半身被画面边缘裁切，同框呈现两套不同穿搭，不符合单人拆解标准 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-053` | `98cb5bd9b140` | Lemaire | AW26 | `other` | `multi_person` | 男女双人棚拍合照，同框展示燕麦米色V领毛衣搭配不同下装的两套穿搭，不符合单人拆解标准 | `2026-12-09T16:10:57Z` |
+| `lemaire-aw26-055` | `6253ffae484d` | Lemaire | AW26 | `other` | `multi_person` | 男女双人棚拍合照，同框展示深棕系带阔腿裤配皮夹克与炭灰V领毛衣两套穿搭，不符合单人拆解标准 | `2026-12-09T16:10:57Z` |
 | `noah-aw22-001` | `791b1e3295e4` | Noah | AW22 | `other` | `collage` | 左右双图拼图，分别展示两套不同秋冬造型（左侧米白条纹立领外套配深色长裤与棕色绒面皮鞋，右侧灰色人字纹西装套装配针织毛衣与深棕皮鞋），非单人独立穿搭图 | `2026-12-09T15:00:15Z` |
 | `aime_leon_dore-curated-043` | `503f029fe1cb` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后半身肖像，胸口覆盖大面积白色文字且无下装 | `2026-12-08T14:31:28Z` |
 | `graphpaper-ss26-001` | `18c8d2bb4675` | Graphpaper | SS26 | `text_overlay` | `editorial_mood` | 画册封面图，卡其风衣侧面局部叠加满屏大字与品牌文案 | `2026-12-08T14:31:28Z` |
