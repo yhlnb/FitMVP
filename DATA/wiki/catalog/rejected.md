@@ -1,6 +1,6 @@
 # 已废弃素材表（Rejected Ledger）
 
-> 自动同步时间：`2026-12-09T16:11:21Z` · 共 **218** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
+> 自动同步时间：`2026-12-09T16:11:45Z` · 共 **229** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
 
 | ID | sha256 | 品牌 | 季节 | 废弃原因 | 构图 | 备注 | 审核时间 |
 |---|---|---|---|---|---|---|---|
@@ -66,7 +66,15 @@
 | `mfpen-aw26-055` | `6f6230aa6f47` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 炭灰精纺斜纹西裤后腰带袢与尖角袋盖后袋局部特写 | `2026-12-09T16:11:21Z` |
 | `mfpen-aw26-056` | `b348fbbe5884` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 深灰西装驳领与内搭领口局部特写 | `2026-12-08T14:31:28Z` |
 | `mfpen-aw26-057` | `3dc5e1b17d8e` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 黑色双排扣西装前襟纽扣、袋盖与条纹衬衫袖口局部特写 | `2026-12-09T16:11:21Z` |
+| `ssstein-curated-033` | `0dca67888153` | ssstein | curated | `closeup_only` | `closeup_detail` | 黑白肩部以上人像特写，仅露白T恤与黑背心领口，缺失下装与鞋履且无法识别色彩 | `2026-12-09T16:11:45Z` |
+| `ssstein-curated-050` | `0b92822d1bef` | ssstein | curated | `closeup_only` | `closeup_detail` | 与ssstein-curated-049同套的无头上半身局部特写，仅见正红大衣领襟、白衬衫领与交叠双袖，缺失头部、下装与鞋履 | `2026-12-09T16:11:45Z` |
 | `studio_nicholson-aw26-002` | `4980e2199684` | Studio Nicholson | AW26 | `closeup_only` | `closeup_detail` | 双人背影肩领局部特写，无完整穿搭 | `2026-12-08T14:31:28Z` |
+| `ssstein-curated-034` | `26e784f28837` | ssstein | curated | `duplicate_visual` | `three_quarter` | 与ssstein-curated-057同套的黑白近景裁切图，膝部截断缺鞋履且黑白无真实色彩，保留全身图ssstein-curated-057 | `2026-12-09T16:11:45Z` |
+| `ssstein-curated-041` | `efa0cd41fbfa` | ssstein | curated | `duplicate_visual` | `three_quarter` | 与ssstein-curated-053同套同角度的近景裁切重复图，膝下及鞋履出框，保留全身图ssstein-curated-053 | `2026-12-09T16:11:45Z` |
+| `ssstein-curated-045` | `28233cdaf3c0` | ssstein | curated | `duplicate_visual` | `three_quarter` | 与ssstein-curated-047同套同角度的近景裁切重复图，膝下及鞋履出框，保留全身图ssstein-curated-047 | `2026-12-09T16:11:45Z` |
+| `ssstein-curated-048` | `1da81f3ac1b6` | ssstein | curated | `duplicate_visual` | `three_quarter` | 与ssstein-curated-054同套同角度的近景裁切重复图，膝下及鞋履出框，保留全身图ssstein-curated-054 | `2026-12-09T16:11:45Z` |
+| `ssstein-curated-052` | `951b244fcb4d` | ssstein | curated | `duplicate_visual` | `full_body` | 与ssstein-curated-037同套白底棚拍重复图，本张大衣闭襟遮挡内搭卫衣与牛仔裤大部分细节，保留敞怀展示更清晰的ssstein-curated-037 | `2026-12-09T16:11:45Z` |
+| `ssstein-curated-056` | `6a4045b832d4` | ssstein | curated | `duplicate_visual` | `full_body` | 与ssstein-curated-036同套同墙面同角度黑白重复图（仅插袋侧首微调），保留正面结构更清晰的ssstein-curated-036 | `2026-12-09T16:11:45Z` |
 | `drakes-aw00-001` | `be8266dd6fa6` | Drake's | AW00 | `flatlay_product` | `flatlay_product` | 棕灰底单品平铺图，米白色罗纹半高领粗针毛衣，无模特上身 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-015` | `817b8bac147a` | Drake's | curated | `flatlay_product` | `flatlay_product` | 木墙悬挂单品静物图，梅子红半拉链立领卫衣，无模特上身 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-019` | `0b733cf6ad85` | Drake's | curated | `flatlay_product` | `flatlay_product` | 墨绿教练夹克单品平铺图，无模特上身 | `2026-12-08T14:31:28Z` |
@@ -189,6 +197,9 @@
 | `lemaire-aw26-052` | `0937d5fe5353` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍半身照，粉棕圆领针织+咖棕长裤腰部，大腿以下裁切缺失 | `2026-12-08T14:31:28Z` |
 | `lemaire-aw26-054` | `ca66c3ad0385` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，燕麦米色V领毛衣叠穿米白衬衫与橄榄棕皮裤腰部，大腿以下及鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
 | `lemaire-aw26-056` | `d18d5dd21240` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，雾灰薄纱系结高领长袖上衣叠穿灰色吊带与深棕皮裤腰部，大腿以下及鞋履裁切缺失 | `2026-12-09T16:10:57Z` |
+| `ssstein-curated-028` | `040a6cfe6ccf` | ssstein | curated | `heavy_crop` | `half_body` | 半身侧面裁切图，仅见正红立领大衣与白衬衫上半身，缺失下装与鞋履，无法呈现完整穿搭 | `2026-12-09T16:11:45Z` |
+| `ssstein-curated-030` | `00e0bab6343f` | ssstein | curated | `heavy_crop` | `half_body` | 与ssstein-curated-029同套的侧面半身裁切图，大腿上部截断，主要展示橄榄绿格纹西装袖肘贴布与立领细节，下装与鞋履缺失 | `2026-12-09T16:11:45Z` |
+| `ssstein-curated-038` | `c136e19a2693` | ssstein | curated | `heavy_crop` | `half_body` | 与ssstein-curated-039同套的侧面半身裁切图，大腿处截断，牛仔裤下段与鞋履缺失，正面叠穿结构不可见 | `2026-12-09T16:11:45Z` |
 | `studio_nicholson-aw26-006` | `7488f9b681a6` | Studio Nicholson | AW26 | `heavy_crop` | `half_body` | 纯白棚拍半身照，黑短外套+白衬衫+黑高腰西裤腰部，大腿以下与鞋履裁切缺失 | `2026-12-08T14:31:28Z` |
 | `drakes-curated-011` | `1232abe29187` | Drake's | curated | `low_visibility` | `multi_person` | 林间三人户外合照，前景人物严重失焦虚化，后方两人下装被木质野餐桌遮挡，无法锁定单一清晰穿搭 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-036` | `c7b4cd2968ee` | Drake's | curated | `low_visibility` | `three_quarter` | 户外山林纯背面七分身照，穿藏青羽绒服配灰绿工装裤，正面结构完全不可见且背部被大号橘棕背包大面积遮挡 | `2026-12-09T16:09:31Z` |

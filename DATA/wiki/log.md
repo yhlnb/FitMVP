@@ -187,3 +187,10 @@
 
 ## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
 - 总计 540 张（可用 150 · 待审 172），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 55 张（featured=23, approved=21, rejected=11）
+- by=llm_triage
+- ids=ssstein-curated-001, ssstein-curated-002, ssstein-curated-004, ssstein-curated-005, ssstein-curated-006, ssstein-curated-007, ssstein-curated-010, ssstein-curated-012, ssstein-curated-013, ssstein-curated-015, ssstein-curated-016, ssstein-curated-017...
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 540 张（可用 194 · 待审 117），错误 0 项，警告 0 项
