@@ -38862,9 +38862,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "暗背景秀场正面全身，黑色针织开衫外裹黑色流苏披肩配黑色西装阔腿裤、黑手套与黑色亮面皮鞋，暗光下深色层次与边界不清待确认；大半身上下装清晰；全身含鞋完整；人工目视确认色系可辨；廓形与叠穿层次清晰；光线自然色彩可信",
-    "curated_at": "2026-12-10T13:04:02Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "runway",
     "view_angle": "front",
     "visible_categories": [
@@ -38928,9 +38930,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "暗背景秀场正面全身，黑色长款大衣外披黑色流苏针织披肩、内搭深色下装，配绿片墨镜与黑色扣带跟鞋，暗光下深色层次与下装版型不清待确认；全身含鞋完整；人工目视确认色系可辨；廓形与叠穿层次清晰",
-    "curated_at": "2026-12-10T13:04:20Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "runway",
     "view_angle": "front",
     "visible_categories": [
@@ -38994,9 +38998,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "暗背景秀场正面全身，黑色毛领中长款羊毛大衣内搭灰棕条纹双排扣西装套装，手提黑色搭扣大包配黑手套与黑色皮鞋，暗光下黑色大衣边界与深色层次不清待确认；全身含鞋完整",
-    "curated_at": "2026-12-10T13:04:31Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "runway",
     "view_angle": "front",
     "visible_categories": [
@@ -39062,9 +39068,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "暗背景秀场正面全身，黑色半透长袖衬衫叠穿黑色薄内搭、细黑腰带与黑色直筒阔腿皮裤，配露指皮手套与黑色皮鞋，暗光下深色上装边界不清待确认",
-    "curated_at": "2026-12-10T13:04:36Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "runway",
     "view_angle": "front",
     "visible_categories": [
@@ -39128,9 +39136,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "暗背景秀场正面全身，黑毛领长大衣叠穿棕西装与格纹裙+黑皮鞋，[待人工确认：暗背景下大衣面料与深色层次细节]",
-    "curated_at": "2026-12-10T13:04:39Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "runway",
     "view_angle": "front",
     "visible_categories": [
@@ -39197,9 +39207,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "暗背景秀场正面全身，黑色高领短款皮夹克叠穿灰棕单排扣西装、深棕阔腿裤、黑皮手套与黑色尖头皮鞋",
-    "curated_at": "2026-12-10T13:04:55Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "runway",
     "view_angle": "front",
     "visible_categories": [
@@ -39265,9 +39277,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "暗背景秀场正面全身，灰棕人字纹羊毛长大衣内搭深棕黑花朵领上衣与水洗灰白毛边牛仔半裙，配棕色露指皮手套、黑丝袜与黑色扣带凉鞋",
-    "curated_at": "2026-12-10T13:05:06Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "runway",
     "view_angle": "front",
     "visible_categories": [
@@ -39332,9 +39346,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "暗背景秀场正面全身，灰棕人字纹双排扣毛呢长大衣内搭深棕黑粗针毛衣与黑色暗纹及膝短裤，配黑皮手套与深藏青黑搭扣中筒皮靴",
-    "curated_at": "2026-12-10T13:05:20Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "runway",
     "view_angle": "front",
     "visible_categories": [
@@ -39399,9 +39415,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "暗背景秀场正面全身，深棕绞花无袖针织马甲+高领+灰格开衩半裙+黑长靴，，包的材质看不出；全身含鞋完整",
-    "curated_at": "2026-12-10T13:06:03Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "runway",
     "view_angle": "front",
     "visible_categories": [
@@ -39467,9 +39485,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "暗背景秀场正面全身，黑色暗纹毛领短夹克内搭深灰T恤，配做旧灰棕水洗直筒牛仔裤、绿片墨镜、露指皮手套与深棕皮鞋",
-    "curated_at": "2026-12-10T13:06:18Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "runway",
     "view_angle": "front",
     "visible_categories": [
@@ -39534,9 +39554,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "暗背景秀场正面全身，深棕夹克内搭黑色几何镂空上衣与黑色阔腿长裤，配露指皮手套与灰绿皮鞋",
-    "curated_at": "2026-12-10T13:06:28Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "runway",
     "view_angle": "front",
     "visible_categories": [
@@ -39601,9 +39623,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "暗背景秀场正面全身，黑色长大衣内搭红黑格纹衬衫与黑领带，配深棕绒面直筒裤、黑皮手套、腋下黑包与黑色皮鞋",
-    "curated_at": "2026-12-10T13:06:38Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "runway",
     "view_angle": "front",
     "visible_categories": [
@@ -39670,9 +39694,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "纯黑暗背景秀场正面全身，黑色不对称垂褶立体肩无袖上衣配黑色暗格纹及膝褶皱裙、深墨绿黑长皮手套、黑皮抽绳手提包、黑丝袜与黑色鱼嘴跟鞋",
-    "curated_at": "2026-12-10T13:06:47Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "runway",
     "view_angle": "front",
     "visible_categories": [
@@ -45302,9 +45328,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "黑白全身户外造型图，深色立领落肩长毛呢大衣叠穿白衬衫与深色内搭，配深色宽直筒长裤与黑皮鞋，整体廓形完整，整体黑白颜色可分辨",
-    "curated_at": "2026-12-10T13:07:15Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "lookbook",
     "view_angle": "front",
     "visible_categories": [
@@ -45761,9 +45789,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "黑白正面全身户外造型图，深色落肩毛呢长大衣叠穿深色V领针织与白色尖领衬衫（下摆外露），配深色打褶阔腿西裤及黑皮乐福鞋，比例完整但黑白画面无法识别真实色彩",
-    "curated_at": "2026-12-10T13:07:31Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "lookbook",
     "view_angle": "front",
     "visible_categories": [
@@ -46752,9 +46782,11 @@
     "reject_reason": "",
     "quality_score": 3,
     "curation_notes": "黑白正面全身白底棚拍造型图，白色宽松短袖T恤外叠黑色无袖圆领背心，配深色裹身褶裥长裙/阔腿长裤及黑皮乐福鞋，廓形完整但黑白画面无法识别真实色彩",
-    "curated_at": "2026-12-10T13:07:37Z",
+    "curated_at": "2026-12-10T14:34:48Z",
     "curated_by": "human_ui",
-    "downstream_refs": {},
+    "downstream_refs": {
+      "fitmvp": "supplied:2026-12-10"
+    },
     "source_context": "lookbook",
     "view_angle": "front",
     "visible_categories": [
