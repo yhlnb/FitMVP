@@ -1,13 +1,13 @@
 # Our Legacy（`our_legacy`）
 
-> 自动同步时间：`2026-12-09T16:33:10Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-10T12:31:16Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：Our Legacy
 - **Slug / Source**：`our_legacy` / `ourlegacy_official`
 - **官网**：https://www.ourlegacy.com
 - **风格线（品牌级配置，仅供粗筛参考）**：`minimalist, daily_ootd, scandinavian_minimal`
-- **当前素材数**：90 张（精选 `10` · 可用 `57` · 待审 `0` · 已弃 `23` · 归档 `0`）
+- **当前素材数**：90 张（精选 `10` · 可用 `44` · 待审 `0` · 已弃 `23` · 归档 `13`）
 - **季节分布**：`SS27` (15) / `AW24` (14) / `AW26` (14) / `SS25` (14) / `SS26` (14) / `AW25` (13) / `SS24` (6)
 - **性别分布**：`unisex` (90)
 - **构图分布**：`full_body` (74) / `multi_person` (15) / `closeup_detail` (1)
@@ -55,7 +55,7 @@ _待梳理_
 - SS27 采用自然光户外街拍叙事风格，单人行进全身照清晰自然，但偶见路人入镜、双人同框、手搭风衣遮挡或局部特写｜证据：our_legacy-ss27-002, our_legacy-ss27-005, our_legacy-ss27-008, our_legacy-ss27-010, our_legacy-ss27-013, our_legacy-ss27-014
 <!-- BRAND_TRAITS_END -->
 
-## 可供 FitMVP 选用清单（`approved` + `featured`：67 张）
+## 可供 FitMVP 选用清单（`approved` + `featured`：54 张）
 
 | ID | sha256 | 状态 | 构图 | 评分 | 季节 | 性别 | FitMVP 相对路径 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -108,19 +108,6 @@ _待梳理_
 | `our_legacy-aw24-011` | `097d9c503124` | `approved` | `full_body` | 3 | AW24 | `unisex` | `DATA/data/images/our_legacy/aw24/our_legacy-aw24-011.jpg` | 白色空间秀场正面全身，黑色微光泽纹理翻领单排扣皮夹克配白色微透刺绣蕾丝短裙、浅灰星点丝袜与黑色低跟鞋，左肩后方黑大衣模特与外套边缘略有深色重叠 |
 | `our_legacy-aw24-014` | `9a79522486ab` | `approved` | `full_body` | 3 | AW24 | `unisex` | `DATA/data/images/our_legacy/aw24/our_legacy-aw24-014.jpg` | 白色空间秀场正面全身，中灰色拉链翻领衬衫配黑色搭扣裹身短裙叠穿同色中灰阔腿西裤，肩挎黑色皮包、脚穿黑色方头皮鞋，肩后两名站立模特略有背景重叠 |
 | `our_legacy-aw26-001` | `e1cd04deef8e` | `approved` | `full_body` | 3 | AW26 | `unisex` | `DATA/data/images/our_legacy/aw26/our_legacy-aw26-001.jpg` | 暗背景秀场正面全身，米白披肩叠穿缎面流苏连衣裙+浅米平底鞋，偏秀场造型 |
-| `our_legacy-aw26-002` | `f0800e78ea0c` | `approved` | `full_body` | 3 | AW26 | `unisex` | `DATA/data/images/our_legacy/aw26/our_legacy-aw26-002.jpg` | 暗背景秀场正面全身，黑色针织开衫外裹黑色流苏披肩配黑色西装阔腿裤、黑手套与黑色亮面皮鞋，暗光下深色层次与边界不清待确认 |
-| `our_legacy-aw26-003` | `61ea52597539` | `approved` | `full_body` | 3 | AW26 | `unisex` | `DATA/data/images/our_legacy/aw26/our_legacy-aw26-003.jpg` | 暗背景秀场正面全身，黑色长款大衣外披黑色流苏针织披肩、内搭深色下装，配绿片墨镜与黑色扣带跟鞋，暗光下深色层次与下装版型不清待确认 |
-| `our_legacy-aw26-004` | `57019e16340f` | `approved` | `full_body` | 3 | AW26 | `unisex` | `DATA/data/images/our_legacy/aw26/our_legacy-aw26-004.jpg` | 暗背景秀场正面全身，黑色毛领中长款羊毛大衣内搭灰棕条纹双排扣西装套装，手提黑色搭扣大包配黑手套与黑色皮鞋，暗光下黑色大衣边界与深色层次不清待确认 |
-| `our_legacy-aw26-005` | `559d78bf5f3e` | `approved` | `full_body` | 3 | AW26 | `unisex` | `DATA/data/images/our_legacy/aw26/our_legacy-aw26-005.jpg` | 暗背景秀场正面全身，黑色半透长袖衬衫叠穿黑色薄内搭、细黑腰带与黑色直筒阔腿皮裤，配露指皮手套与黑色皮鞋，暗光下深色上装边界不清待确认 |
-| `our_legacy-aw26-006` | `26b519e9a856` | `approved` | `full_body` | 3 | AW26 | `unisex` | `DATA/data/images/our_legacy/aw26/our_legacy-aw26-006.jpg` | 暗背景秀场正面全身，黑毛领长大衣叠穿棕西装与格纹裙+黑皮鞋，[待人工确认：暗背景下大衣面料与深色层次细节] |
-| `our_legacy-aw26-007` | `6e7569ed4f9c` | `approved` | `full_body` | 3 | AW26 | `unisex` | `DATA/data/images/our_legacy/aw26/our_legacy-aw26-007.jpg` | 暗背景秀场正面全身，黑色高领短款皮夹克叠穿灰棕单排扣西装、深棕阔腿裤、黑皮手套与黑色尖头皮鞋，暗光下深色裤装与边缘层次不清待确认 |
-| `our_legacy-aw26-008` | `65b7f8fae127` | `approved` | `full_body` | 3 | AW26 | `unisex` | `DATA/data/images/our_legacy/aw26/our_legacy-aw26-008.jpg` | 暗背景秀场正面全身，灰棕人字纹羊毛长大衣内搭深棕黑花朵领上衣与水洗灰白毛边牛仔半裙，配棕色露指皮手套、黑丝袜与黑色扣带凉鞋，暗光下深色内搭层次不清待确认 |
-| `our_legacy-aw26-009` | `6875387694bc` | `approved` | `full_body` | 3 | AW26 | `unisex` | `DATA/data/images/our_legacy/aw26/our_legacy-aw26-009.jpg` | 暗背景秀场正面全身，灰棕人字纹双排扣毛呢长大衣内搭深棕黑粗针毛衣与黑色暗纹及膝短裤，配黑皮手套与深藏青黑搭扣中筒皮靴，暗光下深色层次与靴色不清待确认 |
-| `our_legacy-aw26-010` | `98a3384adbb1` | `approved` | `full_body` | 3 | AW26 | `unisex` | `DATA/data/images/our_legacy/aw26/our_legacy-aw26-010.jpg` | 暗背景秀场正面全身，深棕绞花无袖针织马甲+高领+灰格开衩半裙+黑长靴，[待人工确认：暗光下内搭与包袋材质] |
-| `our_legacy-aw26-011` | `5060165af48b` | `approved` | `full_body` | 3 | AW26 | `unisex` | `DATA/data/images/our_legacy/aw26/our_legacy-aw26-011.jpg` | 暗背景秀场正面全身，黑色暗纹毛领短夹克内搭深灰T恤，配做旧灰棕水洗直筒牛仔裤、绿片墨镜、露指皮手套与深棕皮鞋，暗光下黑色外套边界与肌理不清待确认 |
-| `our_legacy-aw26-012` | `c0d2b06f0029` | `approved` | `full_body` | 3 | AW26 | `unisex` | `DATA/data/images/our_legacy/aw26/our_legacy-aw26-012.jpg` | 暗背景秀场正面全身，深棕夹克内搭黑色几何镂空上衣与黑色阔腿长裤，配露指皮手套与灰绿皮鞋，暗光下深色外套与裤装边界不清待确认 |
-| `our_legacy-aw26-013` | `f169cc983e22` | `approved` | `full_body` | 3 | AW26 | `unisex` | `DATA/data/images/our_legacy/aw26/our_legacy-aw26-013.jpg` | 暗背景秀场正面全身，黑色长大衣内搭红黑格纹衬衫与黑领带，配深棕绒面直筒裤、黑皮手套、腋下黑包与黑色皮鞋，暗光下大衣与深棕裤层次不清待确认 |
-| `our_legacy-aw26-014` | `8094fe8a797f` | `approved` | `full_body` | 3 | AW26 | `unisex` | `DATA/data/images/our_legacy/aw26/our_legacy-aw26-014.jpg` | 纯黑暗背景秀场正面全身，黑色不对称垂褶立体肩无袖上衣配黑色暗格纹及膝褶皱裙、深墨绿黑长皮手套、黑皮抽绳手提包、黑丝袜与黑色鱼嘴跟鞋，暗光下深色格纹与边缘层次不清待确认 |
 | `our_legacy-ss26-004` | `797a83790931` | `approved` | `full_body` | 3 | SS26 | `unisex` | `DATA/data/images/our_legacy/ss26/our_legacy-ss26-004.jpg` | 浅灰白棚拍侧面全身，黑色长袖系带收腰连衣长裙配酒红色亮面打结手提包与黑色低跟夹脚凉鞋，侧面视角正面结构未完整呈现 |
 | `our_legacy-ss26-006` | `f0245ad052dc` | `approved` | `full_body` | 3 | SS26 | `unisex` | `DATA/data/images/our_legacy/ss26/our_legacy-ss26-006.jpg` | 浅灰白棚拍正面全身，蓝紫色宽松衬衫敞穿内搭黑色抹胸，配细黑腰带、黑色百褶长裙与黑色皮鞋，双臂上举略影响肩袖自然垂坠 |
 | `our_legacy-ss26-008` | `fd3d22dd15f0` | `approved` | `full_body` | 3 | SS26 | `unisex` | `DATA/data/images/our_legacy/ss26/our_legacy-ss26-008.jpg` | 浅灰白棚拍正侧面全身，深灰黑连帽长外套内搭蓝紫色Polo衫，配黑色百褶短裤与黑色搭扣皮拖鞋，纯侧面视角正面结构未完整呈现 |

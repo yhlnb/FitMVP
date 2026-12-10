@@ -1,13 +1,13 @@
 # ssstein（`ssstein`）
 
-> 自动同步时间：`2026-12-09T16:33:10Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-10T12:31:16Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：ssstein
 - **Slug / Source**：`ssstein` / `ssstein_official`
 - **官网**：https://ssstein.com
 - **风格线（品牌级配置，仅供粗筛参考）**：`minimalist, daily_ootd, japanese_clean`
-- **当前素材数**：75 张（精选 `34` · 可用 `29` · 待审 `0` · 已弃 `12` · 归档 `0`）
+- **当前素材数**：75 张（精选 `34` · 可用 `25` · 待审 `0` · 已弃 `12` · 归档 `4`）
 - **季节分布**：`curated` (75)
 - **性别分布**：`unisex` (75)
 - **构图分布**：`full_body` (62) / `three_quarter` (7) / `half_body` (4) / `closeup_detail` (2)
@@ -47,7 +47,7 @@ _待梳理_
 - 26FW LOOK by Krisztian Eder 造型图混合户外白墙自然光与白底棚拍胶片风格，棚拍图存在轻度胶片柔焦，且大量混杂黑白滤镜图（需标 color_reliable=false）、半身/领口细节裁切图以及同套同角度的全身与七分身成对重复图，入库前需重点去重与过滤裁切｜证据：ssstein-curated-028, ssstein-curated-033, ssstein-curated-036, ssstein-curated-037, ssstein-curated-041, ssstein-curated-048, ssstein-curated-050, ssstein-curated-052, ssstein-curated-056
 <!-- BRAND_TRAITS_END -->
 
-## 可供 FitMVP 选用清单（`approved` + `featured`：63 张）
+## 可供 FitMVP 选用清单（`approved` + `featured`：59 张）
 
 | ID | sha256 | 状态 | 构图 | 评分 | 季节 | 性别 | FitMVP 相对路径 | 备注 |
 |---|---|---|---|---|---|---|---|---|
@@ -108,12 +108,8 @@ _待梳理_
 | `ssstein-curated-073` | `8a8e9106c706` | `approved` | `full_body` | 4 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-073.jpg` | 正面全身秀场走秀图，深棕黑绒面贴袋宽松西装外套内搭卡其棕黑宽条纹针织Polo衫（袖口外露），配深咖棕宽直筒长裤及深棕麂皮鞋，同色系层次清晰（右后方有离场模特背影） |
 | `ssstein-curated-075` | `f79f6554658c` | `approved` | `full_body` | 4 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-075.jpg` | 正面全身秀场走秀图，卡其灰插肩袖立领系带长款风衣叠穿白衬衫，斜挎黑色宽肩带光面皮包，配中蓝水洗直筒阔腿牛仔裤及黑色光面皮鞋，主体轮廓与配饰完整清晰（右后方有离场模特背影） |
 | `ssstein-curated-031` | `6d4d04a0b0bd` | `approved` | `three_quarter` | 3 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-031.jpg` | 正面七分身户外造型图，黑色立领宽松拉链皮夹克闭襟配深炭灰打褶宽直筒毛呢西裤，上下装版型清晰但膝下及鞋履出框 |
-| `ssstein-curated-035` | `7822a7d26c52` | `approved` | `full_body` | 3 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-035.jpg` | 黑白全身户外造型图，深色立领落肩长毛呢大衣叠穿白衬衫与深色内搭，配深色宽直筒长裤与黑皮鞋，整体廓形完整但黑白画面无法辨识真实色彩且暗部层次偏平 |
-| `ssstein-curated-036` | `4bdfeef2215c` | `approved` | `full_body` | 3 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-036.jpg` | 黑白正面全身户外造型图，菱格纹圆领针织衫叠穿浅色衬衫，配深色阔腿弯刀牛仔裤及黑皮鞋，版型比例清晰但黑白画面无法识别真实色彩 |
 | `ssstein-curated-040` | `f452eb621d1b` | `approved` | `three_quarter` | 3 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-040.jpg` | 正面七分身户外造型图，祖母绿宽松圆领针织衫叠穿米白衬衫（领口与下摆外露），配米白宽直筒长裤，上下装配色清晰但膝下及鞋履出框 |
-| `ssstein-curated-042` | `a745bc6b6358` | `approved` | `full_body` | 3 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-042.jpg` | 黑白正面全身户外造型图，深色落肩毛呢长大衣叠穿深色V领针织与白色尖领衬衫（下摆外露），配深色打褶阔腿西裤及黑皮乐福鞋，比例完整但黑白画面无法识别真实色彩 |
 | `ssstein-curated-044` | `837e73494f52` | `approved` | `three_quarter` | 3 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-044.jpg` | 正面七分身白底棚拍造型图，与ssstein-curated-043同套的正面补充视角，深灰褐开领衬衫腰系深棕马海毛针织配中灰打褶西裤，膝下及鞋履出框 |
-| `ssstein-curated-057` | `4c89e92b5a3a` | `approved` | `full_body` | 3 | curated | `unisex` | `DATA/data/images/ssstein/curated/ssstein-curated-057.jpg` | 黑白正面全身白底棚拍造型图，白色宽松短袖T恤外叠黑色无袖圆领背心，配深色裹身褶裥长裙/阔腿长裤及黑皮乐福鞋，廓形完整但黑白画面无法识别真实色彩 |
 
 ## 已废弃素材（`rejected`：12 张）
 
