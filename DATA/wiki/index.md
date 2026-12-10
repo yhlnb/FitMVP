@@ -1,17 +1,17 @@
 # DATA LLM Wiki — 素材资产总索引
 
 > 上游素材资产层与质检知识库（为下游 `FitMVP` 提供干净、稳定、零 ID 漂移的多域数据支持，兼作个人外置大脑与产品上游池）。
-> 最近同步：`2026-12-09T14:38:08Z` · 快照版本：`2026-12-08T13:24:26Z`
+> 最近同步：`2026-12-10T13:08:19Z` · 快照版本：`2026-12-10T12:34:20Z`
 
 ## 一、资产池概览（Dashboard）
 
 | 指标 | 数值 | 说明 |
 |---|---|---|
-| 总素材数（穿搭 Looks） | **540** | 覆盖 **12** 个品牌 |
-| FitMVP 穿搭可用池（`approved` + `featured`） | **39** | 精选 `33` + 可用 `6`（对应 SQLite 视图 `fitmvp_ready_looks`） |
-| 穿搭待质检（`unreviewed`） | **440** | 质检完成率 `18.5%` |
-| 穿搭已软废弃（`rejected`） | **61** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |
-| 历史归档（`archived`） | **0** | 暂不推送给下游 |
+| 总素材数（穿搭 Looks） | **802** | 覆盖 **17** 个品牌 |
+| FitMVP 穿搭可用池（`approved` + `featured`） | **388** | 精选 `236` + 可用 `152`（对应 SQLite 视图 `fitmvp_ready_looks`） |
+| 穿搭待质检（`unreviewed`） | **0** | 质检完成率 `100.0%` |
+| 穿搭已软废弃（`rejected`） | **411** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |
+| 历史归档（`archived`） | **3** | 暂不推送给下游 |
 | 家居可用池（`home` · 可推荐实体） | **6** / 8 | 精选 `6` · 可用 `0` · 待审 `0`（视图 `fitmvp_ready_home`） |
 | 建筑可用池（`arch` · 可推荐实体） | **7** / 9 | 精选 `5` · 可用 `2` · 待审 `0`（视图 `fitmvp_ready_arch`） |
 | 概念与哲学可用池（`concepts` · 书目整理） | **21** / 21 | 审美枢纽 `13` + 思想概念 `8`（不作独立推荐） |
@@ -36,29 +36,33 @@
 
 | 品牌 | 风格线（参考） | 总数 | 精选 | 可用 | 待审 | 已弃 | 档案页 |
 |---|---|---|---|---|---|---|---|
-| Aimé Leon Dore | `ivy_prep, classic_heritage, daily_ootd` | 67 | 0 | 0 | 59 | 8 | [brands/aime_leon_dore.md](brands/aime_leon_dore.md) |
-| Our Legacy | `minimalist, daily_ootd, scandinavian_minimal` | 66 | 1 | 3 | 58 | 4 | [brands/our_legacy.md](brands/our_legacy.md) |
-| ssstein | `minimalist, daily_ootd, japanese_clean` | 64 | 7 | 1 | 55 | 1 | [brands/ssstein.md](brands/ssstein.md) |
-| Auralee | `minimalist, daily_ootd, japanese_clean` | 60 | 9 | 0 | 51 | 0 | [brands/auralee.md](brands/auralee.md) |
-| mfpen | `minimalist, daily_ootd, scandinavian_minimal` | 58 | 5 | 0 | 50 | 3 | [brands/mfpen.md](brands/mfpen.md) |
-| Lemaire | `intellectual_luxury, designer_minimal, minimalist, daily_ootd` | 57 | 3 | 0 | 48 | 6 | [brands/lemaire.md](brands/lemaire.md) |
-| Drake's | `ivy_prep, classic_heritage, daily_ootd` | 54 | 1 | 1 | 45 | 7 | [brands/drakes.md](brands/drakes.md) |
-| J.Press | `ivy_prep, classic_heritage, daily_ootd` | 53 | 0 | 1 | 44 | 8 | [brands/j_press.md](brands/j_press.md) |
-| Graphpaper | `minimalist, daily_ootd, japanese_clean` | 24 | 7 | 0 | 16 | 1 | [brands/graphpaper.md](brands/graphpaper.md) |
-| Noah | `ivy_prep, classic_heritage, daily_ootd` | 16 | 0 | 0 | 7 | 9 | [brands/noah.md](brands/noah.md) |
-| J.Press Originals | `ivy_prep, classic_heritage, daily_ootd` | 15 | 0 | 0 | 7 | 8 | [brands/j_press_jp.md](brands/j_press_jp.md) |
+| Auralee | `minimalist, daily_ootd, japanese_clean` | 90 | 63 | 19 | 0 | 8 | [brands/auralee.md](brands/auralee.md) |
+| Our Legacy | `minimalist, daily_ootd, scandinavian_minimal` | 90 | 10 | 57 | 0 | 23 | [brands/our_legacy.md](brands/our_legacy.md) |
+| ssstein | `minimalist, daily_ootd, japanese_clean` | 75 | 34 | 28 | 0 | 12 | [brands/ssstein.md](brands/ssstein.md) |
+| mfpen | `minimalist, daily_ootd, scandinavian_minimal` | 72 | 29 | 3 | 0 | 40 | [brands/mfpen.md](brands/mfpen.md) |
+| Aimé Leon Dore | `ivy_prep, classic_heritage, daily_ootd` | 67 | 8 | 3 | 0 | 56 | [brands/aime_leon_dore.md](brands/aime_leon_dore.md) |
+| Lemaire | `intellectual_luxury, designer_minimal, minimalist, daily_ootd` | 62 | 21 | 2 | 0 | 39 | [brands/lemaire.md](brands/lemaire.md) |
+| Graphpaper | `minimalist, daily_ootd, japanese_clean` | 56 | 42 | 9 | 0 | 5 | [brands/graphpaper.md](brands/graphpaper.md) |
+| Drake's | `ivy_prep, classic_heritage, daily_ootd` | 54 | 2 | 6 | 0 | 46 | [brands/drakes.md](brands/drakes.md) |
+| J.Press | `ivy_prep, classic_heritage, daily_ootd` | 53 | 0 | 3 | 0 | 50 | [brands/j_press.md](brands/j_press.md) |
+| ATON | `minimalist, daily_ootd, japanese_clean` | 35 | 6 | 10 | 0 | 17 | [brands/aton.md](brands/aton.md) |
+| Margaret Howell | `minimalist, daily_ootd, british_minimal` | 35 | 4 | 5 | 0 | 26 | [brands/margaret_howell.md](brands/margaret_howell.md) |
+| Sunflower | `minimalist, daily_ootd, scandinavian_minimal` | 35 | 7 | 3 | 0 | 25 | [brands/sunflower.md](brands/sunflower.md) |
+| YOKE | `minimalist, daily_ootd, japanese_clean` | 35 | 10 | 4 | 0 | 21 | [brands/yoke.md](brands/yoke.md) |
+| Noah | `ivy_prep, classic_heritage, daily_ootd` | 16 | 0 | 0 | 0 | 16 | [brands/noah.md](brands/noah.md) |
+| J.Press Originals | `ivy_prep, classic_heritage, daily_ootd` | 15 | 0 | 0 | 0 | 15 | [brands/j_press_jp.md](brands/j_press_jp.md) |
+| COMOLI | `minimalist, daily_ootd, japanese_clean` | 6 | 0 | 0 | 0 | 6 | [brands/comoli.md](brands/comoli.md) |
 | Studio Nicholson | `minimalist, daily_ootd, scandinavian_minimal` | 6 | 0 | 0 | 0 | 6 | [brands/studio_nicholson.md](brands/studio_nicholson.md) |
 
 ## 四、构图类型分布（`shot_type`）
 
 | 构图类型 | 数量 |
 |---|---|
-| `unknown` | 440 |
-| `full_body` | 40 |
-| `flatlay_product` | 21 |
-| `half_body` | 14 |
-| `closeup_detail` | 11 |
-| `editorial_mood` | 5 |
-| `multi_person` | 5 |
-| `three_quarter` | 2 |
-| `collage` | 2 |
+| `full_body` | 377 |
+| `flatlay_product` | 117 |
+| `half_body` | 117 |
+| `closeup_detail` | 87 |
+| `editorial_mood` | 36 |
+| `multi_person` | 34 |
+| `three_quarter` | 30 |
+| `collage` | 4 |

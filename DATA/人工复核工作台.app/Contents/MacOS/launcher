@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Resolve DATA directory from .app bundle location, with fallback for copied bundles
+APP_MACOS_DIR="$(cd "$(dirname "$0")" && pwd)"
+APP_BUNDLE_DIR="$(cd "${APP_MACOS_DIR}/../.." && pwd)"
+CANDIDATE_DATA_DIR="$(cd "${APP_BUNDLE_DIR}/.." && pwd)"
+
+if [[ -f "${CANDIDATE_DATA_DIR}/src/api/main.py" ]]; then
+  DATA_DIR="${CANDIDATE_DATA_DIR}"
+elif [[ -f "/Users/nemo/Documents/FitMVP/DATA/src/api/main.py" ]]; then
+  DATA_DIR="/Users/nemo/Documents/FitMVP/DATA"
+else
+  /usr/bin/osascript -e 'display alert "找不到 DATA 目录" message "请将「人工复核工作台.app」保留在 FitMVP/DATA 目录下运行。" as critical'
+  exit 1
+fi
+
+HOST="127.0.0.1"
+PORT="8000"
+HEALTH_URL="http://${HOST}:${PORT}/health"
+REVIEW_URL="http://${HOST}:${PORT}/review"
+LOG_FILE="/tmp/data_review_workbench.log"
+PID_FILE="/tmp/data_review_workbench.pid"
+PYTHON_BIN="${DATA_DIR}/.venv/bin/python"
+
+if [[ ! -x "${PYTHON_BIN}" ]]; then
+  /usr/bin/osascript -e "display alert \"Python 虚拟环境缺失\" message \"未找到 ${PYTHON_BIN}，请确认 DATA/.venv 存在。\" as critical"
+  exit 1
+fi
+
+# If already running, just open the workbench in the default browser
+if /usr/bin/curl -sf --max-time 1 "${HEALTH_URL}" >/dev/null 2>&1; then
+  /usr/bin/open "${REVIEW_URL}"
+  exit 0
+fi
+
+# Start local FastAPI server detached in the background
+cd "${DATA_DIR}"
+/usr/bin/nohup "${PYTHON_BIN}" -m uvicorn src.api.main:app --host "${HOST}" --port "${PORT}" >"${LOG_FILE}" 2>&1 </dev/null &
+SERVER_PID=$!
+echo "${SERVER_PID}" > "${PID_FILE}"
+
+# Wait up to 12 seconds for server readiness
+READY=0
+for _ in $(seq 1 48); do
+  if /usr/bin/curl -sf --max-time 1 "${HEALTH_URL}" >/dev/null 2>&1; then
+    READY=1
+    break
+  fi
+  if ! kill -0 "${SERVER_PID}" >/dev/null 2>&1; then
+    break
+  fi
+  sleep 0.25
+done
+
+if [[ "${READY}" -eq 1 ]]; then
+  /usr/bin/open "${REVIEW_URL}"
+  exit 0
+else
+  /usr/bin/osascript -e "display alert \"人工复核工作台启动失败\" message \"本地服务未能在端口 ${PORT} 启动，请查看日志：${LOG_FILE}\" as critical"
+  exit 1
+fi

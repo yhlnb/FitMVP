@@ -6,7 +6,8 @@
 
 - 目标：从「内容审美」打通到「人货匹配与种草转化」。
 - 本项目**不写任何前后端业务代码**，完全基于本地 Markdown 文件系统 + 渐进式检索 + 模块化 Skill 跑通闭环。
-- 唯一例外（V2）：`scripts/validate_ids.py`（仅标准库），只负责「必须由代码保证」的推荐 ID 存在性与硬约束校验，以及双库对比（`match`）；颜色受控词表见 `schema/colors.md`。
+- 唯一例外（V2）：`scripts/validate_ids.py`（仅标准库），只负责「必须由代码保证」的推荐 ID 存在性与硬约束校验、双库对比（`match`），DATA 数据边界检查（`boundary`），以及金标准 JSON 生成 Markdown 表（`gold`）；颜色受控词表见 `schema/colors.md`。
+- 第二个例外（2026-12-10）：`web/`（纯静态 HTML / CSS / JS，无依赖、无服务器）只做**评测标注台**：在 Chromium 浏览器里读写 `eval/gold/` 与 `eval/cases/` 的 JSON。它不参与导购检索，不读写 `looks_db/`、`items_db/`，不写 `DATA/`。
 - 子目录 `DATA/` 是上游素材资产层（采集、质检、供数，含 Python 代码与自己的 `DATA/CLAUDE.md`），不受上条「不写代码」约束；FitMVP 侧只调用它的供数 CLI，不改它的数据。
 - 数据流：`DATA/`（上游素材资产层与 LLM Wiki：采集、逐图质检，只供 `approved` / `featured` 池，契约见 `DATA/wiki/contracts/fitmvp-interface.md`）→ `looks_db/sources.md` 登记（以 sha256 为凭据）→ `skills/01` 拆解 → `looks_db/`（结构化卡片 + `index.md`）+ `items_db/index.md`（单品层汇总表，入库时同步抽取）→ `skills/02` 导购检索 → `scripts/validate_ids.py` 校验 → `skills/03` 文案润色 → `eval/eval-log.md` 评测复盘。
 
@@ -31,6 +32,7 @@
    - 用户上传的图片只用于本次导购，不入库。
 3. 只能引用库内真实存在的编号与路径；库内无匹配时如实说明“当前库内缺口”，严禁编造编号。
 4. 推荐结果必须先输出结构化结果块并通过 `scripts/validate_ids.py check`（见 `skills/02` Step 2.5），才能进入方案与文案；颜色按 `主色_色系` 精确匹配。
+5. **导购判断不回写 DATA。** DATA 只存客观素材事实（原图、sha256、质检状态、构图、可见品类、颜色可靠性），FitMVP 现查即可，不复制；风格、场景、温区、痛点、避雷、单品拆分等导购判断只存在 `looks_db/`、`items_db/` 卡片里。FitMVP 对 DATA 只能用领图、查图、体检、回写编号四类命令（`export-fitmvp` / `domain-export` / `resolve` / `lint` / `link-fitmvp`）。由 `scripts/validate_ids.py boundary` 强制检查，入库、改 Skill 或改文档后都要跑，不通过不得提交。
 
 ## 四、表达红线（禁用词）
 

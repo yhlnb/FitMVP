@@ -53,8 +53,10 @@ FitMVP 入库：卡片 frontmatter 记 源ID + sha256 ──▶ validate_ids.py 
 | `skills/01-look-tagger.md` | 穿搭拆图、打标、入库 |
 | `skills/02-guide-flow.md` | 穿搭导购（V3） |
 | `skills/03-copy-polish.md` | 把已校验的结果写成可溯源的推荐文案 |
-| `scripts/validate_ids.py` | FitMVP 侧唯一的代码（只用标准库）：`check` / `candidates` / `match`（在线导购，只读索引）；`lint` / `index`（离线维护）；`intent`（意图识别评测） |
-| `eval/intent-gold.md` | 意图识别金标准 30 条（已确认）与判定口径 |
+| `scripts/validate_ids.py` | FitMVP 侧唯一的代码（只用标准库）：`check` / `candidates` / `match`（在线导购，只读索引）；`lint` / `index`（离线维护）；`intent`（意图识别评测）；`gold`（金标准 JSON → Markdown 表）；`boundary`（导购判断不回写 DATA） |
+| `web/` | 评测标注台（纯静态，Chromium 里直接读写 `eval/` 的 JSON），用法见 `web/README.md` |
+| `eval/gold/` | 金标准数据源：`intent/G*.json` 意图题、`guide/RC*.json` 导购题，一题一个文件 |
+| `eval/intent-gold.md`、`eval/guide-gold.md` | 判定口径与说明；题目表由 `gold --write` 从 JSON 生成，不手改 |
 | `eval/eval-log.md` | Badcase、回归评测与 V4 四层评测记录（只追加） |
 
 ## 准备环境
@@ -95,6 +97,9 @@ cd DATA && .venv/bin/python -m src.wiki.manager lint --fitmvp-sources ../looks_d
 
 # 入库后把 FitMVP 编号写回 DATA
 cd DATA && .venv/bin/python -m src.wiki.manager link-fitmvp --from-fitmvp-root ..
+
+# 数据边界：FitMVP 只调白名单命令，DATA 里没有回流的导购判断（入库、改 Skill 后都要跑）
+python3 scripts/validate_ids.py boundary
 
 # DATA 本地画廊与 API（http://127.0.0.1:8000/）
 cd DATA && .venv/bin/python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000

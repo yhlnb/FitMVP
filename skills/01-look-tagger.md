@@ -9,7 +9,7 @@
 原图由子目录 `DATA/`（上游素材资产层，见 `DATA/CLAUDE.md`）采集、质检、供数；对接契约以 `DATA/wiki/contracts/fitmvp-interface.md` 为准。FitMVP 只用 `looks_db/sources.md` 登记领来的图，以 sha256 前 12 位为唯一凭据。
 
 **铁律**
-1. **对 DATA 只读**：只调用它的供数 CLI，不改 `snapshot.db`、质检账本或 `DATA/wiki/`；原图不复制、不提交，卡片只引用 `DATA/data/images/...`。
+1. **对 DATA 只读**：只调用它的供数 CLI，不改 `snapshot.db`、质检账本或 `DATA/wiki/`；原图不复制、不提交，卡片只引用 `DATA/data/images/...`。拆图得出的导购判断（风格、场景、温区、痛点、避雷）只写进 FitMVP 卡片，不回写 DATA；写回 DATA 的只有编号（`link-fitmvp`）。每次入库后跑 `python3 scripts/validate_ids.py boundary`，不通过先修再提交。
 2. **只领质检通过的图**：只从 `approved` / `featured` 池领（`export-fitmvp`、`DATA/wiki/catalog/approved.md`），不得从未审或已废弃的池取。
 3. **先登记后拆解**：没写进 `sources.md` 的图不得拆。
 4. **废弃不删**：`sources.md` 的行只追加；仅允许回写「源 ID / 原图路径」（修 ID 漂移）与「状态 / 派生卡片 / 入库日期 / 备注」。
@@ -24,7 +24,7 @@ cd DATA && .venv/bin/python -m src.wiki.manager export-fitmvp --limit 10 --forma
 
 **lint（体检）**：
 ```bash
-cd DATA && .venv/bin/python -m src.wiki.manager lint --fitmvp-sources ../looks_db/sources.md
+cd DATA && .venv/bin/python -m src.wiki.manager lint --fitmvp-sources ../looks_db/sources.md --fitmvp-root .. --no-log
 ```
 - `fitmvp_id_drift`：`resolve {sha256 前 12 位}` 查新 ID 和路径，回写 `sources.md`，并同步改派生卡片头部的 `原图：` 行。
 - `fitmvp_missing_sha256`：状态改 `missing`。

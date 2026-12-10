@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitMVP 评测标注台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22none%22 stroke=%22%232B4C7E%22 stroke-width=%223.5%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-folder" viewBox="0 0 20 20"><path d="M2.5 5.5a1.5 1.5 0 0 1 1.5-1.5h3.6l1.8 2h6.6a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 20 20"><path d="M10 3.5v9m0 0-3.5-3.5M10 12.5l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 20 20"><rect x="7" y="7" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 4.5H5.5A1.5 1.5 0 0 0 4 6v7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top">
+  <b class="brand">FitMVP 评测标注台</b>
+  <nav class="views" role="tablist" aria-label="视图" hidden>
+    <button role="tab" data-view="guide-run">导购运行</button>
+    <button role="tab" data-view="intent-run">意图运行</button>
+    <button role="tab" data-view="guide-gold">导购金标准</button>
+    <button role="tab" data-view="intent-gold">意图金标准</button>
+    <button role="tab" data-view="summary">汇总</button>
+  </nav>
+  <div class="tools" hidden>
+    <label class="round">轮次 <select id="round"></select></label>
+    <div class="chips" role="group" aria-label="筛选">
+      <button class="chip" id="f-todo" aria-pressed="false"></button>
+      <select class="chip" id="f-src" aria-label="来源">
+        <option value="">来源：全部</option>
+        <option value="合成">来源：合成</option>
+        <option value="真实">来源：真实</option>
+      </select>
+    </div>
+    <button class="ghost" id="export"><svg><use href="#i-down"/></svg>导出</button>
+  </div>
+</header>
+
+<section id="gate" class="gate">
+  <div class="gate-tag">
+    <h1>打开评测数据</h1>
+    <p>选 FitMVP 仓库根目录（推荐，能显示推荐里的原图），或者只选其中的 <code>eval/</code> 文件夹。页面只会写 <code>eval/gold/</code> 和 <code>eval/cases/</code> 里的 JSON。</p>
+    <div class="gate-actions">
+      <button class="btn" id="pick"><svg><use href="#i-folder"/></svg>选择文件夹</button>
+      <button class="ghost" id="resume" hidden>继续上次的文件夹</button>
+    </div>
+    <p class="gate-note" id="gate-note"></p>
+  </div>
+</section>
+
+<div class="work" id="work" hidden>
+  <aside class="rail" id="rail" aria-label="题目列表"></aside>
+  <main class="main" id="main"></main>
+</div>
+
+<div class="banner" id="banner" hidden>
+  <span>金标准改过了，Markdown 表需要重新生成：</span>
+  <code id="banner-cmd">python3 scripts/validate_ids.py gold --write</code>
+  <button class="ghost small" id="banner-copy"><svg><use href="#i-copy"/></svg>复制</button>
+  <button class="ghost small" id="banner-close">知道了</button>
+</div>
+
+<footer class="status" id="status" hidden>
+  <span id="save-state">未修改</span>
+  <span class="keys" id="keys"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

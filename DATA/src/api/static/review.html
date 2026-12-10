@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人工复核工作台 — DATA 二元质检工具</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-soft: #efede7;
+      --text: #161614;
+      --text-muted: #6c6a63;
+      --border: #e2dfd6;
+      --pass: #1b7340;
+      --pass-bg: #ebf6ef;
+      --fail: #b23232;
+      --fail-bg: #fbeeee;
+      --warn: #9a6700;
+      --warn-bg: #fdf5e4;
+      --accent: #161614;
+      --radius: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 245, 241, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-right: auto;
+    }
+    .title-group h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .stats-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+    .btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.14s;
+    }
+    .btn:hover { border-color: var(--text); background: var(--surface-soft); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover { opacity: 0.88; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Queue Controls */
+    .queue-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .qchip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .qchip:hover { border-color: var(--text); }
+    .qchip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .qchip .cnt { font-family: var(--font-mono); font-size: 10px; opacity: 0.72; }
+    .queue-select, .queue-search {
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+    }
+    .queue-search { width: 190px; }
+
+    /* Main Split Workbench */
+    .workbench {
+      flex: 1;
+      max-width: 1520px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) 500px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 1060px) {
+      .workbench { grid-template-columns: 1fr; }
+    }
+
+    /* Left: Image Stage */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .stage-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .stage-id {
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+    .stage-img-wrap {
+      position: relative;
+      background: #141413;
+      min-height: 540px;
+      max-height: 76vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .stage-img-wrap img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    .stage-img-wrap img.zoomed {
+      transform: scale(1.65);
+      cursor: zoom-out;
+    }
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(20, 20, 19, 0.65);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: rgba(20, 20, 19, 0.9); }
+    .nav-btn.prev { left: 12px; }
+    .nav-btn.next { right: 12px; }
+    .stage-foot {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    /* Right: Evaluation Panel */
+    .eval-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ai-summary {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ai-summary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .badge.approved { background: var(--pass-bg); color: var(--pass); }
+    .badge.featured { background: var(--warn-bg); color: var(--warn); }
+    .badge.rejected { background: var(--fail-bg); color: var(--fail); }
+    .badge.archived { background: #e8e6e0; color: #525049; }
+    .badge.unreviewed { background: #e6eef8; color: #1b4e8c; }
+    .badge.unreliable { background: var(--warn-bg); color: var(--warn); }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Binary Verdict Buttons */
+    .binary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .verdict-btn {
+      padding: 14px 12px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s;
+    }
+    .verdict-btn .big { font-size: 15px; font-weight: 700; }
+    .verdict-btn .sub { font-size: 11px; color: var(--text-muted); }
+    .verdict-btn.pass:hover, .verdict-btn.pass.selected {
+      border-color: var(--pass);
+      background: var(--pass-bg);
+      color: var(--pass);
+    }
+    .verdict-btn.fail:hover, .verdict-btn.fail.selected {
+      border-color: var(--fail);
+      background: var(--fail-bg);
+      color: var(--fail);
+    }
+
+    .sub-toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border-radius: 6px;
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+    .sub-toggle-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    /* Reason Chips */
+    .reason-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .rchip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .rchip:hover { border-color: var(--text); }
+    .rchip.selected-pass { background: var(--pass); color: #fff; border-color: var(--pass); }
+    .rchip.selected-fail { background: var(--fail); color: #fff; border-color: var(--fail); }
+
+    textarea.reason-box {
+      width: 100%;
+      min-height: 76px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
+    }
+    textarea.reason-box:focus { border-color: var(--text); }
+    .fluff-warn {
+      font-size: 11px;
+      color: var(--fail);
+      display: none;
+      margin-top: 4px;
+    }
+
+    /* Schema v2 Fields */
+    details.v2-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: var(--bg);
+    }
+    details.v2-box summary {
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .v2-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .field label {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+    .field select {
+      height: 28px;
+      padding: 0 7px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--surface);
+      font-size: 12px;
+    }
+    .vis-checks {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 2px;
+      font-size: 12px;
+    }
+    .vis-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    /* Action Row */
+    .submit-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .submit-main {
+      flex: 1;
+      height: 40px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .submit-main.pass-mode { background: var(--pass); }
+    .submit-main.fail-mode { background: var(--fail); }
+    .submit-main:hover { opacity: 0.92; }
+    .submit-main:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    /* Recent History */
+    .history-wrap {
+      max-width: 1520px;
+      width: 100%;
+      margin: 0 auto 32px;
+      padding: 0 20px;
+    }
+    .history-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+    }
+    .history-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .history-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 5px;
+      background: var(--bg);
+      flex-wrap: wrap;
+    }
+    .empty-box {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 72px 24px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.16s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-group">
+      <h1>人工二元复核工作台</h1>
+      <span class="stats-pill" id="progressPill">加载队列中...</span>
+      <span class="stats-pill" id="humanStatsPill">已人工复核 0</span>
+    </div>
+    <button class="btn" id="undoBtn" title="撤销上一条人工标注 (快捷键 Z)">↶ 撤销上一条</button>
+    <a class="btn" href="/api/v1/review/export?format=csv" download="human_reviews.csv">⬇ 导出 CSV</a>
+    <button class="btn" id="syncWikiBtn">↻ 同步 Wiki</button>
+    <a class="btn" href="/">← 返回画廊</a>
+    <button class="btn" id="shutdownBtn" title="关闭后台本地服务，无需命令行">⏻ 关闭服务</button>
+  </header>
+
+  <section class="queue-bar">
+    <button class="qchip active" data-queue="needs_review">待人工复核 <span class="cnt" id="cnt_needs_review">0</span></button>
+    <button class="qchip" data-queue="archived">已归档待拍板 <span class="cnt" id="cnt_archived">0</span></button>
+    <button class="qchip" data-queue="unreviewed">未审队列 <span class="cnt" id="cnt_unreviewed">0</span></button>
+    <button class="qchip" data-queue="ai_unverified">AI 已审抽检 <span class="cnt" id="cnt_ai_unverified">0</span></button>
+    <button class="qchip" data-queue="ready">全部可用池 <span class="cnt" id="cnt_ready">0</span></button>
+    <button class="qchip" data-queue="rejected">已废弃复查 <span class="cnt" id="cnt_rejected">0</span></button>
+    <select class="queue-select" id="brandFilter" style="margin-left:auto">
+      <option value="">全部品牌</option>
+    </select>
+    <input class="queue-search" id="searchBox" type="search" placeholder="搜索 ID / sha256 / 备注..." />
+  </section>
+
+  <main class="workbench" id="workbench">
+    <!-- Left Image Pane -->
+    <section class="stage-card" id="stageCard">
+      <div class="stage-head">
+        <div>
+          <span class="stage-id" id="itemId">-</span>
+          <span style="color:var(--text-muted);margin-left:8px" id="itemMeta">-</span>
+        </div>
+        <div style="font-family:var(--font-mono);color:var(--text-muted)" id="itemIdx">0 / 0</div>
+      </div>
+      <div class="stage-img-wrap">
+        <button class="nav-btn prev" id="prevBtn" title="上一张 (←)">‹</button>
+        <img id="mainImg" src="" alt="" title="点击放大/还原" />
+        <button class="nav-btn next" id="nextBtn" title="下一张 (→)">›</button>
+      </div>
+      <div class="stage-foot">
+        <span id="itemDims">-</span>
+        <div style="display:flex;gap:8px;">
+          <a class="btn" id="openOrigLink" href="#" target="_blank" rel="noopener">查看高清原图</a>
+          <a class="btn" id="openSourceLink" href="#" target="_blank" rel="noopener">品牌官网出处 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Evaluation Pane -->
+    <section class="eval-panel" id="evalPanel">
+      <div class="ai-summary">
+        <div class="ai-summary-head">
+          <strong>当前库内标注（AI / 历史）</strong>
+          <div id="aiBadges"></div>
+        </div>
+        <div id="aiFacts" style="color:var(--text-muted);font-family:var(--font-mono);font-size:11px;">-</div>
+        <div id="aiNotes" style="line-height:1.45;">-</div>
+      </div>
+
+      <div>
+        <div class="section-label">
+          <span>Step 1 · 二元评价（必选）</span>
+          <span>快捷键：1 通过 / 2 不通过</span>
+        </div>
+        <div class="binary-grid">
+          <button class="verdict-btn pass" id="btnPass" type="button">
+            <span class="big">✓ 通过（PASS）</span>
+            <span class="sub">进入 FitMVP 可用供数池</span>
+          </button>
+          <button class="verdict-btn fail" id="btnFail" type="button">
+            <span class="big">✕ 不通过（FAIL）</span>
+            <span class="sub">拦截出供数池（废弃或归档）</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mode-specific sub-options -->
+      <div class="sub-toggle-row" id="passOptions" style="display:none;">
+        <label><input type="checkbox" id="optFeatured" /> 设为精选标杆（featured，须全身含鞋）</label>
+        <label style="margin-left:auto;">评分：
+          <select id="optScore" class="queue-select" style="height:24px;padding:0 6px;">
+            <option value="5">5 分</option>
+            <option value="4" selected>4 分</option>
+            <option value="3">3 分</option>
+            <option value="2">2 分</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="sub-toggle-row" id="failOptions" style="display:none;">
+        <label><input type="radio" name="failTarget" value="rejected" checked /> 软废弃（rejected，永久拦截）</label>
+        <label><input type="radio" name="failTarget" value="archived" /> 归档暂存（archived，无硬伤但暂不供数）</label>
+      </div>
+
+      <div>
+        <div class="section-label">
+          <span id="reasonLabel">Step 2 · 具体原因（必填）</span>
+          <span id="reasonHint">点击标签快填，可在下方补充</span>
+        </div>
+        <div class="reason-chips" id="reasonChips"></div>
+        <div style="margin-top:8px;">
+          <textarea class="reason-box" id="reasonText" placeholder="请填写客观视觉原因（例如：正面全身自然光清晰，鞋履完整；或：暗背景导致深色大衣边界不清，色彩不可信）"></textarea>
+          <div class="fluff-warn" id="fluffWarn"></div>
+        </div>
+      </div>
+
+      <details class="v2-box" id="v2Details">
+        <summary>Curation Schema v2 客观视觉字段（已自动预填，可按需修改）</summary>
+        <div class="v2-grid">
+          <div class="field">
+            <label>构图 shot_type</label>
+            <select id="v2Shot">
+              <option value="full_body">full_body（全身含鞋）</option>
+              <option value="three_quarter">three_quarter（大半身/鞋出框）</option>
+              <option value="half_body">half_body（半身）</option>
+              <option value="closeup_detail">closeup_detail（局部特写）</option>
+              <option value="flatlay_product">flatlay_product（单品平铺）</option>
+              <option value="editorial_mood">editorial_mood（氛围/封面）</option>
+              <option value="multi_person">multi_person（多人）</option>
+              <option value="collage">collage（拼图）</option>
+              <option value="unknown">unknown</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>来源语境 source_context</label>
+            <select id="v2Context">
+              <option value="lookbook">lookbook</option>
+              <option value="runway">runway</option>
+              <option value="campaign">campaign</option>
+              <option value="pdp_on_model">pdp_on_model</option>
+              <option value="unknown">unknown</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>朝向 view_angle</label>
+            <select id="v2Angle">
+              <option value="front">front（正面）</option>
+              <option value="three_quarter">three_quarter（3/4侧）</option>
+              <option value="side">side（正侧）</option>
+              <option value="back">back（背面）</option>
+              <option value="unknown">unknown</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>偏色 color_cast & 颜色可信</label>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <select id="v2Cast" style="flex:1">
+                <option value="none">none（自然）</option>
+                <option value="warm">warm（偏暖）</option>
+                <option value="cool">cool（偏冷）</option>
+                <option value="bw">bw（黑白）</option>
+                <option value="heavy_filter">heavy_filter（重滤镜）</option>
+                <option value="unknown">unknown</option>
+              </select>
+              <label style="font-size:11px;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;">
+                <input type="checkbox" id="v2Reliable" checked /> 可信
+              </label>
+            </div>
+          </div>
+          <div class="vis-checks">
+            <span style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);width:100%;">可见品类 visible_categories：</span>
+            <label><input type="checkbox" class="vis-cb" value="outerwear" /> 外套</label>
+            <label><input type="checkbox" class="vis-cb" value="top" /> 内搭</label>
+            <label><input type="checkbox" class="vis-cb" value="bottom" /> 下装</label>
+            <label><input type="checkbox" class="vis-cb" value="footwear" /> 鞋履</label>
+            <label><input type="checkbox" class="vis-cb" value="bag_accessory" /> 包袋配饰</label>
+          </div>
+        </div>
+      </details>
+
+      <div class="submit-row">
+        <button class="submit-main" id="submitBtn" type="button" disabled>请先选择「通过」或「不通过」</button>
+        <button class="btn" id="skipBtn" type="button" title="跳过当前张 (快捷键 S)">跳过 →</button>
+      </div>
+
+      <div class="kbd-hint">
+        快捷键：<b>1</b> 通过 · <b>2</b> 不通过 · <b>Cmd/Ctrl + Enter</b> 提交并下一张 · <b>←/→</b> 切换 · <b>S</b> 跳过 · <b>Z</b> 撤销<br/>
+        所有人工结论实时写入 SQLite + <code>curation_ledger.json</code> + <code>human_reviews.jsonl</code> 审计台账。
+      </div>
+    </section>
+
+    <div class="empty-box" id="emptyBox" style="display:none;">
+      <h3>当前队列已全部处理完毕</h3>
+      <p style="margin-top:8px;">你可以切换上方其他队列（例如「AI 已审抽检」或「已归档待拍板」），或点击「同步 Wiki」刷新 Markdown 文档。</p>
+    </div>
+  </main>
+
+  <section class="history-wrap">
+    <div class="history-card">
+      <div class="section-label" style="margin-bottom:0;">
+        <span>最近人工二元复核记录（human_reviews.jsonl）</span>
+        <span id="historyMeta">0 条</span>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const BANNED_FLUFF = ["松弛感拉满", "松弛感", "高级感", "百搭", "显气质", "轻松拿捏", "氛围感十足"];
+
+    const PASS_REASONS = [
+      { code: "full_body_clear", label: "全身含鞋完整" },
+      { code: "three_quarter_clear", label: "大半身上下装清晰" },
+      { code: "color_verified", label: "光线自然色彩可信" },
+      { code: "silhouette_clear", label: "廓形与叠穿层次清晰" },
+      { code: "fitmvp_ready", label: "单品清晰可供FitMVP拆解" },
+      { code: "human_color_ok", label: "人工目视确认色系可辨" },
+    ];
+
+    const FAIL_REASONS = [
+      { code: "low_visibility", label: "暗光/模糊/色彩不可辨" },
+      { code: "heavy_crop", label: "裁切过重/缺下装" },
+      { code: "closeup_only", label: "仅局部特写" },
+      { code: "flatlay_product", label: "单品平铺/无模特" },
+      { code: "non_outfit", label: "非穿搭/多人/拼图" },
+      { code: "blog_cover", label: "博客封面/空镜" },
+      { code: "text_overlay", label: "大面积文字遮挡" },
+      { code: "duplicate_visual", label: "视觉重复" },
+      { code: "unwearable_runway", label: "秀场难日常参考" },
+      { code: "other", label: "其他原因" },
+    ];
+
+    const state = {
+      queue: "needs_review",
+      brand: "",
+      q: "",
+      items: [],
+      idx: 0,
+      verdict: null, // "pass" | "fail"
+      selectedReasonCode: "",
+      selectedReasonTags: new Set(),
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function checkFluff(text) {
+      const hits = BANNED_FLUFF.filter((w) => text.includes(w));
+      const el = $("fluffWarn");
+      if (hits.length) {
+        el.style.display = "block";
+        el.textContent = `命中禁用空词：${hits.join("、")}（请改为客观视觉事实）`;
+        return hits;
+      }
+      el.style.display = "none";
+      return [];
+    }
+
+    async function loadQueue({ keepId = null } = {}) {
+      const params = new URLSearchParams({ queue: state.queue });
+      if (state.brand) params.set("brand", state.brand);
+      if (state.q.trim()) params.set("q", state.q.trim());
+      const res = await fetch(`/api/v1/review/queue?${params.toString()}`);
+      const data = await res.json();
+
+      // Update counts
+      const c = data.counts || {};
+      ["needs_review", "archived", "unreviewed", "ai_unverified", "ready", "rejected"].forEach((k) => {
+        const el = $(`cnt_${k}`);
+        if (el) el.textContent = String(c[k] ?? 0);
+      });
+      $("humanStatsPill").textContent =
+        `已人工复核 ${c.human_reviewed_total || 0}（通过 ${c.human_pass_count || 0} / 不通过 ${c.human_fail_count || 0}）`;
+
+      // Populate brands dropdown once or preserve value
+      const bf = $("brandFilter");
+      const prevBrand = state.brand;
+      bf.innerHTML = '<option value="">全部品牌</option>';
+      (data.brands || []).forEach((b) => {
+        const opt = document.createElement("option");
+        opt.value = b.slug;
+        opt.textContent = `${b.name} (${b.count})`;
+        bf.appendChild(opt);
+      });
+      bf.value = prevBrand;
+
+      state.items = data.items || [];
+      if (keepId) {
+        const found = state.items.findIndex((x) => x.id === keepId);
+        state.idx = found >= 0 ? found : Math.min(state.idx, Math.max(0, state.items.length - 1));
+      } else {
+        state.idx = 0;
+      }
+      renderCurrent();
+      loadHistory();
+    }
+
+    function renderCurrent() {
+      const hasItems = state.items.length > 0;
+      $("stageCard").style.display = hasItems ? "flex" : "none";
+      $("evalPanel").style.display = hasItems ? "flex" : "none";
+      $("emptyBox").style.display = hasItems ? "none" : "block";
+
+      if (!hasItems) {
+        $("progressPill").textContent = "当前队列 0 张";
+        return;
+      }
+
+      if (state.idx >= state.items.length) state.idx = state.items.length - 1;
+      if (state.idx < 0) state.idx = 0;
+      const item = state.items[state.idx];
+
+      $("progressPill").textContent = `当前队列：第 ${state.idx + 1} / ${state.items.length} 张`;
+      $("itemId").textContent = `${item.id} · ${(item.sha256 || "").slice(0, 12)}`;
+      $("itemMeta").textContent = `${item.brand} · ${item.season} · ${item.gender}`;
+      $("itemIdx").textContent = `${state.idx + 1} / ${state.items.length}`;
+      $("mainImg").src = item.image_url;
+      $("mainImg").classList.remove("zoomed");
+      $("itemDims").textContent = `${item.width} × ${item.height} · ${item.collection || item.source}`;
+      $("openOrigLink").href = item.image_url;
+      $("openSourceLink").href = item.source_page_url;
+
+      // AI summary badges
+      const badges = [`<span class="badge ${item.curation_status}">${item.curation_status}</span>`];
+      if (item.color_reliable === false) {
+        badges.push(`<span class="badge unreliable">颜色不可信·${item.color_cast}</span>`);
+      }
+      if (item.curated_by) {
+        badges.push(`<span class="badge" style="background:#eceae4;color:#444">by:${item.curated_by}</span>`);
+      }
+      $("aiBadges").innerHTML = badges.join(" ");
+      $("aiFacts").textContent =
+        `shot=${item.shot_type} | ctx=${item.source_context} | angle=${item.view_angle} | score=${item.quality_score ?? "-"} | visible=${(item.visible_categories || []).join(",") || "-"}`;
+      $("aiNotes").textContent = item.curation_notes || "（暂无备注）";
+
+      // Pre-fill v2 fields
+      $("v2Shot").value = item.shot_type || "unknown";
+      $("v2Context").value = item.source_context || "unknown";
+      $("v2Angle").value = item.view_angle || "unknown";
+      $("v2Cast").value = item.color_cast || "unknown";
+      $("v2Reliable").checked = item.color_reliable !== false;
+      const visSet = new Set(item.visible_categories || []);
+      document.querySelectorAll(".vis-cb").forEach((cb) => {
+        cb.checked = visSet.has(cb.value);
+      });
+      $("optScore").value = String(item.quality_score || 4);
+      $("optFeatured").checked = item.curation_status === "featured";
+
+      // Reset binary form state for clean explicit human decision
+      state.verdict = null;
+      state.selectedReasonCode = item.reject_reason || "";
+      state.selectedReasonTags.clear();
+      $("btnPass").classList.remove("selected");
+      $("btnFail").classList.remove("selected");
+      $("passOptions").style.display = "none";
+      $("failOptions").style.display = "none";
+      $("reasonChips").innerHTML = "";
+      $("reasonText").value = "";
+      checkFluff("");
+      updateSubmitBtn();
+    }
+
+    function selectVerdict(v) {
+      state.verdict = v;
+      state.selectedReasonTags.clear();
+      $("btnPass").classList.toggle("selected", v === "pass");
+      $("btnFail").classList.toggle("selected", v === "fail");
+      $("passOptions").style.display = v === "pass" ? "flex" : "none";
+      $("failOptions").style.display = v === "fail" ? "flex" : "none";
+
+      const item = state.items[state.idx];
+      const chipsWrap = $("reasonChips");
+      chipsWrap.innerHTML = "";
+
+      if (v === "pass") {
+        $("reasonLabel").textContent = "Step 2 · 通过依据（必填，客观视觉事实）";
+        state.selectedReasonCode = "";
+        PASS_REASONS.forEach((r) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "rchip";
+          btn.textContent = r.label;
+          btn.onclick = () => {
+            if (state.selectedReasonTags.has(r.label)) {
+              state.selectedReasonTags.delete(r.label);
+              btn.classList.remove("selected-pass");
+            } else {
+              state.selectedReasonTags.add(r.label);
+              btn.classList.add("selected-pass");
+            }
+            syncReasonFromTags();
+          };
+          chipsWrap.appendChild(btn);
+        });
+        if (!$("reasonText").value.trim() && item && item.curation_notes) {
+          $("reasonText").value = item.curation_notes;
+        }
+        // Smart default v2 for pass if unknown
+        if ($("v2Shot").value === "unknown") $("v2Shot").value = "full_body";
+        if ($("v2Context").value === "unknown") $("v2Context").value = "lookbook";
+        if ($("v2Angle").value === "unknown") $("v2Angle").value = "front";
+        if ($("v2Cast").value === "unknown") $("v2Cast").value = "none";
+      } else {
+        $("reasonLabel").textContent = "Step 2 · 不通过具体原因（必选代码 + 说明）";
+        state.selectedReasonCode = state.selectedReasonCode || (item && item.color_reliable === false ? "low_visibility" : "other");
+        FAIL_REASONS.forEach((r) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "rchip" + (state.selectedReasonCode === r.code ? " selected-fail" : "");
+          btn.textContent = r.label;
+          btn.onclick = () => {
+            state.selectedReasonCode = r.code;
+            state.selectedReasonTags.clear();
+            state.selectedReasonTags.add(r.label);
+            chipsWrap.querySelectorAll(".rchip").forEach((n) => n.classList.remove("selected-fail"));
+            btn.classList.add("selected-fail");
+            if (!$("reasonText").value.trim()) {
+              $("reasonText").value = r.label;
+            }
+            updateSubmitBtn();
+          };
+          chipsWrap.appendChild(btn);
+        });
+        // If item is archived / color_reliable=false, default fail target to archived if currently archived
+        const radios = document.querySelectorAll('input[name="failTarget"]');
+        radios.forEach((rd) => {
+          rd.checked = rd.value === (item && item.curation_status === "archived" ? "archived" : "rejected");
+        });
+      }
+      updateSubmitBtn();
+    }
+
+    function syncReasonFromTags() {
+      const tags = Array.from(state.selectedReasonTags);
+      if (tags.length) {
+        const cur = $("reasonText").value.trim();
+        const tagPrefix = tags.join("、");
+        if (!cur) $("reasonText").value = tagPrefix;
+        else if (!cur.includes(tags[tags.length - 1])) $("reasonText").value = `${cur}；${tags[tags.length - 1]}`;
+      }
+      updateSubmitBtn();
+    }
+
+    function updateSubmitBtn() {
+      const btn = $("submitBtn");
+      const txt = $("reasonText").value.trim();
+      const fluff = checkFluff(txt);
+      if (!state.verdict) {
+        btn.disabled = true;
+        btn.className = "submit-main";
+        btn.textContent = "请先选择「通过」或「不通过」";
+        return;
+      }
+      if (!txt || fluff.length > 0) {
+        btn.disabled = true;
+        btn.className = "submit-main " + (state.verdict === "pass" ? "pass-mode" : "fail-mode");
+        btn.textContent = fluff.length ? "请先移除禁用空词" : "请填写具体原因后提交";
+        return;
+      }
+      btn.disabled = false;
+      if (state.verdict === "pass") {
+        const target = $("optFeatured").checked ? "featured" : "approved";
+        btn.className = "submit-main pass-mode";
+        btn.textContent = `✓ 提交「通过 → ${target}」并进入下一张`;
+      } else {
+        const target = document.querySelector('input[name="failTarget"]:checked')?.value || "rejected";
+        btn.className = "submit-main fail-mode";
+        btn.textContent = `✕ 提交「不通过 → ${target}」并进入下一张`;
+      }
+    }
+
+    async function submitVerdict() {
+      if (!state.verdict || state.items.length === 0) return;
+      const item = state.items[state.idx];
+      const reasonDetail = $("reasonText").value.trim();
+      if (!reasonDetail || checkFluff(reasonDetail).length) return;
+
+      const visible = Array.from(document.querySelectorAll(".vis-cb:checked")).map((cb) => cb.value);
+      const targetStatus =
+        state.verdict === "pass"
+          ? ($("optFeatured").checked ? "featured" : "approved")
+          : (document.querySelector('input[name="failTarget"]:checked')?.value || "rejected");
+
+      const payload = {
+        look_id: item.id,
+        verdict: state.verdict,
+        target_status: targetStatus,
+        reason_code: state.verdict === "fail" ? (state.selectedReasonCode || "other") : "",
+        reason_tags: Array.from(state.selectedReasonTags),
+        reason_detail: reasonDetail,
+        shot_type: $("v2Shot").value,
+        source_context: $("v2Context").value,
+        view_angle: $("v2Angle").value,
+        visible_categories: visible,
+        color_cast: $("v2Cast").value,
+        color_reliable: $("v2Reliable").checked,
+        quality_score: state.verdict === "pass" ? Number($("optScore").value) : 1,
+      };
+
+      const res = await fetch("/api/v1/review/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ detail: "提交失败" }));
+        showToast(`提交被门禁拦截：${err.detail}`);
+        return;
+      }
+      const data = await res.json();
+      showToast(`${item.id} → ${data.verdict.toUpperCase()} (${data.look.curation_status})`);
+
+      const nextItem = state.items[state.idx + 1];
+      await loadQueue({ keepId: nextItem ? nextItem.id : null });
+    }
+
+    async function loadHistory() {
+      const res = await fetch("/api/v1/review/history?limit=12");
+      const data = await res.json();
+      const rows = data.items || [];
+      $("historyMeta").textContent = `共 ${data.total || 0} 条记录（展示最近 ${rows.length} 条）`;
+      const list = $("historyList");
+      if (!rows.length) {
+        list.innerHTML = '<div style="color:var(--text-muted)">尚无人工复核记录。</div>';
+        return;
+      }
+      list.innerHTML = rows
+        .map((r) => {
+          const isPass = r.verdict === "pass";
+          const cls = isPass ? "approved" : "rejected";
+          return `<div class="history-row">
+            <span class="badge ${cls}">${(r.verdict || "").toUpperCase()} → ${r.target_status}</span>
+            <code style="font-family:var(--font-mono)">${r.id}</code>
+            <span style="color:var(--text-muted)">${r.reason_code ? `[${r.reason_code}] ` : ""}${r.reason_detail || ""}</span>
+            <span style="margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--text-muted)">${(r.reviewed_at || "").replace("T", " ").slice(0, 19)}</span>
+          </div>`;
+        })
+        .join("");
+    }
+
+    // Wire events
+    document.querySelectorAll(".qchip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".qchip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.queue = btn.dataset.queue;
+        loadQueue();
+      });
+    });
+
+    $("brandFilter").addEventListener("change", (e) => {
+      state.brand = e.target.value;
+      loadQueue();
+    });
+
+    let searchTimer = null;
+    $("searchBox").addEventListener("input", (e) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.q = e.target.value;
+        loadQueue();
+      }, 240);
+    });
+
+    $("mainImg").addEventListener("click", () => $("mainImg").classList.toggle("zoomed"));
+    $("prevBtn").addEventListener("click", () => { if (state.idx > 0) { state.idx--; renderCurrent(); } });
+    $("nextBtn").addEventListener("click", () => { if (state.idx + 1 < state.items.length) { state.idx++; renderCurrent(); } });
+    $("skipBtn").addEventListener("click", () => {
+      if (state.idx + 1 < state.items.length) { state.idx++; renderCurrent(); }
+      else showToast("已经是队列最后一张");
+    });
+
+    $("btnPass").addEventListener("click", () => selectVerdict("pass"));
+    $("btnFail").addEventListener("click", () => selectVerdict("fail"));
+    $("optFeatured").addEventListener("change", updateSubmitBtn);
+    document.querySelectorAll('input[name="failTarget"]').forEach((r) => r.addEventListener("change", updateSubmitBtn));
+    $("reasonText").addEventListener("input", updateSubmitBtn);
+    $("v2Cast").addEventListener("change", (e) => {
+      if (e.target.value === "bw" || e.target.value === "heavy_filter") {
+        $("v2Reliable").checked = false;
+      }
+    });
+    $("submitBtn").addEventListener("click", submitVerdict);
+
+    $("undoBtn").addEventListener("click", async () => {
+      const res = await fetch("/api/v1/review/undo", { method: "POST" });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ detail: "无可撤销记录" }));
+        showToast(err.detail);
+        return;
+      }
+      const data = await res.json();
+      showToast(`已撤销 ${data.reverted_id} → 恢复为 ${data.restored_status}`);
+      await loadQueue({ keepId: data.reverted_id });
+    });
+
+    $("syncWikiBtn").addEventListener("click", async () => {
+      const res = await fetch("/api/v1/wiki/sync", { method: "POST" });
+      if (res.ok) {
+        const d = await res.json();
+        showToast(`Wiki 已同步：可用 ${d.ready_looks} / 总计 ${d.total_looks}`);
+      } else {
+        showToast("Wiki 同步失败");
+      }
+    });
+
+    $("shutdownBtn").addEventListener("click", async () => {
+      if (!confirm("确认关闭后台本地服务？（已提交的标注均已保存，下次双击「人工复核工作台.app」即可重新启动）")) return;
+      try {
+        await fetch("/api/v1/server/shutdown", { method: "POST" });
+      } catch (_) {}
+      document.body.innerHTML =
+        '<div style="max-width:520px;margin:18vh auto;padding:28px;background:#fff;border:1px solid #e2dfd6;border-radius:10px;text-align:center;font-family:-apple-system,PingFang SC,sans-serif;">' +
+        '<h2 style="font-size:18px;margin-bottom:10px;">本地服务已关闭</h2>' +
+        '<p style="font-size:13px;color:#6c6a63;line-height:1.6;">所有人工复核记录已安全落盘。下次需要继续标注时，直接双击 <code>DATA/人工复核工作台.app</code> 即可一键打开。</p>' +
+        '</div>';
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+      const inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+        e.preventDefault();
+        submitVerdict();
+        return;
+      }
+      if (inInput) return;
+      if (e.key === "1" || e.key === "y" || e.key === "Y") selectVerdict("pass");
+      else if (e.key === "2" || e.key === "n" || e.key === "N") selectVerdict("fail");
+      else if (e.key === "ArrowLeft") { if (state.idx > 0) { state.idx--; renderCurrent(); } }
+      else if (e.key === "ArrowRight" || e.key === "s" || e.key === "S") {
+        if (state.idx + 1 < state.items.length) { state.idx++; renderCurrent(); }
+      } else if (e.key === "z" || e.key === "Z") {
+        $("undoBtn").click();
+      }
+    });
+
+    loadQueue();
+  </script>
+</body>
+</html>
