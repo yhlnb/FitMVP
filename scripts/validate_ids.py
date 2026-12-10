@@ -4,8 +4,8 @@
 在线导购用的 check / candidates / match 只读各库 index.md 和 schema/ 词表，
 不打开任何卡片正文，符合 CLAUDE.md 的检索铁律。
 离线维护用的 lint / index（V4）会逐张读取卡片的 frontmatter，只在入库、体检、
-重建索引时使用，永远不在导购检索中调用。intent（V4）只读 eval/intent-gold.md
-和模型输出的意图块。
+重建索引时使用，永远不在导购检索中调用。intent（V4）只读 eval/gold/intent/*.json
+和模型输出的意图块；gold 把 eval/gold/ 的 JSON 生成为 eval/*-gold.md 里的表格。
 
 全局参数：--root DIR  指定项目根目录（默认是本脚本的上一级，测试时用）。
 
@@ -77,11 +77,34 @@
 
 6) 意图识别评测（V4 · 评测第二层）：
      python3 scripts/validate_ids.py intent eval/cases/intent/R1/
-   目录里每个 G{编号}.json 是模型对 eval/intent-gold.md 同编号问题输出的意图块
+   目录里每个 G{编号}.json 是模型对 eval/gold/intent/ 同编号金标准问题输出的意图块
    （格式见 docs/design-v4-aesthetic-graph.md 5.2，另加 "明说痛点"）。
    默认只统计状态为「已确认」的金标准；--all 连「待确认」一起跑。
    逐字段比对：输入领域、输出领域、清晰度、任务、锚点、硬约束、明说痛点。
    通过率 ≥ --threshold（默认 0.9）时退出码 0。
+
+7) 金标准（一题一个 JSON，Markdown 表由脚本生成）：
+     python3 scripts/validate_ids.py gold            # 检查 eval/*-gold.md 的表格是否和 JSON 一致
+     python3 scripts/validate_ids.py gold --write    # 按 JSON 重新生成表格
+   数据源是 eval/gold/intent/G{编号}.json、eval/gold/guide/RC{编号}.json，键为表格列名，
+   值为单行文本；标注页和 skills/02 Step 4 都改 JSON，Markdown 只供阅读和看 diff。
+
+8) 轮次报告（给 web/ 标注台）：
+     python3 scripts/validate_ids.py report eval/cases/guide/R1/
+   目录里 G*.json 按金标准逐字段比对，RC*.json 跑 check；结果写到该目录的 _report.json。
+   文件里的 "label"（人工标注）不影响脚本判定。每轮跑完模型、改完结果块后重跑一次。
+
+9) 数据边界（导购判断不回写 DATA）：
+     python3 scripts/validate_ids.py boundary
+   只读，三项检查：
+   ①FitMVP 自己的文档（CLAUDE.md、README.md、skills/、schema/、docs/）里出现的 DATA 命令
+     只能是白名单 BOUNDARY_ALLOWED_CMDS（领图、查图、体检、回写编号）；出现 curate、
+     domain-curate、badcase、sync 或 src.pipeline 等写 DATA 素材的命令即不通过；
+   ②DATA 快照（DATA/data/*snapshot.json）里的 downstream_refs 只能有 fitmvp / fitmvp_linked_at
+     两个键，值只能是领图标记（supplied:日期）或 FitMVP 编号，不能写别的；
+   ③DATA 快照的文本字段和 DATA/wiki/brands/*.md 里不能出现 FitMVP 编号（ITM-、HOM- 等）
+     或导购判断词（痛点、避雷、适用场景、温区、梨形、显瘦……，见 BOUNDARY_JUDGMENT_RE）。
+   DATA 不存在时跳过②③。
 
 退出码：0 = 通过，1 = 不通过，2 = 输入 / 数据错误。
 """
@@ -97,17 +120,19 @@ ITEMS_INDEX = ROOT / "items_db" / "index.md"
 COLORS = ROOT / "schema" / "colors.md"
 DIMENSIONS = ROOT / "schema" / "dimensions.md"
 INTENT_GOLD = ROOT / "eval" / "intent-gold.md"
+GOLD_DIR = ROOT / "eval" / "gold"
 
 
 def set_root(root):
     """--root：切换项目根目录（测试用）。"""
-    global ROOT, LOOKS_INDEX, ITEMS_INDEX, COLORS, DIMENSIONS, INTENT_GOLD
+    global ROOT, LOOKS_INDEX, ITEMS_INDEX, COLORS, DIMENSIONS, INTENT_GOLD, GOLD_DIR
     ROOT = Path(root).resolve()
     LOOKS_INDEX = ROOT / "looks_db" / "index.md"
     ITEMS_INDEX = ROOT / "items_db" / "index.md"
     COLORS = ROOT / "schema" / "colors.md"
     DIMENSIONS = ROOT / "schema" / "dimensions.md"
     INTENT_GOLD = ROOT / "eval" / "intent-gold.md"
+    GOLD_DIR = ROOT / "eval" / "gold"
 
 
 LOOK_ID_RE = re.compile(r"^\d{3}$")
@@ -1360,6 +1385,11 @@ def normalize_intent_constraints(cons, families_syn, dims_def):
     return out
 
 
+def _join(xs, empty="—"):
+    """报告里的取值用「、」连起来，不输出 Python 列表。"""
+    return "、".join(sorted(xs)) or empty
+
+
 def compare_intent(gold, out, families_syn, dims_def):
     """返回 {字段: (是否一致, 说明)}。"""
     res = {}
@@ -1370,18 +1400,18 @@ def compare_intent(gold, out, families_syn, dims_def):
 
     for field in ("输入领域", "输出领域"):
         g, o = _as_set(gold[field]), _as_set(out.get(field))
-        res[field] = (g == o, f"期望 {sorted(g) or '—'}，输出 {sorted(o) or '—'}" + enum_check(field, DOMAINS, o))
+        res[field] = (g == o, f"期望 {_join(g)}，输出 {_join(o)}" + enum_check(field, DOMAINS, o))
     for field, allowed in (("清晰度", CLARITIES), ("任务", TASKS)):
         g, o = gold[field].strip(), str(out.get(field) or "").strip()
         res[field] = (g == o, f"期望 {g}，输出 {o or '—'}" + enum_check(field, allowed, [o] if o else []))
     g, o = _anchor_set(gold["锚点"]), _anchor_set(out.get("锚点"))
-    res["锚点"] = (g == o, f"期望 {sorted(g) or '—'}，输出 {sorted(o) or '—'}")
+    res["锚点"] = (g == o, f"期望 {_join(g)}，输出 {_join(o)}")
     g = normalize_intent_constraints(_parse_gold_constraints(gold["硬约束"]), families_syn, dims_def)
     o = normalize_intent_constraints(out.get("constraints") or out.get("硬约束") or {}, families_syn, dims_def)
     diff = []
     for k in sorted(set(g) | set(o)):
         if g.get(k) != o.get(k):
-            diff.append(f"{k}：期望 {sorted(g.get(k, [])) or '无'}，输出 {sorted(o.get(k, [])) or '无'}")
+            diff.append(f"{k}：期望 {_join(g.get(k, []), '无')}，输出 {_join(o.get(k, []), '无')}")
     res["硬约束"] = (not diff, "；".join(diff) or "一致")
     g = "" if gold["明说痛点"].strip() in EMPTY_MARKS else _norm_text(gold["明说痛点"])
     raw = out.get("明说痛点")
@@ -1391,10 +1421,10 @@ def compare_intent(gold, out, families_syn, dims_def):
 
 
 def run_intent(out_dir, include_all, threshold):
-    gold_rows = read_table(INTENT_GOLD, "编号")
+    gold_rows = load_gold("intent")
     need = ("编号",) + INTENT_FIELDS + ("状态",)
     if gold_rows and any(k not in gold_rows[0] for k in need):
-        raise ValueError(f"intent-gold.md 表头缺列，需要 {need}")
+        raise ValueError(f"eval/gold/intent/ 缺字段，需要 {need}")
     families, families_syn = load_colors()
     dims_def = load_dimensions()
     out_dir = Path(out_dir)
@@ -1419,6 +1449,261 @@ def run_intent(out_dir, include_all, threshold):
 
 
 # ---------- CLI ----------
+
+# ---------- 轮次报告：给 web/ 标注台读的脚本判定 ----------
+
+def run_report(round_dir):
+    """对一个轮次目录里的每个 G*.json / RC*.json 跑脚本判定，写 {目录}/_report.json。
+    G*：和 eval/gold/intent/ 同编号金标准逐字段比对；RC*：跑 check（结果块校验）。
+    返回 (报告 dict, 写入路径)。"""
+    d = Path(round_dir)
+    if not d.is_dir():
+        raise ValueError(f"{d} 不是目录")
+    files = sorted((f for f in d.glob("*.json") if not f.name.startswith("_")), key=lambda p: _gold_sort_key(p.stem))
+    gold = {r["编号"]: r for r in load_gold("intent")} if any(f.stem.startswith("G") for f in files) else {}
+    families, families_syn = load_colors()
+    dims_def = load_dimensions() if gold else None
+    results = {}
+    for f in files:
+        try:
+            payload = json.loads(f.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            results[f.stem] = {"error": f"JSON 解析失败：{e}"}
+            continue
+        if f.stem.startswith("G"):
+            g = gold.get(f.stem)
+            if not g:
+                results[f.stem] = {"error": "金标准里没有这个编号"}
+                continue
+            res = compare_intent(g, payload, families_syn, dims_def)
+            results[f.stem] = {"pass": all(ok for ok, _ in res.values()),
+                               "fields": {k: {"ok": ok, "msg": msg} for k, (ok, msg) in res.items()}}
+        elif f.stem.startswith("RC"):
+            try:
+                code, reasons, notes = check(payload)
+            except (ValueError, OSError) as e:
+                code, reasons, notes = 2, [str(e)], []
+            results[f.stem] = {"pass": code == 0, "code": code,
+                               "label": {0: "通过", 1: "不通过", 2: "输入错误"}[code],
+                               "reasons": reasons, "notes": notes}
+    from datetime import datetime, timezone
+    report = {"round": d.name, "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "results": results}
+    out = d / "_report.json"
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return report, out
+
+
+# ---------- 金标准：一题一个 JSON，Markdown 表由脚本生成 ----------
+
+# 每套金标准：JSON 目录、生成的 Markdown 文件、列顺序。JSON 是唯一数据源（标注页直接读写），
+# Markdown 里 <!-- gold:begin X --> 和 <!-- gold:end --> 之间的表格由 `gold --write` 生成，不要手改。
+GOLD_SETS = {
+    "intent": ("intent-gold.md", ("编号", "问题", "输入领域", "输出领域", "清晰度", "任务", "锚点",
+                                  "硬约束", "明说痛点", "期望概念 / 备注", "来源", "状态")),
+    "guide": ("guide-gold.md", ("编号", "意图", "入口", "问题", "硬约束", "明说痛点", "期望行为",
+                                "库内覆盖要求", "来源", "状态")),
+}
+GOLD_STATUS = {"已确认", "待确认"}
+GOLD_SOURCE_RE = re.compile(r"^(合成|真实·\d{4}-\d{2}-\d{2})$")
+GOLD_ID_RE = {"intent": re.compile(r"^G\d{2,}$"), "guide": re.compile(r"^RC\d{2,}$")}
+
+
+def _gold_sort_key(gid):
+    m = re.search(r"\d+", gid)
+    return (int(m.group(0)) if m else 0, gid)
+
+
+def load_gold(name, problems=None):
+    """读 eval/gold/{name}/*.json，按编号排序返回 [ {列名: 值} ]。
+    problems 给了列表时把格式问题收进去，否则遇到问题直接抛 ValueError。"""
+    _, cols = GOLD_SETS[name]
+    d = GOLD_DIR / name
+    if not d.is_dir():
+        raise ValueError(f"找不到 {d.relative_to(ROOT)}")
+    rows, errs = [], []
+    for f in sorted(d.glob("*.json"), key=lambda p: _gold_sort_key(p.stem)):
+        where = f.relative_to(ROOT)
+        try:
+            r = json.loads(f.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            errs.append(f"{where} JSON 解析失败：{e}")
+            continue
+        if not isinstance(r, dict):
+            errs.append(f"{where} 不是对象")
+            continue
+        missing = [c for c in cols if c not in r]
+        extra = [k for k in r if k not in cols and not k.startswith("_")]
+        if missing or extra:
+            errs.append(f"{where} 字段不对：缺 {missing}，多 {extra}")
+            continue
+        bad = [c for c in cols if not isinstance(r[c], str) or "|" in r[c] or "\n" in r[c]]
+        if bad:
+            errs.append(f"{where} 这些字段必须是单行文本、不含 |：{bad}")
+            continue
+        if r["编号"] != f.stem or not GOLD_ID_RE[name].match(r["编号"]):
+            errs.append(f"{where} 编号「{r['编号']}」和文件名不一致或格式不对")
+        if r["状态"] not in GOLD_STATUS:
+            errs.append(f"{where} 状态只能是 {'、'.join(sorted(GOLD_STATUS))}")
+        if not GOLD_SOURCE_RE.match(r["来源"]):
+            errs.append(f"{where} 来源只能是「合成」或「真实·YYYY-MM-DD」")
+        rows.append({c: r[c] for c in cols})
+    if errs and problems is None:
+        raise ValueError("；".join(errs))
+    if problems is not None:
+        problems.extend(errs)
+    return rows
+
+
+def render_gold_block(name, rows):
+    _, cols = GOLD_SETS[name]
+    n = len(rows)
+    ok = sum(r["状态"] == "已确认" for r in rows)
+    real = sum(r["来源"].startswith("真实") for r in rows)
+    lines = [f"<!-- gold:begin {name} -->",
+             f"> 由 `python3 scripts/validate_ids.py gold --write` 从 `eval/gold/{name}/*.json` 生成，请勿手改；"
+             f"改题请改 JSON（或用标注页）后重新生成。",
+             f"> 共 {n} 条：已确认 {ok} / 待确认 {n - ok}；合成 {n - real} / 真实 {real}。",
+             "",
+             "| " + " | ".join(cols) + " |",
+             "|" + "---|" * len(cols)]
+    lines += ["| " + " | ".join(r[c] for c in cols) + " |" for r in rows]
+    lines.append("<!-- gold:end -->")
+    return "\n".join(lines)
+
+
+def run_gold(write):
+    """返回 (problems, notes)。不加 write 只检查 Markdown 是否和 JSON 一致。"""
+    problems, notes = [], []
+    for name, (md_name, _) in GOLD_SETS.items():
+        rows = load_gold(name, problems)
+        md = ROOT / "eval" / md_name
+        text = md.read_text(encoding="utf-8")
+        pat = re.compile(rf"<!-- gold:begin {name} -->.*?<!-- gold:end -->", re.S)
+        if not pat.search(text):
+            problems.append(f"eval/{md_name} 里找不到 <!-- gold:begin {name} --> … <!-- gold:end --> 标记")
+            continue
+        block = render_gold_block(name, rows)
+        new = pat.sub(lambda _: block, text, count=1)
+        if new == text:
+            notes.append(f"eval/{md_name}：{len(rows)} 条，和 JSON 一致")
+        elif write:
+            md.write_text(new, encoding="utf-8")
+            notes.append(f"eval/{md_name}：{len(rows)} 条，已重新生成")
+        else:
+            problems.append(f"eval/{md_name} 和 eval/gold/{name}/ 不一致，运行 gold --write 重新生成")
+    return problems, notes
+
+
+# ---------- 数据边界：导购判断不回写 DATA ----------
+
+# FitMVP 允许调用的 DATA 命令：领图、查图、体检、回写编号。其余（curate、domain-curate、
+# badcase、sync、eval-check、eval-suite、src.pipeline.*）都会改 DATA 的素材或质检结论，归 DATA 自己管。
+BOUNDARY_ALLOWED_CMDS = {"export-fitmvp", "domain-export", "resolve", "lint", "link-fitmvp"}
+BOUNDARY_DOCS = ["CLAUDE.md", "README.md", "skills", "schema", "docs"]
+BOUNDARY_CMD_RE = re.compile(r"src\.wiki\.manager\s+([a-z][a-z-]*)|(src\.pipeline\.[a-z_]+)")
+BOUNDARY_REF_KEYS = {"fitmvp", "fitmvp_linked_at"}
+BOUNDARY_REF_VALUE_RE = re.compile(
+    r"^(supplied:\d{4}-\d{2}-\d{2}|\d{3}|ITM-\d{3,}|(HOM|ARC|AES|IDEA|PER)-\d{3,})$")
+BOUNDARY_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}")
+# FitMVP 编号（大写；DATA 自己的概念 ID 是小写 aes-/idea-，不会误判）
+BOUNDARY_ID_RE = re.compile(r"\b(ITM|HOM|ARC|AES|IDEA|PER)-\d{3,}\b")
+# 导购判断词：只在 FitMVP 卡片和推荐里出现，DATA 只写客观视觉事实
+BOUNDARY_JUDGMENT_RE = re.compile(
+    # 「沙漏形」会描述物件、「宽腿短裤」含「腿短」，所以身材词收得比较紧
+    r"痛点|避雷|适用场景|适用温区|温区|梨形身材|梨形|苹果形|(?<![宽阔长直])腿短|肩窄|小肚子|胯宽|显瘦|显高|显腿长|遮胯|遮肚|藏肉")
+BOUNDARY_SKIP_KEYS = {"id", "sha256", "dhash", "downstream_refs", "snapshot_at", "curated_at"}
+
+
+def _boundary_doc_files():
+    for name in BOUNDARY_DOCS:
+        p = ROOT / name
+        if p.is_file():
+            yield p
+        elif p.is_dir():
+            yield from sorted(p.rglob("*.md"))
+
+
+def _text_leaves(value, key=""):
+    """递归取出记录里的文本值；跳过 ID、哈希、路径和链接。"""
+    if key in BOUNDARY_SKIP_KEYS or key.endswith(("_path", "_url", "_urls")):
+        return
+    if isinstance(value, str):
+        yield key, value
+    elif isinstance(value, list):
+        for v in value:
+            yield from _text_leaves(v, key)
+    elif isinstance(value, dict):
+        for k, v in value.items():
+            yield from _text_leaves(v, k)
+
+
+def _judgment_hits(text):
+    return sorted({m.group(0) for m in BOUNDARY_ID_RE.finditer(text)}
+                  | {m.group(0) for m in BOUNDARY_JUDGMENT_RE.finditer(text)})
+
+
+def boundary():
+    """返回 (problems, notes)。problems 为空即通过。"""
+    problems, notes = [], []
+
+    # ① FitMVP 文档里的 DATA 命令白名单
+    n_cmds = 0
+    for path in _boundary_doc_files():
+        for ln, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for m in BOUNDARY_CMD_RE.finditer(line):
+                n_cmds += 1
+                cmd = m.group(1) or m.group(2)
+                if cmd not in BOUNDARY_ALLOWED_CMDS:
+                    problems.append(f"[命令] {path.relative_to(ROOT)}:{ln} 调用了 DATA 写入命令 `{cmd}`；"
+                                    f"FitMVP 只能用 {'、'.join(sorted(BOUNDARY_ALLOWED_CMDS))}")
+    notes.append(f"FitMVP 文档里的 DATA 命令 {n_cmds} 处已核对")
+
+    data_dir = ROOT / "DATA" / "data"
+    if not data_dir.exists():
+        notes.append("没有 DATA/data/，跳过快照与品牌档案检查")
+        return problems, notes
+
+    # ② downstream_refs 只能写编号；③ 文本字段不能有 FitMVP 编号和导购判断词
+    n_recs = 0
+    for name in sorted(set(DATA_SNAPSHOTS.values())):
+        path = data_dir / name
+        if not path.exists():
+            notes.append(f"没有 {name}，跳过")
+            continue
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        recs = raw if isinstance(raw, list) else next((v for v in raw.values() if isinstance(v, list)), [])
+        for r in recs:
+            if not isinstance(r, dict):
+                continue
+            n_recs += 1
+            rid = r.get("id", "?")
+            refs = r.get("downstream_refs") or {}
+            if not isinstance(refs, dict):
+                problems.append(f"[回写] {name} {rid}：downstream_refs 不是对象：{refs!r}")
+                refs = {}
+            for k, v in refs.items():
+                if k not in BOUNDARY_REF_KEYS:
+                    problems.append(f"[回写] {name} {rid}：downstream_refs 多了键 `{k}`，只允许 {'、'.join(sorted(BOUNDARY_REF_KEYS))}")
+                elif k == "fitmvp" and not BOUNDARY_REF_VALUE_RE.match(str(v)):
+                    problems.append(f"[回写] {name} {rid}：downstream_refs.fitmvp = {v!r}，只能是 supplied:日期 或 FitMVP 编号")
+                elif k == "fitmvp_linked_at" and not BOUNDARY_DATE_RE.match(str(v)):
+                    problems.append(f"[回写] {name} {rid}：downstream_refs.fitmvp_linked_at = {v!r}，只能是日期")
+            for key, text in _text_leaves(r):
+                hits = _judgment_hits(text)
+                if hits:
+                    problems.append(f"[判断] {name} {rid}.{key} 出现 {'、'.join(hits)}：「{text[:60]}」")
+    notes.append(f"DATA 快照记录 {n_recs} 条已核对")
+
+    brands = sorted((ROOT / "DATA" / "wiki" / "brands").glob("*.md"))
+    for path in brands:
+        for ln, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            hits = _judgment_hits(line)
+            if hits:
+                problems.append(f"[判断] {path.relative_to(ROOT)}:{ln} 出现 {'、'.join(hits)}：「{line.strip()[:60]}」")
+    notes.append(f"DATA 品牌档案 {len(brands)} 页已核对")
+    return problems, notes
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="FitMVP 推荐结果校验 / 卡片体检 / 索引生成 / 意图评测")
@@ -1445,11 +1730,42 @@ def main(argv=None):
     it.add_argument("dir", help="模型输出目录，内含 G01.json …")
     it.add_argument("--all", action="store_true", help="连「待确认」的金标准一起跑")
     it.add_argument("--threshold", type=float, default=0.9, help="通过率合格线，默认 0.9")
+    sub.add_parser("boundary", help="数据边界：导购判断不回写 DATA（只读）")
+    rp = sub.add_parser("report", help="给一个轮次目录生成 _report.json（web/ 标注台读）")
+    rp.add_argument("dir", help="如 eval/cases/guide/R1/ 或 eval/cases/intent/R1/")
+    g = sub.add_parser("gold", help="金标准：检查 / 生成 eval/*-gold.md 里由 JSON 生成的表格")
+    g.add_argument("--write", action="store_true", help="重新生成表格；不加只检查是否一致")
     a = ap.parse_args(argv)
     if a.root:
         set_root(a.root)
 
     try:
+        if a.cmd == "report":
+            report, out = run_report(a.dir)
+            res = report["results"]
+            ok = sum(1 for r in res.values() if r.get("pass"))
+            print(f"轮次报告：{report['round']} 共 {len(res)} 题，脚本项通过 {ok} 题，已写入 {out}")
+            for k, r in res.items():
+                if not r.get("pass"):
+                    why = r.get("error") or "；".join(r.get("reasons") or []) or "；".join(f"{f}：{v['msg']}" for f, v in r.get("fields", {}).items() if not v["ok"])
+                    print(f"  ✘ {k} {why}")
+            return 0
+        if a.cmd == "gold":
+            problems, notes = run_gold(a.write)
+            print(f"金标准：{'通过' if not problems else f'不通过（{len(problems)} 处）'}")
+            for n in notes:
+                print(f"  · {n}")
+            for p in problems:
+                print(f"  ✘ {p}")
+            return 1 if problems else 0
+        if a.cmd == "boundary":
+            problems, notes = boundary()
+            print(f"数据边界检查：{'通过' if not problems else f'不通过（{len(problems)} 处）'}")
+            for n in notes:
+                print(f"  · {n}")
+            for p in problems:
+                print(f"  ✘ {p}")
+            return 1 if problems else 0
         if a.cmd == "lint":
             report, ok_count, total, overflow = lint(a.paths)
             print(f"卡片体检：{ok_count}/{total} 张四项全部为 true")
@@ -1473,6 +1789,15 @@ def main(argv=None):
             results, passed, rate, n_gold, thr = run_intent(a.dir, a.all, a.threshold)
             scope = "全部" if a.all else "已确认"
             print(f"意图识别评测：{scope}金标准 {len(results)} 条（金标准共 {n_gold} 条），逐字段全部一致 {passed} 条，通过率 {rate:.0%}（合格线 {thr:.0%}）")
+            by_src = {}
+            for r, res, err in results:
+                src = "真实" if r.get("来源", "合成").startswith("真实") else "合成"
+                ok = bool(res) and not err and all(o for o, _ in res.values())
+                tot, hit = by_src.get(src, (0, 0))
+                by_src[src] = (tot + 1, hit + ok)
+            if by_src:
+                print("  按来源：" + "；".join(f"{s} {h}/{t}" for s, (t, h) in sorted(by_src.items(), key=lambda x: x[0] != "真实"))
+                      + ("" if "真实" in by_src else "（还没有真实题，通过率只反映合成种子题）"))
             if not results:
                 print("  没有可评测的条目" + ("" if a.all else "：金标准还没有「已确认」的行，可先用 --all 试跑"))
                 return 1
