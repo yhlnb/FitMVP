@@ -1,18 +1,25 @@
 from __future__ import annotations
 
+import csv
+import io
+import json
 import math
 import random
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Literal, Optional
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 
 from src.config import (
+    BANNED_FLUFF_WORDS,
     CURATION_LEDGER_PATH,
+    DATA_DIR,
     DB_PATH,
     IMAGES_DIR,
     JSON_SNAPSHOT_PATH,
@@ -33,6 +40,7 @@ from src.models import (
     PaginatedLooksResponse,
     StatsResponse,
 )
+from src.wiki.eval_runner import validate_triage_item
 from src.wiki.manager import append_wiki_log, sync_wiki
 
 app = FastAPI(
@@ -54,6 +62,8 @@ app.add_middleware(
 IMAGES_DIR.mkdir(parents=True, exist_ok=True)
 THUMBS_DIR.mkdir(parents=True, exist_ok=True)
 PREVIEW_HTML_PATH = Path(__file__).resolve().parent / "static" / "index.html"
+REVIEW_HTML_PATH = Path(__file__).resolve().parent / "static" / "review.html"
+HUMAN_REVIEWS_LOG_PATH = DATA_DIR / "human_reviews.jsonl"
 
 app.mount("/images", StaticFiles(directory=str(IMAGES_DIR)), name="images")
 app.mount("/thumbs", StaticFiles(directory=str(THUMBS_DIR)), name="thumbs")
@@ -167,6 +177,11 @@ def _load_snapshot(db_path: Path = DB_PATH) -> List[LookRecord]:
 @app.get("/", include_in_schema=False)
 def preview_gallery() -> FileResponse:
     return FileResponse(PREVIEW_HTML_PATH)
+
+
+@app.get("/review", include_in_schema=False)
+def human_review_workbench() -> FileResponse:
+    return FileResponse(REVIEW_HTML_PATH)
 
 
 @app.get("/api/v1")
@@ -581,3 +596,327 @@ def list_person_assets(
         "role_in_graph": "imagery_anchor",
         "items": [r.model_dump() for r in items],
     }
+
+
+# ---------------- Human Binary Review Workbench Endpoints ----------------
+
+
+class HumanReviewSubmitRequest(BaseModel):
+    look_id: str
+    verdict: Literal["pass", "fail"]
+    target_status: Optional[Literal["approved", "featured", "rejected", "archived"]] = None
+    reason_code: str = ""
+    reason_tags: List[str] = Field(default_factory=list)
+    reason_detail: str
+    shot_type: Optional[str] = None
+    source_context: Optional[str] = None
+    view_angle: Optional[str] = None
+    visible_categories: Optional[List[str]] = None
+    color_cast: Optional[str] = None
+    color_reliable: Optional[bool] = None
+    quality_score: Optional[int] = Field(default=None, ge=1, le=5)
+
+
+def _read_human_review_log() -> List[Dict[str, Any]]:
+    if not HUMAN_REVIEWS_LOG_PATH.exists():
+        return []
+    entries: List[Dict[str, Any]] = []
+    for line in HUMAN_REVIEWS_LOG_PATH.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            entries.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return entries
+
+
+def _append_human_review_log(entry: Dict[str, Any]) -> None:
+    HUMAN_REVIEWS_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with HUMAN_REVIEWS_LOG_PATH.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
+def _needs_human_review(rec: LookRecord) -> bool:
+    if rec.curated_by == "human_ui":
+        return False
+    if rec.curation_status in ("unreviewed", "archived"):
+        return True
+    if rec.color_reliable is False and rec.curation_status in READY_CURATION_STATUSES:
+        return True
+    if "待人工确认" in (rec.curation_notes or "") or "待确认" in (rec.curation_notes or ""):
+        return True
+    return False
+
+
+def _match_review_queue(rec: LookRecord, queue_name: str) -> bool:
+    if queue_name == "needs_review":
+        return _needs_human_review(rec)
+    if queue_name == "archived":
+        return rec.curation_status == "archived"
+    if queue_name == "unreviewed":
+        return rec.curation_status == "unreviewed"
+    if queue_name == "ai_unverified":
+        return rec.curation_status in READY_CURATION_STATUSES and rec.curated_by != "human_ui"
+    if queue_name == "ready":
+        return rec.curation_status in READY_CURATION_STATUSES
+    if queue_name == "rejected":
+        return rec.curation_status == "rejected"
+    return True
+
+
+@app.get("/api/v1/review/queue")
+def get_review_queue(
+    queue: str = Query("needs_review", pattern="^(needs_review|archived|unreviewed|ai_unverified|ready|rejected|all)$"),
+    brand: Optional[str] = Query(None),
+    q: Optional[str] = Query(None),
+) -> Dict[str, Any]:
+    looks = _load_snapshot()
+    history = _read_human_review_log()
+    active_reviews = [e for e in history if e.get("action") == "review" and not e.get("undone")]
+
+    counts = {
+        "needs_review": sum(1 for r in looks if _needs_human_review(r)),
+        "archived": sum(1 for r in looks if r.curation_status == "archived"),
+        "unreviewed": sum(1 for r in looks if r.curation_status == "unreviewed"),
+        "ai_unverified": sum(1 for r in looks if r.curation_status in READY_CURATION_STATUSES and r.curated_by != "human_ui"),
+        "ready": sum(1 for r in looks if r.curation_status in READY_CURATION_STATUSES),
+        "rejected": sum(1 for r in looks if r.curation_status == "rejected"),
+        "human_reviewed_total": len(active_reviews),
+        "human_pass_count": sum(1 for e in active_reviews if e.get("verdict") == "pass"),
+        "human_fail_count": sum(1 for e in active_reviews if e.get("verdict") == "fail"),
+    }
+
+    in_queue = [r for r in looks if _match_review_queue(r, queue)]
+    brand_counts: Counter[tuple[str, str]] = Counter((r.brand_slug, r.brand) for r in in_queue)
+    brands_list = [
+        {"slug": slug, "name": name, "count": cnt}
+        for (slug, name), cnt in sorted(brand_counts.items(), key=lambda kv: (-kv[1], kv[0][0]))
+    ]
+
+    filtered = in_queue
+    if brand:
+        bl = brand.strip().lower()
+        filtered = [r for r in filtered if r.brand_slug.lower() == bl or r.brand.lower() == bl]
+    if q:
+        ql = q.strip().lower()
+        filtered = [
+            r
+            for r in filtered
+            if ql in f"{r.id} {r.sha256[:12]} {r.brand} {r.season} {r.curation_notes} {r.reject_reason}".lower()
+        ]
+
+    return {
+        "queue": queue,
+        "total": len(filtered),
+        "counts": counts,
+        "brands": brands_list,
+        "items": [r.model_dump() for r in filtered],
+    }
+
+
+@app.post("/api/v1/review/submit")
+def submit_human_review(payload: HumanReviewSubmitRequest) -> Dict[str, Any]:
+    existing = get_look_by_id(payload.look_id, DB_PATH)
+    if existing is None:
+        raise HTTPException(status_code=404, detail=f"Look '{payload.look_id}' not found")
+
+    reason_detail = (payload.reason_detail or "").strip()
+    if not reason_detail:
+        raise HTTPException(status_code=400, detail="具体原因不能为空（请说明通过或不通过的客观视觉原因）")
+
+    fluff_hits = [w for w in BANNED_FLUFF_WORDS if w in reason_detail]
+    if fluff_hits:
+        raise HTTPException(status_code=400, detail=f"具体原因命中禁用空词：{', '.join(fluff_hits)}")
+
+    if payload.verdict == "pass":
+        target_status = payload.target_status if payload.target_status in ("approved", "featured") else "approved"
+        reject_reason = ""
+    else:
+        target_status = payload.target_status if payload.target_status in ("rejected", "archived") else "rejected"
+        reject_reason = (payload.reason_code or "other").strip() if target_status == "rejected" else ""
+
+    next_shot = payload.shot_type or existing.shot_type
+    next_ctx = payload.source_context or existing.source_context
+    next_angle = payload.view_angle or existing.view_angle
+    next_visible = payload.visible_categories if payload.visible_categories is not None else existing.visible_categories
+    next_cast = payload.color_cast or existing.color_cast
+    next_reliable = payload.color_reliable if payload.color_reliable is not None else existing.color_reliable
+    if next_cast in ("bw", "heavy_filter"):
+        next_reliable = False
+    next_score = payload.quality_score if payload.quality_score is not None else existing.quality_score
+
+    # Enforce DATA eval-check gate before writing to DB
+    triage_item = {
+        "id": existing.id,
+        "sha256": existing.sha256[:12],
+        "curation_status": target_status,
+        "shot_type": next_shot,
+        "reject_reason": reject_reason,
+        "quality_score": next_score,
+        "curation_notes": reason_detail,
+        "source_context": next_ctx,
+        "view_angle": next_angle,
+        "visible_categories": next_visible,
+        "color_cast": next_cast,
+        "color_reliable": next_reliable,
+    }
+    chk = validate_triage_item(triage_item, db_path=DB_PATH)
+    if not chk["passed"]:
+        msg = "；".join(e["detail"] for e in chk["errors"])
+        raise HTTPException(status_code=400, detail=msg)
+
+    previous_snapshot = {
+        "curation_status": existing.curation_status,
+        "shot_type": existing.shot_type,
+        "reject_reason": existing.reject_reason,
+        "quality_score": existing.quality_score,
+        "curation_notes": existing.curation_notes,
+        "curated_by": existing.curated_by,
+        "source_context": existing.source_context,
+        "view_angle": existing.view_angle,
+        "visible_categories": existing.visible_categories,
+        "color_cast": existing.color_cast,
+        "color_reliable": existing.color_reliable,
+    }
+
+    updated = update_look_curation(
+        existing.id,
+        curation_status=target_status,
+        shot_type=next_shot,
+        reject_reason=reject_reason,
+        quality_score=next_score,
+        curation_notes=reason_detail,
+        curated_by="human_ui",
+        source_context=next_ctx,
+        view_angle=next_angle,
+        visible_categories=next_visible,
+        color_cast=next_cast,
+        color_reliable=next_reliable,
+        db_path=DB_PATH,
+        ledger_path=CURATION_LEDGER_PATH,
+        json_path=JSON_SNAPSHOT_PATH,
+    )
+    if updated is None:
+        raise HTTPException(status_code=500, detail="Failed to update look curation")
+
+    now_iso = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    log_entry = {
+        "action": "review",
+        "reviewed_at": now_iso,
+        "id": existing.id,
+        "sha256": existing.sha256[:12],
+        "brand_slug": existing.brand_slug,
+        "verdict": payload.verdict,
+        "target_status": target_status,
+        "reason_code": reject_reason,
+        "reason_tags": payload.reason_tags,
+        "reason_detail": reason_detail,
+        "previous": previous_snapshot,
+    }
+    _append_human_review_log(log_entry)
+
+    return {
+        "ok": True,
+        "verdict": payload.verdict,
+        "look": updated.model_dump(),
+        "review_entry": log_entry,
+    }
+
+
+@app.post("/api/v1/review/undo")
+def undo_last_human_review() -> Dict[str, Any]:
+    entries = _read_human_review_log()
+    undone_targets: set[str] = set()
+    target_entry: Optional[Dict[str, Any]] = None
+    for idx in range(len(entries) - 1, -1, -1):
+        e = entries[idx]
+        if e.get("action") == "undo" and e.get("undone_reviewed_at"):
+            undone_targets.add(f"{e.get('id')}@{e.get('undone_reviewed_at')}")
+        elif e.get("action") == "review":
+            key = f"{e.get('id')}@{e.get('reviewed_at')}"
+            if key not in undone_targets:
+                target_entry = e
+                break
+    if target_entry is None:
+        raise HTTPException(status_code=404, detail="没有可撤销的人工复核记录")
+
+    prev = target_entry.get("previous") or {}
+    restored = update_look_curation(
+        target_entry["id"],
+        curation_status=prev.get("curation_status", "unreviewed"),
+        shot_type=prev.get("shot_type", "unknown"),
+        reject_reason=prev.get("reject_reason", ""),
+        quality_score=prev.get("quality_score"),
+        clear_quality_score=(prev.get("quality_score") is None),
+        curation_notes=prev.get("curation_notes", ""),
+        curated_by=prev.get("curated_by", ""),
+        source_context=prev.get("source_context", "unknown"),
+        view_angle=prev.get("view_angle", "unknown"),
+        visible_categories=prev.get("visible_categories", []),
+        color_cast=prev.get("color_cast", "unknown"),
+        color_reliable=prev.get("color_reliable"),
+        db_path=DB_PATH,
+        ledger_path=CURATION_LEDGER_PATH,
+        json_path=JSON_SNAPSHOT_PATH,
+    )
+    if restored is None:
+        raise HTTPException(status_code=404, detail=f"Look '{target_entry['id']}' not found")
+
+    now_iso = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    _append_human_review_log(
+        {
+            "action": "undo",
+            "undone_at": now_iso,
+            "id": target_entry["id"],
+            "undone_reviewed_at": target_entry.get("reviewed_at"),
+            "restored_status": restored.curation_status,
+        }
+    )
+    return {
+        "ok": True,
+        "reverted_id": restored.id,
+        "restored_status": restored.curation_status,
+    }
+
+
+@app.get("/api/v1/review/history")
+def get_human_review_history(limit: int = Query(50, ge=1, le=500)) -> Dict[str, Any]:
+    entries = _read_human_review_log()
+    reviews = [e for e in entries if e.get("action") == "review"]
+    reviews.reverse()
+    return {"total": len(reviews), "items": reviews[:limit]}
+
+
+@app.get("/api/v1/review/export")
+def export_human_reviews(format: str = Query("csv", pattern="^(csv|json)$")) -> Response:
+    entries = [e for e in _read_human_review_log() if e.get("action") == "review"]
+    if format == "json":
+        return Response(
+            content=json.dumps(entries, ensure_ascii=False, indent=2),
+            media_type="application/json; charset=utf-8",
+            headers={"Content-Disposition": 'attachment; filename="human_reviews.json"'},
+        )
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["reviewed_at", "id", "sha256", "brand_slug", "verdict", "target_status", "reason_code", "reason_tags", "reason_detail"])
+    for e in entries:
+        writer.writerow(
+            [
+                e.get("reviewed_at", ""),
+                e.get("id", ""),
+                e.get("sha256", ""),
+                e.get("brand_slug", ""),
+                e.get("verdict", ""),
+                e.get("target_status", ""),
+                e.get("reason_code", ""),
+                "|".join(e.get("reason_tags") or []),
+                e.get("reason_detail", ""),
+            ]
+        )
+    return Response(
+        content="\ufeff" + buf.getvalue(),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="human_reviews.csv"'},
+    )

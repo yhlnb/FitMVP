@@ -1,6 +1,6 @@
 # Aimé Leon Dore（`aime_leon_dore`）
 
-> 自动同步时间：`2026-12-10T12:31:16Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-10T12:51:59Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：Aimé Leon Dore
@@ -39,7 +39,7 @@
 - 点缀亮色多集中在红色系（正红、酒红）、黄色系（亮黄、姜黄）及少量粉紫色系（玫红跑鞋），常用于拼色冲锋衣、内搭毛衣或鞋袜配件｜证据：aime_leon_dore-curated-006, aime_leon_dore-curated-011, aime_leon_dore-curated-033, aime_leon_dore-curated-046, aime_leon_dore-curated-058
 
 ### 价格带
-_待梳理_
+- 官网在售商品价格带（USD，采样 250 款）：外套/大衣 $200–$2,495（10款）；针织/毛衣 $140–$895（31款）；衬衫 $200–$1,200（5款）；下装 $120–$300（22款）；鞋履/包袋 $50–$1,200（11款）｜来源：https://www.aimeleondore.com/collections/all（2026-12 抓取）
 
 ### 拍摄惯例
 - 官网 blogs/news 频道混杂大量非穿搭宣传图，包含 DJ 台半身文字海报、歌单复古封面、联名鞋靴或生活器物静物图及风景空镜，入库前需重点拦截｜证据：aime_leon_dore-2026-001, aime_leon_dore-curated-003, aime_leon_dore-curated-009, aime_leon_dore-curated-017, aime_leon_dore-curated-050, aime_leon_dore-curated-052

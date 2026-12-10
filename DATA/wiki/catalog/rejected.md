@@ -1,6 +1,6 @@
 # 已废弃素材表（Rejected Ledger）
 
-> 自动同步时间：`2026-12-10T12:31:16Z` · 共 **316** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
+> 自动同步时间：`2026-12-10T12:51:59Z` · 共 **411** 张软废弃（原图与 sha256 保留以便去重与防重复采集，不会推送给 FitMVP）。
 
 | ID | sha256 | 品牌 | 季节 | 废弃原因 | 构图 | 备注 | 审核时间 |
 |---|---|---|---|---|---|---|---|
@@ -29,6 +29,9 @@
 | `aime_leon_dore-curated-029` | `84853ef5484f` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 领口叠穿局部特写，展示浅驼斜纹夹克、浅蓝牛仔衬衫与白罗纹背心细节，无全身与下装 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-039` | `4f75e82247e1` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 背面肩颈局部特写，仅展示粗花呢棒球帽与橄榄绿连帽卫衣背部绣字，无下装与全身比例 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-057` | `36e0db66c517` | Aimé Leon Dore | curated | `closeup_only` | `closeup_detail` | 腋下深酒红皮质公文包与钩针手套局部特写，无头部及完整上下装比例 | `2026-12-09T16:15:43Z` |
+| `aton-aw26-004` | `c233f73f665b` | ATON | AW26 | `closeup_only` | `closeup_detail` | 纯黑背景黑白背面近景特写，仅拍到后颈发辫与浅色上衣后背局部，无下装与整体搭配信息。 | `2026-12-10T12:51:27Z` |
+| `aton-aw26-008` | `0a21c343bdcf` | ATON | AW26 | `closeup_only` | `closeup_detail` | 纯黑背景黑白面部与颈肩特写，仅展示格纹流苏围巾与肩部上衣局部，无全身穿搭信息。 | `2026-12-10T12:51:27Z` |
+| `aton-aw26-026` | `214ba1975c11` | ATON | AW26 | `closeup_only` | `closeup_detail` | 暖沙色背景躯干面料局部特写，仅展示深棕麂皮衬衫外套、炭灰内搭与黑色金属方扣皮带局部。 | `2026-12-10T12:51:27Z` |
 | `auralee-2025-038` | `af449ec6d20d` | Auralee | 2025 | `closeup_only` | `closeup_detail` | 脚部与鞋靴局部特写图，仅见红大衣下摆、红袜与深棕双扣皮靴（对应 auralee-2025-002 的鞋履细节） | `2026-12-09T16:10:04Z` |
 | `auralee-2025-039` | `8e9483f8f3b5` | Auralee | 2025 | `closeup_only` | `closeup_detail` | 裤脚与鞋履局部特写图，仅见深蓝西裤脚与深棕联名运动鞋（对应 auralee-2025-003 的鞋履细节） | `2026-12-09T16:10:04Z` |
 | `auralee-2025-078` | `9281bb972649` | Auralee | 2025 | `closeup_only` | `closeup_detail` | 裤脚与鞋履局部特写图，仅见灰蓝长风衣下摆、蓝白维希格纹裤脚与黑色人字平底皮凉鞋（对应 auralee-2025-041 的鞋履细节） | `2026-12-09T16:31:39Z` |
@@ -59,6 +62,7 @@
 | `j_press_jp-curated-013` | `9281f5c2b9b3` | J.Press Originals | curated | `closeup_only` | `closeup_detail` | 藏青西装内袋与缝线细节特写 | `2026-12-08T14:31:28Z` |
 | `j_press_jp-curated-015` | `10c1e05dd0dd` | J.Press Originals | curated | `closeup_only` | `closeup_detail` | 西装领口与内里走线局部特写 | `2026-12-08T14:31:28Z` |
 | `lemaire-aw26-020` | `43d9da447709` | Lemaire | AW26 | `closeup_only` | `closeup_detail` | 腰部局部特写，仅展示蓝灰西装下摆、米色罗纹打底、黑皮金扣腰带与西裤裤腰，非完整穿搭图 | `2026-12-09T16:10:57Z` |
+| `margaret_howell-ss27-035` | `60f7f47a10de` | Margaret Howell | SS27 | `closeup_only` | `closeup_detail` | 深棕色平纹梭织面料纯局部特写图，无服装廓形与穿搭信息。 | `2026-12-10T12:43:41Z` |
 | `mfpen-aw26-002` | `f738f00d32b1` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 灰褐斜纹拉链夹克领口与胸前拉链袋局部特写，无全身穿搭 | `2026-12-09T16:11:21Z` |
 | `mfpen-aw26-004` | `0087c946d58d` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 水洗做旧黑灰牛仔裤前袋与腰头局部特写 | `2026-12-09T16:11:21Z` |
 | `mfpen-aw26-007` | `8e254d913a23` | mfpen | AW26 | `closeup_only` | `closeup_detail` | 炭灰竖条纹西装贴袋与驳领面料局部特写 | `2026-12-09T16:11:21Z` |
@@ -101,6 +105,10 @@
 | `ssstein-curated-033` | `0dca67888153` | ssstein | curated | `closeup_only` | `closeup_detail` | 黑白肩部以上人像特写，仅露白T恤与黑背心领口，缺失下装与鞋履且无法识别色彩 | `2026-12-09T16:11:45Z` |
 | `ssstein-curated-050` | `0b92822d1bef` | ssstein | curated | `closeup_only` | `closeup_detail` | 与ssstein-curated-049同套的无头上半身局部特写，仅见正红大衣领襟、白衬衫领与交叠双袖，缺失头部、下装与鞋履 | `2026-12-09T16:11:45Z` |
 | `studio_nicholson-aw26-002` | `4980e2199684` | Studio Nicholson | AW26 | `closeup_only` | `closeup_detail` | 双人背影肩领局部特写，无完整穿搭 | `2026-12-08T14:31:28Z` |
+| `yoke-aw26-030` | `6e348d5881e8` | YOKE | AW26 | `closeup_only` | `closeup_detail` | 浅灰底单品局部细节特写，展示黑色皮夹克翻领、领标及防风领袢按扣，无穿搭信息。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-031` | `ec65998a6d86` | YOKE | AW26 | `closeup_only` | `closeup_detail` | 浅灰底单品局部细节特写，展示黑色皮夹克立领防风扣袢系合状态，无穿搭信息。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-032` | `a17f82efa5a2` | YOKE | AW26 | `closeup_only` | `closeup_detail` | 浅灰底单品局部细节特写，展示黑色皮夹克腋下拼接裁片与透气孔眼，无穿搭信息。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-033` | `9c51ebf6d898` | YOKE | AW26 | `closeup_only` | `closeup_detail` | 单品局部细节特写，展示黑色皮夹克内里衬布、内袋、金属拉链及按扣五金，无穿搭信息。 | `2026-12-10T12:44:43Z` |
 | `ssstein-curated-034` | `26e784f28837` | ssstein | curated | `duplicate_visual` | `three_quarter` | 与ssstein-curated-057同套的黑白近景裁切图，膝部截断缺鞋履且黑白无真实色彩，保留全身图ssstein-curated-057 | `2026-12-09T16:11:45Z` |
 | `ssstein-curated-041` | `efa0cd41fbfa` | ssstein | curated | `duplicate_visual` | `three_quarter` | 与ssstein-curated-053同套同角度的近景裁切重复图，膝下及鞋履出框，保留全身图ssstein-curated-053 | `2026-12-09T16:11:45Z` |
 | `ssstein-curated-045` | `28233cdaf3c0` | ssstein | curated | `duplicate_visual` | `three_quarter` | 与ssstein-curated-047同套同角度的近景裁切重复图，膝下及鞋履出框，保留全身图ssstein-curated-047 | `2026-12-09T16:11:45Z` |
@@ -169,6 +177,22 @@
 | `lemaire-aw26-007` | `fb67be0791d9` | Lemaire | AW26 | `flatlay_product` | `flatlay_product` | 白底单品静物图，仅展示单只深棕光滑皮革套脚皮鞋，无真人穿搭 | `2026-12-09T16:10:57Z` |
 | `lemaire-aw26-013` | `a0192b64906d` | Lemaire | AW26 | `flatlay_product` | `flatlay_product` | 白底单品静物图，仅展示单只米色褶皱鞋头绑带粗跟凉鞋，无真人穿搭 | `2026-12-09T16:10:57Z` |
 | `lemaire-aw26-017` | `c7701337a0e5` | Lemaire | AW26 | `flatlay_product` | `flatlay_product` | 白底单品静物图，仅展示单条黑色压纹皮带配黄铜方扣，无真人穿搭 | `2026-12-09T16:10:57Z` |
+| `margaret_howell-ss27-002` | `2595b2960c64` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 藏青色细条纹两粒扣西装外套正面单品平铺图，无模特上身搭配。 | `2026-12-10T12:43:40Z` |
+| `margaret_howell-ss27-004` | `43acaba0a227` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 深藏青色双排扣羊毛呢短大衣正面单品平铺图，无模特上身搭配。 | `2026-12-10T12:43:40Z` |
+| `margaret_howell-ss27-006` | `9ae5caab79b8` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 深藏青色双排扣羊毛呢短大衣敞开展示内衬的单品平铺图，无模特上身。 | `2026-12-10T12:43:40Z` |
+| `margaret_howell-ss27-008` | `d2fe1ef889e4` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 深藏青色单粒扣短款西装外套正面单品平铺图，无模特上身。 | `2026-12-10T12:43:40Z` |
+| `margaret_howell-ss27-010` | `1086b46d24c5` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 深灰藏青色短款西装外套背面单品平铺图，无模特上身。 | `2026-12-10T12:43:40Z` |
+| `margaret_howell-ss27-011` | `843e39c5b0c8` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 深藏青色双排扣羊毛呢短大衣背面单品平铺图，无模特上身。 | `2026-12-10T12:43:40Z` |
+| `margaret_howell-ss27-013` | `7db809a06dee` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 深藏青色三贴袋两粒扣羊毛西装外套正面单品平铺图，无模特上身。 | `2026-12-10T12:43:41Z` |
+| `margaret_howell-ss27-015` | `3793637fb039` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 深炭灰色单粒扣短款西装外套正面单品平铺图，无模特上身。 | `2026-12-10T12:43:41Z` |
+| `margaret_howell-ss27-019` | `b966adeaf80b` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 黑色连帽纽扣大贴袋棉质工装短夹克正面单品平铺图，无模特上身。 | `2026-12-10T12:43:41Z` |
+| `margaret_howell-ss27-020` | `481506cc2052` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 黑色连帽棉质工装短夹克背面单品平铺图，无模特上身。 | `2026-12-10T12:43:41Z` |
+| `margaret_howell-ss27-025` | `18651687b61c` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 深橄榄棕色双排扣系腰带长风衣正面单品平铺图，无模特上身。 | `2026-12-10T12:43:41Z` |
+| `margaret_howell-ss27-026` | `b9251c77afed` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 深橄榄棕色双排扣长风衣敞开展示人字纹内衬的单品平铺图，无模特上身。 | `2026-12-10T12:43:41Z` |
+| `margaret_howell-ss27-030` | `f88a8ca72592` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 深橄榄棕色带黑色拉链内领羊毛短大衣正面单品平铺图，无模特上身。 | `2026-12-10T12:43:41Z` |
+| `margaret_howell-ss27-032` | `2bc7aa4e690b` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 砖红色插肩袖圆领羊毛针织衫正面单品平铺图，无模特上身。 | `2026-12-10T12:43:41Z` |
+| `margaret_howell-ss27-033` | `435249d9e3be` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 深巧克力棕色侧扣百褶半身裙正面单品平铺图，无模特上身。 | `2026-12-10T12:43:41Z` |
+| `margaret_howell-ss27-034` | `4f3f24c3c3f7` | Margaret Howell | SS27 | `flatlay_product` | `flatlay_product` | 深棕色光面皮革搭扣马鞍斜挎包单品静物图，无模特上身穿搭。 | `2026-12-10T12:43:41Z` |
 | `mfpen-aw26-005` | `77c73997c502` | mfpen | AW26 | `flatlay_product` | `flatlay_product` | 黑色麂皮单肩包纯白底单品静物平铺图，无模特上身 | `2026-12-09T16:11:21Z` |
 | `mfpen-aw26-008` | `28c9abe41a79` | mfpen | AW26 | `flatlay_product` | `flatlay_product` | 黑色压花银扣皮带纯白底单品静物图，无穿搭 | `2026-12-09T16:11:21Z` |
 | `noah-curated-001` | `3522e8c10b70` | Noah | curated | `flatlay_product` | `flatlay_product` | 浅灰连帽卫衣白底单品平铺图 | `2026-12-08T14:31:28Z` |
@@ -184,6 +208,26 @@
 | `noah-curated-011` | `ec05a923fe38` | Noah | curated | `flatlay_product` | `flatlay_product` | 白色口袋长袖T恤白底单品平铺图，左胸口袋带品牌刺绣标识，非真人穿搭图 | `2026-12-09T15:00:15Z` |
 | `noah-curated-012` | `f4609a15c782` | Noah | curated | `flatlay_product` | `flatlay_product` | 浅灰口袋长袖T恤白底单品平铺图 | `2026-12-08T14:31:28Z` |
 | `noah-curated-013` | `b877bc511161` | Noah | curated | `flatlay_product` | `flatlay_product` | 黑色短袖圆领T恤白底单品平铺图，左下摆带品牌刺绣标识，非真人穿搭图 | `2026-12-09T15:00:15Z` |
+| `sunflower-aw26-002` | `8f0ad7e8e8d6` | Sunflower | AW26 | `flatlay_product` | `flatlay_product` | 白底单品平铺静物图，展示深棕色三扣单排扣西装外套，无人模特穿搭。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-005` | `0d5ae2b7d604` | Sunflower | AW26 | `flatlay_product` | `flatlay_product` | 白底单品平铺静物图，展示深棕色高腰双褶宽腿西裤，无上身穿搭。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-009` | `aa5fc324a0fc` | Sunflower | AW26 | `flatlay_product` | `flatlay_product` | 白底单品平铺静物图，展示棕褐色细格纹四扣西装外套，无人模特穿搭。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-012` | `4bc54ee3705e` | Sunflower | AW26 | `flatlay_product` | `flatlay_product` | 白底单品平铺静物图，展示驼棕色立领连肩袖工装夹克，无人模特穿搭。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-013` | `5de5a4228241` | Sunflower | AW26 | `flatlay_product` | `flatlay_product` | 白底单品平铺静物图，展示深炭灰细竖条纹四扣西装外套，无人模特穿搭。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-016` | `d0624fe114de` | Sunflower | AW26 | `flatlay_product` | `flatlay_product` | 白底单品平铺静物图，展示深棕褐色翻领四扣斜纹工装夹克，无人模特穿搭。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-017` | `f9d85ec32558` | Sunflower | AW26 | `flatlay_product` | `flatlay_product` | 白底单品平铺静物图，展示深橄榄绿光面皮革飞行员夹克及橙色菱格内衬，无人模特穿搭。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-018` | `47b1408f520a` | Sunflower | AW26 | `flatlay_product` | `flatlay_product` | 白底单品背面平铺静物图，展示橄榄绿立领连肩袖工装夹克，无人模特穿搭。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-022` | `0886d5eea2e8` | Sunflower | AW26 | `flatlay_product` | `flatlay_product` | 白底单品平铺静物图，展示米白色翻领四扣双大贴袋斜纹工装夹克，无人模特穿搭。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-025` | `739c2d0ef93f` | Sunflower | AW26 | `flatlay_product` | `flatlay_product` | 白底单品平铺静物图，展示黑色圆领针织毛衣，无人模特穿搭。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-029` | `745b69a5328f` | Sunflower | AW26 | `flatlay_product` | `flatlay_product` | 白底单品平铺静物图，展示黑色宽松落肩圆领针织毛衣，无人模特穿搭。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-032` | `4809263d2ae9` | Sunflower | AW26 | `flatlay_product` | `flatlay_product` | 白底单品平铺静物图，展示中灰色拉绒翻领扣子针织开衫，无人模特穿搭。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-034` | `de7e3e881067` | Sunflower | AW26 | `flatlay_product` | `flatlay_product` | 白底单品平铺静物图，展示燕麦米灰色圆领针织毛衣，无人模特穿搭。 | `2026-12-10T12:44:12Z` |
+| `yoke-aw26-006` | `1e2976eafe49` | YOKE | AW26 | `flatlay_product` | `flatlay_product` | 浅灰底单品平铺静物图，橄榄棕色双排扣羊毛西装外套，无模特穿着与全身搭配。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-009` | `57038b6be6cd` | YOKE | AW26 | `flatlay_product` | `flatlay_product` | 浅灰底单品平铺静物图，炭灰色双排扣羊毛西装外套，无模特上身信息。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-010` | `4d4cf522ca93` | YOKE | AW26 | `flatlay_product` | `flatlay_product` | 浅灰底单品平铺静物图，炭灰色双褶阔腿羊毛西裤，无模特上身与搭配信息。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-012` | `7f39303d3208` | YOKE | AW26 | `flatlay_product` | `flatlay_product` | 浅灰底单品平铺静物图，黑色翻领无扣针织开衫外套，无模特穿着信息。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-019` | `ccbdee77ecdf` | YOKE | AW26 | `flatlay_product` | `flatlay_product` | 浅灰底单品平铺静物图，炭灰色翻领双向拉链羊毛呢短夹克，无模特穿着与搭配信息。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-029` | `ce4f9af914c7` | YOKE | AW26 | `flatlay_product` | `flatlay_product` | 浅灰底单品平铺静物图，黑色皮革飞行员短夹克，无模特穿着与搭配信息。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-035` | `b9ba8e0167fc` | YOKE | AW26 | `flatlay_product` | `flatlay_product` | 浅灰底单品平铺静物图，深棕褐色四粒扣双排扣羊毛西装外套，无模特穿着与搭配信息。 | `2026-12-10T12:44:43Z` |
 | `aime_leon_dore-aw25-002` | `5eb610316775` | Aimé Leon Dore | AW25 | `heavy_crop` | `half_body` | 男性半身肖像，穿黑灰人字纹马甲配黑色短袖与皮革棒球帽，下装仅露极少裤腰边缘无法看清裤型与搭配比例 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-aw25-003` | `70d4ba283fda` | Aimé Leon Dore | AW25 | `heavy_crop` | `half_body` | 男性胸像特写海报，戴拼色棒球帽穿深绿冲锋衣，无下装且画面下方带活动文字 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-016` | `dc4fde672da0` | Aimé Leon Dore | curated | `heavy_crop` | `half_body` | 男性背面半身棚拍，展示深绿NB联名连帽卫衣背部印花，正面不可见且下装仅露极少裤腰边缘 | `2026-12-09T16:15:42Z` |
@@ -191,6 +235,19 @@
 | `aime_leon_dore-curated-030` | `abedfd26a4f5` | Aimé Leon Dore | curated | `heavy_crop` | `half_body` | LIVE AT 214暗光坐姿半身海报，深棕皮夹克配米白华夫格上衣，下装裁切严重且画面底部带文字 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-035` | `bc61d228f1f8` | Aimé Leon Dore | curated | `heavy_crop` | `half_body` | 灰底棚拍男性半身照，藏青棉服叠穿牛仔夹克与提花冷帽，下装仅露极少裤腰边缘无法判断版型 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-051` | `d34bf7cff75c` | Aimé Leon Dore | curated | `heavy_crop` | `half_body` | 渔夫帽与亮黄上衣肩胸近景肖像，缺下装与廓形比例 | `2026-12-08T14:31:28Z` |
+| `aton-aw26-002` | `d8458ff669c6` | ATON | AW26 | `heavy_crop` | `half_body` | 浅灰棚拍半身侧面图，展示灰棕色高立领毛呢宽松上衣，裁切在大腿上部无法看清下装完整版型与长度。 | `2026-12-10T12:51:27Z` |
+| `aton-aw26-006` | `c6691380b45d` | ATON | AW26 | `heavy_crop` | `half_body` | 浅灰棚拍半身构图，展示棕色做旧感拉链翻领短夹克、黑色方扣细皮带及灰棕毛呢裤腰，大腿以下裁切无法看清下装版型。 | `2026-12-10T12:51:27Z` |
+| `aton-aw26-010` | `cabad2c2f322` | ATON | AW26 | `heavy_crop` | `half_body` | 浅灰棚拍无头半身近景，展示藏青长绒西装开衫、浅蓝细条纹衬衫与棕色皮带，头部与大腿以下均被裁切。 | `2026-12-10T12:51:27Z` |
+| `aton-aw26-012` | `c6d2c97656c6` | ATON | AW26 | `heavy_crop` | `half_body` | 浅灰棚拍半身近景，双臂环抱展示深藏青大翻领短款充棉夹克，仅露米白针织抽绳裤腰头，下装严重裁切。 | `2026-12-10T12:51:27Z` |
+| `aton-aw26-013` | `5013679efda0` | ATON | AW26 | `heavy_crop` | `half_body` | 浅灰棚拍半身构图，展示深灰棕花呢宽松西装外套与黑色衬衫，下装仅露胯部以下一小段无法判断裤型。 | `2026-12-10T12:51:27Z` |
+| `aton-aw26-016` | `e1176fca1012` | ATON | AW26 | `heavy_crop` | `half_body` | 浅灰棚拍半身侧面构图，展示炭灰杂色人字纹羊毛双排扣宽松西装外套，下装仅露顶部极少部分，无法看清完整搭配。 | `2026-12-10T12:51:27Z` |
+| `aton-aw26-017` | `b0c429500ad9` | ATON | AW26 | `heavy_crop` | `half_body` | 浅灰棚拍半身近景，展示黑色羊毛大衣与黑色内搭上半身细节，裁切在胯部仅露少量裤腰褶皱。 | `2026-12-10T12:51:27Z` |
+| `aton-aw26-018` | `f68dde6d3e32` | ATON | AW26 | `heavy_crop` | `half_body` | 纯黑棚拍半身侧面构图，浅粉色七分袖毛边短卫衣内搭黑色高领长袖，黑色下装融于暗底且裁切在臀下不可辨版型。 | `2026-12-10T12:51:27Z` |
+| `aton-aw26-021` | `d2641e807ae1` | ATON | AW26 | `heavy_crop` | `half_body` | 暖沙色棚拍半身构图，展示深灰棕花呢西装外套、黑色衬衫与黑色流苏围巾，大腿中部以下裁切无法看清下装完整廓形。 | `2026-12-10T12:51:27Z` |
+| `aton-aw26-028` | `d38c0105d7c9` | ATON | AW26 | `heavy_crop` | `half_body` | 纯黑棚拍坐姿半身构图，展示浅天蓝拉链连帽卫衣叠穿同色半拉链卫衣与白 T 恤，下身深灰西裤仅见大腿局部无法看清裤型。 | `2026-12-10T12:51:27Z` |
+| `aton-aw26-030` | `d6f05aa26060` | ATON | AW26 | `heavy_crop` | `half_body` | 纯黑棚拍半身侧面构图，展示墨绿色飞行员拉链夹克、灰棕 V 领针织与深棕衬衫，裁切在大腿上部下装信息不足。 | `2026-12-10T12:51:28Z` |
+| `aton-aw26-031` | `f9c18c96c86f` | ATON | AW26 | `heavy_crop` | `half_body` | 暖沙色棚拍坐姿半身构图，头顶留白较大，展示炭灰粗针插肩袖毛衣与黑高领打底，下装黑色长裤仅露大腿上段。 | `2026-12-10T12:51:28Z` |
+| `aton-ss26-001` | `8debc0a1053e` | ATON | SS26 | `heavy_crop` | `half_body` | 单色偏黑白棚拍半身近景，仅展示白色落肩褶皱宽松短袖 T 恤与松紧裤腰边缘，无完整下装搭配信息。 | `2026-12-10T12:51:28Z` |
 | `auralee-2025-040` | `daf911d5baab` | Auralee | 2025 | `heavy_crop` | `half_body` | 上半身半身特写图，仅见深灰细条纹西装上半身与宝蓝连指手套，下装完全不可见（对应 auralee-2025-006 的局部细节） | `2026-12-09T16:10:04Z` |
 | `auralee-2025-061` | `81c8d6a7c72f` | Auralee | 2025 | `heavy_crop` | `half_body` | 背侧上半身与包袋局部特写图，仅见黑色立领短皮夹克背侧、黑色硬挺长方肩背包及深灰细条纹西裤裤腰，下装与鞋履被裁切不可见（对应 auralee-2025-004 的局部细节） | `2026-12-09T16:31:39Z` |
 | `drakes-curated-001` | `093633b89702` | Drake's | curated | `heavy_crop` | `half_body` | 深灰背景半身棚拍，橄榄灰斜纹棉西装外套配浅蓝衬衫与姜黄几何领带，下装被腰部系挂蓝衫遮挡且膝上出框 | `2026-12-09T16:09:31Z` |
@@ -243,10 +300,39 @@
 | `lemaire-aw26-059` | `13d74ec6f7f4` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍下半身裁切图，仅展示058同款深棕弧形扭缝阔腿牛仔裤、黑色平底皮鞋与炭灰针织下摆，头部及上装主体缺失 | `2026-12-09T16:28:48Z` |
 | `lemaire-aw26-060` | `eac032b3fce6` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，展示黑色单排扣棉质短风衣外套（翻领带防风扣袢）及黑裤裤腿上部，大腿中段以下与鞋履裁切缺失 | `2026-12-09T16:28:48Z` |
 | `lemaire-aw26-062` | `a5863afd6d05` | Lemaire | AW26 | `heavy_crop` | `half_body` | 棚拍上半身照，灰棕三粒扣收腰西装内搭动物纹印花领口上衣及同色垂坠半裙腰胯部，大腿中段以下与鞋履裁切缺失 | `2026-12-09T16:28:48Z` |
+| `margaret_howell-ss27-001` | `dc3b6d761d4e` | Margaret Howell | SS27 | `heavy_crop` | `half_body` | 浅灰白棚拍背景女装半身图，藏青细条纹两粒扣西装搭白衬衫，裁切至大腿上端，下装廓形及鞋履不可见。 | `2026-12-10T12:43:40Z` |
+| `margaret_howell-ss27-007` | `c011c43bf7b5` | Margaret Howell | SS27 | `heavy_crop` | `half_body` | 纯白棚拍背景女装半身图，深藏青单粒扣短西装配白色上衣与灰白领巾，裁切至大腿上端，下装裤型与鞋履不可见。 | `2026-12-10T12:43:40Z` |
+| `margaret_howell-ss27-009` | `c9d28ee14d80` | Margaret Howell | SS27 | `heavy_crop` | `half_body` | 纯白棚拍背景女装半身图，深藏青三贴袋西装搭灰蓝针织衫，裁切至大腿上端且下装及鞋履不可见；同套完整全身见margaret_howell-ss27-012。 | `2026-12-10T12:43:40Z` |
+| `margaret_howell-ss27-014` | `d16f212632dc` | Margaret Howell | SS27 | `heavy_crop` | `half_body` | 纯白棚拍背景女装半身图，深炭灰单粒扣短西装搭中灰系带衬衫，裁切至大腿上端，下装廓形与鞋履不可见。 | `2026-12-10T12:43:41Z` |
+| `margaret_howell-ss27-016` | `5fcd616ecd6b` | Margaret Howell | SS27 | `heavy_crop` | `half_body` | 浅灰白棚拍背景男装半身图，黑色双向拉链翻领短夹克搭白底细条纹衬衫与浅卡其裤，裁切至大腿上端，下装廓形及鞋履不可见。 | `2026-12-10T12:43:41Z` |
+| `margaret_howell-ss27-017` | `72ca71519c1b` | Margaret Howell | SS27 | `heavy_crop` | `half_body` | 浅灰白棚拍背景男装半身图，黑色连帽纽扣棉质短夹克搭白衬衫与卡其工装裤，裁切至大腿上端，下装廓形与鞋履不可见；同套完整全身见margaret_howell-ss27-018。 | `2026-12-10T12:43:41Z` |
+| `margaret_howell-ss27-021` | `a32c2700660b` | Margaret Howell | SS27 | `heavy_crop` | `half_body` | 浅灰白棚拍背景男装半身图，深棕色连帽纽扣棉质短夹克搭白色圆领内搭与同色长裤，裁切至大腿上端，下装廓形及鞋履不可见。 | `2026-12-10T12:43:41Z` |
+| `margaret_howell-ss27-027` | `6bb5ebe66987` | Margaret Howell | SS27 | `heavy_crop` | `half_body` | 纯白棚拍背景男装半身图，深橄榄棕色立领羊毛呢短大衣搭黑色护耳帽与炭黑牛仔裤，裁切至大腿上端，下装廓形及鞋履不可见。 | `2026-12-10T12:43:41Z` |
+| `margaret_howell-ss27-031` | `8957d0cc3615` | Margaret Howell | SS27 | `heavy_crop` | `half_body` | 浅灰白棚拍背景女装半身图，砖红色插肩袖圆领羊毛针织衫内搭深棕衬衫配同色百褶裙，裁切至大腿上端，裙长下摆及鞋履不可见。 | `2026-12-10T12:43:41Z` |
 | `ssstein-curated-028` | `040a6cfe6ccf` | ssstein | curated | `heavy_crop` | `half_body` | 半身侧面裁切图，仅见正红立领大衣与白衬衫上半身，缺失下装与鞋履，无法呈现完整穿搭 | `2026-12-09T16:11:45Z` |
 | `ssstein-curated-030` | `00e0bab6343f` | ssstein | curated | `heavy_crop` | `half_body` | 与ssstein-curated-029同套的侧面半身裁切图，大腿上部截断，主要展示橄榄绿格纹西装袖肘贴布与立领细节，下装与鞋履缺失 | `2026-12-09T16:11:45Z` |
 | `ssstein-curated-038` | `c136e19a2693` | ssstein | curated | `heavy_crop` | `half_body` | 与ssstein-curated-039同套的侧面半身裁切图，大腿处截断，牛仔裤下段与鞋履缺失，正面叠穿结构不可见 | `2026-12-09T16:11:45Z` |
 | `studio_nicholson-aw26-006` | `7488f9b681a6` | Studio Nicholson | AW26 | `heavy_crop` | `half_body` | 纯白棚拍半身照，黑短外套+白衬衫+黑高腰西裤腰部，大腿以下与鞋履裁切缺失 | `2026-12-08T14:31:28Z` |
+| `sunflower-aw26-001` | `af9747ac06cd` | Sunflower | AW26 | `heavy_crop` | `half_body` | 浅灰白棚拍背景，深棕色三扣西装内搭蓝白条纹衬衫，画面裁切至大腿上段仅露出西裤腰胯边缘，下装裤型不可见且已有同套全身图sunflower-aw26-003。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-008` | `8d1ae42bf228` | Sunflower | AW26 | `heavy_crop` | `half_body` | 浅灰白棚拍背景，与sunflower-aw26-007同套棕褐色细格纹西装套装，画面裁切至大腿上段仅露裤裆边缘，下装轮廓不可见。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-011` | `8aa877892722` | Sunflower | AW26 | `heavy_crop` | `half_body` | 浅灰白棚拍背景，驼棕色立领连肩袖翻盖贴袋工装短夹克配黑色光面皮裤，画面裁切至大腿中上段，下装裤型与长度不可见。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-014` | `cd12ca7d4372` | Sunflower | AW26 | `heavy_crop` | `half_body` | 深炭灰细竖条纹西装与酒红格纹衬衫上半身特写，画面裁切至腰部且头顶出框，完全无下装。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-020` | `b62b33fc2adc` | Sunflower | AW26 | `heavy_crop` | `half_body` | 浅灰白棚拍背景，深橄榄绿皮革飞行员夹克内搭深棕红针织衫配水洗蓝牛仔裤，画面裁切至髋部且头顶出框，仅见牛仔裤腰头无法看清下装。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-021` | `745113d19a56` | Sunflower | AW26 | `heavy_crop` | `half_body` | 浅灰白棚拍背景，深靛蓝水洗牛仔夹克配同色牛仔裤，画面裁切至髋部上沿且头顶出框，下装仅露口袋上方无法看清裤型。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-024` | `b97c86c5293e` | Sunflower | AW26 | `heavy_crop` | `half_body` | 浅灰白棚拍背景，黑色圆领长袖针织毛衣配灰黑水洗牛仔裤，画面裁切至髋部仅露牛仔裤腰头，下装裤型不可见。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-026` | `270b29cb47a5` | Sunflower | AW26 | `heavy_crop` | `half_body` | 与sunflower-aw26-027同套深炭棕落肩圆领毛衣叠穿深褐条纹衬衫与黑西裤，画面上半部分切去眼部以上且下装仅露裤腰一截，已有同套全身图。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-028` | `274cbf4febe8` | Sunflower | AW26 | `heavy_crop` | `half_body` | 浅灰白棚拍背景，与sunflower-aw26-030同套黑色宽松落肩毛衣配深炭灰细竖条纹西裤，画面裁切至大腿中上段，下装全长与廓形不可见。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-031` | `1f76c6c84205` | Sunflower | AW26 | `heavy_crop` | `half_body` | 浅灰白棚拍背景，中灰色拉绒翻领扣子针织开衫配深炭灰灯芯绒长裤，画面裁切至髋部仅露裤腰，下装裤型不可见。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-033` | `9415e10ad916` | Sunflower | AW26 | `heavy_crop` | `half_body` | 浅灰白棚拍背景，燕麦米灰色圆领长袖针织毛衣配深蓝水洗牛仔裤，画面裁切至大腿上段，下装全貌不可见。 | `2026-12-10T12:44:12Z` |
+| `sunflower-aw26-035` | `4e53d64d5331` | Sunflower | AW26 | `heavy_crop` | `half_body` | 浅灰白棚拍背景，米白色粗针织五扣V领开衫内搭白衬衫配深灰黑水洗牛仔裤，画面裁切至髋部且头顶出框，下装不可见。 | `2026-12-10T12:44:12Z` |
+| `yoke-aw26-003` | `f336a1c578c1` | YOKE | AW26 | `heavy_crop` | `half_body` | 纯白棚拍半身特写仅至腰部，橄榄棕色双排扣西装与黑衬衫下方的下装完全出框不可见（同套完整全身见 yoke-aw26-004）。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-016` | `cf213c8ae1d2` | YOKE | AW26 | `heavy_crop` | `half_body` | 背面斜侧半身视角并在大腿中上部裁切，正面结构与下装完整廓形均不可见（同套完整全身见 yoke-aw26-018）。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-017` | `ff7d1a911782` | YOKE | AW26 | `heavy_crop` | `half_body` | 正背面半身特写裁切至大腿根部，正面结构及裤型完全不可见（同套完整全身见 yoke-aw26-018）。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-020` | `981c940450c3` | YOKE | AW26 | `heavy_crop` | `half_body` | 纯白棚拍半身特写裁切至臀部，黑色短夹克与深棕V领毛衣、浅灰衬衫下方的灰色羊毛下装仅露裤腰边缘，无法观察下装版型。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-023` | `53e68c113f7d` | YOKE | AW26 | `heavy_crop` | `half_body` | 纯白棚拍半身特写裁切至大腿上部，深靛蓝牛仔裤裤型与全身比例不可见（同套完整全身见 yoke-aw26-025）。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-024` | `0688359d43c6` | YOKE | AW26 | `heavy_crop` | `half_body` | 纯白棚拍侧面半身特写仅至腰臀口袋，内搭与下装完整结构均不可见（同套完整全身见 yoke-aw26-025）。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-026` | `7da5182086d3` | YOKE | AW26 | `heavy_crop` | `half_body` | 背面半身视角在大腿中段裁切，正面结构与黑色阔腿下装完整廓形不可见（同套完整全身见 yoke-aw26-027）。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-028` | `e704fda0a263` | YOKE | AW26 | `heavy_crop` | `half_body` | 纯白棚拍正侧面半身特写裁切至腰臀部，下装几乎完全出框（同套完整全身见 yoke-aw26-027）。 | `2026-12-10T12:44:43Z` |
 | `aime_leon_dore-curated-014` | `a1dc9901a002` | Aimé Leon Dore | curated | `low_visibility` | `full_body` | LIVE AT 214暗光演出宣传照，男性坐姿怀抱电吉他遮挡腰腹，室内光线过暗致深绿运动套装细节不清且底部带文字 | `2026-12-09T16:15:42Z` |
 | `drakes-curated-011` | `1232abe29187` | Drake's | curated | `low_visibility` | `multi_person` | 林间三人户外合照，前景人物严重失焦虚化，后方两人下装被木质野餐桌遮挡，无法锁定单一清晰穿搭 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-036` | `c7b4cd2968ee` | Drake's | curated | `low_visibility` | `three_quarter` | 户外山林纯背面七分身照，穿藏青羽绒服配灰绿工装裤，正面结构完全不可见且背部被大号橘棕背包大面积遮挡 | `2026-12-09T16:09:31Z` |
@@ -277,6 +363,13 @@
 | `aime_leon_dore-curated-028` | `da9449bbcbe5` | Aimé Leon Dore | curated | `non_outfit` | `flatlay_product` | Technics联名墨绿金色黑胶唱机单品静物图，非服装穿搭 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-042` | `f095d0f876ef` | Aimé Leon Dore | curated | `non_outfit` | `editorial_mood` | 报纸填字游戏平面图文，无人物与服装穿搭 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-052` | `3945a0a25a29` | Aimé Leon Dore | curated | `non_outfit` | `flatlay_product` | La Marzocco联名墨绿咖啡机静物图，非服装穿搭 | `2026-12-09T16:15:43Z` |
+| `aton-aw26-022` | `fdbffaa15879` | ATON | AW26 | `non_outfit` | `editorial_mood` | 纯黑背景木桌与陶瓶白色小花静物空镜，画面无人物及任何服装。 | `2026-12-10T12:51:27Z` |
+| `comoli-aw26-001` | `0f44ebdee7a5` | COMOLI | AW26 | `non_outfit` | `editorial_mood` | 非穿搭图，画面为灰米色建筑墙面转角与接缝局部空镜，无人物与服装。 | `2026-12-10T12:39:34Z` |
+| `comoli-aw26-002` | `8f45da720cc5` | COMOLI | AW26 | `non_outfit` | `editorial_mood` | 非穿搭图，画面为米白色广告牌或墙面局部空镜，顶部边缘有倒置德文文字条，无人物与服装。 | `2026-12-10T12:39:34Z` |
+| `comoli-aw26-003` | `89ad903368c9` | COMOLI | AW26 | `non_outfit` | `editorial_mood` | 非穿搭图，画面为斑驳灰色水泥墙面与剥落白漆局部空镜，无人物与服装。 | `2026-12-10T12:39:34Z` |
+| `comoli-aw26-004` | `de0131fe8b9e` | COMOLI | AW26 | `non_outfit` | `editorial_mood` | 非穿搭图，画面为灰白色瓷砖公寓建筑外立面与成排窗户空镜，无人物与服装。 | `2026-12-10T12:39:34Z` |
+| `comoli-aw26-005` | `bfcba4ab3b45` | COMOLI | AW26 | `non_outfit` | `editorial_mood` | 非穿搭图，画面为隔窗反光拍摄的米黄色建筑立面与格窗空镜，无人物与服装。 | `2026-12-10T12:39:34Z` |
+| `comoli-aw26-006` | `2cbed41c2d75` | COMOLI | AW26 | `non_outfit` | `editorial_mood` | 非穿搭图，画面为户外碎水泥块、锈蚀金属格栅与废弃纸杯等废墟静物空镜，无人物与服装。 | `2026-12-10T12:39:34Z` |
 | `drakes-curated-008` | `6909c0aaf4ff` | Drake's | curated | `non_outfit` | `editorial_mood` | 黑白城市建筑风景空镜（台北101天际线），无人物及服装内容 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-013` | `b1fa38c5aeab` | Drake's | curated | `non_outfit` | `editorial_mood` | 室内工坊缝纫制作环境纪实照，透过内窗拍缝纫作业，无模特穿搭展示 | `2026-12-09T16:09:31Z` |
 | `drakes-curated-029` | `a3c4566dfee7` | Drake's | curated | `non_outfit` | `collage` | 左右拼接双联图，左侧为电梯口人物七分身，右侧为金色电梯楼层牌静物，拼图构图不可用 | `2026-12-09T16:09:31Z` |
@@ -298,6 +391,8 @@
 | `noah-aw22-001` | `791b1e3295e4` | Noah | AW22 | `other` | `collage` | 左右双图拼图，分别展示两套不同秋冬造型（左侧米白条纹立领外套配深色长裤与棕色绒面皮鞋，右侧灰色人字纹西装套装配针织毛衣与深棕皮鞋），非单人独立穿搭图 | `2026-12-09T15:00:15Z` |
 | `our_legacy-ss27-008` | `0c6aaf272803` | Our Legacy | SS27 | `other` | `multi_person` | 户外双人等比同框照，左侧人物完全背对镜头且右侧人物倚靠窗台，无法锁定单一穿搭主体 | `2026-12-09T16:20:13Z` |
 | `our_legacy-ss27-013` | `23c31436ac51` | Our Legacy | SS27 | `other` | `multi_person` | 户外公交站叙事街拍，左侧路人背影占据近半画面且玻璃白条与文字杂乱，模特胸前捧书遮挡黑夹克细节，不符合单人清晰穿搭标准 | `2026-12-09T16:20:13Z` |
+| `yoke-aw26-001` | `781608074ab9` | YOKE | AW26 | `other` | `multi_person` | 男装系列20余名模特白底棚拍群像合照，无法锁定单一穿搭主体。 | `2026-12-10T12:44:43Z` |
+| `yoke-aw26-021` | `d79535ea3fdc` | YOKE | AW26 | `other` | `multi_person` | 女装系列20余名模特暗光舞台群像合照，无法锁定单一穿搭对象且大面积暗部细节不清。 | `2026-12-10T12:44:43Z` |
 | `aime_leon_dore-curated-003` | `53680bbddaf6` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后半身肖像，穿米白华夫格上衣，胸口覆盖白色文字且无下装 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-007` | `c62370236712` | Aimé Leon Dore | curated | `text_overlay` | `half_body` | DJ台后女性半身肖像，胸口覆盖白色活动文字且仅见上衣无下装 | `2026-12-09T16:15:42Z` |
 | `aime_leon_dore-curated-010` | `81584c439a62` | Aimé Leon Dore | curated | `text_overlay` | `multi_person` | DJ台后双人半身肖像，胸口覆盖白色文字且无下装 | `2026-12-09T16:15:42Z` |

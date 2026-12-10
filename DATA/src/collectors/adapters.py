@@ -691,13 +691,165 @@ def collect_studio_nicholson(client: PoliteHttpClient, spec: BrandSpec) -> List[
     return results
 
 
+def collect_comoli(client: PoliteHttpClient, spec: BrandSpec) -> List[CandidateLook]:
+    """COMOLI official seasonal lookbook gallery (comoli.jp)."""
+    resp, err = client.get("https://www.comoli.jp/")
+    if err or resp is None or looks_like_waf_challenge(resp.text):
+        return []
+    soup = BeautifulSoup(resp.text, "lxml")
+    results = extract_images_from_soup(
+        soup,
+        str(resp.url),
+        spec,
+        season="AW26",
+        collection="COMOLI 26AW Official Lookbook",
+        gender="unisex",
+        url_must_contain=("/images/top/", "ctfassets.net"),
+        url_must_not_contain=("logo", "icon_"),
+        max_per_page=40,
+    )
+    return results
+
+
+def collect_aton(client: PoliteHttpClient, spec: BrandSpec) -> List[CandidateLook]:
+    """ATON seasonal lookbook pages (aton-tokyo.com/pages/2026-fw & 2026-ss)."""
+    pages = [
+        ("https://aton-tokyo.com/pages/2026-fw", "ATON 2026 FW Lookbook", "AW26"),
+        ("https://aton-tokyo.com/pages/2026-ss", "ATON 2026 SS Lookbook", "SS26"),
+    ]
+    results: List[CandidateLook] = []
+    seen: Set[str] = set()
+    url_re = re.compile(
+        r"(?:https?:)?//(?:cdn\.shopify\.com|aton-tokyo\.com/cdn/shop)/[^\"'\s<>]+?(?:\.jpg|\.jpeg|\.png|\.webp)(?:\?[^\"'\s<>]*)?",
+        re.I,
+    )
+    for page_url, coll, season in pages:
+        r, e = client.get(page_url)
+        if e or r is None or looks_like_waf_challenge(r.text):
+            continue
+        idx = 0
+        for raw_u in url_re.findall(r.text):
+            upgraded = upgrade_image_url(raw_u, str(r.url))
+            if not upgraded or upgraded in seen:
+                continue
+            low = upgraded.lower()
+            if any(tok in low for tok in ("logo", "favicon", "icon", "badge", "banner")):
+                continue
+            seen.add(upgraded)
+            idx += 1
+            results.append(
+                CandidateLook(
+                    brand_slug=spec.slug,
+                    brand=spec.name,
+                    source=spec.source,
+                    season=season,
+                    collection=coll,
+                    gender="unisex",
+                    image_url=upgraded,
+                    source_page_url=str(r.url),
+                    look_number=idx,
+                    extra_tags=["lookbook"],
+                )
+            )
+            if idx >= 35:
+                break
+    return results
+
+
+def collect_yoke(client: PoliteHttpClient, spec: BrandSpec) -> List[CandidateLook]:
+    """YOKE official seasonal lookbook blog articles (yoketokyo.com/blogs/collections/*)."""
+    pages = [
+        ("https://yoketokyo.com/blogs/collections/2026-fall-winter-look", "YOKE 2026 FW Lookbook", "AW26", "menswear"),
+        ("https://yoketokyo.com/blogs/collections/2026-fall-winter-women-look", "YOKE 2026 FW Women Lookbook", "AW26", "womenswear"),
+        ("https://yoketokyo.com/blogs/collections/2026-spring-summer-look", "YOKE 2026 SS Lookbook", "SS26", "unisex"),
+    ]
+    results: List[CandidateLook] = []
+    for url, coll, season, gender in pages:
+        r, e = client.get(url)
+        if e or r is None or looks_like_waf_challenge(r.text):
+            continue
+        s = BeautifulSoup(r.text, "lxml")
+        looks = extract_images_from_soup(
+            s,
+            str(r.url),
+            spec,
+            season=season,
+            collection=coll,
+            gender=gender,
+            url_must_contain=("/cdn/shop/", "cdn.shopify.com"),
+            max_per_page=25,
+        )
+        results.extend(looks)
+    return results
+
+
+def collect_sunflower(client: PoliteHttpClient, spec: BrandSpec) -> List[CandidateLook]:
+    """Sunflower Scandinavian menswear styled collections (hellosunflower.com)."""
+    pages = [
+        ("https://hellosunflower.com/collections/suiting", "Sunflower Suiting", "AW26"),
+        ("https://hellosunflower.com/collections/jackets", "Sunflower Jackets", "AW26"),
+        ("https://hellosunflower.com/collections/knit", "Sunflower Knitwear", "AW26"),
+        ("https://hellosunflower.com/collections/denim", "Sunflower Denim", "AW26"),
+    ]
+    results: List[CandidateLook] = []
+    for url, coll, season in pages:
+        r, e = client.get(url)
+        if e or r is None or looks_like_waf_challenge(r.text):
+            continue
+        s = BeautifulSoup(r.text, "lxml")
+        looks = extract_images_from_soup(
+            s,
+            str(r.url),
+            spec,
+            season=season,
+            collection=coll,
+            gender="menswear",
+            url_must_contain=("/cdn/shop/", "cdn.shopify.com"),
+            max_per_page=18,
+        )
+        results.extend(looks)
+    return results
+
+
+def collect_margaret_howell(client: PoliteHttpClient, spec: BrandSpec) -> List[CandidateLook]:
+    """Margaret Howell seasonal styled looks (margarethowell.co.uk)."""
+    pages = [
+        ("https://www.margarethowell.co.uk/collections/women-jackets-coats", "Margaret Howell Women Jackets & Coats", "SS27", "womenswear"),
+        ("https://www.margarethowell.co.uk/collections/men-jackets-coats", "Margaret Howell Men Jackets & Coats", "SS27", "menswear"),
+        ("https://www.margarethowell.co.uk/collections/new-arrivals-all", "Margaret Howell New Arrivals", "SS27", "unisex"),
+    ]
+    results: List[CandidateLook] = []
+    for url, coll, season, gender in pages:
+        r, e = client.get(url)
+        if e or r is None or looks_like_waf_challenge(r.text):
+            continue
+        s = BeautifulSoup(r.text, "lxml")
+        looks = extract_images_from_soup(
+            s,
+            str(r.url),
+            spec,
+            season=season,
+            collection=coll,
+            gender=gender,
+            url_must_contain=("/cdn/shop/", "cdn.shopify.com"),
+            max_per_page=22,
+        )
+        results.extend(looks)
+    return results
+
+
 COLLECTOR_REGISTRY: Dict[str, Callable[[PoliteHttpClient, BrandSpec], List[CandidateLook]]] = {
     "auralee": collect_auralee,
+    "comoli": collect_comoli,
+    "aton": collect_aton,
+    "yoke": collect_yoke,
     "our_legacy": collect_our_legacy,
     "graphpaper": collect_graphpaper,
     "ssstein": collect_ssstein,
     "lemaire": collect_lemaire,
     "mfpen": collect_mfpen,
+    "sunflower": collect_sunflower,
+    "margaret_howell": collect_margaret_howell,
     "studio_nicholson": collect_studio_nicholson,
     "noah": collect_noah,
     "aime_leon_dore": collect_aime_leon_dore,

@@ -1,6 +1,6 @@
 # J.Press Originals（`j_press_jp`）
 
-> 自动同步时间：`2026-12-10T12:31:16Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-10T12:51:59Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：J.Press Originals
@@ -33,7 +33,7 @@ _待梳理_
 _待梳理_
 
 ### 价格带
-_待梳理_
+- 日本官方与 Onward 渠道含税零售参考（JPY）：外套/大衣约 ¥70,000–¥120,000，衬衫约 ¥15,000–¥30,000，下装约 ¥20,000–¥40,000｜来源：https://www.jpress.jp/（2026-12 抓取）
 
 ### 拍摄惯例
 - 官网专题页（24ss_mechanical）高频使用纯白底整套单品平铺搭配图（西装或工装夹克配长裤与运动鞋/麂皮鞋，无模特上身）｜证据：j_press_jp-curated-006, j_press_jp-curated-007, j_press_jp-curated-008, j_press_jp-curated-010, j_press_jp-curated-011

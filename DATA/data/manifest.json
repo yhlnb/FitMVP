@@ -1,11 +1,11 @@
 {
-  "snapshot_at": "2026-12-09T16:21:37Z",
+  "snapshot_at": "2026-12-10T12:34:20Z",
   "mode": "incremental",
-  "target_total": 680,
-  "total_looks": 656,
-  "new_looks_added": 116,
-  "exported_json_count": 656,
-  "brands_included": 12,
+  "target_total": 830,
+  "total_looks": 802,
+  "new_looks_added": 146,
+  "exported_json_count": 802,
+  "brands_included": 17,
   "by_brand": {
     "Auralee": 90,
     "Our Legacy": 90,
@@ -16,23 +16,24 @@
     "Graphpaper": 56,
     "Drake's": 54,
     "J.Press": 53,
+    "ATON": 35,
+    "Margaret Howell": 35,
+    "Sunflower": 35,
+    "YOKE": 35,
     "Noah": 16,
     "J.Press Originals": 15,
+    "COMOLI": 6,
     "Studio Nicholson": 6
   },
   "discovered_candidates_by_brand": {
-    "Graphpaper": 156,
-    "Auralee": 135,
-    "ssstein": 90,
-    "Lemaire": 66,
-    "mfpen": 81,
-    "Our Legacy": 113
+    "COMOLI": 6,
+    "ATON": 66,
+    "YOKE": 75,
+    "Sunflower": 72,
+    "Margaret Howell": 66
   },
   "rejected_summary": {
-    "dup_sha256": 261,
-    "dup_perceptual": 165,
-    "timeout": 33,
-    "too_small_bytes": 2
+    "dup_perceptual": 43
   },
   "skipped_brands_from_probe": [
     {

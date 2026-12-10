@@ -267,3 +267,53 @@
 
 ## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
 - 总计 656 张（可用 323 · 待审 0），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 6 张（rejected=6）
+- by=llm_triage
+- ids=comoli-aw26-001, comoli-aw26-002, comoli-aw26-003, comoli-aw26-004, comoli-aw26-005, comoli-aw26-006
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 802 张（可用 323 · 待审 140），错误 0 项，警告 0 项
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 802 张（可用 323 · 待审 140），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 35 张（rejected=26, featured=4, approved=5）
+- by=llm_triage
+- ids=margaret_howell-ss27-001, margaret_howell-ss27-002, margaret_howell-ss27-003, margaret_howell-ss27-004, margaret_howell-ss27-005, margaret_howell-ss27-006, margaret_howell-ss27-007, margaret_howell-ss27-008, margaret_howell-ss27-009, margaret_howell-ss27-010, margaret_howell-ss27-011, margaret_howell-ss27-012...
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 802 张（可用 332 · 待审 105），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 35 张（rejected=25, featured=7, approved=3）
+- by=llm_triage
+- ids=sunflower-aw26-001, sunflower-aw26-002, sunflower-aw26-003, sunflower-aw26-004, sunflower-aw26-005, sunflower-aw26-006, sunflower-aw26-007, sunflower-aw26-008, sunflower-aw26-009, sunflower-aw26-010, sunflower-aw26-011, sunflower-aw26-012...
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 802 张（可用 342 · 待审 70），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 35 张（rejected=21, featured=10, approved=4）
+- by=llm_triage
+- ids=yoke-aw26-001, yoke-aw26-002, yoke-aw26-003, yoke-aw26-004, yoke-aw26-005, yoke-aw26-006, yoke-aw26-007, yoke-aw26-008, yoke-aw26-009, yoke-aw26-010, yoke-aw26-011, yoke-aw26-012...
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 802 张（可用 356 · 待审 35），错误 0 项，警告 0 项
+
+## [2026-12-10] curate | 35 张（approved=12, rejected=17, featured=6）
+- by=llm_triage
+- ids=aton-aw26-001, aton-aw26-002, aton-aw26-003, aton-aw26-004, aton-aw26-005, aton-aw26-006, aton-aw26-007, aton-aw26-008, aton-aw26-009, aton-aw26-010, aton-aw26-011, aton-aw26-012...
+
+## [2026-12-10] curate | 2 张（archived=2）
+- by=human_decision
+- ids=aton-aw26-011, aton-aw26-014
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 802 张（可用 372 · 待审 0），错误 0 项，警告 0 项
+
+## [2026-12-10] export-fitmvp | 372 张素材（aime_leon_dore-curated-006, aton-aw26-003, auralee-2024-001, drakes-curated-048, graphpaper-aw25-002...）
+- brands=all, styles=all, featured_only=False
+
+## [2026-12-10] sync | 刷新 Wiki（共 802 张，可用 372 张）
+
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 802 张（可用 372 · 待审 0），错误 0 项，警告 0 项

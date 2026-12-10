@@ -1,6 +1,6 @@
 # Graphpaper（`graphpaper`）
 
-> 自动同步时间：`2026-12-10T12:31:16Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-10T12:51:59Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：Graphpaper
@@ -40,7 +40,7 @@
 - 高饱和点缀色克制出现在内搭、腰带、围脖、帽饰或单件阔腿裤上，包含黄色系（鹅黄）、蓝色系（宝蓝、浅冰蓝与水洗蓝牛仔）及深藏青色系｜证据：graphpaper-aw26-005, graphpaper-aw26-007, graphpaper-aw25-007, graphpaper-aw25-008, graphpaper-aw25-014, graphpaper-aw25-015, graphpaper-aw25-017, graphpaper-ss26-007
 
 ### 价格带
-_待梳理_
+- 官网在售商品价格带（JPY，采样 250 款）：外套/大衣 ¥30,800–¥693,000（68款）；针织/毛衣 ¥15,400–¥182,600（16款）；衬衫 ¥22,000–¥114,400（23款）；下装 ¥30,800–¥166,100（46款）；鞋履/包袋 ¥7,700–¥204,600（32款）｜来源：https://graphpaper-tokyo.com/collections/all（2026-12 抓取）
 
 ### 拍摄惯例
 - 穿搭型录均为标准化纯白或浅灰无影棚配灰色水泥地面拍摄，均匀中性棚光、无明显偏色，固定 4:5 竖幅（AW25/AW26/SS26 为 1080x1350，SS25 女装为 1181x1476），正面或微侧全身含鞋完整入画；SS25 女装线额外摆放三座沙漏形水泥雕塑作为背景置景但不遮挡主体｜证据：graphpaper-aw26-003, graphpaper-aw25-002, graphpaper-aw25-012, graphpaper-ss25-002, graphpaper-ss25-005, graphpaper-ss26-014, graphpaper-ss26-018

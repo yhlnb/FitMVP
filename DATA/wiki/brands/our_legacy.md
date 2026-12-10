@@ -1,6 +1,6 @@
 # Our Legacy（`our_legacy`）
 
-> 自动同步时间：`2026-12-10T12:31:16Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-10T12:51:59Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：Our Legacy
@@ -43,7 +43,7 @@
 - 点缀色克制分布于蓝色系（水洗蓝牛仔、蓝白格纹）、粉紫色系（蓝紫衬衫、暗紫颈饰、淡粉扎染）与红色系（砖红工装夹克、红棕格纹、酒红包袋与领带腰带）｜证据：our_legacy-aw24-004, our_legacy-aw24-010, our_legacy-ss24-006, our_legacy-ss26-004, our_legacy-ss26-006, our_legacy-ss26-010, our_legacy-ss26-014, our_legacy-ss27-003, our_legacy-ss27-009
 
 ### 价格带
-_待梳理_
+- 官网直营在线商店参考（EUR，含欧盟增值税）：外套/大衣约 €450–€1,000+，针织约 €250–€500+，衬衫约 €200–€350，下装约 €220–€400｜来源：https://www.ourlegacy.com（2026-12 抓取）
 
 ### 拍摄惯例
 - AW24 在纯白室内空间采用均匀明亮平光拍摄正面行进全身照，色彩准确且鞋履完整，但背景塑料椅落座或站立的同场模特常入镜，偶与主体肩部微重叠｜证据：our_legacy-aw24-001, our_legacy-aw24-004, our_legacy-aw24-005, our_legacy-aw24-012

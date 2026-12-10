@@ -1,6 +1,6 @@
 # Drake's（`drakes`）
 
-> 自动同步时间：`2026-12-10T12:31:16Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-10T12:51:59Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：Drake's
@@ -43,7 +43,7 @@
 - 棕色系：深棕户外系带皮鞋、棕麂皮鞋与灰棕粗针开衫承担秋冬暖调配重｜证据：drakes-curated-009, drakes-curated-045, drakes-curated-048
 
 ### 价格带
-_待梳理_
+- 官网在售商品价格带（GBP，采样 250 款）：外套/大衣 £495–£2,995（29款）；针织/毛衣 £75–£840（40款）；衬衫 £95–£595（27款）；下装 £295–£345（9款）；鞋履/包袋 £140–£795（14款）｜来源：https://www.drakes.com/collections/all（2026-12 抓取）
 
 ### 拍摄惯例
 - 官网 `/blogs/news` 专题文章（如 Keiji Kaneko、St. Regis、Mountaineering、Winter Lookbook）混杂极高比例的单品平铺静物图、面料/领口局部特写与胸腰以上半身人像，本批 45 张待审图中仅 6 张（13.3%）具备完整或七分身上下装搭配参考价值｜证据：drakes-aw00-001, drakes-curated-015, drakes-curated-020, drakes-curated-026, drakes-curated-038, drakes-curated-046

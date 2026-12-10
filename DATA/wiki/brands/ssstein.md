@@ -1,6 +1,6 @@
 # ssstein（`ssstein`）
 
-> 自动同步时间：`2026-12-10T12:31:16Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-10T12:51:59Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：ssstein
@@ -40,7 +40,7 @@
 - 金属色系零星出现在黑色针织双向拉链与皮带金属扣件上，为深色上装提供细微纵向分割｜证据：ssstein-curated-021, ssstein-curated-025, ssstein-curated-053
 
 ### 价格带
-_待梳理_
+- 官网在售商品价格带（JPY，采样 250 款）：外套/大衣 ¥35,200–¥324,500（91款）；针织/毛衣 ¥24,200–¥96,800（32款）；衬衫 ¥13,200–¥68,200（44款）；下装 ¥37,400–¥134,200（69款）；鞋履/包袋 ¥70,400–¥74,800（3款）｜来源：https://ssstein.com/collections/all（2026-12 抓取）
 
 ### 拍摄惯例
 - 26FW 与 26SS 巴黎秀场图（26FW RUNWAY PARIS / 26SS RUNWAY PARIS）均为正面全身直拍，自然光或展厅均匀布光、无偏色且完整包含鞋履，服装轮廓与面料细节辨识度最高，但 26SS 秀场多张构图右后方或左后方门洞处常带入离场背影或跟走模特｜证据：ssstein-curated-001, ssstein-curated-010, ssstein-curated-058, ssstein-curated-061, ssstein-curated-064, ssstein-curated-065, ssstein-curated-067, ssstein-curated-070, ssstein-curated-072, ssstein-curated-073, ssstein-curated-075
