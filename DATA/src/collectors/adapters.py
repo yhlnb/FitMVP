@@ -8,6 +8,7 @@ from bs4 import BeautifulSoup, Tag
 
 from src.collectors.base import CandidateLook, PoliteHttpClient, looks_like_waf_challenge
 from src.config import BRAND_MAP, BrandSpec
+from src.pipeline.prefilter import check_candidate_url_noise, iter_primary_card_images
 
 JUNK_URL_TOKENS = (
     ".svg",
@@ -236,14 +237,17 @@ def extract_images_from_soup(
     gender: Optional[str] = None,
     url_must_contain: Optional[Tuple[str, ...]] = None,
     url_must_not_contain: Optional[Tuple[str, ...]] = None,
+    extra_deny_patterns: Optional[Tuple[re.Pattern[str], ...]] = None,
     skip_non_outfit: bool = True,
+    primary_per_product_card: bool = False,
     max_per_page: int = 80,
 ) -> List[CandidateLook]:
     out: List[CandidateLook] = []
     seen: Set[str] = set()
     page_gender = gender or infer_gender(f"{page_url} {collection}", spec.default_gender)
 
-    for img in soup.find_all("img"):
+    img_iter = iter_primary_card_images(soup) if primary_per_product_card else soup.find_all("img")
+    for img in img_iter:
         # Skip header/footer/nav containers where possible
         if img.find_parent(["header", "footer", "nav"]):
             continue
@@ -259,6 +263,8 @@ def extract_images_from_soup(
         if url_must_not_contain and any(tok in low_url for tok in url_must_not_contain):
             continue
         if skip_non_outfit and any(tok in low_ctx for tok in NON_OUTFIT_TOKENS):
+            continue
+        if check_candidate_url_noise(url, alt, extra_deny_patterns=extra_deny_patterns):
             continue
 
         seen.add(url)
@@ -340,6 +346,9 @@ def collect_our_legacy(client: PoliteHttpClient, spec: BrandSpec) -> List[Candid
     season_urls: List[str] = []
     for a in soup.find_all("a", href=True):
         full = urljoin(str(resp.url), str(a["href"]))
+        # Skip known glass-window showcase season (spring-2025: 17/17 rejected for glare/multi-person)
+        if full.rstrip("/").endswith("/spring-2025"):
+            continue
         if re.search(r"/(?:spring|fall|autumn|winter|summer)-202\d$", full.rstrip("/")):
             if full not in season_urls:
                 season_urls.append(full)
@@ -621,7 +630,7 @@ def collect_lemaire(client: PoliteHttpClient, spec: BrandSpec) -> List[Candidate
         if e or r is None or looks_like_waf_challenge(r.text):
             continue
         s = BeautifulSoup(r.text, "lxml")
-        # Exclude Lemaire bags/small-leather-goods SKUs (BG*, SL*, AC*, JW*, SH*) so we focus on RTW outfits
+        # Exclude Lemaire bags/footwear/small-leather-goods SKUs (BG*, SL*, AC*, JW*, FO*)
         looks = extract_images_from_soup(
             s,
             str(r.url),
@@ -629,7 +638,8 @@ def collect_lemaire(client: PoliteHttpClient, spec: BrandSpec) -> List[Candidate
             season=season,
             collection=coll,
             url_must_contain=("/cdn/shop/",),
-            url_must_not_contain=("nav_", "/bg0", "/sl0", "/jw0", "/ac0"),
+            url_must_not_contain=("nav_", "/bg0", "/sl0", "/jw0", "/ac0", "/fo0"),
+            primary_per_product_card=True,
             max_per_page=30,
         )
         results.extend(looks)
@@ -658,6 +668,8 @@ def collect_mfpen(client: PoliteHttpClient, spec: BrandSpec) -> List[CandidateLo
             collection=coll,
             gender="menswear",
             url_must_contain=("/cdn/shop/",),
+            url_must_not_contain=("-a426-", "-bag-"),
+            primary_per_product_card=True,
             max_per_page=25,
         )
         results.extend(looks)
@@ -805,6 +817,8 @@ def collect_sunflower(client: PoliteHttpClient, spec: BrandSpec) -> List[Candida
             collection=coll,
             gender="menswear",
             url_must_contain=("/cdn/shop/", "cdn.shopify.com"),
+            extra_deny_patterns=(re.compile(r"^[A-Z0-9]+-[A-Z0-9-]+_\d{3}_\d\.jpg$", re.I),),
+            primary_per_product_card=True,
             max_per_page=18,
         )
         results.extend(looks)
@@ -831,7 +845,10 @@ def collect_margaret_howell(client: PoliteHttpClient, spec: BrandSpec) -> List[C
             season=season,
             collection=coll,
             gender=gender,
-            url_must_contain=("/cdn/shop/", "cdn.shopify.com"),
+            # Empirical rule: Margaret Howell styled model looks always contain "-look-" in filename;
+            # lowercase SKU filenames without "-look-" are 100% flatlay packshots.
+            url_must_contain=("-look-",),
+            primary_per_product_card=True,
             max_per_page=22,
         )
         results.extend(looks)
