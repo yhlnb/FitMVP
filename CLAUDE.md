@@ -6,7 +6,7 @@
 
 - 目标：从「内容审美」打通到「人货匹配与种草转化」。
 - 本项目**不写任何前后端业务代码**，完全基于本地 Markdown 文件系统 + 渐进式检索 + 模块化 Skill 跑通闭环。
-- 唯一例外（V2）：`scripts/validate_ids.py`（仅标准库），只负责「必须由代码保证」的推荐 ID 存在性与硬约束校验、双库对比（`match`），DATA 数据边界检查（`boundary`），以及金标准 JSON 生成 Markdown 表（`gold`）；颜色受控词表见 `schema/colors.md`。
+- 唯一例外（V2）：`scripts/validate_ids.py`（仅标准库），只负责「必须由代码保证」的推荐 ID 存在性与硬约束校验、双库对比（`match`），DATA 数据边界检查（`boundary`），以及金标准 JSON 生成 Markdown 表（`gold`）；颜色受控词表见 `schema/colors.md`。它的每条规则在 `tests/test_validate_ids.py`（标准库 `unittest`）里都有一个应通过、一个应拦下的例子；改脚本后必须跑 `python3 -m unittest discover tests` 并全部通过。
 - 第二个例外（2026-12-10）：`web/`（纯静态 HTML / CSS / JS，无依赖、无服务器）只做**评测标注台**：在 Chromium 浏览器里读写 `eval/gold/` 与 `eval/cases/` 的 JSON。它不参与导购检索，不读写 `looks_db/`、`items_db/`，不写 `DATA/`。
 - 子目录 `DATA/` 是上游素材资产层（采集、质检、供数，含 Python 代码与自己的 `DATA/CLAUDE.md`），不受上条「不写代码」约束；FitMVP 侧只调用它的供数 CLI，不改它的数据。
 - 数据流：`DATA/`（上游素材资产层与 LLM Wiki：采集、逐图质检，只供 `approved` / `featured` 池，契约见 `DATA/wiki/contracts/fitmvp-interface.md`）→ `looks_db/sources.md` 登记（以 sha256 为凭据）→ `skills/01` 拆解 → `looks_db/`（结构化卡片 + `index.md`）+ `items_db/index.md`（单品层汇总表，入库时同步抽取）→ `skills/02` 导购检索 → `scripts/validate_ids.py` 校验 → `skills/03` 文案润色 → `eval/eval-log.md` 评测复盘。
