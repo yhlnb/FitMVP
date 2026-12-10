@@ -506,6 +506,7 @@
     <a class="btn" href="/api/v1/review/export?format=csv" download="human_reviews.csv">⬇ 导出 CSV</a>
     <button class="btn" id="syncWikiBtn">↻ 同步 Wiki</button>
     <a class="btn" href="/">← 返回画廊</a>
+    <button class="btn" id="shutdownBtn" title="关闭后台本地服务，无需命令行">⏻ 关闭服务</button>
   </header>
 
   <section class="queue-bar">
@@ -1101,6 +1102,18 @@
       } else {
         showToast("Wiki 同步失败");
       }
+    });
+
+    $("shutdownBtn").addEventListener("click", async () => {
+      if (!confirm("确认关闭后台本地服务？（已提交的标注均已保存，下次双击「人工复核工作台.app」即可重新启动）")) return;
+      try {
+        await fetch("/api/v1/server/shutdown", { method: "POST" });
+      } catch (_) {}
+      document.body.innerHTML =
+        '<div style="max-width:520px;margin:18vh auto;padding:28px;background:#fff;border:1px solid #e2dfd6;border-radius:10px;text-align:center;font-family:-apple-system,PingFang SC,sans-serif;">' +
+        '<h2 style="font-size:18px;margin-bottom:10px;">本地服务已关闭</h2>' +
+        '<p style="font-size:13px;color:#6c6a63;line-height:1.6;">所有人工复核记录已安全落盘。下次需要继续标注时，直接双击 <code>DATA/人工复核工作台.app</code> 即可一键打开。</p>' +
+        '</div>';
     });
 
     document.addEventListener("keydown", (e) => {

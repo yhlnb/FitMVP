@@ -4,7 +4,10 @@ import csv
 import io
 import json
 import math
+import os
 import random
+import signal
+import threading
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -373,6 +376,16 @@ def trigger_wiki_sync() -> Dict[str, object]:
     result = sync_wiki()
     append_wiki_log("sync", f"API 触发同步（共 {result['total_looks']} 张，可用 {result['ready_looks']} 张）")
     return result
+
+
+@app.post("/api/v1/server/shutdown")
+def shutdown_local_server() -> Dict[str, object]:
+    """Gracefully stop the local uvicorn process so the user can close it from the web UI."""
+    def _stop() -> None:
+        os.kill(os.getpid(), signal.SIGTERM)
+
+    threading.Timer(0.25, _stop).start()
+    return {"ok": True, "message": "本地服务正在关闭，下次双击「人工复核工作台.app」即可重新打开"}
 
 
 @app.get("/api/v1/facets", response_model=FacetsResponse)
