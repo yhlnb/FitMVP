@@ -320,5 +320,8 @@
 
 ## [2026-12-10] sync | API 触发同步（共 802 张，可用 388 张）
 
+## [2026-12-10] lint | 发现 0 项（err=0, warn=0）
+- 总计 802 张（可用 388 · 待审 0），错误 0 项，警告 0 项
+
 ## [2026-12-10] export-fitmvp | 16 张素材（our_legacy-aw26-002, ssstein-curated-035, our_legacy-aw26-003, ssstein-curated-042, our_legacy-aw26-004...）
 - brands=all, styles=all, featured_only=False
