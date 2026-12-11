@@ -49,6 +49,7 @@ from src.db import (
 )
 from src.models import LookRecord
 from src.pipeline.color_tagger import compute_dhash, extract_colors, hamming_distance
+from src.pipeline.prefilter import analyze_image_signals
 
 
 def _slugify(value: str) -> str:
@@ -76,6 +77,10 @@ def _download_bytes(client: PoliteHttpClient, url: str, referer: str) -> Tuple[O
 def _process_candidate(
     client: PoliteHttpClient,
     cand: CandidateLook,
+    *,
+    portrait_only: bool = True,
+    skip_bw: bool = True,
+    skip_dark_low_key: bool = False,
 ) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
     raw, err = _download_bytes(client, cand.image_url, cand.source_page_url)
     if err or raw is None:
@@ -98,6 +103,14 @@ def _process_candidate(
         return None, f"low_res:{w}x{h}"
     if aspect > MAX_ASPECT_RATIO or aspect < MIN_ASPECT_RATIO:
         return None, f"bad_aspect:{aspect}"
+
+    signals = analyze_image_signals(img)
+    if portrait_only and not signals.is_portrait:
+        return None, f"non_portrait:{aspect}"
+    if skip_bw and signals.is_grayscale:
+        return None, f"grayscale:{signals.channel_diff}"
+    if skip_dark_low_key and signals.is_dark_low_key:
+        return None, f"dark_low_key:{signals.mean_luma}"
 
     # Normalize stored original to true JPEG so file extension and Content-Type always match universally
     if orig_fmt == "JPEG":
@@ -148,6 +161,9 @@ def build_snapshot(
     brands: Optional[List[str]] = None,
     workers: int = 10,
     mode: str = "incremental",
+    portrait_only: bool = True,
+    skip_bw: bool = True,
+    skip_dark_low_key: bool = False,
 ) -> Dict[str, Any]:
     if mode not in ("incremental", "rebuild"):
         raise ValueError(f"Unsupported build mode: {mode} (expected 'incremental' or 'rebuild')")
@@ -246,7 +262,16 @@ def build_snapshot(
                 cap = min(per_brand_cap, max(spec.target_quota, 75))
                 if accepted_by_brand[cand.brand_slug] >= cap:
                     continue
-                in_flight.add(pool.submit(_process_candidate, client, cand))
+                in_flight.add(
+                    pool.submit(
+                        _process_candidate,
+                        client,
+                        cand,
+                        portrait_only=portrait_only,
+                        skip_bw=skip_bw,
+                        skip_dark_low_key=skip_dark_low_key,
+                    )
+                )
                 return True
             return False
 
@@ -409,6 +434,21 @@ def main() -> None:
     parser.add_argument("--per-brand-cap", type=int, default=85, help="Max looks per brand")
     parser.add_argument("--brands", nargs="*", help="Optional brand_slug list to collect")
     parser.add_argument("--workers", type=int, default=10, help="Concurrent download workers across hosts")
+    parser.add_argument(
+        "--allow-landscape",
+        action="store_true",
+        help="Disable default portrait-only aspect gate (ar <= 1.05)",
+    )
+    parser.add_argument(
+        "--allow-bw",
+        action="store_true",
+        help="Allow monochrome/B&W photos (skipped by default since color_reliable=false)",
+    )
+    parser.add_argument(
+        "--skip-dark-low-key",
+        action="store_true",
+        help="Also drop extreme dark-background runway photos (mean_luma <= 38 & dark_ratio >= 0.55)",
+    )
     args = parser.parse_args()
     build_snapshot(
         target_total=args.target,
@@ -416,6 +456,9 @@ def main() -> None:
         brands=args.brands,
         workers=args.workers,
         mode=args.mode,
+        portrait_only=not args.allow_landscape,
+        skip_bw=not args.allow_bw,
+        skip_dark_low_key=args.skip_dark_low_key,
     )
 
 

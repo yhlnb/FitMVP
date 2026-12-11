@@ -16,7 +16,7 @@
    - `wiki/catalog/unreviewed_queue.md` / `domain_unreviewed_queue.md`：待质检队列
    - `wiki/catalog/rejected.md` / `domain_rejected.md`：软废弃账本
    - `wiki/brands/{brand_slug}.md`：穿搭品牌档案与「品牌规律」区块
-   - `wiki/schema/curation.md` / `wiki/schema/domain-curation.md`：质检受控词表与判别标准
+   - `wiki/schema/curation.md` / `wiki/schema/domain-curation.md` / `wiki/schema/acquisition-playbook.md`：质检受控词表、判别标准与采集经验规约
    - `wiki/contracts/fitmvp-interface.md`：与 FitMVP 的正式对接契约
    - `wiki/log.md`：只追加操作日志
 3. **规则与操作层（本文件 + `src/wiki/` + `src/pipeline/` + `eval/`）**：所有写库、同步、质检、体检、供数、评测与 Badcase 记录都通过标准 CLI 或 API 执行，禁止手改 `snapshot.db` 绕过账本。
@@ -28,7 +28,7 @@
 | “质检 / 审图 / 筛图 / 标注素材” + 品牌或批次 | 读取 `wiki/schema/curation.md`；逐张**实际看图**后判断 `curation_status`、`shot_type`、`reject_reason`、`quality_score`、客观 `curation_notes`，以及 v2 视觉字段 `source_context` / `view_angle` / `visible_categories` / `color_cast` / `color_reliable`（可用图必填，见 `wiki/schema/curation.md` 第六节），通过 `.venv/bin/python -m src.wiki.manager curate`（批量 JSON 默认自动过 `eval-check` 门禁）落盘并同步 `wiki/`；每审完一个品牌的一批图，按第七节把确认到的规律（版型与尺码 / 常用面料 / 色板 / 价格带 / 拍摄惯例，须附证据）回填到 `wiki/brands/{slug}.md` 的「品牌规律」区块 |
 | “记 Badcase / 复盘 / 评测 / 跑 eval” | 参照 `eval/eval-log.md` 的 4 维度 true/false 标准判定，使用 `.venv/bin/python -m src.wiki.manager badcase` **只追加** `BC-DATA-NNN` 记录（不得改写历史），必要时同步固化复现 JSON 到 `eval/cases/` 并跑 `.venv/bin/python -m src.wiki.manager eval-suite` 回归 |
 | “给 FitMVP 供数 / 选图 / 导出素材” | 仅从 `approved` / `featured` 池抽取，执行 `.venv/bin/python -m src.wiki.manager export-fitmvp`（默认可配合 `--fitmvp-sources ../looks_db/sources.md` 自动去重），严禁将 `unreviewed` 或 `rejected` 素材交给 FitMVP |
-| “增量采集 / 扩充品牌 / 导入本地图” | 官网增量采集使用 `.venv/bin/python -m src.pipeline.build_snapshot --mode incremental`；本地图片导入使用 `.venv/bin/python -m src.pipeline.import_local`；完成后执行 `sync` 与 `lint` |
+| “增量采集 / 扩充品牌 / 导入本地图” | 先读 `wiki/schema/acquisition-playbook.md` 并跑 `.venv/bin/python -m src.pipeline.acquisition_audit` 确认高产出源；官网增量采集使用 `.venv/bin/python -m src.pipeline.build_snapshot --mode incremental`（默认启用 `prefilter.py` 竖幅/黑白/噪声预过滤）；官网价格带刷新用 `.venv/bin/python -m src.pipeline.fetch_prices --write`；本地图片导入使用 `.venv/bin/python -m src.pipeline.import_local`；完成后执行 `sync` 与 `lint` |
 | “同步 Wiki / 更新索引” | 执行 `.venv/bin/python -m src.wiki.manager sync --log` |
 | “体检 / lint / 核对 FitMVP” | 执行 `.venv/bin/python -m src.wiki.manager lint`（需要跨项目核对时加 `--fitmvp-sources ../looks_db/sources.md`） |
 | “按 sha256 查图 / 反查 ID” | 执行 `.venv/bin/python -m src.wiki.manager resolve <sha256前12位>` |
