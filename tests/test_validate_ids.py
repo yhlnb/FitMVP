@@ -456,6 +456,21 @@ class TestHydrate(Repo):
         self.assertEqual(h["items"][0]["fallback_look_id"], "061")
         self.assertEqual(h["items"][0]["image_path"], "DATA/data/images/ald/curated/ald-006.jpg")
 
+    def test_hydrate_fallback_link_is_look_page(self):
+        snap = json.loads((self.root / "DATA/data/snapshot.json").read_text(encoding="utf-8"))
+        snap[0]["source_page_url"] = "https://www.aimeleondore.com/blogs/news"
+        self.write_json("DATA/data/snapshot.json", snap)
+        code, out = self.check_hydrate({"look_ids": ["061"], "item_ids": ["ITM-204"]})
+        self.assertEqual(code, 0, out)
+        it = json.loads(out)["hydrated"]["items"][0]
+        self.assertEqual((it["link_kind"], it["link_ready"]), ("look_page", True))
+        self.assertEqual(it["product_url"], "https://www.aimeleondore.com/blogs/news")
+
+    def test_hydrate_fallback_placeholder_look_page_is_not_a_link(self):
+        code, out = self.check_hydrate({"look_ids": ["061"], "item_ids": ["ITM-204"]})
+        it = json.loads(out)["hydrated"]["items"][0]
+        self.assertEqual((it["link_kind"], it["link_ready"], it["product_url"]), ("", False, ""))
+
     def test_hydrate_dedicated_item_asset(self):
         self.write(
             "items_db/ITM-204.md",
@@ -587,7 +602,7 @@ class TestPrice(Repo):
         self.assertIn("ITM-204", out)
         self.assertNotIn("ITM-205", out)
         self.assertIn("ITM-206", out)
-        self.assertIn("价格价格待补", out)
+        self.assertIn("价格：价格待补", out)
         self.assertIn("检索描述：短款落肩", out)
 
 

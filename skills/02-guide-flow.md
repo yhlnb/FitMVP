@@ -245,7 +245,7 @@ JSON
 ▍待确认提示：
 ```
 
-**购买信息规则（V5）**：价格、币种、链接、商品名只取 Step 2.5 回表结果（`price_amount`、`price_currency`、`product_url`、`product_name`）；`price_amount` 为空写「价格待补」，`link_ready: false` 写「链接待补」。不换算汇率，不编价格和链接。
+**购买信息规则（V5）**：价格、币种、链接、商品名只取 Step 2.5 回表结果（`price_amount`、`price_currency`、`product_url`、`product_name`）；`price_amount` 为空写「价格待补」，`link_ready: false` 写「链接待补」。`link_kind` 区分链接性质：`product` 写「商品页」；`look_page` 是出处 Look 的品牌来源页，写「品牌页（同款待找）」，不得说成这件单品的购买链接。不换算汇率，不编价格和链接。
 
 ### 3.3 推荐理由文案
 
