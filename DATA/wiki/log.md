@@ -332,3 +332,16 @@
 ## [2026-12-12] domain-curate:items | 6 条（featured=6）
 - by=llm_triage
 - ids=item-sunflower-aw26-002, item-sunflower-aw26-005, item-yoke-aw26-006, item-margaret_howell-ss27-032, item-lemaire-aw26-007, item-mfpen-aw26-005
+
+## [2026-12-12] domain-curate:items | 101 条（approved=13, rejected=24, featured=64）
+- by=llm_triage
+- ids=item-aime_leon_dore-2026-001, item-aime_leon_dore-2026-002, item-aime_leon_dore-curated-001, item-aime_leon_dore-curated-050, item-drakes-aw00-001, item-drakes-curated-015, item-drakes-curated-019, item-drakes-curated-020, item-drakes-curated-021, item-drakes-curated-025, item-drakes-curated-026, item-drakes-curated-027
+
+## [2026-12-12] sync | 刷新 Wiki（共 802 张，可用 388 张）
+
+## [2026-12-12] domain-curate:items | 101 条（approved=13, rejected=24, featured=64）
+- by=llm_triage
+- ids=item-aime_leon_dore-2026-001, item-aime_leon_dore-2026-002, item-aime_leon_dore-curated-001, item-aime_leon_dore-curated-050, item-drakes-aw00-001, item-drakes-curated-015, item-drakes-curated-019, item-drakes-curated-020, item-drakes-curated-021, item-drakes-curated-025, item-drakes-curated-026, item-drakes-curated-027
+
+## [2026-12-12] lint | 发现 0 项（err=0, warn=0）
+- 总计 802 张（可用 388 · 待审 0），错误 0 项，警告 0 项

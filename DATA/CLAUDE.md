@@ -6,10 +6,11 @@
 
 参照 Karpathy「LLM Wiki」三层结构，本仓库内部划分为：
 
-1. **原始数据层（`data/`）**：只读原图 `images/`（含 `home/`、`arch/`）、缩略图 `thumbs/`、元数据库 `snapshot.db`（含 `looks`、`home_assets`、`arch_assets`、`concept_assets`、`person_assets` 五张表与对应 `fitmvp_ready_*` 视图）、JSON 快照导出与按 `sha256` 持久化的质检账本（`curation_ledger.json` + `domain_curation_ledger.json`）。
+1. **原始数据层（`data/`）**：只读原图 `images/`（含 `home/`、`arch/`）、缩略图 `thumbs/`、元数据库 `snapshot.db`（含 `looks`、`item_assets`、`home_assets`、`arch_assets`、`concept_assets`、`person_assets` 六张表与对应 `fitmvp_ready_*` 视图）、JSON 快照导出与按 `sha256` 持久化的质检账本（`curation_ledger.json` + `domain_curation_ledger.json`）。
 2. **知识与索引层（`wiki/`）**：
-   - `wiki/index.md`：全资产池总仪表盘（穿搭 + 家居 + 建筑 + 概念 + 人物锚点）
+   - `wiki/index.md`：全资产池总仪表盘（穿搭 + 单品 + 家居 + 建筑 + 概念 + 人物锚点）
    - `wiki/catalog/approved.md`：**穿搭可用素材总表**（`approved` / `featured`）
+   - `wiki/catalog/items_approved.md`：**单品可用素材总表**（`approved` / `featured`，`fitmvp_ready_items`）
    - `wiki/catalog/home_approved.md` / `arch_approved.md`：**家居与建筑可用实体总表**
    - `wiki/catalog/concepts_approved.md`：**按书目整理的审美与哲学概念总表**（不独立推荐）
    - `wiki/catalog/persons_anchor_approved.md`：**独立人物意象锚点总表**（`recommendable=false`，严禁独立推荐）
@@ -25,7 +26,7 @@
 
 | 用户意图 / 触发词 | 必须执行的动作 |
 |---|---|
-| “质检 / 审图 / 筛图 / 标注素材” + 品牌或批次 | 读取 `wiki/schema/curation.md`；逐张**实际看图**后判断 `curation_status`、`shot_type`、`reject_reason`、`quality_score`、客观 `curation_notes`，以及 v2 视觉字段 `source_context` / `view_angle` / `visible_categories` / `color_cast` / `color_reliable`（可用图必填，见 `wiki/schema/curation.md` 第六节），通过 `.venv/bin/python -m src.wiki.manager curate`（批量 JSON 默认自动过 `eval-check` 门禁）落盘并同步 `wiki/`；每审完一个品牌的一批图，按第七节把确认到的规律（版型与尺码 / 常用面料 / 色板 / 价格带 / 拍摄惯例，须附证据）回填到 `wiki/brands/{slug}.md` 的「品牌规律」区块 |
+| “质检 / 审图 / 筛图 / 标注素材” + 品牌或批次 | 穿搭读取 `wiki/schema/curation.md`、多域与单品读取 `wiki/schema/domain-curation.md`；逐张**实际看图**后判断 `curation_status`、`shot_type`、`reject_reason`、`quality_score`、客观 `curation_notes` 及视觉字段，穿搭用 `.venv/bin/python -m src.wiki.manager curate`，单品与多域用 `.venv/bin/python -m src.wiki.manager domain-curate --domain {items|home|arch|concepts|persons}`（批量 JSON 默认自动过 `eval-check` 门禁，构图字段统一用 `shot_type`）落盘并同步 `wiki/`；每审完一个品牌的一批穿搭图，按第七节把确认到的规律回填到 `wiki/brands/{slug}.md` 的「品牌规律」区块 |
 | “记 Badcase / 复盘 / 评测 / 跑 eval” | 参照 `eval/eval-log.md` 的 4 维度 true/false 标准判定，使用 `.venv/bin/python -m src.wiki.manager badcase` **只追加** `BC-DATA-NNN` 记录（不得改写历史），必要时同步固化复现 JSON 到 `eval/cases/` 并跑 `.venv/bin/python -m src.wiki.manager eval-suite` 回归 |
 | “给 FitMVP 供数 / 选图 / 导出素材” | 仅从 `approved` / `featured` 池抽取，执行 `.venv/bin/python -m src.wiki.manager export-fitmvp`（默认可配合 `--fitmvp-sources ../looks_db/sources.md` 自动去重），严禁将 `unreviewed` 或 `rejected` 素材交给 FitMVP |
 | “增量采集 / 扩充品牌 / 导入本地图” | 先读 `wiki/schema/acquisition-playbook.md` 并跑 `.venv/bin/python -m src.pipeline.acquisition_audit` 确认高产出源；官网增量采集使用 `.venv/bin/python -m src.pipeline.build_snapshot --mode incremental`（默认启用 `prefilter.py` 竖幅/黑白/噪声预过滤）；官网价格带刷新用 `.venv/bin/python -m src.pipeline.fetch_prices --write`；本地图片导入使用 `.venv/bin/python -m src.pipeline.import_local`；完成后执行 `sync` 与 `lint` |

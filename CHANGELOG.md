@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-12 · DATA 单品图池全量质检与 Wiki 同步
+
+- 完成 `DATA/` 单品图池（`items`，共 107 条）剩余 101 条待审素材的逐张看图质检，待审队列清零（`featured` 70 / `approved` 13 / `rejected` 24，可用池 `fitmvp_ready_items` 83 条）。
+- 同步刷新 `DATA/wiki/`（`index.md`、`items_approved.md`、`domain_unreviewed_queue.md`、`domain_rejected.md`、`log.md`）与 `DATA/CLAUDE.md`（补充 `item_assets`、`items_approved.md` 及 `domain-curate` 路由说明）。
+- `src.wiki.manager lint --fitmvp-sources ../looks_db/sources.md --fitmvp-root ..` 0 error / 0 warning；`scripts/validate_ids.py boundary` 通过。
+
 ## V5 · 2026-12-12 · 人货匹配优先 + RAG / 知识沉淀双库（P1）
 
 - 设计稿 `docs/design-v5-commerce-rag.md`（两轮拷问对齐）：长期方向仍是多领域审美探索，当前先跑通穿搭人货匹配；RAG 库（`looks_db/`、`items_db/`，物品属性 + 风格 / 场景描述）与知识沉淀库（`concepts_db/` + 预留 `rules_db/`）分开；Dify 向量库放到后期（P2），先写好同步契约，不写代码。
