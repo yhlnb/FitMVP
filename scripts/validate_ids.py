@@ -28,6 +28,9 @@
    constraints 只写用户明说的硬约束；推断条件写在 inferred 等其他键里，脚本不校验。
    anchor_item_ids（V3，可选）：用户单品在库里的对应款。只校验存在、且属于某个推荐 Look，
    不受 constraints 色系 / 品类约束（锚点和推荐单品通常颜色、品类都不同）。
+   alt_item_ids（V6.1，可选）：库内缺口时给的近似替代。只在 constraints 有色系、且没有任何
+   单品满足这个色系时使用；校验存在、品类与价格上限、属于某个推荐 Look，不校验色系，
+   并且必须真的不是用户要的色系（满足色系的应写进 item_ids）。回答里要说明不是用户要的颜色。
    色系可写受控词表里的色系名，也可写同义词（如「驼色」），脚本按词表归一。
 
 2) 按硬约束列出合法候选（重选时用，替代模型自己理解颜色文本）：
@@ -1025,11 +1028,13 @@ def hydrate_result(payload):
 
     h_items = [_hydrate_item(iid, items, looks, look_cache, look_ids, sources_map) for iid in item_ids]
     h_anchors = [_hydrate_item(iid, items, looks, look_cache, look_ids, sources_map) for iid in anchor_ids]
+    alt_ids = [str(x) for x in as_list(payload.get("alt_item_ids"))]
+    h_alts = [_hydrate_item(iid, items, looks, look_cache, look_ids, sources_map) for iid in alt_ids]
 
     ent_idx = load_entity_index(entity_ids) if entity_ids else {}
     h_entities = [_hydrate_entity(eid, ent_idx.get(eid) or {}) for eid in entity_ids]
 
-    all_entries = h_looks + h_items + h_anchors + h_entities
+    all_entries = h_looks + h_items + h_anchors + h_alts + h_entities
     all_warnings = []
     for e in all_entries:
         for w in e.get("warnings", []):
@@ -1042,6 +1047,7 @@ def hydrate_result(payload):
         "looks": h_looks,
         "items": h_items,
         "anchors": h_anchors,
+        "alts": h_alts,
         "entities": h_entities,
     }
 
@@ -1212,14 +1218,15 @@ def check(payload):
     look_ids = [str(x) for x in as_list(payload.get("look_ids"))]
     item_ids = [str(x) for x in as_list(payload.get("item_ids"))]
     anchor_ids = [str(x) for x in as_list(payload.get("anchor_item_ids"))]
+    alt_ids = [str(x) for x in as_list(payload.get("alt_item_ids"))]
 
     price_limit = parse_price_limit(cons, errors)
     if errors:
         return 2, errors, notes
 
     entity_ids = [str(x) for x in as_list(payload.get("entity_ids"))]
-    if not look_ids and not item_ids and not anchor_ids and not entity_ids:
-        fails.append("结果块为空：没有任何 look_ids / item_ids / anchor_item_ids / entity_ids")
+    if not look_ids and not item_ids and not anchor_ids and not entity_ids and not alt_ids:
+        fails.append("结果块为空：没有任何 look_ids / item_ids / anchor_item_ids / alt_item_ids / entity_ids")
 
     # 1) ID 存在性
     for lid in look_ids:
@@ -1231,7 +1238,7 @@ def check(payload):
             p = ROOT / looks[lid]["文件路径"]
             if not p.exists():
                 fails.append(f"Look {lid} 的文件路径不存在：{looks[lid]['文件路径']}")
-    for iid in item_ids + anchor_ids:
+    for iid in item_ids + anchor_ids + alt_ids:
         if not ITEM_ID_RE.match(iid):
             fails.append(f"Item ID「{iid}」格式不对（应为 ITM-三位数字）")
         elif iid not in items:
@@ -1273,6 +1280,27 @@ def check(payload):
             linked = set(items[iid]["关联 Look IDs"].split("/"))
             if not linked & set(look_ids):
                 fails.append(f"锚点 {iid} 的关联 Look「{items[iid]['关联 Look IDs']}」与本次推荐的 Look {look_ids} 无交集")
+
+    # 3b) 近似替代（V6.1）：库里没有用户要的色系时才用；不校验色系，其余照常
+    if alt_ids:
+        if not colors:
+            fails.append("alt_item_ids 只用于色系缺口：constraints 里没有色系，近似替代应写进 item_ids")
+        elif any(items[i].get("主色_色系") in colors for i in items if not cats or items[i]["品类"] in cats):
+            fails.append(f"库里有满足色系 {colors} 的单品，不是缺口，不能用 alt_item_ids 绕开色系约束")
+    for iid in alt_ids:
+        if iid not in items:
+            continue
+        it = items[iid]
+        if colors and it.get("主色_色系") in colors:
+            fails.append(f"{iid} 满足色系 {colors}，应写进 item_ids，不是近似替代")
+        if cats and it["品类"] not in cats:
+            fails.append(f"近似替代 {iid} 品类 =「{it['品类']}」，不满足硬约束品类 {cats}")
+        if price_mark(it, price_limit) == "超限":
+            fails.append(f"近似替代 {iid} 价格 {it.get('价格')} 超过硬约束价格上限 {price_limit[0]:g} {price_limit[1]}")
+        if look_ids and not set(it["关联 Look IDs"].split("/")) & set(look_ids):
+            fails.append(f"近似替代 {iid} 的关联 Look「{it['关联 Look IDs']}」与本次推荐的 Look {look_ids} 无交集")
+    if alt_ids:
+        notes.append(f"近似替代 {alt_ids} 不是用户要的色系 {colors}，回答里要先说库内缺口，再说明这是近似色")
 
     # 4) V4：其他领域、出发点追溯、文案
     check_v4(payload, looks, items, fails, notes)
@@ -2526,7 +2554,8 @@ def main(argv=None):
                 print(f"  ✘ {r}")
             if code == 0:
                 extra = f" entities={payload.get('entity_ids')}" if payload.get("entity_ids") else ""
-                print(f"  ✔ looks={payload.get('look_ids') or []} items={payload.get('item_ids') or []} anchors={payload.get('anchor_item_ids') or []}{extra} 全部存在且满足硬约束")
+                print(f"  ✔ looks={payload.get('look_ids') or []} items={payload.get('item_ids') or []} anchors={payload.get('anchor_item_ids') or []}{extra}"
+                      + (f" alts={payload.get('alt_item_ids')}" if payload.get("alt_item_ids") else "") + " 全部存在且满足硬约束")
             if hydrated is not None:
                 print(f"【回表媒体信息】media_ready={hydrated['media_ready']}")
                 for lk in hydrated["looks"]:
@@ -2535,6 +2564,9 @@ def main(argv=None):
                 for it in hydrated["items"]:
                     flag = "✔" if (it["data_ready"] and it["image_exists"]) else "⚠"
                     print(f"  {flag} Item {it['id']} [{it['image_source']}] | {it['image_path'] or '无原图'} | {it['display_hint']}")
+                for it in hydrated.get("alts", []):
+                    flag = "✔" if (it["data_ready"] and it["image_exists"]) else "⚠"
+                    print(f"  {flag} 近似替代 {it['id']} [{it['image_source']}] | {it['image_path'] or '无原图'} | {it['display_hint']}")
                 for ent in hydrated["entities"]:
                     flag = "✔" if (ent["data_ready"] and ent["image_exists"]) else "⚠"
                     print(f"  {flag} Entity {ent['id']} | {ent['image_path'] or '无原图'} | {ent['source_page_url'] or '无来源页'}")
