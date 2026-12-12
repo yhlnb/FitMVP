@@ -6,6 +6,14 @@
 - 同步刷新 `DATA/wiki/`（`index.md`、`items_approved.md`、`domain_unreviewed_queue.md`、`domain_rejected.md`、`log.md`）与 `DATA/CLAUDE.md`（补充 `item_assets`、`items_approved.md` 及 `domain-curate` 路由说明）。
 - `src.wiki.manager lint --fitmvp-sources ../looks_db/sources.md --fitmvp-root ..` 0 error / 0 warning；`scripts/validate_ids.py boundary` 通过。
 
+## V5 · 2026-12-12 · P1.5 第一步：库转成新格式
+
+- 29 张 Look 卡、124 个单品从 V3 写法转成 V5 frontmatter 卡（单品一件一个文件 `items_db/ITM-xxx.md`）；新增 `检索描述`、`dims`、`concepts`、`待确认`；三张 `index.md` 改由 `validate_ids.py index --write` 生成，`match` / `check` 用到的列与转换前逐格一致。
+- 新建 `concepts_db/`：13 张审美概念卡（AES-001–013），来自 DATA 概念池，带典型维度。
+- `check --hydrate`：单品没有自己的购买链接时，回退到出处 Look 的来源页，新增 `link_kind`（`product` / `look_page` / `source_page`）区分「商品页」和「品牌页」；`skills/02` 要求 `look_page` 写成「品牌页（同款待找）」。
+- `skills/01` 第 4 节改为写 frontmatter 卡、跑 `lint` 和 `index --write`，不再手工追加索引行。
+- 测试 57 → 59 项全部通过；`lint` 166/166；`boundary`、`gold` 通过。
+
 ## V5 · 2026-12-12 · 人货匹配优先 + RAG / 知识沉淀双库（P1）
 
 - 设计稿 `docs/design-v5-commerce-rag.md`（两轮拷问对齐）：长期方向仍是多领域审美探索，当前先跑通穿搭人货匹配；RAG 库（`looks_db/`、`items_db/`，物品属性 + 风格 / 场景描述）与知识沉淀库（`concepts_db/` + 预留 `rules_db/`）分开；Dify 向量库放到后期（P2），先写好同步契约，不写代码。
