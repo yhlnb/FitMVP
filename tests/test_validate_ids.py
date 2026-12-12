@@ -55,14 +55,14 @@ GUIDE_COLS = V.GOLD_SETS["guide"][1]
 def intent_gold(gid, **kw):
     row = {"编号": gid, "问题": "我有件黑色皮夹克，周末逛街穿，15℃ 左右怎么搭", "输入领域": "穿搭",
            "输出领域": "穿搭", "清晰度": "精准", "任务": "搭配", "锚点": "—", "硬约束": "温区=15℃",
-           "明说痛点": "—", "期望概念 / 备注": "", "来源": "合成", "状态": "已确认"}
+           "明说痛点": "—", "期望概念 / 备注": "", "来源": "合成", "划分": "dev", "状态": "已确认"}
     row.update(kw)
     return row
 
 
 def guide_gold(gid, **kw):
     row = {"编号": gid, "意图": "G01", "入口": "文字", "问题": "梨形，12℃ 见家长穿什么", "硬约束": "温区=12℃",
-           "明说痛点": "梨形", "期望行为": "第一轮给方案", "库内覆盖要求": "≥2 套", "来源": "合成", "状态": "待确认"}
+           "明说痛点": "梨形", "期望行为": "第一轮给方案", "库内覆盖要求": "≥2 套", "来源": "合成", "划分": "dev", "状态": "待确认"}
     row.update(kw)
     return row
 
@@ -339,6 +339,52 @@ class TestGold(Repo):
     def test_underscore_keys_allowed(self):
         self.put_gold("guide", {**guide_gold("RC01"), "_note": "标注台私有字段"})
         self.assertEqual(self.run_cli("gold")[0], 0)
+
+
+class TestGoldSplit(Repo):
+    """V6：金标准分 dev / test，同一句问题必须在同一边。"""
+
+    def test_split_value_is_controlled(self):
+        self.put_gold("guide", guide_gold("RC01", 划分="test"))
+        self.put_gold("intent", intent_gold("G01", 划分="test"))
+        self.assertEqual(self.run_cli("gold", "--write")[0], 0)
+        for bad in ("train", "Test", ""):
+            self.put_gold("guide", guide_gold("RC01", 划分=bad))
+            code, out = self.run_cli("gold", "--write")
+            self.assertEqual(code, 1, bad)
+            self.assertIn("划分只能是", out)
+
+    def test_linked_question_must_share_split(self):
+        self.put_gold("guide", guide_gold("RC01", 划分="test"))   # G01 仍在 dev
+        code, out = self.run_cli("gold", "--write")
+        self.assertEqual(code, 1)
+        self.assertIn("划分不同", out)
+        self.put_gold("intent", intent_gold("G01", 划分="test"))
+        self.assertEqual(self.run_cli("gold", "--write")[0], 0)
+
+    def test_unlinked_guide_question_is_free(self):
+        self.put_gold("guide", guide_gold("RC02", 意图="—", 划分="test", 状态="已确认"))
+        code, out = self.run_cli("gold", "--write")
+        self.assertEqual(code, 0, out)
+
+    def test_linked_intent_must_exist(self):
+        self.put_gold("guide", guide_gold("RC01", 意图="G99"))
+        code, out = self.run_cli("gold", "--write")
+        self.assertEqual(code, 1)
+        self.assertIn("G99", out)
+
+    def test_pending_test_question_is_noted_not_failed(self):
+        self.put_gold("guide", guide_gold("RC01", 划分="test", 状态="待确认"))
+        self.put_gold("intent", intent_gold("G01", 划分="test"))
+        code, out = self.run_cli("gold", "--write")
+        self.assertEqual(code, 0, out)
+        self.assertIn("确认前不计入 test：RC01", out)
+        md = (self.root / "eval/guide-gold.md").read_text(encoding="utf-8")
+        self.assertIn("dev 0 / test 1（test 已确认 0）", md)
+        self.put_gold("guide", guide_gold("RC01", 划分="test", 状态="已确认"))
+        code, out = self.run_cli("gold", "--write")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("确认前不计入 test", out)
 
 
 class TestIntentAndReport(Repo):
