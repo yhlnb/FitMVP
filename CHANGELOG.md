@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-12 · DATA 单品图池全量质检与 Wiki 同步
+
+- 完成 `DATA/` 单品图池（`items`，共 107 条）剩余 101 条待审素材的逐张看图质检，待审队列清零（`featured` 70 / `approved` 13 / `rejected` 24，可用池 `fitmvp_ready_items` 83 条）。
+- 同步刷新 `DATA/wiki/`（`index.md`、`items_approved.md`、`domain_unreviewed_queue.md`、`domain_rejected.md`、`log.md`）与 `DATA/CLAUDE.md`（补充 `item_assets`、`items_approved.md` 及 `domain-curate` 路由说明）。
+- `src.wiki.manager lint --fitmvp-sources ../looks_db/sources.md --fitmvp-root ..` 0 error / 0 warning；`scripts/validate_ids.py boundary` 通过。
+
 ## V5 · 2026-12-12 · P1.5 第一步：库转成新格式
 
 - 29 张 Look 卡、124 个单品从 V3 写法转成 V5 frontmatter 卡（单品一件一个文件 `items_db/ITM-xxx.md`）；新增 `检索描述`、`dims`、`concepts`、`待确认`；三张 `index.md` 改由 `validate_ids.py index --write` 生成，`match` / `check` 用到的列与转换前逐格一致。
