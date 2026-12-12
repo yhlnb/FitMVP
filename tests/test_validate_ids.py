@@ -388,11 +388,266 @@ class TestIntentAndReport(Repo):
         self.assertNotIn("['", rep)
 
 
+class TestHydrate(Repo):
+    """check --hydrate：校验通过后按 源ID / sha256 只读回查 DATA 快照，拼出确定性媒体元数据。"""
+
+    def setUp(self):
+        super().setUp()
+        self.write(
+            "looks_db/061_测试.md",
+            "# 061 美式复古工装 · 城市周末 · 秋\n\n"
+            "> 原图：`DATA/data/images/ald/curated/ald-006.jpg`（源 ID：ald-006 · sha256 c49ce7c2f10c · ALD）\n",
+        )
+        self.write("DATA/data/images/ald/curated/ald-006.jpg", "fake-jpg")
+        self.write("DATA/data/thumbs/ald/curated/ald-006.jpg", "fake-thumb")
+        self.write("DATA/data/images/items/ald/curated/item-ald-001.jpg", "fake-item-jpg")
+        self.write_json("DATA/data/snapshot.json", [
+            {
+                "id": "ald-006",
+                "brand": "Aimé Leon Dore",
+                "season": "curated",
+                "sha256": "c49ce7c2f10c" + "0" * 52,
+                "image_path": "images/ald/curated/ald-006.jpg",
+                "thumb_path": "thumbs/ald/curated/ald-006.jpg",
+                "source_page_url": "https://example.com/ald-006",
+                "curation_status": "featured",
+                "color_reliable": True,
+                "downstream_refs": {},
+            }
+        ])
+        self.write_json("DATA/data/items_snapshot.json", [
+            {
+                "id": "item-ald-001",
+                "brand": "Aimé Leon Dore",
+                "brand_slug": "ald",
+                "season": "curated",
+                "product_name": "Denim Chore Jacket",
+                "category": "outerwear",
+                "item_shot_type": "flatlay",
+                "materials_raw": "100% Cotton",
+                "color_name_raw": "Indigo",
+                "price_amount": 395,
+                "price_currency": "USD",
+                "product_url": "https://www.aimeleondore.com/products/denim-chore-jacket",
+                "source_page_url": "https://www.aimeleondore.com/collections/outerwear",
+                "image_path": "images/items/ald/curated/item-ald-001.jpg",
+                "thumb_path": "",
+                "sha256": "abcdef123456" + "0" * 52,
+                "curation_status": "approved",
+                "license_note": "Brand lookbook",
+                "downstream_refs": {},
+            }
+        ])
+
+    def check_hydrate(self, payload, *extra):
+        f = self.write_json("_payload.json", payload)
+        return self.run_cli("check", str(f), "--hydrate", "--json", *extra)
+
+    def test_hydrate_look_and_item_fallback(self):
+        code, out = self.check_hydrate({"look_ids": ["061"], "item_ids": ["ITM-204"]})
+        self.assertEqual(code, 0, out)
+        data = json.loads(out)
+        self.assertTrue(data["ok"])
+        h = data["hydrated"]
+        self.assertTrue(h["media_ready"])
+        self.assertEqual(h["looks"][0]["image_path"], "DATA/data/images/ald/curated/ald-006.jpg")
+        self.assertEqual(h["looks"][0]["source_page_url"], "https://example.com/ald-006")
+        self.assertEqual(h["items"][0]["image_source"], "look_fallback")
+        self.assertEqual(h["items"][0]["fallback_look_id"], "061")
+        self.assertEqual(h["items"][0]["image_path"], "DATA/data/images/ald/curated/ald-006.jpg")
+
+    def test_hydrate_dedicated_item_asset(self):
+        self.write(
+            "items_db/ITM-204.md",
+            "---\nid: ITM-204\ntype: item\ntitle: Denim Chore Jacket\n源ID: item-ald-001\nsha256: abcdef123456\n---\n",
+        )
+        code, out = self.check_hydrate({"look_ids": ["061"], "item_ids": ["ITM-204"]})
+        self.assertEqual(code, 0, out)
+        it = json.loads(out)["hydrated"]["items"][0]
+        self.assertEqual(it["image_source"], "item_asset")
+        self.assertEqual(it["image_path"], "DATA/data/images/items/ald/curated/item-ald-001.jpg")
+        self.assertEqual(it["materials_raw"], "100% Cotton")
+        self.assertEqual(it["product_url"], "https://www.aimeleondore.com/products/denim-chore-jacket")
+        self.assertTrue(it["link_ready"])
+        self.assertEqual((it["price_amount"], it["price_currency"]), (395, "USD"))
+
+    def test_hydrate_placeholder_link_is_blanked(self):
+        snap = json.loads((self.root / "DATA/data/items_snapshot.json").read_text(encoding="utf-8"))
+        snap[0]["product_url"] = "https://example.com/suiting"
+        snap[0]["price_amount"] = None
+        self.write_json("DATA/data/items_snapshot.json", snap)
+        self.write(
+            "items_db/ITM-204.md",
+            "---\nid: ITM-204\ntype: item\ntitle: Denim Chore Jacket\n源ID: item-ald-001\nsha256: abcdef123456\n---\n",
+        )
+        code, out = self.check_hydrate({"look_ids": ["061"], "item_ids": ["ITM-204"]})
+        self.assertEqual(code, 0, out)
+        it = json.loads(out)["hydrated"]["items"][0]
+        self.assertFalse(it["link_ready"])
+        self.assertEqual(it["product_url"], "")
+        self.assertIsNone(it["price_amount"])
+        self.assertTrue(any("链接待补" in w for w in it["warnings"]))
+
+    def test_hydrate_calibrates_id_drift_via_sha256(self):
+        self.write_json("DATA/data/snapshot.json", [
+            {
+                "id": "ald-renamed-006",
+                "brand": "Aimé Leon Dore",
+                "season": "curated",
+                "sha256": "c49ce7c2f10c" + "0" * 52,
+                "image_path": "images/ald/curated/ald-006.jpg",
+                "source_page_url": "https://example.com/renamed",
+                "curation_status": "approved",
+                "downstream_refs": {},
+            }
+        ])
+        code, out = self.check_hydrate({"look_ids": ["061"]})
+        self.assertEqual(code, 0, out)
+        lk = json.loads(out)["hydrated"]["looks"][0]
+        self.assertEqual(lk["source_id"], "ald-renamed-006")
+        self.assertTrue(any("漂移" in w for w in lk["warnings"]))
+
+    def test_hydrate_blocks_archived_in_strict_media(self):
+        self.write_json("DATA/data/snapshot.json", [
+            {
+                "id": "ald-006",
+                "brand": "Aimé Leon Dore",
+                "season": "curated",
+                "sha256": "c49ce7c2f10c" + "0" * 52,
+                "image_path": "images/ald/curated/ald-006.jpg",
+                "source_page_url": "https://example.com/ald-006",
+                "curation_status": "archived",
+                "downstream_refs": {},
+            }
+        ])
+        code, out = self.check_hydrate({"look_ids": ["061"]}, "--strict-media")
+        self.assertEqual(code, 1, out)
+        data = json.loads(out)
+        self.assertFalse(data["hydrated"]["media_ready"])
+        self.assertFalse(data["hydrated"]["looks"][0]["data_ready"])
+
+
 class TestLint(Repo):
     def test_card_without_frontmatter_fails(self):
         code, out = self.run_cli("lint")
         self.assertEqual(code, 1)
         self.assertIn("缺 frontmatter", out)
+
+
+PRICED_ITEMS = """# Items DB 单品层总索引
+
+| Item ID | 品类 | 单品描述（版型+特征） | 主色_色系 | 主色_具体 | 材质与厚度属性 | 适用温区层 | 关联 Look IDs | 品牌 | 场景 | 价格 | 购买链接 | 检索描述 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ITM-204 | 外套 | 落肩短款牛仔夹克 | 藏青色系 | 深靛蓝 | 原色牛仔·中厚 | 外层·防风不保暖 | 061 | A | 城市周末 | 400 CNY | — | 短款落肩，腰线以上收住 |
+| ITM-205 | 外套 | 短款工装夹克 | 藏青色系 | 藏青 | 帆布·中厚 | 外层·防风不保暖 | 061 | B | 城市周末 | 900 CNY | — | 方正肩线的帆布短夹克 |
+| ITM-206 | 外套 | 短款机车夹克 | 藏青色系 | 藏青 | 皮革·单层 | 外层·防风不保暖 | 061 | C | 城市周末 | — | — | 硬挺皮革短夹克 |
+| ITM-207 | 外套 | 短款哈灵顿夹克 | 藏青色系 | 藏青 | 棉混纺·轻薄 | 外层·防风不保暖 | 061 | D | 城市周末 | 6000 JPY | — | 立领短夹克 |
+"""
+
+
+class TestPrice(Repo):
+    """V5 价格上限：超限淘汰；价格为空、币种不同不淘汰但要说明；写法不对是输入错误。"""
+
+    def setUp(self):
+        super().setUp()
+        self.write("items_db/index.md", PRICED_ITEMS)
+
+    def test_parse_price_limit(self):
+        errs = []
+        self.assertEqual(V.parse_price_limit({"价格上限": "500元"}, errs), (500.0, "CNY"))
+        self.assertEqual(V.parse_price_limit({"价格上限": "20000 JPY"}, errs), (20000.0, "JPY"))
+        self.assertEqual(errs, [])
+        V.parse_price_limit({"价格上限": "三百块"}, errs)
+        self.assertEqual(len(errs), 1)
+
+    def test_check_within_limit_passes(self):
+        code, out = self.check({"constraints": {"价格上限": "500"}, "look_ids": ["061"], "item_ids": ["ITM-204"]})
+        self.assertEqual(code, 0, out)
+
+    def test_check_over_limit_fails(self):
+        code, out = self.check({"constraints": {"价格上限": "500"}, "look_ids": ["061"], "item_ids": ["ITM-205"]})
+        self.assertEqual(code, 1, out)
+        self.assertIn("超过硬约束价格上限", out)
+
+    def test_check_missing_price_passes_with_note(self):
+        code, out = self.check({"constraints": {"价格上限": "500"}, "look_ids": ["061"], "item_ids": ["ITM-206", "ITM-207"]})
+        self.assertEqual(code, 0, out)
+        self.assertIn("ITM-206 价格待补", out)
+        self.assertIn("ITM-207 币种不同未比较", out)
+
+    def test_bad_price_limit_is_input_error(self):
+        code, out = self.check({"constraints": {"价格上限": "便宜点"}, "look_ids": ["061"]})
+        self.assertEqual(code, 2, out)
+
+    def test_match_excludes_over_limit_keeps_missing(self):
+        f = self.write_json("_q.json", {"constraints": {"价格上限": "500"},
+                                        "item_queries": [{"角色": "想要", "品类": "外套", "主色_色系": "藏青色系"}]})
+        code, out = self.run_cli("match", str(f))
+        self.assertEqual(code, 0, out)
+        self.assertIn("ITM-204", out)
+        self.assertNotIn("ITM-205", out)
+        self.assertIn("ITM-206", out)
+        self.assertIn("价格价格待补", out)
+        self.assertIn("检索描述：短款落肩", out)
+
+
+ITEM_CARD = """---
+id: ITM-204
+type: item
+title: 测试单品
+品类: 外套
+描述: 落肩短款牛仔夹克
+主色_色系: 藏青色系
+主色_具体: 深靛蓝
+材质与厚度: 原色牛仔·中厚
+温区层: 外层·防风不保暖
+looks: ["061"]
+tier: 收录
+added: 2026-12-12
+{extra}
+---
+"""
+
+
+class TestLintV5(Repo):
+    """V5 lint：检索描述必填且不含禁用词；价格要数字 + 币种；购买链接不能是占位地址。"""
+
+    def lint_item(self, extra):
+        self.write("items_db/ITM-204.md", ITEM_CARD.format(extra=extra))
+        return self.run_cli("lint", str((self.root / "items_db/ITM-204.md").resolve()))
+
+    def test_good_fields_have_no_v5_errors(self):
+        _, out = self.lint_item("检索描述: 短款落肩，腰线以上收住，适合周末逛街\n价格: \"1280\"\n币种: CNY\n"
+                                "购买链接: https://www.aimeleondore.com/products/x")
+        for msg in ("检索描述", "价格", "币种", "购买链接"):
+            self.assertNotIn(msg, out)
+
+    def test_missing_search_desc_fails(self):
+        _, out = self.lint_item("")
+        self.assertIn("缺必填字段 `检索描述`", out)
+
+    def test_banned_word_in_search_desc_fails(self):
+        _, out = self.lint_item("检索描述: 这件百搭又高级感")
+        self.assertIn("检索描述含禁用词", out)
+
+    def test_bad_price_and_currency_fail(self):
+        _, out = self.lint_item("检索描述: 短款落肩\n价格: 一千\n币种: RMB")
+        self.assertIn("应为纯数字", out)
+        self.assertIn("币种「RMB」", out)
+
+    def test_price_without_currency_fails(self):
+        _, out = self.lint_item("检索描述: 短款落肩\n价格: \"500\"")
+        self.assertIn("必须写 `币种`", out)
+
+    def test_placeholder_link_fails(self):
+        _, out = self.lint_item("检索描述: 短款落肩\n购买链接: https://example.com/suiting")
+        self.assertIn("不是真实的 http(s) 地址", out)
+
+    def test_index_has_v5_columns(self):
+        self.lint_item("检索描述: 短款落肩\n价格: \"1280\"\n币种: JPY")
+        code, out = self.run_cli("index", "--db", "items", "--force")
+        self.assertIn("| 检索描述 |", out)
+        self.assertIn("1280 JPY", out)
 
 
 if __name__ == "__main__":

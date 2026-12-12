@@ -44,7 +44,7 @@
 | `待确认` | 列表 | 否 | 所有 `[待人工确认]` 项，一项一句，如 `外套内里是否加绒`。为空写 `[]` |
 | `源ID` | 字符串 | 视来源 | 来自 DATA 的卡片必填：DATA 里的 id，如 `home-artek-001`、`aes-wabi_sabi`。自己随手记的卡片不写 |
 | `sha256` | 字符串 | 视来源 | 写了 `源ID` 就必填：DATA 记录 sha256 的前 12 位。`lint` 按它核对 DATA 快照（见 7.2） |
-| `原图` | 字符串 | 否 | 家居、建筑卡来自 DATA 时写 `DATA/data/{image_path}`，和 Look 一样只引用不复制 |
+| `原图` | 字符串 | 否 | 单品、家居、建筑卡来自 DATA 时写 `DATA/data/{image_path}`，和 Look 一样只引用不复制 |
 | `许可` | 字符串 | 否 | 图片授权说明，照抄 DATA 的 `license_note`（如 `Wikimedia Commons (CC0)`），产品化时据此判断能否展示 |
 
 **事实字段**（`creator`、`year`、`建筑师`、`地点` 等）：写了就必须可查证；拿不准就不写，或写进 `待确认`。
@@ -95,6 +95,7 @@ links:
 | `痛点` | 是 | 索引「解决的核心痛点」列 | |
 | `避雷` | 是 | 索引「避雷人群」列 | 不能写「因人而异」 |
 | `items` | 是 | 「核心单品」 | 本 Look 拆出的单品编号列表 |
+| `检索描述` | 是 | V5 新增 | 1–3 句自然语言：风格、穿着场景、上身感受。必须落回廓形、面料、比例或颜色，不得出现 `CLAUDE.md` 禁用词。现阶段供导购语义判断，接 Dify 后作 chunk 正文（`docs/design-v5-commerce-rag.md`） |
 
 配色占比、构图与氛围、核心单品描述、廓形与比例、面料与质感对比、拍摄当天，仍写在正文（沿用 V3 卡片的「一～四」节）。
 
@@ -109,8 +110,17 @@ links:
 | `材质与厚度` | 是 | 只写客观物理特征 |
 | `温区层` | 是 | `层位·保暖等级` |
 | `looks` | 是 | 关联 Look 编号列表 |
+| `检索描述` | 是 | V5 新增：1–3 句，这件单品适合什么风格、场景，上身什么感觉；规则同 Look |
+| `场景` | 否 | V5 新增：单品本身适合的场景，`/` 分隔 |
+| `品牌` | 否 | V5 新增：照抄 DATA `brand` |
+| `价格` | 否 | V5 新增：纯数字字符串，如 `"1280"`；DATA 为空就不写 |
+| `币种` | 写了价格就必填 | `CNY` / `JPY` / `USD` / `EUR` / `GBP` |
+| `购买链接` | 否 | 真实商品页或品牌页，`http(s)://` 开头；`example.com` 等占位地址一律不写（`lint` 拦截） |
+
+库存、尺码、发货地暂不设字段（见 `docs/design-v5-commerce-rag.md` 4.1）。
 
 单品卡一般没有正文；`dims` 选填，建议至少填质感（单品的质感最明确，跨领域推荐常从这里起步）。
+- **单品图回表规则**：单品卡关联 `DATA` 单品资产池（`items_snapshot.json`）时，在通用字段填 `源ID`、`sha256`、`原图`、`许可`；暂未挂接独立单品图时可留空，在线导购执行 `scripts/validate_ids.py check --hydrate` 会自动按 `looks` 回退到出处 Look 的原图并标明 `look_fallback`。
 
 ### 4.3 审美概念（`aesthetic`）
 
@@ -186,8 +196,8 @@ links:
 
 | 库 | 索引列 |
 |---|---|
-| `looks_db/` | ID ｜ 风格 ｜ 适用场景 ｜ 温区 ｜ 解决的核心痛点 ｜ 避雷人群 ｜ 各维度 ｜ 挂接概念 ｜ tier ｜ 文件路径 |
-| `items_db/` | Item ID ｜ 品类 ｜ 单品描述（版型+特征） ｜ 主色_色系 ｜ 主色_具体 ｜ 材质与厚度属性 ｜ 适用温区层 ｜ 关联 Look IDs ｜ 各维度 ｜ 挂接概念 ｜ tier ｜ 文件路径 |
+| `looks_db/` | ID ｜ 风格 ｜ 适用场景 ｜ 温区 ｜ 解决的核心痛点 ｜ 避雷人群 ｜ 检索描述 ｜ 各维度 ｜ 挂接概念 ｜ tier ｜ 文件路径 |
+| `items_db/` | Item ID ｜ 品类 ｜ 单品描述（版型+特征） ｜ 主色_色系 ｜ 主色_具体 ｜ 材质与厚度属性 ｜ 适用温区层 ｜ 关联 Look IDs ｜ 品牌 ｜ 场景 ｜ 价格 ｜ 购买链接 ｜ 检索描述 ｜ 各维度 ｜ 挂接概念 ｜ tier ｜ 文件路径 |
 | `concepts_db/` | 三张表，各自一个 `## ` 小节：审美概念（ID ｜ 类型 ｜ 名称 ｜ 别名 ｜ 各维度 ｜ roots ｜ 近邻 ｜ tier ｜ 文件路径）、思想概念（ID ｜ 类型 ｜ 名称 ｜ 一句话释义 ｜ 衍生出的审美 ｜ tier ｜ 文件路径）、人物（ID ｜ 类型 ｜ 姓名 ｜ 别名 ｜ 领域 ｜ 各维度 ｜ 挂接概念 ｜ 代表作 ｜ tier ｜ 文件路径） |
 | `home_db/` | ID ｜ 标题 ｜ 创作者 ｜ 类别 ｜ 材料 ｜ 各维度 ｜ 挂接概念 ｜ tier ｜ 文件路径 |
 | `arch_db/` | ID ｜ 标题 ｜ 建筑师 ｜ 地点 ｜ 材料 ｜ 各维度 ｜ 挂接概念 ｜ tier ｜ 文件路径 |
@@ -205,16 +215,16 @@ DATA 按领域供数（`domain-export`，契约见 `DATA/wiki/contracts/fitmvp-i
 
 ### 7.0 各类型
 
-| 卡片字段 | 家居 `home` | 建筑 `arch` | 审美概念 `aesthetic` | 思想概念 `idea` | 人物 `person` |
-|---|---|---|---|---|---|
-| `源ID` / `sha256` | `id` / `sha256` 前 12 位 | 同左 | 同左 | 同左 | 同左 |
-| `title` | `title` | `title` | `title` | `title` | `name` |
-| `别名` | — | — | `aliases` | — | `aliases` |
-| 事实字段 | `creator` ← `designer` / `brand`；`year` ← `year`；`材料` ← `materials` 用顿号连接；`类别` ← `home_category`（furniture 家具 / object 器物 / lighting 灯具 / textile 织物 / space 空间） | `建筑师` ← 有对应人物卡写 `PER-` 编号（按 `architect_slug` 找 `per-{slug}`），没有写 `architect` 原文；`地点` ← `location_city`，`location_country`；`材料` ← `materials`；`year` ← `year_completed` | — | `一句话释义` ← `factual_summary`（**需要自己压缩成一句**） | `领域` ← `primary_domain`（arch 建筑 / home 家居 / fashion 穿搭 / music 音乐 / art 艺术 / film 电影 / philosophy 概念） |
-| `source` / `原图` / `许可` | `source_page_url` / `image_path` / `license_note` | 同左 | `source_urls` 第一条 | 同左 | 同左 |
-| 关联（草稿） | `concept_candidates` 里的 `aes-` 作为 `concepts` 候选（`idea-` 不挂；DATA 已按概念 `tag_aliases` 把 `tags` 归一好） | 同左 | `related_concept_ids` 里的 `idea-` → `roots`；`aes-` → `近邻` 候选（**关系 相近 / 对立 自己判断**） | `related_concept_ids` 里的 `aes-` → `衍生出的审美` | `related_concept_ids` 里的 `aes-` → `concepts` 候选（`idea-` 不挂）；`notable_works` 和库内家居、建筑标题对得上的 → `代表作` |
-| 维度提示（**只作参考**） | `curation_notes` 是一句客观视觉事实，可作 `依据` 的素材 | 同左 | `origin_era` → 时代、`origin_region` → 文化源 的候选；`domain_manifestations` → 正文「在各领域长什么样」 | — | `factual_bio` 可作正文和 `依据` 的素材 |
-| 正文 | 自己写 | 自己写 | `factual_summary` + `domain_manifestations` 改写 | `factual_summary` 展开 | `factual_bio` 改写 |
+| 卡片字段 | 单品 `item` | 家居 `home` | 建筑 `arch` | 审美概念 `aesthetic` | 思想概念 `idea` | 人物 `person` |
+|---|---|---|---|---|---|---|
+| `源ID` / `sha256` | `id` / `sha256` 前 12 位 | 同左 | 同左 | 同左 | 同左 | 同左 |
+| `title` | `product_name` | `title` | `title` | `title` | `title` | `name` |
+| `别名` | — | — | — | `aliases` | — | `aliases` |
+| 事实字段 | `品牌` ← `brand`；`价格` / `币种` ← `price_amount` / `price_currency`（为空不写）；`购买链接` ← `product_url`（占位地址不写）；`品类` ← `category`（outerwear 外套 / top 内搭 / bottom 下装 / footwear 鞋履 / bag_accessory 包袋配饰）；`材质与厚度` ← 参考 `materials_raw`（官网成分标原文）；`主色_具体` ← 参考 `color_name_raw` | `creator` ← `designer` / `brand`；`year` ← `year`；`材料` ← `materials` 用顿号连接；`类别` ← `home_category`（furniture 家具 / object 器物 / lighting 灯具 / textile 织物 / space 空间） | `建筑师` ← 有对应人物卡写 `PER-` 编号（按 `architect_slug` 找 `per-{slug}`），没有写 `architect` 原文；`地点` ← `location_city`，`location_country`；`材料` ← `materials`；`year` ← `year_completed` | — | `一句话释义` ← `factual_summary`（**需要自己压缩成一句**） | `领域` ← `primary_domain`（arch 建筑 / home 家居 / fashion 穿搭 / music 音乐 / art 艺术 / film 电影 / philosophy 概念） |
+| `source` / `原图` / `许可` | `product_url` 或 `source_page_url` / `image_path` / `license_note` | `source_page_url` / `image_path` / `license_note` | 同左 | `source_urls` 第一条 | 同左 | 同左 |
+| 关联（草稿） | 有 `source_look_sha256` / `source_look_id` 时可对照反查 `looks` | `concept_candidates` 里的 `aes-` 作为 `concepts` 候选（`idea-` 不挂；DATA 已按概念 `tag_aliases` 把 `tags` 归一好） | 同左 | `related_concept_ids` 里的 `idea-` → `roots`；`aes-` → `近邻` 候选（**关系 相近 / 对立 自己判断**） | `related_concept_ids` 里的 `aes-` → `衍生出的审美` | `related_concept_ids` 里的 `aes-` → `concepts` 候选（`idea-` 不挂）；`notable_works` 和库内家居、建筑标题对得上的 → `代表作` |
+| 维度提示（**只作参考**） | `curation_notes` 为客观单品图事实；`item_shot_type` 标明平铺 / 白底 / 人台 / 裁剪 | `curation_notes` 是一句客观视觉事实，可作 `依据` 的素材 | 同左 | `origin_era` → 时代、`origin_region` → 文化源 的候选；`domain_manifestations` → 正文「在各领域长什么样」 | — | `factual_bio` 可作正文和 `依据` 的素材 |
+| 正文 | 一般无正文 | 自己写 | 自己写 | `factual_summary` + `domain_manifestations` 改写 | `factual_summary` 展开 | `factual_bio` 改写 |
 
 ### 7.1 不要直接搬的字段
 

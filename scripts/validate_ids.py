@@ -133,6 +133,7 @@ def set_root(root):
     DIMENSIONS = ROOT / "schema" / "dimensions.md"
     INTENT_GOLD = ROOT / "eval" / "intent-gold.md"
     GOLD_DIR = ROOT / "eval" / "gold"
+    _DATA_CACHE.clear()
 
 
 LOOK_ID_RE = re.compile(r"^\d{3}$")
@@ -246,6 +247,66 @@ def normalize_constraints(cons, families, synonyms, errors, notes):
 def get_constraints(payload):
     """V3 用 constraints；兼容 V2 结果块里的 gui。"""
     return payload.get("constraints") or payload.get("gui") or {}
+
+
+# ---------- V5 · 价格与购买链接 ----------
+
+CURRENCIES = {"CNY", "JPY", "USD", "EUR", "GBP"}
+CURRENCY_WORDS = {"元": "CNY", "人民币": "CNY", "RMB": "CNY", "日元": "JPY", "円": "JPY", "美元": "USD",
+                  "欧元": "EUR", "英镑": "GBP"}
+PRICE_LIMIT_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*([A-Za-z]{3}|元|人民币|日元|円|美元|欧元|英镑)?\s*(?:以内|以下|内)?\s*$")
+PRICE_CELL_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*([A-Z]{3})\s*$")
+PLACEHOLDER_HOST_RE = re.compile(r"(^|\.)(example\.(com|org|net)|example|invalid|localhost)$", re.I)
+
+
+def _currency(word):
+    if not word:
+        return "CNY"
+    w = word.strip()
+    return CURRENCY_WORDS.get(w, CURRENCY_WORDS.get(w.upper(), w.upper()))
+
+
+def parse_price_limit(cons, errors):
+    """constraints.价格上限 → (金额, 币种)；没写返回 None。"""
+    raw = cons.get("价格上限")
+    if raw in (None, ""):
+        return None
+    m = PRICE_LIMIT_RE.match(str(raw))
+    cur = _currency(m.group(2)) if m else ""
+    if not m or cur not in CURRENCIES:
+        errors.append(f"价格上限「{raw}」无法解析（应形如 500 / 500元 / 500 CNY / 20000 JPY，币种只认 {sorted(CURRENCIES)}）")
+        return None
+    return float(m.group(1)), cur
+
+
+def parse_price_cell(text):
+    """索引「价格」列「1280 JPY」→ (1280.0, 'JPY')；空或 — 返回 None。"""
+    m = PRICE_CELL_RE.match(str(text or ""))
+    return (float(m.group(1)), m.group(2)) if m else None
+
+
+def price_mark(row, limit):
+    """单品相对价格上限的标记：✔ / 超限 / 价格待补 / 币种不同未比较；没有上限返回 –。"""
+    if not limit:
+        return "–"
+    price = parse_price_cell(row.get("价格"))
+    if price is None:
+        return "价格待补"
+    if price[1] != limit[1]:
+        return "币种不同未比较"
+    return "✔" if price[0] <= limit[0] else "超限"
+
+
+def is_placeholder_url(url):
+    """空、非 http(s)、或 example.com / localhost 等占位地址。"""
+    from urllib.parse import urlparse
+    u = str(url or "").strip()
+    if not u:
+        return True
+    pr = urlparse(u)
+    if pr.scheme not in ("http", "https") or not pr.hostname:
+        return True
+    return bool(PLACEHOLDER_HOST_RE.search(pr.hostname))
 
 
 # ---------- V4 · 通用：多表读取 ----------
@@ -512,8 +573,9 @@ UNSURE = "待人工确认"
 
 COMMON_REQUIRED = ["id", "type", "title", "tier", "added"]
 TYPE_REQUIRED = {
-    "look": ["原图", "源ID", "sha256", "品牌", "季节", "风格", "场景", "温区", "痛点", "避雷", "items", "dims", "concepts"],
-    "item": ["品类", "描述", "主色_色系", "主色_具体", "材质与厚度", "温区层", "looks"],
+    "look": ["原图", "源ID", "sha256", "品牌", "季节", "风格", "场景", "温区", "痛点", "避雷", "items", "dims", "concepts",
+             "检索描述"],
+    "item": ["品类", "描述", "主色_色系", "主色_具体", "材质与厚度", "温区层", "looks", "检索描述"],
     "aesthetic": ["dims"],
     "idea": ["一句话释义", "衍生出的审美"],
     "person": ["领域", "dims", "concepts"],
@@ -561,9 +623,10 @@ def load_cards():
     return cards, errors
 
 
-# DATA 上游快照（只读 JSON，不调用 DATA 代码）：卡片写了「源ID」时按 sha256 核对
+# DATA 上游快照（只读 JSON，不调用 DATA 代码）：卡片写了「源ID」时按 sha256 核对，check --hydrate 回表出图
 DATA_SNAPSHOTS = {
-    "look": "snapshot.json", "home": "home_snapshot.json", "arch": "arch_snapshot.json",
+    "look": "snapshot.json", "item": "items_snapshot.json",
+    "home": "home_snapshot.json", "arch": "arch_snapshot.json",
     "aesthetic": "concepts_snapshot.json", "idea": "concepts_snapshot.json", "person": "persons_snapshot.json",
 }
 DATA_READY = {"approved", "featured"}
@@ -584,6 +647,379 @@ def load_data_snapshot(ctype):
             recs = raw if isinstance(raw, list) else next((v for v in raw.values() if isinstance(v, list)), [])
             _DATA_CACHE[path] = {str(r.get("id")): r for r in recs if isinstance(r, dict)}
     return _DATA_CACHE[path]
+
+
+def _lookup_data_record(ctype, src_id, sha12=""):
+    """优先按 源ID 查 DATA 快照；若 ID 漂移则按 sha256 前缀反查。返回 (record, drifted)。"""
+    snap = load_data_snapshot(ctype)
+    if snap is None:
+        return None, False
+    if src_id and src_id in snap:
+        return snap[src_id], False
+    sha = (sha12 or "").strip().lower()
+    if sha:
+        for rec in snap.values():
+            if str(rec.get("sha256", "")).lower().startswith(sha):
+                return rec, bool(src_id and str(rec.get("id")) != src_id)
+    return None, False
+
+
+def _to_fitmvp_data_path(rel):
+    rel = (rel or "").strip()
+    if not rel:
+        return ""
+    if rel.startswith("DATA/data/"):
+        return rel
+    return f"DATA/data/{rel.lstrip('/')}"
+
+
+V3_ORIGIN_RE = re.compile(r"原图[：:]\s*`([^`]+)`")
+V3_SRC_ID_RE = re.compile(r"源\s*ID[：:]\s*([A-Za-z0-9_.\-]+)")
+V3_SHA_RE = re.compile(r"sha256\s+([0-9a-fA-F]{12,64})")
+
+
+def _load_sources_by_card():
+    """按派生卡片号索引 looks_db/sources.md（兜底反查用）。"""
+    p = ROOT / "looks_db" / "sources.md"
+    if not p.exists():
+        return {}
+    out = {}
+    try:
+        for r in read_table(p, "源 ID"):
+            cid = (r.get("派生卡片") or "").strip()
+            if cid and cid != "-":
+                out[cid] = r
+    except ValueError:
+        return {}
+    return out
+
+
+def _extract_card_provenance(card_path, look_id=None, sources_map=None):
+    """只读单张已通过校验的卡片，提取 (源ID, sha256, 原图, 许可, source)。"""
+    prov = {"source_id": "", "sha256": "", "image_path": "", "license_note": "", "source_page_url": ""}
+    p = ROOT / card_path if card_path else None
+    if p and p.is_file():
+        text = p.read_text(encoding="utf-8")
+        try:
+            fm, _ = parse_frontmatter(text)
+        except FrontmatterError:
+            fm = None
+        if fm:
+            prov["source_id"] = str(fm.get("源ID") or "").strip()
+            prov["sha256"] = str(fm.get("sha256") or "").strip().lower()
+            prov["image_path"] = str(fm.get("原图") or "").strip()
+            prov["license_note"] = str(fm.get("许可") or "").strip()
+            prov["source_page_url"] = str(fm.get("source") or "").strip()
+        else:
+            head = "\n".join(text.splitlines()[:12])
+            m = V3_ORIGIN_RE.search(head)
+            if m:
+                prov["image_path"] = m.group(1).strip()
+            m = V3_SRC_ID_RE.search(head)
+            if m:
+                prov["source_id"] = m.group(1).strip()
+            m = V3_SHA_RE.search(head)
+            if m:
+                prov["sha256"] = m.group(1).strip().lower()
+    if look_id and sources_map and look_id in sources_map:
+        row = sources_map[look_id]
+        if not prov["source_id"]:
+            prov["source_id"] = (row.get("源 ID") or "").strip()
+        if not prov["sha256"]:
+            prov["sha256"] = (row.get("sha256") or "").strip().lower()
+        if not prov["image_path"]:
+            prov["image_path"] = (row.get("原图路径") or "").strip()
+        if not prov["source_page_url"]:
+            prov["source_page_url"] = (row.get("来源页") or "").strip()
+    return prov
+
+
+def _hydrate_look(lid, looks, sources_map):
+    row = looks.get(lid) or {}
+    card_path = row.get("文件路径", "")
+    prov = _extract_card_provenance(card_path, look_id=lid, sources_map=sources_map)
+    rec, drifted = _lookup_data_record("look", prov["source_id"], prov["sha256"])
+    warnings = []
+    data_ready = True
+    if rec is not None:
+        if drifted:
+            warnings.append(f"Look {lid} 源ID「{prov['source_id']}」已漂移，按 sha256 校准为「{rec.get('id')}」")
+        src_id = str(rec.get("id") or prov["source_id"])
+        sha12 = str(rec.get("sha256") or prov["sha256"])[:12]
+        img = _to_fitmvp_data_path(rec.get("image_path") or prov["image_path"])
+        thumb = _to_fitmvp_data_path(rec.get("thumb_path") or "")
+        status = str(rec.get("curation_status") or "")
+        if status and status not in DATA_READY:
+            data_ready = False
+            warnings.append(f"Look {lid}（{src_id}）在 DATA 状态为「{status}」，禁止对外展示")
+        brand = str(rec.get("brand") or "")
+        season = str(rec.get("season") or "")
+        url = str(rec.get("source_page_url") or prov["source_page_url"])
+        color_reliable = rec.get("color_reliable")
+        lic = str(rec.get("license_note") or prov["license_note"])
+    else:
+        src_id, sha12 = prov["source_id"], prov["sha256"][:12]
+        img, thumb, status, brand, season = prov["image_path"], "", "", "", ""
+        url, color_reliable, lic = prov["source_page_url"], None, prov["license_note"]
+        if load_data_snapshot("look") is not None and (src_id or sha12):
+            data_ready = False
+            warnings.append(f"Look {lid}（{src_id or sha12}）在 DATA/data/snapshot.json 中未找到")
+    img_exists = bool(img) and (ROOT / img).is_file()
+    if not img:
+        warnings.append(f"Look {lid} 缺少原图路径")
+    elif not img_exists:
+        warnings.append(f"Look {lid} 原图文件不存在：{img}")
+    return {
+        "id": lid,
+        "card_path": card_path,
+        "style": row.get("风格", ""),
+        "scene": row.get("适用场景", ""),
+        "temp": row.get("温区", ""),
+        "source_id": src_id,
+        "sha256": sha12,
+        "brand": brand,
+        "season": season,
+        "image_path": img,
+        "thumb_path": thumb,
+        "source_page_url": url,
+        "curation_status": status,
+        "color_reliable": color_reliable,
+        "license_note": lic,
+        "image_exists": img_exists,
+        "data_ready": data_ready,
+        "warnings": warnings,
+    }
+
+
+def _hydrate_item(iid, items, looks, look_cache, preferred_look_ids, sources_map):
+    row = items.get(iid) or {}
+    card_path = row.get("文件路径") or f"items_db/{iid}.md"
+    has_card = (ROOT / card_path).is_file()
+    prov = _extract_card_provenance(card_path) if has_card else {
+        "source_id": "", "sha256": "", "image_path": "", "license_note": "", "source_page_url": ""
+    }
+    rec, drifted = _lookup_data_record("item", prov["source_id"], prov["sha256"]) if (prov["source_id"] or prov["sha256"]) else (None, False)
+    base = {
+        "id": iid,
+        "category": row.get("品类", ""),
+        "description": row.get("单品描述（版型+特征）", ""),
+        "color_family": row.get("主色_色系", ""),
+        "color_detail": row.get("主色_具体", ""),
+        "material": row.get("材质与厚度属性", ""),
+        "temp_layer": row.get("适用温区层", ""),
+        "linked_looks": [x.strip() for x in (row.get("关联 Look IDs") or "").split("/") if x.strip()],
+    }
+    warnings = []
+    # V5 购买信息：先取卡片（索引行），DATA 有值时覆盖
+    card_price = parse_price_cell(row.get("价格"))
+    card_url = row.get("购买链接", "")
+    purchase = {
+        "brand": "" if row.get("品牌", "—") == "—" else row.get("品牌", ""),
+        "price_amount": card_price[0] if card_price else None,
+        "price_currency": card_price[1] if card_price else "",
+        "product_url": "" if card_url == "—" else card_url,
+    }
+    if rec is not None or prov["image_path"]:
+        data_ready = True
+        if rec is not None:
+            if drifted:
+                warnings.append(f"单品 {iid} 源ID「{prov['source_id']}」已漂移，按 sha256 校准为「{rec.get('id')}」")
+            src_id = str(rec.get("id") or prov["source_id"])
+            sha12 = str(rec.get("sha256") or prov["sha256"])[:12]
+            img = _to_fitmvp_data_path(rec.get("image_path") or prov["image_path"])
+            thumb = _to_fitmvp_data_path(rec.get("thumb_path") or "")
+            status = str(rec.get("curation_status") or "")
+            if status and status not in DATA_READY:
+                data_ready = False
+                warnings.append(f"单品 {iid}（{src_id}）在 DATA 状态为「{status}」，禁止对外展示")
+            shot_type = str(rec.get("item_shot_type") or "")
+            product_name = str(rec.get("product_name") or "")
+            product_url = str(rec.get("product_url") or purchase["product_url"] or rec.get("source_page_url") or prov["source_page_url"])
+            materials_raw = str(rec.get("materials_raw") or "")
+            color_name_raw = str(rec.get("color_name_raw") or "")
+            price_amount = rec.get("price_amount")
+            price_currency = str(rec.get("price_currency") or "")
+            if price_amount in (None, ""):
+                price_amount, price_currency = purchase["price_amount"], purchase["price_currency"]
+            if rec.get("brand") and not purchase["brand"]:
+                purchase["brand"] = str(rec.get("brand"))
+            lic = str(rec.get("license_note") or prov["license_note"])
+        else:
+            src_id, sha12 = prov["source_id"], prov["sha256"][:12]
+            img, thumb, status, shot_type = prov["image_path"], "", "", ""
+            product_name, product_url, materials_raw, color_name_raw = "", purchase["product_url"] or prov["source_page_url"], "", ""
+            price_amount, price_currency, lic = purchase["price_amount"], purchase["price_currency"], prov["license_note"]
+        img_exists = bool(img) and (ROOT / img).is_file()
+        if not img_exists:
+            warnings.append(f"单品 {iid} 原图文件不存在：{img}")
+        link_ready = not is_placeholder_url(product_url)
+        if not link_ready:
+            if product_url:
+                warnings.append(f"单品 {iid} 的链接「{product_url}」是占位地址，按「链接待补」处理")
+            product_url = ""
+        return {
+            **base,
+            "image_source": "item_asset",
+            "item_shot_type": shot_type,
+            "source_id": src_id,
+            "sha256": sha12,
+            "product_name": product_name,
+            "product_url": product_url,
+            "materials_raw": materials_raw,
+            "color_name_raw": color_name_raw,
+            "price_amount": price_amount,
+            "price_currency": price_currency,
+            "brand": purchase["brand"],
+            "link_ready": link_ready,
+            "image_path": img,
+            "thumb_path": thumb,
+            "source_page_url": product_url,
+            "curation_status": status,
+            "license_note": lic,
+            "image_exists": img_exists,
+            "data_ready": data_ready,
+            "display_hint": f"独立单品图：{base['category']}（{base['color_detail'] or base['color_family']}）",
+            "warnings": warnings,
+        }
+
+    # 无独立单品图时，优雅回退到关联 Look 的原图
+    fallback_lid = next((lid for lid in preferred_look_ids if lid in base["linked_looks"]), None)
+    if not fallback_lid and base["linked_looks"]:
+        fallback_lid = base["linked_looks"][0]
+    if fallback_lid and fallback_lid in looks:
+        if fallback_lid not in look_cache:
+            look_cache[fallback_lid] = _hydrate_look(fallback_lid, looks, sources_map)
+        lk = look_cache[fallback_lid]
+        link_ready = not is_placeholder_url(purchase["product_url"])
+        fb_warn = list(lk["warnings"])
+        if purchase["product_url"] and not link_ready:
+            fb_warn.append(f"单品 {iid} 的链接「{purchase['product_url']}」是占位地址，按「链接待补」处理")
+        return {
+            **base,
+            "brand": purchase["brand"],
+            "price_amount": purchase["price_amount"],
+            "price_currency": purchase["price_currency"],
+            "product_url": purchase["product_url"] if link_ready else "",
+            "link_ready": link_ready,
+            "image_source": "look_fallback",
+            "fallback_look_id": fallback_lid,
+            "source_id": lk["source_id"],
+            "sha256": lk["sha256"],
+            "image_path": lk["image_path"],
+            "thumb_path": lk["thumb_path"],
+            "source_page_url": lk["source_page_url"],
+            "curation_status": lk["curation_status"],
+            "license_note": lk["license_note"],
+            "image_exists": lk["image_exists"],
+            "data_ready": lk["data_ready"],
+            "display_hint": f"参考 Look #{fallback_lid} 图中的「{base['category']}：{base['description']}」",
+            "warnings": fb_warn,
+        }
+    warnings.append(f"单品 {iid} 既无独立单品图，也无可用关联 Look")
+    return {
+        **base,
+        "brand": purchase["brand"],
+        "price_amount": purchase["price_amount"],
+        "price_currency": purchase["price_currency"],
+        "product_url": "",
+        "link_ready": False,
+        "image_source": "missing",
+        "source_id": "",
+        "sha256": "",
+        "image_path": "",
+        "thumb_path": "",
+        "source_page_url": "",
+        "curation_status": "",
+        "license_note": "",
+        "image_exists": False,
+        "data_ready": False,
+        "display_hint": "暂无可用图片",
+        "warnings": warnings,
+    }
+
+
+def _hydrate_entity(eid, erow):
+    ctype = type_of_id(eid)
+    card_path = erow.get("文件路径", "")
+    prov = _extract_card_provenance(card_path)
+    rec, drifted = _lookup_data_record(ctype, prov["source_id"], prov["sha256"]) if ctype else (None, False)
+    warnings = []
+    data_ready = True
+    if rec is not None:
+        if drifted:
+            warnings.append(f"实体 {eid} 源ID「{prov['source_id']}」已漂移，按 sha256 校准为「{rec.get('id')}」")
+        src_id = str(rec.get("id") or prov["source_id"])
+        sha12 = str(rec.get("sha256") or prov["sha256"])[:12]
+        img = _to_fitmvp_data_path(rec.get("image_path") or prov["image_path"])
+        thumb = _to_fitmvp_data_path(rec.get("thumb_path") or "")
+        status = str(rec.get("curation_status") or "")
+        if status and status not in DATA_READY:
+            data_ready = False
+            warnings.append(f"实体 {eid}（{src_id}）在 DATA 状态为「{status}」，禁止对外展示")
+        url = str(rec.get("source_page_url") or prov["source_page_url"])
+        lic = str(rec.get("license_note") or prov["license_note"])
+    else:
+        src_id, sha12 = prov["source_id"], prov["sha256"][:12]
+        img, thumb, status = prov["image_path"], "", ""
+        url, lic = prov["source_page_url"], prov["license_note"]
+    img_exists = bool(img) and (ROOT / img).is_file()
+    if img and not img_exists:
+        warnings.append(f"实体 {eid} 原图文件不存在：{img}")
+    return {
+        "id": eid,
+        "type": ctype or "",
+        "title": erow.get("标题", ""),
+        "card_path": card_path,
+        "source_id": src_id,
+        "sha256": sha12,
+        "image_path": img,
+        "thumb_path": thumb,
+        "source_page_url": url,
+        "curation_status": status,
+        "license_note": lic,
+        "image_exists": img_exists,
+        "data_ready": data_ready,
+        "warnings": warnings,
+    }
+
+
+def hydrate_result(payload):
+    """校验通过后，按 源ID / sha256 只读回查 DATA 快照，拼出确定性的图文渲染 JSON。"""
+    looks, items = load_looks(), load_items()
+    sources_map = _load_sources_by_card()
+    look_ids = [str(x) for x in as_list(payload.get("look_ids"))]
+    item_ids = [str(x) for x in as_list(payload.get("item_ids"))]
+    anchor_ids = [str(x) for x in as_list(payload.get("anchor_item_ids"))]
+    entity_ids = [str(x) for x in as_list(payload.get("entity_ids"))]
+
+    look_cache = {}
+    h_looks = []
+    for lid in look_ids:
+        if lid not in look_cache:
+            look_cache[lid] = _hydrate_look(lid, looks, sources_map)
+        h_looks.append(look_cache[lid])
+
+    h_items = [_hydrate_item(iid, items, looks, look_cache, look_ids, sources_map) for iid in item_ids]
+    h_anchors = [_hydrate_item(iid, items, looks, look_cache, look_ids, sources_map) for iid in anchor_ids]
+
+    ent_idx = load_entity_index(entity_ids) if entity_ids else {}
+    h_entities = [_hydrate_entity(eid, ent_idx.get(eid) or {}) for eid in entity_ids]
+
+    all_entries = h_looks + h_items + h_anchors + h_entities
+    all_warnings = []
+    for e in all_entries:
+        for w in e.get("warnings", []):
+            if w not in all_warnings:
+                all_warnings.append(w)
+    media_ready = all(e.get("data_ready", True) and e.get("image_exists", False) for e in all_entries)
+    return {
+        "media_ready": media_ready,
+        "warnings": all_warnings,
+        "looks": h_looks,
+        "items": h_items,
+        "anchors": h_anchors,
+        "entities": h_entities,
+    }
 
 
 def dims_of(fm):
@@ -753,6 +1189,7 @@ def check(payload):
     item_ids = [str(x) for x in as_list(payload.get("item_ids"))]
     anchor_ids = [str(x) for x in as_list(payload.get("anchor_item_ids"))]
 
+    price_limit = parse_price_limit(cons, errors)
     if errors:
         return 2, errors, notes
 
@@ -795,6 +1232,11 @@ def check(payload):
             fails.append(f"{iid} 主色_色系 =「{fam}」（具体：{it.get('主色_具体', '')}），不满足硬约束色系 {colors}")
         if cats and it["品类"] not in cats:
             fails.append(f"{iid} 品类 =「{it['品类']}」，不满足硬约束品类 {cats}")
+        pm = price_mark(it, price_limit)
+        if pm == "超限":
+            fails.append(f"{iid} 价格 {it.get('价格')} 超过硬约束价格上限 {price_limit[0]:g} {price_limit[1]}")
+        elif pm in ("价格待补", "币种不同未比较"):
+            notes.append(f"{iid} {pm}：价格上限这一条未保证，回答里要如实说明")
         # 一致性：推荐的单品必须出现在推荐的 Look 里（有 look_ids 时）
         if look_ids:
             linked = set(it["关联 Look IDs"].split("/"))
@@ -868,7 +1310,9 @@ def match(payload, top_items, top_looks):
     if qtemp and not q_ranges:
         errors.append(f"look_query 温区「{qtemp}」无法解析")
 
+    price_limit = parse_price_limit(get_constraints(payload), errors)
     item_results, look_hits = [], {}
+    price_excluded = 0
     for k, q in enumerate(payload.get("item_queries") or [], 1):
         cat = q.get("品类") or ""
         if cat and cat not in CATEGORIES:
@@ -886,12 +1330,16 @@ def match(payload, top_items, top_looks):
         for it in items.values():
             if cat and it["品类"] != cat:
                 continue
+            m_price = price_mark(it, price_limit)
+            if m_price == "超限":
+                price_excluded += 1
+                continue
             i_pos, i_warm = split_layer(it["适用温区层"])
             m_color = "–" if not color else ("✔" if it["主色_色系"] == color else "✘")
             m_pos = "–" if not q_pos else ("✔" if i_pos == q_pos else "✘")
             m_warm = "–" if not q_warm or "待人工确认" in q_warm else ("✔" if i_warm == q_warm else "✘")
             score = 2 * (m_color == "✔") + (m_pos == "✔") + (m_warm == "✔")
-            rows.append((score, it, m_color, m_pos, m_warm))
+            rows.append((score, it, m_color, m_pos, m_warm, m_price))
         rows.sort(key=lambda r: (-r[0], r[1]["Item ID"]))
         rows = rows[:top_items]
         for score, it, *_ in rows:
@@ -903,6 +1351,9 @@ def match(payload, top_items, top_looks):
         item_results.append((k, q, color, rows))
     if errors:
         return 2, errors, notes, [], [], 0
+    if price_limit:
+        notes.append(f"价格上限 {price_limit[0]:g} {price_limit[1]}：按价格淘汰单品 {price_excluded} 次；"
+                     "「价格待补」「币种不同未比较」的单品保留，推荐时要如实说明")
 
     look_rows, excluded = [], 0
     for lid, lk in looks.items():
@@ -1121,6 +1572,24 @@ def lint_card(card, all_cards, dims_def, families):
                 if ctype in ("aesthetic", "idea") and kind and kind != ctype:
                     add("关联有据", f"源ID「{src_id}」在 DATA 是 {kind} 概念，卡片 type 却是 {ctype}")
 
+    # 2) 取值合法：V5 检索描述 / 价格 / 购买链接
+    desc = str(fm.get("检索描述") or "")
+    hits = [w for w in load_banned() if w and w in desc]
+    if hits:
+        add("取值合法", f"检索描述含禁用词 {hits}，要换成具体的廓形、面料、比例或颜色依据")
+    if ctype == "item":
+        price, cur = fm.get("价格"), fm.get("币种")
+        if price not in (None, ""):
+            if not re.match(r"^\d+(\.\d+)?$", str(price).strip()):
+                add("取值合法", f"价格「{price}」应为纯数字，如 \"1280\"")
+            if cur in (None, ""):
+                add("取值合法", "写了 `价格` 就必须写 `币种`")
+        if cur not in (None, "") and cur not in CURRENCIES:
+            add("取值合法", f"币种「{cur}」不在 {sorted(CURRENCIES)} 里")
+        url = fm.get("购买链接")
+        if url not in (None, "") and is_placeholder_url(url):
+            add("取值合法", f"购买链接「{url}」不是真实的 http(s) 地址（占位地址不写）")
+
     # 4) 情绪有托底
     emo = [v for v in cdims.get("情绪", []) if v != UNSURE]
     if emo and not any(v != UNSURE for d in EMOTION_SUPPORT for v in cdims.get(d, [])):
@@ -1192,6 +1661,11 @@ def _neighbors(fm):
     return [f"{n.get('to')}（{n.get('关系')}）" for n in as_list(fm.get("近邻")) if isinstance(n, dict)]
 
 
+def _price_cell(fm):
+    price, cur = fm.get("价格"), fm.get("币种")
+    return _cell(f"{price} {cur}" if price not in (None, "") and cur not in (None, "") else "")
+
+
 def index_columns(ctype, dim_names):
     """返回 [(列名, 取值函数)]。looks / items 前几列与 V3 列名一致，match / check 不受影响。"""
     D = [(d, (lambda d: lambda fm: _cell(dims_of(fm).get(d)))(d)) for d in dim_names]
@@ -1199,11 +1673,13 @@ def index_columns(ctype, dim_names):
     f = lambda k, sep="、": (lambda fm: _cell(fm.get(k), sep))
     if ctype == "look":
         return [("ID", f("id")), ("风格", f("风格")), ("适用场景", f("场景")), ("温区", f("温区")),
-                ("解决的核心痛点", f("痛点")), ("避雷人群", f("避雷"))] + D + tail
+                ("解决的核心痛点", f("痛点")), ("避雷人群", f("避雷")), ("检索描述", f("检索描述"))] + D + tail
     if ctype == "item":
         return [("Item ID", f("id")), ("品类", f("品类")), ("单品描述（版型+特征）", f("描述")),
                 ("主色_色系", f("主色_色系")), ("主色_具体", f("主色_具体")), ("材质与厚度属性", f("材质与厚度")),
-                ("适用温区层", f("温区层")), ("关联 Look IDs", f("looks", "/"))] + D + tail
+                ("适用温区层", f("温区层")), ("关联 Look IDs", f("looks", "/")), ("品牌", f("品牌")),
+                ("场景", f("场景")), ("价格", _price_cell), ("购买链接", f("购买链接")),
+                ("检索描述", f("检索描述"))] + D + tail
     if ctype == "aesthetic":
         return [("ID", f("id")), ("类型", lambda fm: "审美概念"), ("名称", f("title")), ("别名", f("别名"))] + D + \
                [("roots", f("roots")), ("近邻", lambda fm: _cell(_neighbors(fm))), ("tier", f("tier"))]
@@ -1711,6 +2187,9 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check", help="校验结构化结果块 JSON")
     c.add_argument("file", help="JSON 文件路径，- 表示从 stdin 读")
+    c.add_argument("--hydrate", action="store_true", help="校验通过后只读回查 DATA 快照，拼出确定性的图文渲染元数据")
+    c.add_argument("--json", action="store_true", dest="as_json", help="以纯 JSON 输出校验结果（配合 --hydrate 可直接给 Dify / 前端消费）")
+    c.add_argument("--strict-media", action="store_true", help="配合 --hydrate：若有图片缺失或上游状态非 approved/featured，返回退出码 1")
     d = sub.add_parser("candidates", help="按硬约束列出合法候选")
     d.add_argument("--color", action="append", help="色系或同义词，可多次")
     d.add_argument("--category", action="append", help="品类，可多次")
@@ -1814,6 +2293,21 @@ def main(argv=None):
             raw = sys.stdin.read() if a.file == "-" else Path(a.file).read_text(encoding="utf-8")
             payload = json.loads(raw)
             code, reasons, notes = check(payload)
+            hydrated = hydrate_result(payload) if (code == 0 and a.hydrate) else None
+            if code == 0 and hydrated and a.strict_media and not hydrated["media_ready"]:
+                code = 1
+                reasons = reasons + hydrated["warnings"]
+            if a.as_json:
+                out_obj = {
+                    "ok": code == 0,
+                    "code": code,
+                    "notes": notes,
+                    "reasons": reasons,
+                }
+                if hydrated is not None:
+                    out_obj["hydrated"] = hydrated
+                print(json.dumps(out_obj, ensure_ascii=False, indent=2))
+                return code
             label = {0: "通过", 1: "不通过", 2: "输入错误"}[code]
             print(f"校验结果：{label}")
             for n in notes:
@@ -1823,6 +2317,21 @@ def main(argv=None):
             if code == 0:
                 extra = f" entities={payload.get('entity_ids')}" if payload.get("entity_ids") else ""
                 print(f"  ✔ looks={payload.get('look_ids') or []} items={payload.get('item_ids') or []} anchors={payload.get('anchor_item_ids') or []}{extra} 全部存在且满足硬约束")
+            if hydrated is not None:
+                print(f"【回表媒体信息】media_ready={hydrated['media_ready']}")
+                for lk in hydrated["looks"]:
+                    flag = "✔" if (lk["data_ready"] and lk["image_exists"]) else "⚠"
+                    print(f"  {flag} Look {lk['id']} | {lk['image_path'] or '无原图'} | {lk['source_page_url'] or '无来源页'}")
+                for it in hydrated["items"]:
+                    flag = "✔" if (it["data_ready"] and it["image_exists"]) else "⚠"
+                    print(f"  {flag} Item {it['id']} [{it['image_source']}] | {it['image_path'] or '无原图'} | {it['display_hint']}")
+                for ent in hydrated["entities"]:
+                    flag = "✔" if (ent["data_ready"] and ent["image_exists"]) else "⚠"
+                    print(f"  {flag} Entity {ent['id']} | {ent['image_path'] or '无原图'} | {ent['source_page_url'] or '无来源页'}")
+                for w in hydrated["warnings"]:
+                    print(f"  ⚠ {w}")
+                print("--- HYDRATED JSON ---")
+                print(json.dumps(hydrated, ensure_ascii=False, indent=2))
             return code
         if a.cmd == "match":
             raw = sys.stdin.read() if a.file == "-" else Path(a.file).read_text(encoding="utf-8")
@@ -1839,11 +2348,13 @@ def main(argv=None):
                 print(f"【单品库 · 查询 {k}】{label or '（无可比字段）'}")
                 if not rows:
                     print("  库里没有同品类单品")
-                for score, it, mc, mp, mw in rows:
-                    print(f"  {it['Item ID']} | {it['品类']} | 色系{mc} 层位{mp} 保暖{mw} | {it['主色_色系']}（{it['主色_具体']}）| {it['单品描述（版型+特征）']} | {it['材质与厚度属性']} | {it['适用温区层']} | Look {it['关联 Look IDs']}")
+                for score, it, mc, mp, mw, mpr in rows:
+                    price = it.get("价格") or "—"
+                    desc = it.get("检索描述") or "—"
+                    print(f"  {it['Item ID']} | {it['品类']} | 色系{mc} 层位{mp} 保暖{mw} 价格{mpr} | {it['主色_色系']}（{it['主色_具体']}）| {it['单品描述（版型+特征）']} | {it['材质与厚度属性']} | {it['适用温区层']} | {price} | 检索描述：{desc} | Look {it['关联 Look IDs']}")
             print(f"【Look 库】温区标记：✔ 覆盖 / △ 部分重叠 / ▽ 无交集 / – 未给温区" + (f"；按硬约束温区淘汰 {excluded} 套" if excluded else ""))
             for hits, mark, lk in look_rows:
-                print(f"  {lk['ID']} | 单品匹配分 {hits} | 温区{mark} {lk['温区']} | {lk['风格']} | {lk['适用场景']} | 痛点：{lk['解决的核心痛点']} | 避雷：{lk['避雷人群']} | {lk['文件路径']}")
+                print(f"  {lk['ID']} | 单品匹配分 {hits} | 温区{mark} {lk['温区']} | {lk['风格']} | {lk['适用场景']} | 痛点：{lk['解决的核心痛点']} | 避雷：{lk['避雷人群']} | 检索描述：{lk.get('检索描述') or '—'} | {lk['文件路径']}")
             if not look_rows and not any(r for *_, r in item_results):
                 print("库里没有符合条件的候选")
                 return 1

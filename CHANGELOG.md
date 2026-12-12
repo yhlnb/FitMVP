@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## V5 · 2026-12-12 · 人货匹配优先 + RAG / 知识沉淀双库（P1）
+
+- 设计稿 `docs/design-v5-commerce-rag.md`（两轮拷问对齐）：长期方向仍是多领域审美探索，当前先跑通穿搭人货匹配；RAG 库（`looks_db/`、`items_db/`，物品属性 + 风格 / 场景描述）与知识沉淀库（`concepts_db/` + 预留 `rules_db/`）分开；Dify 向量库放到后期（P2），先写好同步契约，不写代码。
+- `schema/cards.md`：Look、单品新增必填 `检索描述`；单品新增选填 `品牌`、`场景`、`价格`、`币种`、`购买链接`；索引新增对应列。库存、尺码暂不设字段。
+- `scripts/validate_ids.py`：`constraints.价格上限`（`match` 淘汰超限单品，价格为空 / 币种不同不淘汰但给说明；`check` 拦超限）；`lint` 查检索描述必填与禁用词、价格币种格式、占位链接；`check --hydrate` 价格回退到卡片值，占位链接清空并标 `link_ready: false`。测试 43 → 57 项全部通过。
+- `skills/01`、`skills/02`、`skills/03`、`CLAUDE.md`：同步上述字段与规则；推荐卡片加「购买信息」，价格、链接只取回表值，缺了写「价格待补」「链接待补」。
+
 ## V4 · 2026-12-09 · DATA 三项修复复核
 
 - DATA 修复了联调提出的三件事，复核结果：①39 张可用穿搭图的 v2 视觉字段全部补齐，DATA `lint` 0 警告（抽查 3 张看图，2 张完全准确，1 张备注的「墨绿」看起来更像炭灰）；②新增 `link-fitmvp` 写回 FitMVP 编号、`lint --fitmvp-root` 只读反向核对，用 44 张演练卡验证可识别 sha256 不符与 ID 漂移；③标签统一为概念 slug 并维护 `tag_aliases`，`domain-export` 输出 `concept_candidates`，13 件家居 / 建筑全部有审美概念候选。DATA 测试 17 项通过。
