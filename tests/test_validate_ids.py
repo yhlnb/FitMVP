@@ -138,7 +138,6 @@ class TestCheck(Repo):
         self.assertIn("文件路径不存在", out)
 
     def test_empty_result_fails(self):
-        # 已知限制：正确说出「库内缺口」时结果块为空，也会判不通过
         code, out = self.check({"constraints": {"温区": "12℃"}})
         self.assertEqual(code, 1)
         self.assertIn("结果块为空", out)
@@ -177,6 +176,25 @@ class TestCheck(Repo):
         self.assertEqual(ok, 0, out)
         bad, _ = self.check({"look_ids": ["061"], "anchor_item_ids": ["ITM-230"]})
         self.assertEqual(bad, 1)
+
+    def test_alt_items_allowed_only_for_real_color_gap(self):
+        # 库里没有黑色系外套：近似替代 ITM-204 可以通过，并提示回答里说明是近似色
+        ok, out = self.check({"constraints": {"色系": ["黑色系"], "品类": ["外套"]},
+                              "look_ids": ["061"], "alt_item_ids": ["ITM-204"]})
+        self.assertEqual(ok, 0, out)
+        self.assertIn("近似替代", out)
+        # 库里有藏青色系外套：不是缺口，不能用 alt_item_ids 绕开色系
+        bad, out = self.check({"constraints": {"色系": ["藏青色系"], "品类": ["外套"]},
+                               "look_ids": ["061"], "alt_item_ids": ["ITM-204"]})
+        self.assertEqual(bad, 1)
+        self.assertIn("不是缺口", out)
+
+    def test_alt_items_still_check_category_and_look(self):
+        bad, out = self.check({"constraints": {"色系": ["黑色系"], "品类": ["外套"]},
+                               "look_ids": ["061"], "alt_item_ids": ["ITM-207", "ITM-210"]})
+        self.assertEqual(bad, 1)
+        self.assertIn("不满足硬约束品类", out)
+        self.assertIn("无交集", out)
 
     def test_banned_words_in_copy_fail(self):
         base = {"look_ids": ["061"], "item_ids": ["ITM-204"]}

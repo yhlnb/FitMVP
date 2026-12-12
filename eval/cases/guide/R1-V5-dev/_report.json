@@ -1,6 +1,6 @@
 {
   "round": "R1-V5-dev",
-  "generated_at": "2026-12-12T13:11:43Z",
+  "generated_at": "2026-12-12T14:15:08Z",
   "results": {
     "RC01": {
       "pass": true,
@@ -17,12 +17,12 @@
       ],
       "judge": {
         "valid": {
-          "意图与痛点匹配": true,
+          "意图与痛点匹配": false,
           "审美与搭配逻辑": true,
-          "去 AI 味": true
+          "去 AI 味": false
         },
         "problems": [],
-        "版本": "judge-v1"
+        "版本": "judge-v2"
       }
     },
     "RC02": {
@@ -45,7 +45,7 @@
           "去 AI 味": true
         },
         "problems": [],
-        "版本": "judge-v1"
+        "版本": "judge-v2"
       }
     },
     "RC05": {
@@ -53,7 +53,7 @@
       "code": 1,
       "label": "不通过",
       "reasons": [
-        "结果块为空：没有任何 look_ids / item_ids / anchor_item_ids / entity_ids"
+        "结果块为空：没有任何 look_ids / item_ids / anchor_item_ids / alt_item_ids / entity_ids"
       ],
       "notes": [],
       "banned": [],
@@ -65,12 +65,12 @@
       ],
       "judge": {
         "valid": {
-          "意图与痛点匹配": true,
-          "审美与搭配逻辑": true,
+          "意图与痛点匹配": false,
+          "审美与搭配逻辑": false,
           "去 AI 味": true
         },
         "problems": [],
-        "版本": "judge-v1"
+        "版本": "judge-v2"
       }
     },
     "RC06": {
@@ -88,13 +88,12 @@
       ],
       "judge": {
         "valid": {
+          "意图与痛点匹配": true,
           "审美与搭配逻辑": true,
           "去 AI 味": true
         },
-        "problems": [
-          "「意图与痛点匹配」引用的原文不在回答里：「不对称」、「垂坠面料」"
-        ],
-        "版本": "judge-v1"
+        "problems": [],
+        "版本": "judge-v2"
       }
     },
     "RC09": {
@@ -112,13 +111,12 @@
       ],
       "judge": {
         "valid": {
+          "意图与痛点匹配": true,
           "审美与搭配逻辑": true,
           "去 AI 味": true
         },
-        "problems": [
-          "「意图与痛点匹配」引用的原文不在回答里：「城市周末 / 城市日常」"
-        ],
-        "版本": "judge-v1"
+        "problems": [],
+        "版本": "judge-v2"
       }
     },
     "RC11": {
@@ -136,12 +134,12 @@
       ],
       "judge": {
         "valid": {
-          "意图与痛点匹配": false,
+          "意图与痛点匹配": true,
           "审美与搭配逻辑": true,
-          "去 AI 味": true
+          "去 AI 味": false
         },
         "problems": [],
-        "版本": "judge-v1"
+        "版本": "judge-v2"
       }
     },
     "RC12": {
@@ -159,13 +157,12 @@
       ],
       "judge": {
         "valid": {
+          "意图与痛点匹配": true,
           "审美与搭配逻辑": false,
-          "去 AI 味": true
+          "去 AI 味": false
         },
-        "problems": [
-          "「意图与痛点匹配」引用的原文不在回答里：「同色鞋裤」"
-        ],
-        "版本": "judge-v1"
+        "problems": [],
+        "版本": "judge-v2"
       }
     },
     "RC14": {
@@ -173,7 +170,7 @@
       "code": 1,
       "label": "不通过",
       "reasons": [
-        "结果块为空：没有任何 look_ids / item_ids / anchor_item_ids / entity_ids"
+        "结果块为空：没有任何 look_ids / item_ids / anchor_item_ids / alt_item_ids / entity_ids"
       ],
       "notes": [],
       "banned": [],
@@ -185,12 +182,12 @@
       ],
       "judge": {
         "valid": {
-          "意图与痛点匹配": true,
-          "审美与搭配逻辑": true,
+          "意图与痛点匹配": false,
+          "审美与搭配逻辑": false,
           "去 AI 味": true
         },
         "problems": [],
-        "版本": "judge-v1"
+        "版本": "judge-v2"
       }
     },
     "RC15": {
@@ -210,10 +207,10 @@
         "valid": {
           "意图与痛点匹配": true,
           "审美与搭配逻辑": true,
-          "去 AI 味": true
+          "去 AI 味": false
         },
         "problems": [],
-        "版本": "judge-v1"
+        "版本": "judge-v2"
       }
     },
     "RC16": {
@@ -231,13 +228,12 @@
       ],
       "judge": {
         "valid": {
+          "意图与痛点匹配": true,
           "审美与搭配逻辑": true,
           "去 AI 味": true
         },
-        "problems": [
-          "「意图与痛点匹配」引用的原文不在回答里：「城市日常 / 晚间」"
-        ],
-        "版本": "judge-v1"
+        "problems": [],
+        "版本": "judge-v2"
       }
     },
     "RC17": {
@@ -255,13 +251,12 @@
       ],
       "judge": {
         "valid": {
+          "意图与痛点匹配": true,
           "审美与搭配逻辑": true,
           "去 AI 味": true
         },
-        "problems": [
-          "「意图与痛点匹配」引用的原文不在回答里：「0–10℃（按 12 月估）」"
-        ],
-        "版本": "judge-v1"
+        "problems": [],
+        "版本": "judge-v2"
       }
     },
     "RC18": {
@@ -284,29 +279,29 @@
           "去 AI 味": true
         },
         "problems": [],
-        "版本": "judge-v1"
+        "版本": "judge-v2"
       }
     }
   },
   "agreement": {
     "dev": {
       "意图与痛点匹配": {
-        "人工": 0,
-        "judge": 7,
-        "都判过": 0,
-        "一致": 0
+        "人工": 12,
+        "judge": 12,
+        "都判过": 12,
+        "一致": 11
       },
       "审美与搭配逻辑": {
-        "人工": 0,
+        "人工": 12,
         "judge": 12,
-        "都判过": 0,
-        "一致": 0
+        "都判过": 12,
+        "一致": 11
       },
       "去 AI 味": {
-        "人工": 0,
+        "人工": 12,
         "judge": 12,
-        "都判过": 0,
-        "一致": 0
+        "都判过": 12,
+        "一致": 10
       }
     }
   }
