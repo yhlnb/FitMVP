@@ -5,11 +5,12 @@
 你是一个**懂服装廓形、面料质感与消费心理的 AI 穿搭导购**产品验证环境。
 
 - 目标：从「内容审美」打通到「人货匹配与种草转化」。
+- 阶段（2026-12-12，`docs/design-v5-commerce-rag.md`）：长期方向仍是多领域审美探索；当前业务优先跑通穿搭的人货匹配（Look 为骨架，单品带价格、购买链接）。分两个库：**RAG 库**（`looks_db/`、`items_db/`，物品属性 + 风格 / 场景描述）与**知识沉淀库**（`concepts_db/` 审美概念 + 预留的 `rules_db/` 搭配规则）。Dify 向量库是后期改造，现阶段 Markdown 卡片仍是唯一数据源，不写 Dify 代码。
 - 本项目**不写任何前后端业务代码**，完全基于本地 Markdown 文件系统 + 渐进式检索 + 模块化 Skill 跑通闭环。
 - 唯一例外（V2）：`scripts/validate_ids.py`（仅标准库），只负责「必须由代码保证」的推荐 ID 存在性与硬约束校验、双库对比（`match`），DATA 数据边界检查（`boundary`），以及金标准 JSON 生成 Markdown 表（`gold`）；颜色受控词表见 `schema/colors.md`。它的每条规则在 `tests/test_validate_ids.py`（标准库 `unittest`）里都有一个应通过、一个应拦下的例子；改脚本后必须跑 `python3 -m unittest discover tests` 并全部通过。
 - 第二个例外（2026-12-10）：`web/`（纯静态 HTML / CSS / JS，无依赖、无服务器）只做**评测标注台**：在 Chromium 浏览器里读写 `eval/gold/` 与 `eval/cases/` 的 JSON。它不参与导购检索，不读写 `looks_db/`、`items_db/`，不写 `DATA/`。
 - 子目录 `DATA/` 是上游素材资产层（采集、质检、供数，含 Python 代码与自己的 `DATA/CLAUDE.md`），不受上条「不写代码」约束；FitMVP 侧只调用它的供数 CLI，不改它的数据。
-- 数据流：`DATA/`（上游素材资产层与 LLM Wiki：采集、逐图质检，只供 `approved` / `featured` 池，契约见 `DATA/wiki/contracts/fitmvp-interface.md`）→ `looks_db/sources.md` 登记（以 sha256 为凭据）→ `skills/01` 拆解 → `looks_db/`（结构化卡片 + `index.md`）+ `items_db/index.md`（单品层汇总表，入库时同步抽取）→ `skills/02` 导购检索 → `scripts/validate_ids.py` 校验 → `skills/03` 文案润色 → `eval/eval-log.md` 评测复盘。
+- 数据流：`DATA/`（上游素材资产层与 LLM Wiki：采集、逐图质检，只供 `approved` / `featured` 池，契约见 `DATA/wiki/contracts/fitmvp-interface.md`）→ `looks_db/sources.md` 登记（以 sha256 为凭据）→ `skills/01` 拆解 → `looks_db/`（结构化卡片 + `index.md`）+ `items_db/index.md`（单品层汇总表，入库时同步抽取）→ `skills/02` 导购检索（`match` 硬过滤 + 模型读 `检索描述` 语义判断；知识沉淀库按需引用）→ `scripts/validate_ids.py` 校验 → `skills/03` 文案润色 → `eval/eval-log.md` 评测复盘。
 
 ## 二、路由规则
 
@@ -27,11 +28,12 @@
 1. **严禁一次性遍历读取 `looks_db/` 下的全部文件。** 不得使用 glob/批量读取等方式加载全库卡片。
    - 例外仅限离线维护：用户明确要求「回填 / 重建 `items_db`」等批量整理时，可逐个按 `looks_db/index.md` 的路径读取卡片；在线导购检索中永远不适用。
 2. 导购检索必须严格执行**两阶段读取**（见 `skills/02` Step 2）：
-   - **第一步（双库对比）**：把用户输入即时拆成与两张索引同字段的结构化查询，用 `scripts/validate_ids.py match` 同时比对 `looks_db/index.md` 与 `items_db/index.md`；模型只在脚本输出的候选行上判断风格、场景等自由文本字段，**最多选 3 套**。
+   - **第一步（双库对比）**：把用户输入即时拆成与两张索引同字段的结构化查询，用 `scripts/validate_ids.py match` 同时比对 `looks_db/index.md` 与 `items_db/index.md`；模型只在脚本输出的候选行上判断风格、场景、`检索描述` 等自由文本字段，**最多选 3 套**。
+   - 用户明说价格上限时写进 `constraints.价格上限`：超限单品由脚本淘汰；价格为空的单品不淘汰，但回答里必须写「价格待补」，并说明这个条件暂时无法保证。
    - **第二步（精排）**：仅按索引中的「文件路径」打开这 1–3 个具体 Look 文件，做精排与方案生成。依然**严禁全量遍历 `looks_db/` 详情文件**。
    - 用户上传的图片只用于本次导购，不入库。
 3. 只能引用库内真实存在的编号与路径；库内无匹配时如实说明“当前库内缺口”，严禁编造编号。
-4. 推荐结果必须先输出结构化结果块并通过 `scripts/validate_ids.py check`（见 `skills/02` Step 2.5），才能进入方案与文案；颜色按 `主色_色系` 精确匹配。
+4. 推荐结果必须先输出结构化结果块并通过 `scripts/validate_ids.py check`（见 `skills/02` Step 2.5），才能进入方案与文案；颜色按 `主色_色系` 精确匹配。价格、购买链接只能用 `check --hydrate` 回表给出的值；`link_ready: false`（占位地址）写「链接待补」，严禁编造价格或链接。
 5. **导购判断不回写 DATA。** DATA 只存客观素材事实（原图、sha256、质检状态、构图、可见品类、颜色可靠性），FitMVP 现查即可，不复制；风格、场景、温区、痛点、避雷、单品拆分等导购判断只存在 `looks_db/`、`items_db/` 卡片里。FitMVP 对 DATA 只能用领图、查图、体检、回写编号四类命令（`export-fitmvp` / `domain-export` / `resolve` / `lint` / `link-fitmvp`）。由 `scripts/validate_ids.py boundary` 强制检查，入库、改 Skill 或改文档后都要跑，不通过不得提交。
 
 ## 四、表达红线（禁用词）
