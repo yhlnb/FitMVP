@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-12 · DATA 回写 FitMVP 编号（link-fitmvp）
+
+- 跑 `src.wiki.manager link-fitmvp --from-fitmvp-root ..`，从 FitMVP 卡片 frontmatter 读 `源ID` / `sha256`，把 42 条编号写回 DATA `downstream_refs.fitmvp`：29 张 Look（`supplied:2026-12-10` → `061`–`089`）、13 张概念卡（`AES-001`–`013`）。
+- 账本里这 42 条的 `curated_at` 随之刷新为本次时间（CLI 行为，质检结论不变）；`wiki/` 各页只改自动同步时间。
+- DATA `lint --fitmvp-sources --fitmvp-root` 从 0 error / 42 warning 降到 0 / 0；`boundary`、`gold`、unittest 通过。
+
 ## 2026-12-12 · DATA 单品图池全量质检与 Wiki 同步
 
 - 完成 `DATA/` 单品图池（`items`，共 107 条）剩余 101 条待审素材的逐张看图质检，待审队列清零（`featured` 70 / `approved` 13 / `rejected` 24，可用池 `fitmvp_ready_items` 83 条）。
