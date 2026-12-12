@@ -27,6 +27,7 @@ const S = {
   round: { "guide-run": "", "intent-run": "" },
   onlyTodo: false,
   src: "",
+  split: "",         // 划分筛选：""、"dev"、"test"
   current: {},       // current[view] = id
   focusDim: 0,
   voids: {},         // 本次会话改判前的旧印：voids["view|round|id|dim"] = [true/false…]
@@ -121,9 +122,23 @@ const dimsOf = (view) => (view === "guide-run" ? GUIDE_DIMS : INTENT_DIMS);
 const runData = (view) => S.runs[view]?.[S.round[view]];
 const goldFor = (view, id) => S.gold[view === "guide-run" ? "guide-gold" : "intent-gold"][id];
 
-function verdicts(view, obj) {
-  const v = obj?.label?.["判定"] || {};
-  return dimsOf(view).map((d) => (v[d] === true ? true : v[d] === false ? false : null));
+// 这道题判不判某一维：导购题只有「入口」以「图片」开头才判视觉解析准度（与 validate_ids.py 一致）
+function applies(view, id, dim) {
+  if (view !== "guide-run" || dim !== "视觉解析准度") return true;
+  return String(goldFor(view, id)?.["入口"] || "").startsWith("图片");
+}
+
+// 人工判定：true / false / null（未判）/ "na"（这道题不判这一维）
+function verdicts(view, id) {
+  const v = runData(view)?.files[id]?.label?.["判定"] || {};
+  return dimsOf(view).map((d) => (!applies(view, id, d) ? "na" : v[d] === true ? true : v[d] === false ? false : null));
+}
+
+// judge 判定：只认 _report.json 里校验通过的（引文核对过），没有报告时不显示
+function judgeOf(view, id) {
+  const j = runData(view)?.report?.results?.[id]?.judge;
+  const raw = runData(view)?.files[id]?.judge;
+  return { valid: j?.valid || {}, problems: j?.problems || [], reasons: raw?.["理由"] || {}, version: raw?.["版本"] || j?.["版本"] || "", stale: !!raw && !j };
 }
 
 function items(view) {
@@ -140,9 +155,10 @@ function items(view) {
   return ids.filter((id) => {
     if (S.src === "真实" && !isReal(src(id))) return false;
     if (S.src === "合成" && isReal(src(id))) return false;
+    if (S.split && (view.endsWith("-gold") ? S.gold[view][id] : goldFor(view, id))?.["划分"] !== S.split) return false;
     if (S.onlyTodo) {
       if (view.endsWith("-gold")) return S.gold[view][id]?.["状态"] !== "已确认";
-      return verdicts(view, runData(view).files[id]).some((x) => x === null);
+      return verdicts(view, id).some((x) => x === null);
     }
     return true;
   });
@@ -207,7 +223,7 @@ function renderRail(list) {
   } else {
     const r = runData(v);
     const all = r ? Object.values(r.files) : [];
-    const todo = all.filter((o) => verdicts(v, o).some((x) => x === null)).length;
+    const todo = (r ? Object.keys(r.files) : []).filter((id) => verdicts(v, id).some((x) => x === null)).length;
     head = `<div class="grp"><span><b>${esc(S.round[v] || "—")}</b> <span class="num">${all.length}</span> 道</span><span class="num">未判定 ${todo}</span></div>`;
   }
   const rows = list.map((id) => {
@@ -219,7 +235,7 @@ function renderRail(list) {
     } else {
       const o = runData(v).files[id];
       q = goldFor(v, id)?.["问题"] ?? o?.query ?? "";
-      badge = `<span class="dots">${verdicts(v, o).map((x) => `<span class="dot ${x === true ? "ok" : x === false ? "no" : ""}"></span>`).join("")}</span>`;
+      badge = `<span class="dots">${verdicts(v, id).map((x) => `<span class="dot ${x === true ? "ok" : x === false ? "no" : x === "na" ? "na" : ""}"></span>`).join("")}</span>`;
     }
     return `<button class="row" data-id="${esc(id)}" aria-current="${id === S.current[v]}"><span class="eye"></span><span class="id num">${esc(id)}</span><span class="q">${esc(q)}</span>${badge}</button>`;
   }).join("");
@@ -232,7 +248,11 @@ function renderMain() {
   if (v.endsWith("-run") && !S.round[v]) { main.innerHTML = emptyRuns(v); return; }
   if (!id) { main.innerHTML = `<div class="empty"><h2>没有可显示的题</h2><p>${S.onlyTodo ? "全部判完了。关掉「只看未判定 / 只看待确认」可以回看。" : "这个视图里还没有题目文件。"}</p></div>`; return; }
   if (v.endsWith("-gold")) main.innerHTML = goldCard(v, id);
-  else if (v === "guide-run") main.innerHTML = guideCard(id);
+  else if (v === "guide-run") {
+    const vs = verdicts(v, id);
+    while (vs[S.focusDim] === "na" && S.focusDim < vs.length - 1) S.focusDim++; // 文字题跳过视觉解析准度
+    main.innerHTML = guideCard(id);
+  }
   else main.innerHTML = intentCard(id);
   main.scrollTop = 0;
   hydrateImages(main);
@@ -258,7 +278,7 @@ function guideCard(id) {
   const rep = r.report?.results?.[id];
   const ids = [...(o.look_ids || []).map((x) => `#${x}`), ...(o.item_ids || []), ...(o.anchor_item_ids || []).map((x) => `锚 ${x}`)];
   return `<article class="tag">
-    ${metaLine([`<span class="num">${esc(id)}${g["意图"] ? " · " + esc(g["意图"]) : ""}</span>`, esc(g["入口"]), g["来源"] && `来源 ${esc(g["来源"])}`, esc(g["状态"]), dash(g["硬约束"]) && `硬约束 ${esc(g["硬约束"])}`, dash(g["明说痛点"]) && `痛点 ${esc(g["明说痛点"])}`])}
+    ${metaLine([`<span class="num">${esc(id)}${g["意图"] ? " · " + esc(g["意图"]) : ""}</span>`, esc(g["入口"]), g["来源"] && `来源 ${esc(g["来源"])}`, g["划分"] && esc(g["划分"]), esc(g["状态"]), dash(g["硬约束"]) && `硬约束 ${esc(g["硬约束"])}`, dash(g["明说痛点"]) && `痛点 ${esc(g["明说痛点"])}`])}
     <h1>${esc(g["问题"] || o.query || id)}</h1>
     <div class="split">
       <div><div class="lab">期望行为</div><div class="text">${esc(g["期望行为"] || "金标准里没有这道题")}</div>
@@ -295,7 +315,7 @@ function intentCard(id) {
     return `<div class="k">${f}</div><div>${esc(g[f] ?? "—")}</div><div class="mid">${ok === null ? "" : `<span class="mark ${ok ? "" : "no"}" title="${esc(res.msg)}" aria-label="${ok ? "一致" : "不一致"}"></span>`}</div><div>${shown}</div>`;
   }).join("");
   return `<article class="tag">
-    ${metaLine([`<span class="num">${esc(id)}</span>`, g["来源"] && `来源 ${esc(g["来源"])}`, esc(g["状态"])])}
+    ${metaLine([`<span class="num">${esc(id)}</span>`, g["来源"] && `来源 ${esc(g["来源"])}`, g["划分"] && esc(g["划分"]), esc(g["状态"])])}
     <h1>${esc(g["问题"] || id)}</h1>
     <div class="fields"><div class="head"></div><div class="head">金标准</div><div class="head"></div><div class="head">模型输出 · ${esc(S.round["intent-run"])}</div>${rows}</div>
     <div class="split" style="margin-top:4px"><div><div class="lab">期望概念 / 备注</div><div class="text">${esc(g["期望概念 / 备注"] || "—")}</div></div><div class="line"></div>
@@ -323,11 +343,24 @@ function angle(id, dim, val) {
   return (h % 13) - 9; // -9°…3°
 }
 
+// judge 的判定只在人工判过这一维之后才显示，避免先看 judge 再判、一致率虚高
+function judgeTag(view, id, d, human) {
+  if (view !== "guide-run") return "";
+  const j = judgeOf(view, id);
+  if (!(d in j.valid) && !j.problems.some((p) => p.includes(`「${d}」`)) && !j.stale) return "";
+  if (human === null) return `<div class="jg hidden">judge 已判，你判完后显示</div>`;
+  if (j.stale) return `<div class="jg">有 judge 结果，重跑 <code>validate_ids.py report</code> 后显示</div>`;
+  if (!(d in j.valid)) return `<div class="jg void-j">judge 这一维作废：${esc(j.problems.find((p) => p.includes(`「${d}」`)))}</div>`;
+  const jv = j.valid[d], clash = jv !== human;
+  return `<div class="jg ${clash ? "clash" : ""}"><b class="${jv ? "okc" : "noc"}">judge ${jv ? "合" : "否"}</b>${clash ? "<span class=\"flag\">与你不同</span>" : ""}<span>${esc(j.reasons[d] || "")}</span><span class="ver">${esc(j.version)}</span></div>`;
+}
+
 function judgeRows(view, id, o) {
   const dims = dimsOf(view);
-  const vs = verdicts(view, o);
+  const vs = verdicts(view, id);
   const why = o.label?.["理由"] || {};
   return `<div class="judge">${dims.map((d, i) => {
+    if (vs[i] === "na") return `<div class="j na" data-dim="${i}"><span class="d">${dims.length > 1 ? `<span class="num">${i + 1}</span>` : ""}${esc(d)}</span><span class="na-note">文字题不判这一维</span><span></span></div>`;
     const vk = `${view}|${S.round[view]}|${id}|${d}`;
     const old = (S.voids[vk] || []).map((x, n) => `<span class="void ${x ? "ok" : "no"}" style="--r:${angle(id, d, n + 7)}deg" title="本次会话改判前的「${x ? "合" : "否"}」" aria-label="已作废的旧判定：${x ? "合" : "否"}">${x ? "合" : "否"}</span>`).join("");
     return `<div class="j ${i === S.focusDim ? "focus" : ""}" data-dim="${i}">
@@ -336,7 +369,7 @@ function judgeRows(view, id, o) {
       <span class="seals">${old}
         <button class="seal ok ${vs[i] === true ? "on" : ""}" data-dim="${i}" data-val="1" style="--r:${angle(id, d, 1)}deg" aria-pressed="${vs[i] === true}" aria-label="${esc(d)}：合（达标）">合</button>
         <button class="seal no ${vs[i] === false ? "on" : ""}" data-dim="${i}" data-val="0" style="--r:${angle(id, d, 0)}deg" aria-pressed="${vs[i] === false}" aria-label="${esc(d)}：否（不达标）">否</button>
-      </span></div>`;
+      </span>${judgeTag(view, id, d, vs[i])}</div>`;
   }).join("")}</div>`;
 }
 
@@ -350,7 +383,7 @@ function goldCard(v, id) {
   const cols = GOLD_COLS[v].filter((c) => !["编号", "状态", "问题"].includes(c));
   const confirmed = g["状态"] === "已确认";
   return `<article class="tag">
-    ${metaLine([`<span class="num">${esc(id)}</span>`, `来源 ${esc(g["来源"])}`, esc(g["状态"])])}
+    ${metaLine([`<span class="num">${esc(id)}</span>`, `来源 ${esc(g["来源"])}`, g["划分"] && `划分 ${esc(g["划分"])}`, esc(g["状态"])])}
     <h1>${esc(g["问题"])}</h1>
     <div class="edit">
       <label for="f-问题">问题</label><textarea id="f-问题" data-col="问题" rows="1">${esc(g["问题"])}</textarea>
@@ -398,16 +431,23 @@ function tally(view) {
   const groups = { 真实: {}, 合成: {} };
   for (const k of Object.keys(groups)) for (const d of [...dims, "全部达标"]) groups[k][d] = { ok: 0, no: 0, todo: 0 };
   let script = { 真实: [0, 0], 合成: [0, 0] };
+  const agree = Object.fromEntries(dims.map((d) => [d, { both: 0, same: 0 }]));
   for (const [id, o] of Object.entries(r.files)) {
     if (o.__error) continue;
+    if (S.split && goldFor(view, id)?.["划分"] !== S.split) continue;
     const g = isReal(goldFor(view, id)?.["来源"]) ? "真实" : "合成";
-    const vs = verdicts(view, o);
-    dims.forEach((d, i) => groups[g][d][vs[i] === true ? "ok" : vs[i] === false ? "no" : "todo"]++);
+    const vs = verdicts(view, id);
+    const jv = judgeOf(view, id).valid;
+    dims.forEach((d, i) => {
+      if (vs[i] === "na") return;
+      groups[g][d][vs[i] === true ? "ok" : vs[i] === false ? "no" : "todo"]++;
+      if (typeof vs[i] === "boolean" && d in jv) { agree[d].both++; agree[d].same += jv[d] === vs[i]; }
+    });
     groups[g]["全部达标"][vs.includes(false) ? "no" : vs.includes(null) ? "todo" : "ok"]++;
     const rep = r.report?.results?.[id];
     if (rep) script[g][rep.pass ? 0 : 1]++;
   }
-  return { dims, groups, script };
+  return { dims, groups, script, agree };
 }
 
 function renderSummary() {
@@ -415,15 +455,16 @@ function renderSummary() {
   const block = (view) => {
     const t = tally(view);
     if (!t) return `<h2>${VIEW_LABEL[view]}</h2><p>还没有轮次。</p>`;
+    const withJudge = view === "guide-run";
     const rows = [...t.dims, "全部达标"].map((d) => `<tr><td>${esc(d)}</td>${["真实", "合成"].map((g) => {
       const c = t.groups[g][d];
       return `<td class="n okc">${c.ok}</td><td class="n noc">${c.no}</td><td class="n">${c.todo}</td>`;
-    }).join("")}</tr>`).join("");
-    return `<h2>${VIEW_LABEL[view]} · ${esc(S.round[view])}</h2>
-      <table><tr><th>维度</th><th>真实 · 合</th><th>真实 · 否</th><th>真实 · 未判</th><th>合成 · 合</th><th>合成 · 否</th><th>合成 · 未判</th></tr>${rows}
-      <tr><td>脚本判定</td><td class="n okc">${t.script["真实"][0]}</td><td class="n noc">${t.script["真实"][1]}</td><td></td><td class="n okc">${t.script["合成"][0]}</td><td class="n noc">${t.script["合成"][1]}</td><td></td></tr></table>`;
+    }).join("")}${withJudge ? `<td class="n">${t.agree[d] ? `${t.agree[d].same} / ${t.agree[d].both}` : ""}</td>` : ""}</tr>`).join("");
+    return `<h2>${VIEW_LABEL[view]} · ${esc(S.round[view])}${S.split ? ` · 只看 ${esc(S.split)}` : ""}</h2>
+      <table><tr><th>维度</th><th>真实 · 合</th><th>真实 · 否</th><th>真实 · 未判</th><th>合成 · 合</th><th>合成 · 否</th><th>合成 · 未判</th>${withJudge ? "<th>judge 一致 / 都判过</th>" : ""}</tr>${rows}
+      <tr><td>脚本判定</td><td class="n okc">${t.script["真实"][0]}</td><td class="n noc">${t.script["真实"][1]}</td><td></td><td class="n okc">${t.script["合成"][0]}</td><td class="n noc">${t.script["合成"][1]}</td><td></td>${withJudge ? "<td></td>" : ""}</tr></table>`;
   };
-  main.innerHTML = `<div class="sum"><p>通过率以真实题为准；合成题只是种子。改轮次请到对应的运行视图里切换。</p>${block("guide-run")}${block("intent-run")}</div>`;
+  main.innerHTML = `<div class="sum"><p>通过率以真实题为准；合成题只是种子。改轮次请到对应的运行视图里切换。judge 是否「可信」看 <code>validate_ids.py agreement</code>（跨轮次、只算 dev）。</p>${block("guide-run")}${block("intent-run")}</div>`;
 }
 
 function exportData() {
@@ -440,9 +481,10 @@ function exportData() {
     const r = runData(v);
     if (!r) return;
     data = { round: S.round[v], exported_at: new Date().toISOString(), cases: Object.keys(r.files).sort(byId).map((id) => {
-      const o = r.files[id], g = goldFor(v, id) || {}, vs = verdicts(v, o), rep = r.report?.results?.[id];
-      return { 编号: id, 问题: g["问题"], 来源: g["来源"], 金标准状态: g["状态"], 脚本判定: rep ? rep.pass : null,
-        判定: Object.fromEntries(dimsOf(v).map((d, i) => [d, vs[i]])), 理由: o.label?.["理由"] || {}, 备注: o.label?.["备注"] || "" };
+      const o = r.files[id], g = goldFor(v, id) || {}, vs = verdicts(v, id), rep = r.report?.results?.[id];
+      return { 编号: id, 问题: g["问题"], 来源: g["来源"], 划分: g["划分"], 金标准状态: g["状态"], 脚本判定: rep ? rep.pass : null,
+        判定: Object.fromEntries(dimsOf(v).map((d, i) => [d, vs[i] === "na" ? "不适用" : vs[i]])), 理由: o.label?.["理由"] || {}, 备注: o.label?.["备注"] || "",
+        ...(v === "guide-run" ? { judge: judgeOf(v, id).valid } : {}) };
     }) };
     name = `${v}-${S.round[v]}-${stamp}.json`;
   }
@@ -459,6 +501,7 @@ function stamp(dimIdx, val) {
   const o = runData(v).files[id];
   if (o.__error) return;
   const d = dimsOf(v)[dimIdx];
+  if (!applies(v, id, d)) return;
   o.label ??= {}; o.label["判定"] ??= {};
   const prev = o.label["判定"][d];
   const next = prev === val ? null : val; // 再按一次同一枚章 = 撤销
@@ -482,7 +525,7 @@ function move(step, onlyTodo = false) {
   for (let n = 0; n < list.length; n++) {
     i = (i + step + list.length) % list.length;
     const id = list[i];
-    if (!onlyTodo || (S.view.endsWith("-run") ? verdicts(S.view, runData(S.view).files[id]).some((x) => x === null) : S.gold[S.view][id]?.["状态"] !== "已确认")) break;
+    if (!onlyTodo || (S.view.endsWith("-run") ? verdicts(S.view, id).some((x) => x === null) : S.gold[S.view][id]?.["状态"] !== "已确认")) break;
   }
   S.current[S.view] = list[i]; S.focusDim = 0;
   renderRail(list); renderMain();
@@ -537,6 +580,7 @@ document.addEventListener("click", async (e) => {
 document.addEventListener("change", async (e) => {
   if (e.target.id === "round") { S.round[S.view] = e.target.value; await loadRound(S.view, e.target.value); render(); }
   if (e.target.id === "f-src") { S.src = e.target.value; render(); }
+  if (e.target.id === "f-split") { S.split = e.target.value; render(); }
 });
 
 document.addEventListener("focusout", (e) => {

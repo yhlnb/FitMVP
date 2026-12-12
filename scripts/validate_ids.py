@@ -94,8 +94,15 @@
 
 8) 轮次报告（给 web/ 标注台）：
      python3 scripts/validate_ids.py report eval/cases/guide/R1/
-   目录里 G*.json 按金标准逐字段比对，RC*.json 跑 check；结果写到该目录的 _report.json。
+   目录里 G*.json 按金标准逐字段比对，RC*.json 跑 check 并查回答里的禁用词；结果写到该目录的 _report.json。
    文件里的 "label"（人工标注）不影响脚本判定。每轮跑完模型、改完结果块后重跑一次。
+   V6：RC*.json 有 "judge"（skills/04 写）时校验格式，并核对理由里「」引用的原文确实在回答里，
+   不合格的维度作废；按划分（dev / test，test 待确认的不计入）统计 judge 与人工的一致数。
+
+8b) judge 一致率（V6）：
+     python3 scripts/validate_ids.py agreement
+   扫 eval/cases/guide/ 下所有轮次，只算 dev 题，按 judge 版本分组；某一维双方都判过 ≥ 20 题、
+   一致率 ≥ 85% 记为「可信」（docs/design-v6-eval.md 4.4）。
 
 9) 数据边界（导购判断不回写 DATA）：
      python3 scripts/validate_ids.py boundary
@@ -1943,6 +1950,118 @@ def run_intent(out_dir, include_all, threshold):
 
 # ---------- CLI ----------
 
+# ---------- V6 LLM-judge：格式与引文校验、与人工的一致率 ----------
+
+# 导购 4 维（eval/eval-log.md 第一节；docs/design-v6-eval.md 第三节）。视觉解析准度只判图片入口的题。
+GUIDE_DIMS = ("视觉解析准度", "意图与痛点匹配", "审美与搭配逻辑", "去 AI 味")
+JUDGE_VERSION_RE = re.compile(r"^judge-v\d+$")
+JUDGE_QUOTE_RE = re.compile(r"「([^」]+)」")
+JUDGE_ABSENT = "【未提及】"
+JUDGE_TRUST_MIN = 20      # dev 上双方都判过的题数下限
+JUDGE_TRUST_RATE = 0.85   # 一致率下限
+
+
+def guide_dims_for(gold_row):
+    """这道导购题要判哪几维：入口以「图片」开头才判视觉解析准度。"""
+    if gold_row and str(gold_row.get("入口", "")).startswith("图片"):
+        return GUIDE_DIMS
+    return GUIDE_DIMS[1:]
+
+
+def _squash(text):
+    """比对引文用：去空白和 Markdown 记号（** ` #）。"""
+    return re.sub(r"[\s*`#]+", "", str(text or ""))
+
+
+def validate_judge(judge, answer, dims):
+    """校验运行结果里的 judge 块。返回 (有效判定 {维度: bool}, 问题列表)。
+    每一维的理由必须有「」引用且逐字出现在回答里（可用 … 截断），或写【未提及】；
+    不合格的维度作废，不计入一致率。版本号不合格时整块作废。"""
+    if not isinstance(judge, dict):
+        return {}, ["judge 必须是对象"]
+    problems = []
+    ver = judge.get("版本")
+    if not isinstance(ver, str) or not JUDGE_VERSION_RE.match(ver):
+        return {}, [f"版本「{ver}」不合格，要写成 judge-v1 这样"]
+    verdicts, reasons = judge.get("判定"), judge.get("理由", {})
+    if not isinstance(verdicts, dict) or not isinstance(reasons, dict):
+        return {}, ["判定、理由必须是对象"]
+    ans = _squash(answer)
+    valid = {}
+    for d, v in verdicts.items():
+        if d not in GUIDE_DIMS:
+            problems.append(f"未知维度「{d}」")
+            continue
+        if d not in dims:
+            problems.append(f"「{d}」不适用于这道题（文字入口不判视觉解析准度）")
+            continue
+        if not isinstance(v, bool):
+            problems.append(f"「{d}」只能判 true 或 false")
+            continue
+        why = str(reasons.get(d) or "")
+        quotes = JUDGE_QUOTE_RE.findall(why)
+        if not quotes and JUDGE_ABSENT not in why:
+            problems.append(f"「{d}」的理由没有用「」引用回答原文，也没写{JUDGE_ABSENT}")
+            continue
+        bad = [q for q in quotes
+               if not all(_squash(part) in ans for part in re.split(r"…+|\.\.\.", q) if _squash(part))]
+        if bad:
+            problems.append(f"「{d}」引用的原文不在回答里：{'、'.join('「' + q + '」' for q in bad)}")
+            continue
+        valid[d] = v
+    return valid, problems
+
+
+def guide_split(gold_row):
+    """一致率按哪一组统计：dev / test；test 里待确认的题不计入（docs/design-v6-eval.md 2.2）。"""
+    if not gold_row:
+        return "未计入"
+    if gold_row.get("划分") == "test" and gold_row.get("状态") != "已确认":
+        return "未计入"
+    return gold_row.get("划分") or "未计入"
+
+
+def _human_verdicts(payload, dims):
+    v = (payload.get("label") or {}).get("判定") or {}
+    return {d: v[d] for d in dims if isinstance(v.get(d), bool)}
+
+
+def _agree_add(stats, dims, human, judge):
+    for d in dims:
+        c = stats.setdefault(d, {"人工": 0, "judge": 0, "都判过": 0, "一致": 0})
+        c["人工"] += d in human
+        c["judge"] += d in judge
+        if d in human and d in judge:
+            c["都判过"] += 1
+            c["一致"] += human[d] == judge[d]
+
+
+def run_agreement(cases_dir=None):
+    """扫 eval/cases/guide/*/RC*.json，只算 dev 题，按 judge 版本分组统计各维一致率。
+    返回 {版本: {维度: {人工, judge, 都判过, 一致, 一致率, 可信}}}。"""
+    base = Path(cases_dir) if cases_dir else ROOT / "eval" / "cases" / "guide"
+    gold = {r["编号"]: r for r in load_gold("guide")}
+    out = {}
+    for f in sorted(base.glob("*/RC*.json")):
+        try:
+            payload = json.loads(f.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        g = gold.get(f.stem)
+        if guide_split(g) != "dev" or not isinstance(payload, dict) or "judge" not in payload:
+            continue
+        dims = guide_dims_for(g)
+        judge, _ = validate_judge(payload["judge"], payload.get("answer"), dims)
+        if not judge:
+            continue
+        _agree_add(out.setdefault(payload["judge"]["版本"], {}), dims, _human_verdicts(payload, dims), judge)
+    for stats in out.values():
+        for c in stats.values():
+            c["一致率"] = round(c["一致"] / c["都判过"], 3) if c["都判过"] else None
+            c["可信"] = c["都判过"] >= JUDGE_TRUST_MIN and (c["一致率"] or 0) >= JUDGE_TRUST_RATE
+    return out
+
+
 # ---------- 轮次报告：给 web/ 标注台读的脚本判定 ----------
 
 def run_report(round_dir):
@@ -1954,8 +2073,11 @@ def run_report(round_dir):
         raise ValueError(f"{d} 不是目录")
     files = sorted((f for f in d.glob("*.json") if not f.name.startswith("_")), key=lambda p: _gold_sort_key(p.stem))
     gold = {r["编号"]: r for r in load_gold("intent")} if any(f.stem.startswith("G") for f in files) else {}
+    guide_gold = {r["编号"]: r for r in load_gold("guide")} if any(f.stem.startswith("RC") for f in files) else {}
     families, families_syn = load_colors()
     dims_def = load_dimensions() if gold else None
+    banned = load_banned()
+    agreement = {}
     results = {}
     for f in files:
         try:
@@ -1976,12 +2098,27 @@ def run_report(round_dir):
                 code, reasons, notes = check(payload)
             except (ValueError, OSError) as e:
                 code, reasons, notes = 2, [str(e)], []
-            results[f.stem] = {"pass": code == 0, "code": code,
-                               "label": {0: "通过", 1: "不通过", 2: "输入错误"}[code],
-                               "reasons": reasons, "notes": notes}
+            g = guide_gold.get(f.stem)
+            hits = [w for w in banned if w in str(payload.get("answer") or "")]
+            if hits:
+                reasons = reasons + [f"回答里有禁用词：{'、'.join(hits)}"]
+            ok = code == 0 and not hits
+            entry = {"pass": ok, "code": code,
+                     "label": {0: "通过" if ok else "不通过", 1: "不通过", 2: "输入错误"}[code],
+                     "reasons": reasons, "notes": notes, "banned": hits,
+                     "划分": guide_split(g), "dims": list(guide_dims_for(g))}
+            if "judge" in payload:
+                dims = guide_dims_for(g)
+                valid, problems = validate_judge(payload["judge"], payload.get("answer"), dims)
+                entry["judge"] = {"valid": valid, "problems": problems,
+                                  "版本": payload["judge"].get("版本") if isinstance(payload["judge"], dict) else None}
+                _agree_add(agreement.setdefault(entry["划分"], {}), dims, _human_verdicts(payload, dims), valid)
+            results[f.stem] = entry
     from datetime import datetime, timezone
     report = {"round": d.name, "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
               "results": results}
+    if agreement:
+        report["agreement"] = agreement
     out = d / "_report.json"
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report, out
@@ -2261,6 +2398,8 @@ def main(argv=None):
     sub.add_parser("boundary", help="数据边界：导购判断不回写 DATA（只读）")
     rp = sub.add_parser("report", help="给一个轮次目录生成 _report.json（web/ 标注台读）")
     rp.add_argument("dir", help="如 eval/cases/guide/R1/ 或 eval/cases/intent/R1/")
+    ag = sub.add_parser("agreement", help="V6 judge 与人工的一致率（只算 dev，按 judge 版本分组）")
+    ag.add_argument("dir", nargs="?", help="默认 eval/cases/guide/")
     g = sub.add_parser("gold", help="金标准：检查 / 生成 eval/*-gold.md 里由 JSON 生成的表格")
     g.add_argument("--write", action="store_true", help="重新生成表格；不加只检查是否一致")
     a = ap.parse_args(argv)
@@ -2277,6 +2416,28 @@ def main(argv=None):
                 if not r.get("pass"):
                     why = r.get("error") or "；".join(r.get("reasons") or []) or "；".join(f"{f}：{v['msg']}" for f, v in r.get("fields", {}).items() if not v["ok"])
                     print(f"  ✘ {k} {why}")
+            for k, r in res.items():
+                for p in (r.get("judge") or {}).get("problems", []):
+                    print(f"  ⚠ {k} judge：{p}")
+            for split, stats in report.get("agreement", {}).items():
+                line = "；".join(f"{dim} {c['一致']}/{c['都判过']}" for dim, c in stats.items() if c["都判过"])
+                print(f"  judge 与人工一致（{split}）：{line or '还没有双方都判过的题'}")
+            return 0
+        if a.cmd == "agreement":
+            res = run_agreement(a.dir)
+            if not res:
+                print("judge 一致率：dev 上还没有 judge 结果")
+                return 0
+            print(f"judge 一致率（只算 dev；可信 = 双方都判过 ≥ {JUDGE_TRUST_MIN} 题且一致率 ≥ {JUDGE_TRUST_RATE:.0%}）")
+            for ver, stats in sorted(res.items()):
+                print(f"{ver}：")
+                for dim in GUIDE_DIMS:
+                    c = stats.get(dim)
+                    if not c:
+                        continue
+                    rate = f"{c['一致率']:.0%}" if c["一致率"] is not None else "—"
+                    print(f"  {'✔ 可信' if c['可信'] else '· 未可信'}  {dim}：一致 {c['一致']}/{c['都判过']}（{rate}），"
+                          f"人工判过 {c['人工']}，judge 判过 {c['judge']}")
             return 0
         if a.cmd == "gold":
             problems, notes = run_gold(a.write)

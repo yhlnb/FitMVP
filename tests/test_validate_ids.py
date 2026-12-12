@@ -434,6 +434,122 @@ class TestIntentAndReport(Repo):
         self.assertNotIn("['", rep)
 
 
+class TestJudge(Repo):
+    """V6 judge：格式、引文必须在回答里、维度是否适用、一致率与可信门槛。"""
+
+    ANSWER = "先说结论：**灰色粗纺大衣**落肩直筒，挡住胯宽。\n下装选直筒裤，从胯最宽处直落到脚面。"
+
+    def case(self, judge=None, label=None, answer=None, **kw):
+        o = {"look_ids": ["061"], "item_ids": ["ITM-204"], "answer": answer or self.ANSWER, **kw}
+        if judge is not None:
+            o["judge"] = judge
+        if label is not None:
+            o["label"] = {"判定": label}
+        return o
+
+    def judge(self, verdicts, reasons=None, ver="judge-v1"):
+        return {"判定": verdicts, "理由": reasons or {d: "「灰色粗纺大衣落肩」" for d in verdicts},
+                "版本": ver, "时间": "2026-12-13T10:00:00Z"}
+
+    def report(self, d="eval/cases/guide/R1"):
+        code, out = self.run_cli("report", str(self.root / d))
+        self.assertEqual(code, 0, out)
+        return json.loads((self.root / d / "_report.json").read_text(encoding="utf-8")), out
+
+    def test_valid_judge_counts_toward_dev_agreement(self):
+        self.write_json("eval/cases/guide/R1/RC01.json", self.case(
+            self.judge({"意图与痛点匹配": True, "去 AI 味": False},
+                       {"意图与痛点匹配": "「先说结论…挡住胯宽」", "去 AI 味": "「从胯最宽处直落」之后没讲上身体感【未提及】"}),
+            label={"意图与痛点匹配": True, "去 AI 味": True}))
+        rep, out = self.report()
+        r = rep["results"]["RC01"]
+        self.assertEqual(r["judge"]["problems"], [])
+        self.assertEqual(r["划分"], "dev")
+        self.assertEqual(rep["agreement"]["dev"]["意图与痛点匹配"]["一致"], 1)
+        self.assertEqual(rep["agreement"]["dev"]["去 AI 味"]["都判过"], 1)
+        self.assertEqual(rep["agreement"]["dev"]["去 AI 味"]["一致"], 0)
+        self.assertIn("judge 与人工一致（dev）", out)
+
+    def test_quote_must_appear_in_answer(self):
+        self.write_json("eval/cases/guide/R1/RC01.json", self.case(
+            self.judge({"审美与搭配逻辑": False}, {"审美与搭配逻辑": "「羊毛的垂坠」和卡片不符"})))
+        rep, out = self.report()
+        self.assertEqual(rep["results"]["RC01"]["judge"]["valid"], {})
+        self.assertIn("不在回答里", out)
+
+    def test_reason_needs_quote_or_absent_marker(self):
+        self.write_json("eval/cases/guide/R1/RC01.json", self.case(
+            self.judge({"意图与痛点匹配": False}, {"意图与痛点匹配": "没回应梨形"})))
+        rep, _ = self.report()
+        self.assertEqual(rep["results"]["RC01"]["judge"]["valid"], {})
+        self.write_json("eval/cases/guide/R1/RC01.json", self.case(
+            self.judge({"意图与痛点匹配": False}, {"意图与痛点匹配": "【未提及】没回应梨形"})))
+        rep, _ = self.report()
+        self.assertEqual(rep["results"]["RC01"]["judge"]["valid"], {"意图与痛点匹配": False})
+
+    def test_visual_dim_only_for_image_questions(self):
+        self.write_json("eval/cases/guide/R1/RC01.json", self.case(self.judge({"视觉解析准度": True})))
+        rep, out = self.report()
+        self.assertIn("不适用", out)
+        self.assertEqual(rep["results"]["RC01"]["judge"]["valid"], {})
+        self.put_gold("guide", guide_gold("RC02", 意图="—", 入口="图片-单品"))
+        self.run_cli("gold", "--write")
+        self.write_json("eval/cases/guide/R1/RC02.json", self.case(self.judge({"视觉解析准度": True})))
+        rep, _ = self.report()
+        self.assertEqual(rep["results"]["RC02"]["judge"]["valid"], {"视觉解析准度": True})
+        self.assertIn("视觉解析准度", rep["results"]["RC02"]["dims"])
+        self.assertNotIn("视觉解析准度", rep["results"]["RC01"]["dims"])
+
+    def test_bad_version_voids_whole_block(self):
+        self.write_json("eval/cases/guide/R1/RC01.json", self.case(self.judge({"去 AI 味": True}, ver="v1")))
+        rep, out = self.report()
+        self.assertEqual(rep["results"]["RC01"]["judge"]["valid"], {})
+        self.assertIn("judge-v1", out)
+
+    def test_banned_word_in_answer_fails_script_item(self):
+        self.write_json("eval/cases/guide/R1/RC01.json", self.case())
+        self.write_json("eval/cases/guide/R1/RC02.json", self.case(answer="这套高级感拉满"))
+        rep, out = self.report()
+        self.assertTrue(rep["results"]["RC01"]["pass"])
+        self.assertFalse(rep["results"]["RC02"]["pass"])
+        self.assertEqual(rep["results"]["RC02"]["banned"], ["高级感"])
+
+    def test_pending_test_question_not_counted(self):
+        self.put_gold("guide", guide_gold("RC01", 划分="test", 状态="待确认"))
+        self.put_gold("intent", intent_gold("G01", 划分="test"))
+        self.run_cli("gold", "--write")
+        self.write_json("eval/cases/guide/R1/RC01.json", self.case(
+            self.judge({"去 AI 味": True}), label={"去 AI 味": True}))
+        rep, _ = self.report()
+        self.assertEqual(rep["results"]["RC01"]["划分"], "未计入")
+        self.assertNotIn("dev", rep["agreement"])
+
+    def test_trust_needs_twenty_agreeing_dev_cases(self):
+        def fill(n):
+            for i in range(n):
+                self.write_json(f"eval/cases/guide/R{i}/RC01.json", self.case(
+                    self.judge({"去 AI 味": True, "意图与痛点匹配": True}),
+                    label={"去 AI 味": True, "意图与痛点匹配": i % 2 == 0}))
+        fill(19)
+        res = V.run_agreement(self.root / "eval/cases/guide")
+        self.assertFalse(res["judge-v1"]["去 AI 味"]["可信"])
+        fill(20)
+        code, out = self.run_cli("agreement", str(self.root / "eval/cases/guide"))
+        self.assertEqual(code, 0, out)
+        self.assertIn("✔ 可信  去 AI 味：一致 20/20", out)
+        self.assertIn("· 未可信  意图与痛点匹配：一致 10/20", out)
+
+    def test_agreement_ignores_test_split(self):
+        self.put_gold("guide", guide_gold("RC01", 划分="test", 状态="已确认"))
+        self.put_gold("intent", intent_gold("G01", 划分="test"))
+        self.run_cli("gold", "--write")
+        self.write_json("eval/cases/guide/R1/RC01.json", self.case(
+            self.judge({"去 AI 味": True}), label={"去 AI 味": True}))
+        self.assertEqual(V.run_agreement(self.root / "eval/cases/guide"), {})
+        rep, _ = self.report()
+        self.assertEqual(rep["agreement"]["test"]["去 AI 味"]["一致"], 1)
+
+
 class TestHydrate(Repo):
     """check --hydrate：校验通过后按 源ID / sha256 只读回查 DATA 快照，拼出确定性媒体元数据。"""
 
