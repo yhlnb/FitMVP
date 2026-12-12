@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T14:28:56Z",
-  "total_curated": 48,
+  "updated_at": "2026-12-11T17:43:54Z",
+  "total_curated": 54,
   "entries": {
     "004a985313a351c5f38451a1b45d194ba1bed283be4062a2cec2ded531ad80e7": {
       "domain": "concepts",
@@ -69,6 +69,21 @@
       "color_cast": "none",
       "color_reliable": true
     },
+    "0d5ae2b7d604cf6a29048ed182ac04eff1c68e68eec247a1224d04efc686bdb5": {
+      "domain": "items",
+      "last_known_id": "item-sunflower-aw26-005",
+      "curation_status": "featured",
+      "fact_verified": true,
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰白底正面平铺单品图，深棕色高腰双褶宽直筒西裤，腰头裤耳与双褶折线清晰，光线均匀无偏色",
+      "curated_at": "2026-12-11T17:43:54Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "item_shot_type": "packshot_white",
+      "color_cast": "none",
+      "color_reliable": true
+    },
     "0f9d2644bdc6dc98ec330842a272b3c90248cf9b7ae5e44ca7c3fac8bdf4446c": {
       "domain": "arch",
       "last_known_id": "arch-peter_zumthor-002",
@@ -108,6 +123,21 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "1e2976eafe492d52f9c9e334fc8058961e3f3179e38d1900703abb2a73004127": {
+      "domain": "items",
+      "last_known_id": "item-yoke-aw26-006",
+      "curation_status": "featured",
+      "fact_verified": true,
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰底正面平铺单品图，橄榄棕色六粒扣双排扣戗驳领西装外套，翻盖袋与面料纹理清晰，光线均匀无偏色",
+      "curated_at": "2026-12-11T17:43:54Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "item_shot_type": "packshot_white",
+      "color_cast": "none",
+      "color_reliable": true
+    },
     "1f84067de8e08c801c1ba0b13d75866ac015239a9afaa072c59e2b0111b83589": {
       "domain": "arch",
       "last_known_id": "arch-katsura_traditional-001",
@@ -134,6 +164,21 @@
       "curated_at": "2026-12-09T13:32:39Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "2bc7aa4e690b026ea6617a5a6d8372d1b0a6b92867369d57dd8406a696600258": {
+      "domain": "items",
+      "last_known_id": "item-margaret_howell-ss27-032",
+      "curation_status": "featured",
+      "fact_verified": true,
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅米灰底正面平铺单品图，砖红色插肩袖圆领毛衣，罗纹领口、袖口与宽下摆及绒感针织肌理清晰，光线自然无偏色",
+      "curated_at": "2026-12-11T17:43:54Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "item_shot_type": "flatlay",
+      "color_cast": "none",
+      "color_reliable": true
     },
     "33bf2cd49015a93c680ac6284ac83bd49b1cd249dd0eae0a19395fec6191abc7": {
       "domain": "home",
@@ -261,6 +306,21 @@
       "curated_by": "llm_triage",
       "downstream_refs": {}
     },
+    "77c73997c5029bb5138dadded796e84931c1336a1dd0802de19dc2cc03f4a5c3": {
+      "domain": "items",
+      "last_known_id": "item-mfpen-aw26-005",
+      "curation_status": "featured",
+      "fact_verified": true,
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰白底正面平铺单品图，黑色麂皮弯月形软单肩包，中缝拼接线与金属眼扣可调节长肩带清晰，光线均匀无偏色",
+      "curated_at": "2026-12-11T17:43:54Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "item_shot_type": "flatlay",
+      "color_cast": "none",
+      "color_reliable": true
+    },
     "7a300f0eee2306e1c5563ad1bb1196e8757af4649ee98d8e1d165231a8155899": {
       "domain": "home",
       "last_known_id": "home-bauhaus_breuer-001",
@@ -355,6 +415,21 @@
       "downstream_refs": {},
       "shot_type": "full_product",
       "color_cast": "warm",
+      "color_reliable": true
+    },
+    "8f0ad7e8e8d69090b6b8bf34d751ad7cd0e0690e6fedb1cc7c2a5ba8e0d08b29": {
+      "domain": "items",
+      "last_known_id": "item-sunflower-aw26-002",
+      "curation_status": "featured",
+      "fact_verified": true,
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "浅灰白底正面平铺单品图，深棕色三粒扣单排扣平驳领西装外套，翻盖袋与袖口四扣、炭灰内衬清晰，光线均匀无偏色",
+      "curated_at": "2026-12-11T17:43:54Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "item_shot_type": "packshot_white",
+      "color_cast": "none",
       "color_reliable": true
     },
     "958e0560c3bcde562513ec8b1c1f860d5723d0783fed3c9fd0f0d88d1e2218ee": {
@@ -614,6 +689,21 @@
       "curated_at": "2026-12-09T13:32:39Z",
       "curated_by": "llm_triage",
       "downstream_refs": {}
+    },
+    "fb67be0791d9bbcf60a75dfaae001576a750d937fc7a1bd8e03aa44d72c1ff69": {
+      "domain": "items",
+      "last_known_id": "item-lemaire-aw26-007",
+      "curation_status": "featured",
+      "fact_verified": true,
+      "reject_reason": "",
+      "quality_score": 5,
+      "curation_notes": "纯白底侧面静物单品图，单只深棕光滑皮革套脚低跟皮鞋，圆润鞋头与叠层鞋底结构清晰，光线纯净无偏色",
+      "curated_at": "2026-12-11T17:43:54Z",
+      "curated_by": "llm_triage",
+      "downstream_refs": {},
+      "item_shot_type": "packshot_white",
+      "color_cast": "none",
+      "color_reliable": true
     },
     "fd5e4844b162a14026b0a28a255c45b957b80853941dfd5692ca264b80a33452": {
       "domain": "arch",

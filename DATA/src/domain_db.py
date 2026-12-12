@@ -23,6 +23,8 @@ from src.config import (
     HOME_CATEGORIES,
     HOME_SHOT_TYPES,
     HOME_SNAPSHOT_PATH,
+    ITEM_SHOT_TYPES,
+    ITEMS_SNAPSHOT_PATH,
     PERSON_DOMAINS,
     PERSONS_SNAPSHOT_PATH,
     UNRELIABLE_COLOR_CASTS,
@@ -32,6 +34,7 @@ from src.domain_models import (
     BookSource,
     ConceptAssetRecord,
     HomeAssetRecord,
+    ItemAssetRecord,
     PersonAssetRecord,
 )
 
@@ -39,6 +42,58 @@ from src.domain_models import (
 DOMAIN_LEDGER_SCHEMA_VERSION = 1
 
 DOMAIN_SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS item_assets (
+    id TEXT PRIMARY KEY,
+    product_name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    brand TEXT NOT NULL,
+    brand_slug TEXT NOT NULL,
+    season TEXT NOT NULL DEFAULT 'unknown',
+    sku_code TEXT NOT NULL DEFAULT '',
+    materials_raw TEXT NOT NULL DEFAULT '',
+    color_name_raw TEXT NOT NULL DEFAULT '',
+    price_amount REAL,
+    price_currency TEXT NOT NULL DEFAULT '',
+    product_url TEXT NOT NULL DEFAULT '',
+    source_look_id TEXT NOT NULL DEFAULT '',
+    source_look_sha256 TEXT NOT NULL DEFAULT '',
+    crop_bbox_json TEXT,
+    tags_json TEXT NOT NULL DEFAULT '[]',
+    dominant_colors_json TEXT NOT NULL DEFAULT '[]',
+    color_families_json TEXT NOT NULL DEFAULT '[]',
+    image_path TEXT NOT NULL,
+    image_url TEXT NOT NULL,
+    thumb_path TEXT NOT NULL,
+    thumb_url TEXT NOT NULL,
+    original_image_url TEXT NOT NULL,
+    source_page_url TEXT NOT NULL,
+    source TEXT NOT NULL,
+    license_note TEXT NOT NULL DEFAULT '',
+    width INTEGER NOT NULL,
+    height INTEGER NOT NULL,
+    aspect_ratio REAL NOT NULL,
+    file_size_bytes INTEGER NOT NULL,
+    sha256 TEXT NOT NULL UNIQUE,
+    dhash TEXT NOT NULL,
+    snapshot_at TEXT NOT NULL,
+    recommendable INTEGER NOT NULL DEFAULT 1 CHECK (recommendable = 1),
+    curation_status TEXT NOT NULL DEFAULT 'unreviewed',
+    item_shot_type TEXT NOT NULL DEFAULT 'unknown',
+    color_cast TEXT NOT NULL DEFAULT 'unknown',
+    color_reliable INTEGER,
+    fact_verified INTEGER NOT NULL DEFAULT 0,
+    reject_reason TEXT NOT NULL DEFAULT '',
+    quality_score INTEGER,
+    curation_notes TEXT NOT NULL DEFAULT '',
+    curated_at TEXT,
+    curated_by TEXT NOT NULL DEFAULT '',
+    downstream_refs_json TEXT NOT NULL DEFAULT '{}'
+);
+
+CREATE INDEX IF NOT EXISTS idx_item_brand_slug ON item_assets(brand_slug);
+CREATE INDEX IF NOT EXISTS idx_item_category ON item_assets(category);
+CREATE INDEX IF NOT EXISTS idx_item_curation_status ON item_assets(curation_status);
+
 CREATE TABLE IF NOT EXISTS home_assets (
     id TEXT PRIMARY KEY,
     title TEXT NOT NULL,
@@ -195,6 +250,10 @@ CREATE TABLE IF NOT EXISTS person_assets (
 CREATE INDEX IF NOT EXISTS idx_person_domain ON person_assets(primary_domain);
 CREATE INDEX IF NOT EXISTS idx_person_curation_status ON person_assets(curation_status);
 
+CREATE VIEW IF NOT EXISTS fitmvp_ready_items AS
+SELECT * FROM item_assets
+WHERE curation_status IN ('approved', 'featured');
+
 CREATE VIEW IF NOT EXISTS fitmvp_ready_home AS
 SELECT * FROM home_assets
 WHERE curation_status IN ('approved', 'featured');
@@ -260,6 +319,58 @@ def _parse_books(raw: Optional[str]) -> List[BookSource]:
 
 
 # ---------------- Row serializers / deserializers ----------------
+
+def _item_from_row(row: sqlite3.Row) -> ItemAssetRecord:
+    cr = row["color_reliable"]
+    bbox_raw = row["crop_bbox_json"]
+    bbox = _parse_json(bbox_raw, None) if bbox_raw else None
+    return ItemAssetRecord(
+        id=row["id"],
+        product_name=row["product_name"],
+        category=row["category"],
+        brand=row["brand"],
+        brand_slug=row["brand_slug"],
+        season=row["season"],
+        sku_code=row["sku_code"],
+        materials_raw=row["materials_raw"],
+        color_name_raw=row["color_name_raw"],
+        price_amount=row["price_amount"],
+        price_currency=row["price_currency"],
+        product_url=row["product_url"],
+        source_look_id=row["source_look_id"],
+        source_look_sha256=row["source_look_sha256"],
+        crop_bbox=bbox,
+        tags=_parse_json(row["tags_json"], []),
+        dominant_colors=_parse_json(row["dominant_colors_json"], []),
+        color_families=_parse_json(row["color_families_json"], []),
+        image_path=row["image_path"],
+        image_url=row["image_url"],
+        thumb_path=row["thumb_path"],
+        thumb_url=row["thumb_url"],
+        original_image_url=row["original_image_url"],
+        source_page_url=row["source_page_url"],
+        source=row["source"],
+        license_note=row["license_note"],
+        width=row["width"],
+        height=row["height"],
+        aspect_ratio=row["aspect_ratio"],
+        file_size_bytes=row["file_size_bytes"],
+        sha256=row["sha256"],
+        dhash=row["dhash"],
+        snapshot_at=row["snapshot_at"],
+        curation_status=row["curation_status"],
+        item_shot_type=row["item_shot_type"],
+        color_cast=row["color_cast"],
+        color_reliable=None if cr is None else bool(cr),
+        fact_verified=bool(row["fact_verified"]),
+        reject_reason=row["reject_reason"],
+        quality_score=row["quality_score"],
+        curation_notes=row["curation_notes"],
+        curated_at=row["curated_at"],
+        curated_by=row["curated_by"],
+        downstream_refs=_parse_json(row["downstream_refs_json"], {}),
+    )
+
 
 def _home_from_row(row: sqlite3.Row) -> HomeAssetRecord:
     cr = row["color_reliable"]
@@ -410,6 +521,60 @@ def _person_from_row(row: sqlite3.Row) -> PersonAssetRecord:
 
 
 # ---------------- Insert & Load helpers ----------------
+
+def insert_item_assets(records: Iterable[ItemAssetRecord], db_path: Path = DB_PATH) -> int:
+    rows = [
+        (
+            r.id, r.product_name, r.category, r.brand, r.brand_slug, r.season, r.sku_code,
+            r.materials_raw, r.color_name_raw, r.price_amount, r.price_currency, r.product_url,
+            r.source_look_id, r.source_look_sha256,
+            None if r.crop_bbox is None else json.dumps(r.crop_bbox),
+            json.dumps(r.tags, ensure_ascii=False), json.dumps(r.dominant_colors, ensure_ascii=False),
+            json.dumps(r.color_families, ensure_ascii=False),
+            r.image_path, r.image_url, r.thumb_path, r.thumb_url,
+            r.original_image_url, r.source_page_url, r.source, r.license_note,
+            r.width, r.height, r.aspect_ratio, r.file_size_bytes, r.sha256, r.dhash, r.snapshot_at,
+            1, r.curation_status, r.item_shot_type, r.color_cast,
+            None if r.color_reliable is None else int(r.color_reliable),
+            int(r.fact_verified), r.reject_reason, r.quality_score, r.curation_notes,
+            r.curated_at, r.curated_by, json.dumps(r.downstream_refs, ensure_ascii=False),
+        )
+        for r in records
+    ]
+    if not rows:
+        return 0
+    with _get_conn(db_path) as conn:
+        conn.executemany(
+            """
+            INSERT OR REPLACE INTO item_assets (
+                id, product_name, category, brand, brand_slug, season, sku_code,
+                materials_raw, color_name_raw, price_amount, price_currency, product_url,
+                source_look_id, source_look_sha256, crop_bbox_json,
+                tags_json, dominant_colors_json, color_families_json,
+                image_path, image_url, thumb_path, thumb_url,
+                original_image_url, source_page_url, source, license_note,
+                width, height, aspect_ratio, file_size_bytes, sha256, dhash, snapshot_at,
+                recommendable, curation_status, item_shot_type, color_cast, color_reliable,
+                fact_verified, reject_reason, quality_score, curation_notes,
+                curated_at, curated_by, downstream_refs_json
+            ) VALUES (
+                ?, ?, ?, ?, ?, ?, ?,
+                ?, ?, ?, ?, ?,
+                ?, ?, ?,
+                ?, ?, ?,
+                ?, ?, ?, ?,
+                ?, ?, ?, ?,
+                ?, ?, ?, ?, ?, ?, ?,
+                ?, ?, ?, ?, ?,
+                ?, ?, ?, ?,
+                ?, ?, ?
+            )
+            """,
+            rows,
+        )
+        conn.commit()
+    return len(rows)
+
 
 def insert_home_assets(records: Iterable[HomeAssetRecord], db_path: Path = DB_PATH) -> int:
     rows = [
@@ -604,6 +769,14 @@ def insert_person_assets(records: Iterable[PersonAssetRecord], db_path: Path = D
     return len(rows)
 
 
+def load_all_items(db_path: Path = DB_PATH) -> List[ItemAssetRecord]:
+    if not db_path.exists():
+        return []
+    with _get_conn(db_path) as conn:
+        rows = conn.execute("SELECT * FROM item_assets ORDER BY brand_slug, category, id").fetchall()
+    return [_item_from_row(r) for r in rows]
+
+
 def load_all_home(db_path: Path = DB_PATH) -> List[HomeAssetRecord]:
     if not db_path.exists():
         return []
@@ -636,7 +809,7 @@ def load_all_persons(db_path: Path = DB_PATH) -> List[PersonAssetRecord]:
     return [_person_from_row(r) for r in rows]
 
 
-DomainRecord = Union[HomeAssetRecord, ArchAssetRecord, ConceptAssetRecord, PersonAssetRecord]
+DomainRecord = Union[ItemAssetRecord, HomeAssetRecord, ArchAssetRecord, ConceptAssetRecord, PersonAssetRecord]
 
 
 def get_domain_record_by_id(
@@ -647,6 +820,7 @@ def get_domain_record_by_id(
     if not db_path.exists():
         return None
     table_map = {
+        "items": ("item_assets", _item_from_row),
         "home": ("home_assets", _home_from_row),
         "arch": ("arch_assets", _arch_from_row),
         "concepts": ("concept_assets", _concept_from_row),
@@ -669,8 +843,9 @@ def find_domain_records_by_sha256(
     cleaned = sha_prefix.strip().lower()
     if not cleaned or not db_path.exists():
         return []
-    targets = [domain] if domain else ["home", "arch", "concepts", "persons"]
+    targets = [domain] if domain else ["items", "home", "arch", "concepts", "persons"]
     table_map = {
+        "items": ("item_assets", _item_from_row),
         "home": ("home_assets", _home_from_row),
         "arch": ("arch_assets", _arch_from_row),
         "concepts": ("concept_assets", _concept_from_row),
@@ -692,7 +867,7 @@ def find_domain_records_by_sha256(
 def get_max_seq_for_prefix(table: str, prefix: str, db_path: Path = DB_PATH) -> int:
     if not db_path.exists():
         return 0
-    if table not in ("home_assets", "arch_assets"):
+    if table not in ("item_assets", "home_assets", "arch_assets"):
         raise ValueError(f"Unsupported seq table: {table}")
     max_num = 0
     with _get_conn(db_path) as conn:
@@ -715,6 +890,13 @@ def _has_domain_curation(rec: DomainRecord) -> bool:
         or bool(rec.curation_notes)
         or bool(rec.downstream_refs)
     )
+    if isinstance(rec, ItemAssetRecord):
+        return (
+            base
+            or rec.item_shot_type != "unknown"
+            or rec.color_cast != "unknown"
+            or rec.color_reliable is not None
+        )
     if isinstance(rec, (HomeAssetRecord, ArchAssetRecord)):
         return (
             base
@@ -738,7 +920,11 @@ def _ledger_entry_from_domain_record(domain: str, rec: DomainRecord) -> Dict[str
         "curated_by": rec.curated_by,
         "downstream_refs": rec.downstream_refs,
     }
-    if isinstance(rec, (HomeAssetRecord, ArchAssetRecord)):
+    if isinstance(rec, ItemAssetRecord):
+        entry["item_shot_type"] = rec.item_shot_type
+        entry["color_cast"] = rec.color_cast
+        entry["color_reliable"] = rec.color_reliable
+    elif isinstance(rec, (HomeAssetRecord, ArchAssetRecord)):
         entry["shot_type"] = rec.shot_type
         entry["color_cast"] = rec.color_cast
         entry["color_reliable"] = rec.color_reliable
@@ -779,6 +965,7 @@ def sync_domain_ledger_from_db(
 ) -> int:
     entries = load_domain_ledger(ledger_path)
     all_sets: List[Tuple[str, List[DomainRecord]]] = [
+        ("items", load_all_items(db_path)),
         ("home", load_all_home(db_path)),
         ("arch", load_all_arch(db_path)),
         ("concepts", load_all_concepts(db_path)),
@@ -796,13 +983,26 @@ def sync_domain_ledger_from_db(
 def export_domain_snapshots(
     db_path: Path = DB_PATH,
     *,
-    home_path: Path = HOME_SNAPSHOT_PATH,
-    arch_path: Path = ARCH_SNAPSHOT_PATH,
-    concepts_path: Path = CONCEPTS_SNAPSHOT_PATH,
-    persons_path: Path = PERSONS_SNAPSHOT_PATH,
+    items_path: Optional[Path] = None,
+    home_path: Optional[Path] = None,
+    arch_path: Optional[Path] = None,
+    concepts_path: Optional[Path] = None,
+    persons_path: Optional[Path] = None,
 ) -> Dict[str, int]:
+    """把五个领域表导出成 JSON 快照。
+
+    没传路径时写到 db_path 所在目录：正式库（DATA/data/snapshot.db）就是 DATA/data/，
+    测试传临时库时写到临时目录，不会覆盖真实快照。
+    """
+    base = Path(db_path).parent
+    items_path = items_path or (ITEMS_SNAPSHOT_PATH if Path(db_path) == DB_PATH else base / ITEMS_SNAPSHOT_PATH.name)
+    home_path = home_path or (HOME_SNAPSHOT_PATH if Path(db_path) == DB_PATH else base / HOME_SNAPSHOT_PATH.name)
+    arch_path = arch_path or (ARCH_SNAPSHOT_PATH if Path(db_path) == DB_PATH else base / ARCH_SNAPSHOT_PATH.name)
+    concepts_path = concepts_path or (CONCEPTS_SNAPSHOT_PATH if Path(db_path) == DB_PATH else base / CONCEPTS_SNAPSHOT_PATH.name)
+    persons_path = persons_path or (PERSONS_SNAPSHOT_PATH if Path(db_path) == DB_PATH else base / PERSONS_SNAPSHOT_PATH.name)
     counts: Dict[str, int] = {}
     mapping = [
+        ("items", load_all_items(db_path), items_path),
         ("home", load_all_home(db_path), home_path),
         ("arch", load_all_arch(db_path), arch_path),
         ("concepts", load_all_concepts(db_path), concepts_path),
@@ -864,7 +1064,41 @@ def update_domain_curation(
         new_refs.update(downstream_refs)
     new_curated_at = _utc_now_iso() if new_status != "unreviewed" or new_notes or new_fact_verified else None
 
-    if domain in ("home", "arch"):
+    if domain == "items":
+        assert isinstance(existing, ItemAssetRecord)
+        new_shot = shot_type if shot_type is not None else existing.item_shot_type
+        if new_shot not in ITEM_SHOT_TYPES:
+            raise ValueError(f"Invalid items shot_type: {new_shot}")
+
+        new_color_cast = color_cast if color_cast is not None else existing.color_cast
+        if new_color_cast not in COLOR_CASTS:
+            raise ValueError(f"Invalid color_cast: {new_color_cast}")
+
+        new_color_reliable = color_reliable if color_reliable is not None else existing.color_reliable
+        if new_color_cast in UNRELIABLE_COLOR_CASTS:
+            if color_reliable is True:
+                raise ValueError(f"color_cast={new_color_cast} implies color_reliable=false")
+            new_color_reliable = False
+
+        with _get_conn(db_path) as conn:
+            conn.execute(
+                """
+                UPDATE item_assets
+                SET curation_status = ?, item_shot_type = ?, color_cast = ?, color_reliable = ?,
+                    fact_verified = ?, reject_reason = ?, quality_score = ?,
+                    curation_notes = ?, curated_at = ?, curated_by = ?, downstream_refs_json = ?
+                WHERE id = ?
+                """,
+                (
+                    new_status, new_shot, new_color_cast,
+                    None if new_color_reliable is None else int(new_color_reliable),
+                    int(new_fact_verified), new_reject_reason, new_score,
+                    new_notes, new_curated_at, new_by,
+                    json.dumps(new_refs, ensure_ascii=False), record_id,
+                ),
+            )
+            conn.commit()
+    elif domain in ("home", "arch"):
         assert isinstance(existing, (HomeAssetRecord, ArchAssetRecord))
         allowed_shots = HOME_SHOT_TYPES if domain == "home" else ARCH_SHOT_TYPES
         new_shot = shot_type if shot_type is not None else existing.shot_type

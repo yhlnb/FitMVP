@@ -3,10 +3,20 @@ from __future__ import annotations
 from typing import Dict, List, Literal, Optional
 from pydantic import BaseModel, Field
 
-from src.models import ColorCast, CurationStatus
+from src.models import ColorCast, CurationStatus, VisibleCategory
 
 
 # --- Controlled Vocabularies for Multi-Domain Upstream Assets (V4 alignment) ---
+
+ItemShotType = Literal[
+    "unknown",
+    "packshot_white",
+    "flatlay",
+    "ghost_mannequin",
+    "on_model_crop",
+    "look_crop",
+    "collage",
+]
 
 HomeCategory = Literal["furniture", "object", "lighting", "textile", "space"]
 HomeShotType = Literal[
@@ -82,6 +92,60 @@ class BookSource(BaseModel):
     edition_or_isbn: str = ""
     chapter_or_page: str = ""
     key_takeaway: str = ""
+
+
+class ItemAssetRecord(BaseModel):
+    """Upstream single-item product asset (recommendable entity -> FitMVP items_db / ITM-).
+
+    Stores strictly objective product & visual metadata (no styling judgments).
+    """
+
+    id: str
+    product_name: str
+    category: VisibleCategory
+    brand: str
+    brand_slug: str
+    season: str = "unknown"
+    sku_code: str = ""
+    materials_raw: str = ""
+    color_name_raw: str = ""
+    price_amount: Optional[float] = None
+    price_currency: str = ""
+    product_url: str = ""
+    source_look_id: str = ""
+    source_look_sha256: str = ""
+    crop_bbox: Optional[List[int]] = None
+    tags: List[str] = Field(default_factory=list)
+    dominant_colors: List[str] = Field(default_factory=list)
+    color_families: List[str] = Field(default_factory=list)
+    image_path: str
+    image_url: str
+    thumb_path: str
+    thumb_url: str
+    original_image_url: str
+    source_page_url: str
+    source: str
+    license_note: str = ""
+    width: int
+    height: int
+    aspect_ratio: float
+    file_size_bytes: int
+    sha256: str
+    dhash: str
+    snapshot_at: str
+    recommendable: Literal[True] = True
+    # --- Curation / Quality Gate ---
+    curation_status: CurationStatus = "unreviewed"
+    item_shot_type: ItemShotType = "unknown"
+    color_cast: ColorCast = "unknown"
+    color_reliable: Optional[bool] = None
+    fact_verified: bool = False
+    reject_reason: str = ""
+    quality_score: Optional[int] = None
+    curation_notes: str = ""
+    curated_at: Optional[str] = None
+    curated_by: str = ""
+    downstream_refs: Dict[str, str] = Field(default_factory=dict)
 
 
 class HomeAssetRecord(BaseModel):
