@@ -487,6 +487,7 @@ def sync_wiki(
         f"| 穿搭待质检（`unreviewed`） | **{status_counts['unreviewed']}** | 质检完成率 `{progress_pct}%` |",
         f"| 穿搭已软废弃（`rejected`） | **{status_counts['rejected']}** | 保留原图与 sha256 防重，隔离于 FitMVP 之外 |",
         f"| 历史归档（`archived`） | **{status_counts['archived']}** | 暂不推送给下游 |",
+        f"| 单品图可用池（`items` · 可推荐单品） | **{domain_summary['items']['ready']}** / {domain_summary['items']['total']} | 精选 `{domain_summary['items']['featured']}` · 可用 `{domain_summary['items']['approved']}` · 待审 `{domain_summary['items']['unreviewed']}`（视图 `fitmvp_ready_items`） |",
         f"| 家居可用池（`home` · 可推荐实体） | **{domain_summary['home']['ready']}** / {domain_summary['home']['total']} | 精选 `{domain_summary['home']['featured']}` · 可用 `{domain_summary['home']['approved']}` · 待审 `{domain_summary['home']['unreviewed']}`（视图 `fitmvp_ready_home`） |",
         f"| 建筑可用池（`arch` · 可推荐实体） | **{domain_summary['arch']['ready']}** / {domain_summary['arch']['total']} | 精选 `{domain_summary['arch']['featured']}` · 可用 `{domain_summary['arch']['approved']}` · 待审 `{domain_summary['arch']['unreviewed']}`（视图 `fitmvp_ready_arch`） |",
         f"| 概念与哲学可用池（`concepts` · 书目整理） | **{domain_summary['concepts']['ready']}** / {domain_summary['concepts']['total']} | 审美枢纽 `{domain_summary['concepts_aesthetic_ready']}` + 思想概念 `{domain_summary['concepts_idea_ready']}`（不作独立推荐） |",
@@ -495,6 +496,7 @@ def sync_wiki(
         "## 二、核心导航",
         "",
         "- **穿搭下游供数总表（FitMVP 入口）**：[catalog/approved.md](catalog/approved.md)",
+        "- **单品图可用总表（`ITM-` 上游）**：[catalog/items_approved.md](catalog/items_approved.md)",
         "- **家居可用总表（`HOM-` 上游）**：[catalog/home_approved.md](catalog/home_approved.md)",
         "- **建筑可用总表（`ARC-` 上游）**：[catalog/arch_approved.md](catalog/arch_approved.md)",
         "- **概念与哲学书目总表（`AES-` / `IDEA-` 上游）**：[catalog/concepts_approved.md](catalog/concepts_approved.md)",
@@ -1214,7 +1216,7 @@ def _cmd_domain_export(args: argparse.Namespace) -> None:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
     else:
         for r in records:
-            label = getattr(r, "name", None) or getattr(r, "title", "")
+            label = getattr(r, "name", None) or getattr(r, "product_name", None) or getattr(r, "title", "")
             rec_flag = "可推荐" if getattr(r, "recommendable", False) else "非推荐"
             extra = ""
             if args.domain in ("home", "arch"):

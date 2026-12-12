@@ -66,6 +66,7 @@ DATA 严格保持以下字段与路径永不破坏性变更：
 
 | 资产域 | SQLite 就绪视图 | Wiki 入口 | 下游目标 | 是否可推荐实体 |
 |---|---|---|---|---|
+| 单品 `items` | `fitmvp_ready_items` | `wiki/catalog/items_approved.md` | `items_db/` (`ITM-`) | ✅ 是 |
 | 家居 `home` | `fitmvp_ready_home` | `wiki/catalog/home_approved.md` | `home_db/` (`HOM-`) | ✅ 是 |
 | 建筑 `arch` | `fitmvp_ready_arch` | `wiki/catalog/arch_approved.md` | `arch_db/` (`ARC-`) | ✅ 是 |
 | 审美概念 `concepts (aesthetic)` | `fitmvp_ready_aesthetic_concepts` | `wiki/catalog/concepts_approved.md` | `concepts_db/` (`AES-`) | ❌ 否（枢纽） |
@@ -75,6 +76,7 @@ DATA 严格保持以下字段与路径永不破坏性变更：
 常用供数与质检命令：
 ```bash
 # 按域导出可用素材给 FitMVP（json 格式对 home/arch 自动附带 concept_candidates）
+.venv/bin/python -m src.wiki.manager domain-export --domain items --format json
 .venv/bin/python -m src.wiki.manager domain-export --domain home --format json
 .venv/bin/python -m src.wiki.manager domain-export --domain arch --format json
 .venv/bin/python -m src.wiki.manager domain-export --domain concepts --concept-kind idea --format json
@@ -98,7 +100,17 @@ DATA 严格保持以下字段与路径永不破坏性变更：
 
 本地 HTTP API 只读接口：
 - `GET /api/v1/domains/stats`
+- `GET /api/v1/items?ready_only=true`
 - `GET /api/v1/home?ready_only=true`
 - `GET /api/v1/arch?ready_only=true`
 - `GET /api/v1/concepts?ready_only=true&concept_kind=aesthetic|idea`
 - `GET /api/v1/persons?ready_only=true`（响应显式返回 `recommendable: false, role_in_graph: "imagery_anchor"`）
+
+---
+
+## 五、在线导购回表出图契约（Hydration）
+
+FitMVP 检索与校验只传递稳定编号（`look_ids` / `item_ids` / `entity_ids`），最终给用户展示图片与客观出处时，由 `scripts/validate_ids.py check --hydrate` 只读回查 `DATA/data/` 快照（`snapshot.json`、`items_snapshot.json`、`home_snapshot.json`、`arch_snapshot.json`）：
+1. **定位顺序**：优先按卡片记录的 `源ID` 精确匹配；若发生 ID 漂移，自动按 `sha256` 前 12 位反查校准。
+2. **状态门禁**：核对上游 `curation_status ∈ {approved, featured}` 且本地图片文件存在；若上游已 `archived` / `rejected`，标记 `data_ready: false` 并返回告警，禁止对外展示。
+3. **单品图优雅降级**：单品卡已挂接 `items_snapshot.json` 时返回单品白底/平铺/裁剪图（`image_source: "item_asset"`）及客观商品事实（`materials_raw`、`product_url`、`price_amount`）；暂未挂接独立单品图时，自动回退到其关联 Look 的原图（`image_source: "look_fallback"`），供文案层或前端（含后续 Dify RAG 工作流）确定性渲染。

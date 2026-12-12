@@ -204,6 +204,7 @@ def api_index() -> Dict[str, object]:
             "facets": "/api/v1/facets",
             "stats": "/api/v1/stats",
             "domains_stats": "/api/v1/domains/stats",
+            "items": "/api/v1/items",
             "home": "/api/v1/home",
             "arch": "/api/v1/arch",
             "concepts": "/api/v1/concepts",
@@ -497,7 +498,7 @@ def get_stats() -> StatsResponse:
 
 @app.get("/api/v1/domains/stats")
 def get_domains_stats() -> Dict[str, object]:
-    from src.domain_db import load_all_arch, load_all_concepts, load_all_home, load_all_persons
+    from src.domain_db import load_all_arch, load_all_concepts, load_all_home, load_all_items, load_all_persons
 
     def _summarize(records: List[object]) -> Dict[str, int]:
         c = Counter(getattr(r, "curation_status") for r in records)
@@ -511,11 +512,38 @@ def get_domains_stats() -> Dict[str, object]:
         }
 
     return {
+        "items": _summarize(load_all_items(DB_PATH)),
         "home": _summarize(load_all_home(DB_PATH)),
         "arch": _summarize(load_all_arch(DB_PATH)),
         "concepts": _summarize(load_all_concepts(DB_PATH)),
         "persons": _summarize(load_all_persons(DB_PATH)),
     }
+
+
+@app.get("/api/v1/items")
+def list_item_assets(
+    ready_only: bool = Query(False),
+    category: Optional[str] = Query(None),
+    brand: Optional[str] = Query(None),
+    q: Optional[str] = Query(None),
+) -> Dict[str, object]:
+    from src.domain_db import load_all_items
+
+    items = load_all_items(DB_PATH)
+    if ready_only:
+        items = [r for r in items if r.curation_status in READY_CURATION_STATUSES]
+    if category:
+        items = [r for r in items if r.category == category]
+    if brand:
+        bl = brand.strip().lower()
+        items = [r for r in items if bl in (r.brand.lower(), r.brand_slug.lower())]
+    if q:
+        ql = q.strip().lower()
+        items = [
+            r for r in items
+            if ql in f"{r.id} {r.product_name} {r.brand} {r.materials_raw} {r.color_name_raw} {r.curation_notes}".lower()
+        ]
+    return {"total": len(items), "items": [r.model_dump() for r in items]}
 
 
 @app.get("/api/v1/home")

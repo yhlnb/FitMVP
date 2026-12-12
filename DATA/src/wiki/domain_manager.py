@@ -22,10 +22,12 @@ from src.config import (
     DOMAIN_REJECT_REASONS,
     HOME_CATEGORY_TO_FITMVP,
     HOME_SHOT_TYPES,
+    ITEM_SHOT_TYPES,
     JSON_SNAPSHOT_PATH,
     PERSON_DOMAIN_TO_FITMVP,
     READY_CURATION_STATUSES,
     UNRELIABLE_COLOR_CASTS,
+    VISIBLE_CATEGORY_TO_FITMVP,
     WIKI_DIR,
 )
 from src.db import (
@@ -42,6 +44,7 @@ from src.domain_db import (
     load_all_arch,
     load_all_concepts,
     load_all_home,
+    load_all_items,
     load_all_persons,
     load_domain_ledger,
     update_domain_curation,
@@ -51,6 +54,7 @@ from src.domain_models import (
     BookSource,
     ConceptAssetRecord,
     HomeAssetRecord,
+    ItemAssetRecord,
     PersonAssetRecord,
 )
 
@@ -186,7 +190,33 @@ def validate_domain_curation_item(
         errors.append({"code": "ready_unverified_fact", "detail": f"{status} 状态要求 fact_verified=true"})
 
     # Domain-specific rules
-    if domain in ("home", "arch"):
+    if domain == "items":
+        shot_type = str(
+            item.get("item_shot_type")
+            or item.get("shot_type")
+            or (rec.item_shot_type if isinstance(rec, ItemAssetRecord) else "unknown")
+        ).strip()
+        color_cast = str(item.get("color_cast") or (rec.color_cast if isinstance(rec, ItemAssetRecord) else "unknown")).strip()
+        color_reliable = item.get("color_reliable")
+        if color_reliable is None and isinstance(rec, ItemAssetRecord):
+            color_reliable = rec.color_reliable
+
+        if shot_type not in ITEM_SHOT_TYPES:
+            errors.append({"code": "invalid_shot_type", "detail": f"非法 items shot_type='{shot_type}'"})
+        if color_cast not in COLOR_CASTS:
+            errors.append({"code": "invalid_color_cast", "detail": f"非法 color_cast='{color_cast}'"})
+        if color_cast in UNRELIABLE_COLOR_CASTS and color_reliable is True:
+            errors.append({"code": "color_cast_reliable_conflict", "detail": f"color_cast='{color_cast}' 时 color_reliable 必须为 false"})
+
+        if status in READY_CURATION_STATUSES:
+            if shot_type in ("unknown", "collage"):
+                errors.append({"code": "ready_bad_shot_type", "detail": f"{status} 状态不允许 item_shot_type='{shot_type}'"})
+            if color_cast == "unknown":
+                errors.append({"code": "ready_unknown_color_cast", "detail": f"{status} 状态必须标注 color_cast"})
+            if color_reliable is None and color_cast not in UNRELIABLE_COLOR_CASTS:
+                errors.append({"code": "ready_missing_color_reliable", "detail": f"{status} 状态必须标注 color_reliable"})
+
+    elif domain in ("home", "arch"):
         allowed_shots = HOME_SHOT_TYPES if domain == "home" else ARCH_SHOT_TYPES
         shot_type = str(item.get("shot_type") or (rec.shot_type if isinstance(rec, (HomeAssetRecord, ArchAssetRecord)) else "unknown")).strip()
         color_cast = str(item.get("color_cast") or (rec.color_cast if isinstance(rec, (HomeAssetRecord, ArchAssetRecord)) else "unknown")).strip()
@@ -251,10 +281,39 @@ def sync_domain_wiki(
     catalog_dir.mkdir(parents=True, exist_ok=True)
     synced_at = _utc_now_str()
 
+    items = load_all_items(db_path)
     homes = load_all_home(db_path)
     arches = load_all_arch(db_path)
     concepts = load_all_concepts(db_path)
     persons = load_all_persons(db_path)
+
+    # 0. Items approved catalog (single-item product shots -> items_db / ITM-)
+    ready_items = sorted(
+        [r for r in items if r.curation_status in READY_CURATION_STATUSES],
+        key=lambda r: (0 if r.curation_status == "featured" else 1, -(r.quality_score or 0), r.brand_slug, r.id),
+    )
+    item_lines = [
+        "# FitMVP 单品可用素材总表（Items Approved & Featured Catalog）",
+        "",
+        f"> 自动同步时间：`{synced_at}` · 共 **{len(ready_items)}** 条可用（可推荐单品图 → 下游 `items_db/` `ITM-`；SQLite 视图 `fitmvp_ready_items`）。",
+        "",
+    ]
+    if ready_items:
+        item_lines.append("| ID | FitMVP 编号 | sha256 | 状态 | 品类 | 构图 | 评分 | 品牌 | 商品名 | 成分原文 | FitMVP 相对路径 | 质检备注 | 来源页 |")
+        item_lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        for r in ready_items:
+            cat_cn = VISIBLE_CATEGORY_TO_FITMVP.get(r.category, r.category)
+            fitmvp_ref = r.downstream_refs.get("fitmvp") or "-"
+            url = r.product_url or r.source_page_url
+            item_lines.append(
+                f"| `{r.id}` | `{fitmvp_ref}` | `{r.sha256[:12]}` | `{r.curation_status}` | {cat_cn} | `{r.item_shot_type}` | "
+                f"{r.quality_score or '-'} | {_md_escape(r.brand)} | {_md_escape(r.product_name)} | "
+                f"{_md_escape(r.materials_raw or '-')} | `DATA/data/{r.image_path}` | "
+                f"{_md_escape(r.curation_notes)} | {url} |"
+            )
+    else:
+        item_lines.append("_暂无已通过质检的单品素材。_")
+    (catalog_dir / "items_approved.md").write_text("\n".join(item_lines) + "\n", encoding="utf-8")
 
     # 1. Home approved catalog
     ready_home = sorted(
@@ -400,9 +459,9 @@ def sync_domain_wiki(
     # 5. Multi-domain unreviewed queue & rejected ledger
     unrev_rows: List[Tuple[str, str, str, str]] = []
     rej_rows: List[Tuple[str, str, str, str, str]] = []
-    for dom, recs in (("home", homes), ("arch", arches), ("concepts", concepts), ("persons", persons)):
+    for dom, recs in (("items", items), ("home", homes), ("arch", arches), ("concepts", concepts), ("persons", persons)):
         for r in recs:
-            label = r.name if isinstance(r, PersonAssetRecord) else r.title
+            label = r.name if isinstance(r, PersonAssetRecord) else (r.product_name if isinstance(r, ItemAssetRecord) else r.title)
             if r.curation_status == "unreviewed":
                 unrev_rows.append((dom, r.id, r.sha256[:12], label))
             elif r.curation_status == "rejected":
@@ -451,6 +510,7 @@ def sync_domain_wiki(
 
     return {
         "synced_at": synced_at,
+        "items": _counts(items),
         "home": _counts(homes),
         "arch": _counts(arches),
         "concepts": _counts(concepts),
@@ -474,10 +534,49 @@ def lint_domains(
     tracked_images: Set[Path] = set()
     tracked_thumbs: Set[Path] = set()
 
+    items = load_all_items(db_path)
     homes = load_all_home(db_path)
     arches = load_all_arch(db_path)
     concepts = load_all_concepts(db_path)
     persons = load_all_persons(db_path)
+
+    for r in items:
+        img_file = (data_dir / r.image_path).resolve()
+        thumb_file = (data_dir / r.thumb_path).resolve()
+        tracked_images.add(img_file)
+        tracked_thumbs.add(thumb_file)
+        if not img_file.exists() or img_file.stat().st_size == 0:
+            issues.append({"severity": "error", "code": "items_missing_image", "id": r.id, "detail": r.image_path})
+        elif verify_sha256:
+            actual = hashlib.sha256(img_file.read_bytes()).hexdigest()
+            if actual != r.sha256:
+                issues.append(
+                    {
+                        "severity": "error",
+                        "code": "items_sha256_mismatch",
+                        "id": r.id,
+                        "detail": f"db={r.sha256[:12]} disk={actual[:12]}",
+                    }
+                )
+        if not thumb_file.exists() or thumb_file.stat().st_size == 0:
+            issues.append({"severity": "error", "code": "items_missing_thumb", "id": r.id, "detail": r.thumb_path})
+        if r.curation_status in READY_CURATION_STATUSES:
+            chk = validate_domain_curation_item(
+                "items",
+                {
+                    "id": r.id,
+                    "curation_status": r.curation_status,
+                    "item_shot_type": r.item_shot_type,
+                    "color_cast": r.color_cast,
+                    "color_reliable": r.color_reliable,
+                    "fact_verified": r.fact_verified,
+                    "quality_score": r.quality_score,
+                    "curation_notes": r.curation_notes,
+                },
+                db_path=db_path,
+            )
+            for err in chk["errors"]:
+                issues.append({"severity": "warning", "code": f"items_{err['code']}", "id": r.id, "detail": err["detail"]})
 
     for domain, records in (("home", homes), ("arch", arches)):
         for r in records:
@@ -566,7 +665,7 @@ def lint_domains(
     # Check domain ledger consistency
     ledger = load_domain_ledger(ledger_path)
     curated_shas: Set[str] = set()
-    for recs in (homes, arches, concepts, persons):
+    for recs in (items, homes, arches, concepts, persons):
         for r in recs:
             if r.curation_status != "unreviewed" or r.fact_verified or r.curation_notes:
                 curated_shas.add(r.sha256)
@@ -585,6 +684,7 @@ def lint_domains(
         "tracked_images": tracked_images,
         "tracked_thumbs": tracked_thumbs,
         "counts": {
+            "items": len(items),
             "home": len(homes),
             "arch": len(arches),
             "concepts": len(concepts),
@@ -610,8 +710,10 @@ def export_domain_for_fitmvp(
         raise ValueError(f"Unknown domain: {domain}")
     allowed = {"featured"} if featured_only else set(READY_CURATION_STATUSES)
 
-    if domain == "home":
-        pool: List[DomainRecord] = [r for r in load_all_home(db_path) if r.curation_status in allowed]
+    if domain == "items":
+        pool: List[DomainRecord] = [r for r in load_all_items(db_path) if r.curation_status in allowed]
+    elif domain == "home":
+        pool = [r for r in load_all_home(db_path) if r.curation_status in allowed]
     elif domain == "arch":
         pool = [r for r in load_all_arch(db_path) if r.curation_status in allowed]
     elif domain == "concepts":
@@ -648,9 +750,10 @@ def export_domain_for_fitmvp(
 
 # ---------------- Bidirectional DATA <-> FitMVP Card ID Mapping & Frontmatter Lint ----------------
 
-FITMVP_CARD_DIRS = ("looks_db", "home_db", "arch_db", "concepts_db")
+FITMVP_CARD_DIRS = ("looks_db", "items_db", "home_db", "arch_db", "concepts_db")
 FITMVP_TYPE_TO_DOMAIN = {
     "look": "looks",
+    "item": "items",
     "home": "home",
     "arch": "arch",
     "aesthetic": "concepts",

@@ -19,9 +19,20 @@ HOME_SNAPSHOT_PATH = DATA_DIR / "home_snapshot.json"
 ARCH_SNAPSHOT_PATH = DATA_DIR / "arch_snapshot.json"
 CONCEPTS_SNAPSHOT_PATH = DATA_DIR / "concepts_snapshot.json"
 PERSONS_SNAPSHOT_PATH = DATA_DIR / "persons_snapshot.json"
+ITEMS_SNAPSHOT_PATH = DATA_DIR / "items_snapshot.json"
 
 # --- Multi-domain upstream asset vocabularies (V4 expansion) ---
-DOMAIN_NAMES = ("home", "arch", "concepts", "persons")
+DOMAIN_NAMES = ("items", "home", "arch", "concepts", "persons")
+
+ITEM_SHOT_TYPES = (
+    "unknown",
+    "packshot_white",
+    "flatlay",
+    "ghost_mannequin",
+    "on_model_crop",
+    "look_crop",
+    "collage",
+)
 
 HOME_CATEGORIES = ("furniture", "object", "lighting", "textile", "space")
 HOME_CATEGORY_TO_FITMVP = {

@@ -325,3 +325,10 @@
 
 ## [2026-12-10] export-fitmvp | 16 张素材（our_legacy-aw26-002, ssstein-curated-035, our_legacy-aw26-003, ssstein-curated-042, our_legacy-aw26-004...）
 - brands=all, styles=all, featured_only=False
+
+## [2026-12-12] ingest-items:rescue-flatlays | 从既有 flatlay_product 盘活 107 条单品图（跳过 10 条，状态 unreviewed 待质检）
+- ids=item-aime_leon_dore-2026-001, item-aime_leon_dore-2026-002, item-aime_leon_dore-curated-001, item-aime_leon_dore-curated-050, item-drakes-aw00-001, item-drakes-curated-015, item-drakes-curated-019, item-drakes-curated-020, item-drakes-curated-021, item-drakes-curated-025, item-drakes-curated-026, item-drakes-curated-027
+
+## [2026-12-12] domain-curate:items | 6 条（featured=6）
+- by=llm_triage
+- ids=item-sunflower-aw26-002, item-sunflower-aw26-005, item-yoke-aw26-006, item-margaret_howell-ss27-032, item-lemaire-aw26-007, item-mfpen-aw26-005

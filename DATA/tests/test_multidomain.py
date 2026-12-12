@@ -462,3 +462,171 @@ def test_tag_concept_resolution_and_fitmvp_frontmatter_linking(tmp_path: Path) -
     )
     assert load_all_concepts(db_path)[0].downstream_refs["fitmvp"] == "AES-001"
 
+
+def test_items_domain_rescue_curation_export_and_crop(tmp_path: Path) -> None:
+    import hashlib
+    from src.db import init_db, insert_looks
+    from src.domain_db import export_domain_snapshots, load_all_items, update_domain_curation
+    from src.models import LookRecord
+    from src.pipeline.ingest_items import crop_item_from_look, rescue_flatlays_from_looks
+    from src.wiki.domain_manager import (
+        export_domain_for_fitmvp,
+        lint_domains,
+        sync_domain_wiki,
+        validate_domain_curation_item,
+    )
+
+    db_path = tmp_path / "snapshot.db"
+    data_dir = tmp_path / "data"
+    wiki_dir = tmp_path / "wiki"
+    ledger_path = data_dir / "domain_curation_ledger.json"
+    init_db(db_path)
+
+    # Create two looks: one flatlay clothing shot, one non-apparel flatlay, one full_body look
+    img_dir = data_dir / "images" / "sunflower" / "aw26"
+    thumb_dir = data_dir / "thumbs" / "sunflower" / "aw26"
+    img_dir.mkdir(parents=True)
+    thumb_dir.mkdir(parents=True)
+
+    f1 = img_dir / "sunflower-aw26-002.jpg"
+    t1 = thumb_dir / "sunflower-aw26-002.jpg"
+    _make_test_jpg(f1, (80, 50, 40), size=(800, 1000))
+    _make_test_jpg(t1, (80, 50, 40), size=(400, 500))
+
+    f2 = img_dir / "sunflower-aw26-toy.jpg"
+    t2 = thumb_dir / "sunflower-aw26-toy.jpg"
+    _make_test_jpg(f2, (120, 120, 40), size=(800, 1000))
+    _make_test_jpg(t2, (120, 120, 40), size=(400, 500))
+
+    f3 = img_dir / "sunflower-aw26-003.jpg"
+    t3 = thumb_dir / "sunflower-aw26-003.jpg"
+    _make_test_jpg(f3, (60, 60, 80), size=(800, 1000))
+    _make_test_jpg(t3, (60, 60, 80), size=(400, 500))
+
+    def _mk_look(lid: str, path: Path, tpath: Path, shot: str, status: str, notes: str) -> LookRecord:
+        raw = path.read_bytes()
+        return LookRecord(
+            id=lid,
+            brand="Sunflower",
+            brand_slug="sunflower",
+            source="test",
+            season="aw26",
+            image_path=str(path.relative_to(data_dir)),
+            image_url=f"/static/{path.relative_to(data_dir)}",
+            thumb_path=str(tpath.relative_to(data_dir)),
+            thumb_url=f"/static/{tpath.relative_to(data_dir)}",
+            original_image_url="https://example.com/img.jpg",
+            source_page_url="https://example.com/suiting",
+            width=800,
+            height=1000,
+            aspect_ratio=0.8,
+            file_size_bytes=len(raw),
+            sha256=hashlib.sha256(raw).hexdigest(),
+            dhash="0" * 16,
+            snapshot_at="2026-12-12T00:00:00Z",
+            curation_status=status,
+            shot_type=shot,
+            curation_notes=notes,
+        )
+
+    insert_looks(
+        [
+            _mk_look("sunflower-aw26-002", f1, t1, "flatlay_product", "rejected", "白底单品平铺静物图，展示深棕色三扣单排扣西装外套，无人模特穿搭。"),
+            _mk_look("sunflower-aw26-toy", f2, t2, "flatlay_product", "rejected", "黑胶唱机单品静物图，非服装穿搭"),
+            _mk_look("sunflower-aw26-003", f3, t3, "full_body", "featured", "正面全身棚拍西装套装"),
+        ],
+        db_path,
+    )
+
+    # 1. Rescue flatlays: imports clothing flatlay, skips non-apparel
+    res = rescue_flatlays_from_looks(db_path=db_path, ledger_path=ledger_path)
+    assert res["imported_count"] == 1
+    assert res["skipped_count"] == 1
+    # 临时库的快照必须写在临时目录，不能覆盖真实 DATA/data/*_snapshot.json
+    assert (db_path.parent / "items_snapshot.json").exists()
+    assert (db_path.parent / "home_snapshot.json").exists()
+    iid = res["imported_ids"][0]
+    assert iid == "item-sunflower-aw26-002"
+    items = load_all_items(db_path)
+    assert items[0].category == "outerwear"
+    assert items[0].curation_status == "unreviewed"
+
+    # 2. Eval gate blocks approving without shot_type / color_cast / fact_verified
+    bad_chk = validate_domain_curation_item(
+        "items",
+        {"id": iid, "curation_status": "featured", "curation_notes": "高级感西装"},
+        db_path=db_path,
+    )
+    assert not bad_chk["passed"]
+    err_codes = {e["code"] for e in bad_chk["errors"]}
+    assert "banned_fluff_word" in err_codes
+    assert "ready_unverified_fact" in err_codes
+    assert "ready_bad_shot_type" in err_codes
+
+    # 3. Valid curation passes and appears in export & wiki
+    ok_chk = validate_domain_curation_item(
+        "items",
+        {
+            "id": iid,
+            "curation_status": "featured",
+            "shot_type": "packshot_white",
+            "color_cast": "none",
+            "color_reliable": True,
+            "fact_verified": True,
+            "quality_score": 5,
+            "curation_notes": "白底平铺深棕色三扣西装外套，细节清晰无偏色",
+        },
+        db_path=db_path,
+    )
+    assert ok_chk["passed"], ok_chk
+    update_domain_curation(
+        "items",
+        iid,
+        curation_status="featured",
+        shot_type="packshot_white",
+        color_cast="none",
+        color_reliable=True,
+        fact_verified=True,
+        quality_score=5,
+        curation_notes="白底平铺深棕色三扣西装外套，细节清晰无偏色",
+        db_path=db_path,
+        ledger_path=ledger_path,
+        export_snapshots=False,
+    )
+    export_domain_snapshots(
+        db_path,
+        items_path=data_dir / "items_snapshot.json",
+        home_path=data_dir / "home_snapshot.json",
+        arch_path=data_dir / "arch_snapshot.json",
+        concepts_path=data_dir / "concepts_snapshot.json",
+        persons_path=data_dir / "persons_snapshot.json",
+    )
+    exported = export_domain_for_fitmvp("items", db_path=db_path)
+    assert len(exported) == 1 and exported[0].id == iid
+
+    # 4. Crop single item from a full-body look
+    cropped = crop_item_from_look(
+        "sunflower-aw26-003",
+        [100, 150, 700, 650],
+        category="outerwear",
+        product_name="Cropped Blazer",
+        materials_raw="100% Wool",
+        db_path=db_path,
+        data_dir=data_dir,
+        images_dir=data_dir / "images",
+        thumbs_dir=data_dir / "thumbs",
+    )
+    assert cropped.item_shot_type == "look_crop"
+    assert cropped.crop_bbox == [100, 150, 700, 650]
+    assert (data_dir / cropped.image_path).exists()
+    assert (data_dir / cropped.thumb_path).exists()
+
+    # 5. Wiki sync & domain lint clean
+    summary = sync_domain_wiki(db_path=db_path, wiki_dir=wiki_dir)
+    assert summary["items"]["total"] == 2
+    assert summary["items"]["ready"] == 1
+    assert (wiki_dir / "catalog" / "items_approved.md").exists()
+    lint_rep = lint_domains(db_path=db_path, data_dir=data_dir, ledger_path=ledger_path, verify_sha256=True)
+    assert lint_rep["issues"] == [], lint_rep["issues"]
+
+
