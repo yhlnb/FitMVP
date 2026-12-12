@@ -19,7 +19,7 @@
 | “拆图 / 入库 / 打标” + 指定图片 | 读取并**严格执行** `skills/01-look-tagger.md`（用户只是上传图片求推荐时不算，走下一行，图片不入库） |
 | 上传穿搭或单品图片求推荐 / 提出穿搭诉求 / 模拟粉丝提问 / 已有单品求搭配或平替 | 读取并**严格执行** `skills/02-guide-flow.md`（先按 Step 1 把输入即时拆成结构化查询，再按 Step 2 同时对比 Look 库与单品库；先推断后确认，不先发选项让用户答题）；最终推荐文案必须按 `skills/03-copy-polish.md` 润色 |
 | “登记素材 / 从 DATA 选图 / 体检素材库 / lint” | 按 `skills/01-look-tagger.md` 第 0 节的 add / lint 执行 |
-| “记 Badcase / 复盘 / 评测” | 按 `eval/eval-log.md` 中的模板格式**追加**记录（不得改写历史记录） |
+| “记 Badcase / 复盘 / 评测” | 按 `eval/eval-log.md` 中的模板格式**追加**记录（不得改写历史记录）；评测题分 dev / test，遵守 `docs/design-v6-eval.md` 第二节：只用 dev 改 Skill，test 只在发版时跑，不针对 test 题改 Skill |
 
 未命中以上路由时，先用一句话确认用户意图，再决定执行哪个 Skill。
 

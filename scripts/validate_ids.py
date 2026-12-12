@@ -88,6 +88,9 @@
      python3 scripts/validate_ids.py gold --write    # 按 JSON 重新生成表格
    数据源是 eval/gold/intent/G{编号}.json、eval/gold/guide/RC{编号}.json，键为表格列名，
    值为单行文本；标注页和 skills/02 Step 4 都改 JSON，Markdown 只供阅读和看 diff。
+   V6 起每题有「划分」（dev / test，见 docs/design-v6-eval.md），同时检查：
+   guide 题「意图」指向的 G 必须存在且划分相同（同一句问题不能两边都有）；
+   test 里待确认的题只提示（确认前不计入 test），不判失败。
 
 8) 轮次报告（给 web/ 标注台）：
      python3 scripts/validate_ids.py report eval/cases/guide/R1/
@@ -1990,11 +1993,13 @@ def run_report(round_dir):
 # Markdown 里 <!-- gold:begin X --> 和 <!-- gold:end --> 之间的表格由 `gold --write` 生成，不要手改。
 GOLD_SETS = {
     "intent": ("intent-gold.md", ("编号", "问题", "输入领域", "输出领域", "清晰度", "任务", "锚点",
-                                  "硬约束", "明说痛点", "期望概念 / 备注", "来源", "状态")),
+                                  "硬约束", "明说痛点", "期望概念 / 备注", "来源", "划分", "状态")),
     "guide": ("guide-gold.md", ("编号", "意图", "入口", "问题", "硬约束", "明说痛点", "期望行为",
-                                "库内覆盖要求", "来源", "状态")),
+                                "库内覆盖要求", "来源", "划分", "状态")),
 }
 GOLD_STATUS = {"已确认", "待确认"}
+# V6（docs/design-v6-eval.md）：dev 用来改 Skill、调 judge；test 封存，只在发版时跑。
+GOLD_SPLITS = {"dev", "test"}
 GOLD_SOURCE_RE = re.compile(r"^(合成|真实·\d{4}-\d{2}-\d{2})$")
 GOLD_ID_RE = {"intent": re.compile(r"^G\d{2,}$"), "guide": re.compile(r"^RC\d{2,}$")}
 
@@ -2037,6 +2042,8 @@ def load_gold(name, problems=None):
             errs.append(f"{where} 状态只能是 {'、'.join(sorted(GOLD_STATUS))}")
         if not GOLD_SOURCE_RE.match(r["来源"]):
             errs.append(f"{where} 来源只能是「合成」或「真实·YYYY-MM-DD」")
+        if r["划分"] not in GOLD_SPLITS:
+            errs.append(f"{where} 划分只能是 dev 或 test")
         rows.append({c: r[c] for c in cols})
     if errs and problems is None:
         raise ValueError("；".join(errs))
@@ -2050,10 +2057,13 @@ def render_gold_block(name, rows):
     n = len(rows)
     ok = sum(r["状态"] == "已确认" for r in rows)
     real = sum(r["来源"].startswith("真实") for r in rows)
+    test = [r for r in rows if r["划分"] == "test"]
+    test_ok = sum(r["状态"] == "已确认" for r in test)
     lines = [f"<!-- gold:begin {name} -->",
              f"> 由 `python3 scripts/validate_ids.py gold --write` 从 `eval/gold/{name}/*.json` 生成，请勿手改；"
              f"改题请改 JSON（或用标注页）后重新生成。",
-             f"> 共 {n} 条：已确认 {ok} / 待确认 {n - ok}；合成 {n - real} / 真实 {real}。",
+             f"> 共 {n} 条：已确认 {ok} / 待确认 {n - ok}；合成 {n - real} / 真实 {real}；"
+             f"dev {n - len(test)} / test {len(test)}（test 已确认 {test_ok}）。",
              "",
              "| " + " | ".join(cols) + " |",
              "|" + "---|" * len(cols)]
@@ -2062,11 +2072,35 @@ def render_gold_block(name, rows):
     return "\n".join(lines)
 
 
+def check_gold_splits(sets):
+    """V6 划分纪律。sets = {名: [行]}。返回 (problems, notes)。
+    同一句问题不能一边在 dev、一边在 test：guide 题「意图」指向的 G 必须存在且划分相同。
+    test 只收已确认的题：待确认的 test 题不算 test 成立，只提示，不判失败（确认是人工步骤）。"""
+    problems, notes = [], []
+    intent = {r["编号"]: r for r in sets.get("intent", [])}
+    for r in sets.get("guide", []):
+        gid = r["意图"].strip()
+        if gid in ("", "—"):
+            continue
+        g = intent.get(gid)
+        if g is None:
+            problems.append(f"eval/gold/guide/{r['编号']}.json 意图「{gid}」在 eval/gold/intent/ 里不存在")
+        elif g["划分"] != r["划分"]:
+            problems.append(f"{r['编号']}（{r['划分']}）和它的意图题 {gid}（{g['划分']}）划分不同：同一句问题必须在同一边")
+    for name, rows in sets.items():
+        pending = [r["编号"] for r in rows if r["划分"] == "test" and r["状态"] != "已确认"]
+        if pending:
+            notes.append(f"{name} 的 test 还有 {len(pending)} 题待确认，确认前不计入 test：{'、'.join(pending)}")
+    return problems, notes
+
+
 def run_gold(write):
     """返回 (problems, notes)。不加 write 只检查 Markdown 是否和 JSON 一致。"""
     problems, notes = [], []
+    sets = {}
     for name, (md_name, _) in GOLD_SETS.items():
         rows = load_gold(name, problems)
+        sets[name] = rows
         md = ROOT / "eval" / md_name
         text = md.read_text(encoding="utf-8")
         pat = re.compile(rf"<!-- gold:begin {name} -->.*?<!-- gold:end -->", re.S)
@@ -2082,7 +2116,8 @@ def run_gold(write):
             notes.append(f"eval/{md_name}：{len(rows)} 条，已重新生成")
         else:
             problems.append(f"eval/{md_name} 和 eval/gold/{name}/ 不一致，运行 gold --write 重新生成")
-    return problems, notes
+    sp, sn = check_gold_splits(sets)
+    return problems + sp, notes + sn
 
 
 # ---------- 数据边界：导购判断不回写 DATA ----------
