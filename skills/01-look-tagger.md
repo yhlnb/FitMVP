@@ -100,7 +100,7 @@ cd DATA && .venv/bin/python -m src.wiki.manager lint --fitmvp-sources ../looks_d
 ### 4.1 保存 Look 卡片
 
 - 路径：`looks_db/{编号}_{主风格}_{核心场景}_{季节}.md`。编号三位递增，取 `looks_db/index.md` 当前最大 ID + 1（永不复用）。
-- 模板（照抄 `looks_db/061_美式复古工装_城市周末_秋.md` 的结构）：
+- 模板（照抄 `looks_db/061_复古工装_城市周末_秋.md` 的结构）：
 
 ```markdown
 ---
