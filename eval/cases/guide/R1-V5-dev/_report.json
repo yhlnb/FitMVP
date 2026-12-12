@@ -1,6 +1,6 @@
 {
   "round": "R1-V5-dev",
-  "generated_at": "2026-12-12T14:09:29Z",
+  "generated_at": "2026-12-12T14:12:38Z",
   "results": {
     "RC01": {
       "pass": true,
@@ -90,7 +90,7 @@
         "valid": {
           "意图与痛点匹配": true,
           "审美与搭配逻辑": true,
-          "去 AI 味": false
+          "去 AI 味": true
         },
         "problems": [],
         "版本": "judge-v2"
@@ -230,7 +230,7 @@
         "valid": {
           "意图与痛点匹配": true,
           "审美与搭配逻辑": true,
-          "去 AI 味": false
+          "去 AI 味": true
         },
         "problems": [],
         "版本": "judge-v2"
@@ -301,7 +301,7 @@
         "人工": 12,
         "judge": 12,
         "都判过": 12,
-        "一致": 7
+        "一致": 9
       }
     }
   }
