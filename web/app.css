@@ -166,6 +166,17 @@ svg { width: 16px; height: 16px; flex: none; }
 .why::placeholder { color: var(--faint); }
 .why:hover, .why:focus { border-bottom-color: var(--rule); outline: none; color: var(--ink); }
 .seals { display: flex; align-items: center; gap: 12px; }
+.j.na { min-height: 44px; color: var(--faint); }
+.j.na .d { color: var(--faint); font-weight: 500; }
+.na-note { font-size: 13px; }
+.dot.na { border: 0; background: transparent; width: 8px; height: 0; border-top: 1.5px solid var(--empty); border-radius: 0; align-self: center; }
+/* judge 的判定：人工判完才出现，压在印章行下面 */
+.jg { grid-column: 1 / -1; display: flex; gap: 10px; align-items: baseline; font-size: 12.5px; color: var(--ink-2); margin: -4px 0 4px 196px; }
+.jg b { font-weight: 600; white-space: nowrap; }
+.jg .okc { color: var(--ok); } .jg .noc { color: var(--no); }
+.jg .ver { margin-left: auto; color: var(--faint); white-space: nowrap; }
+.jg.hidden, .jg.void-j { color: var(--faint); font-style: italic; }
+.jg.clash .flag { color: var(--no); font-weight: 600; white-space: nowrap; }
 .seal {
   position: relative; width: 46px; height: 46px; border-radius: 50%;
   display: grid; place-items: center; font-weight: 700; font-size: 17px;
