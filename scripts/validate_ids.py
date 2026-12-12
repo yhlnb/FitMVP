@@ -834,7 +834,9 @@ def _hydrate_item(iid, items, looks, look_cache, preferred_look_ids, sources_map
                 warnings.append(f"单品 {iid}（{src_id}）在 DATA 状态为「{status}」，禁止对外展示")
             shot_type = str(rec.get("item_shot_type") or "")
             product_name = str(rec.get("product_name") or "")
-            product_url = str(rec.get("product_url") or purchase["product_url"] or rec.get("source_page_url") or prov["source_page_url"])
+            product_url = str(rec.get("product_url") or purchase["product_url"] or "")
+            link_kind = "product" if product_url else "source_page"
+            product_url = product_url or str(rec.get("source_page_url") or prov["source_page_url"])
             materials_raw = str(rec.get("materials_raw") or "")
             color_name_raw = str(rec.get("color_name_raw") or "")
             price_amount = rec.get("price_amount")
@@ -848,6 +850,7 @@ def _hydrate_item(iid, items, looks, look_cache, preferred_look_ids, sources_map
             src_id, sha12 = prov["source_id"], prov["sha256"][:12]
             img, thumb, status, shot_type = prov["image_path"], "", "", ""
             product_name, product_url, materials_raw, color_name_raw = "", purchase["product_url"] or prov["source_page_url"], "", ""
+            link_kind = "product" if purchase["product_url"] else "source_page"
             price_amount, price_currency, lic = purchase["price_amount"], purchase["price_currency"], prov["license_note"]
         img_exists = bool(img) and (ROOT / img).is_file()
         if not img_exists:
@@ -857,6 +860,7 @@ def _hydrate_item(iid, items, looks, look_cache, preferred_look_ids, sources_map
             if product_url:
                 warnings.append(f"单品 {iid} 的链接「{product_url}」是占位地址，按「链接待补」处理")
             product_url = ""
+            link_kind = ""
         return {
             **base,
             "image_source": "item_asset",
@@ -871,6 +875,7 @@ def _hydrate_item(iid, items, looks, look_cache, preferred_look_ids, sources_map
             "price_currency": price_currency,
             "brand": purchase["brand"],
             "link_ready": link_ready,
+            "link_kind": link_kind,
             "image_path": img,
             "thumb_path": thumb,
             "source_page_url": product_url,
@@ -890,17 +895,25 @@ def _hydrate_item(iid, items, looks, look_cache, preferred_look_ids, sources_map
         if fallback_lid not in look_cache:
             look_cache[fallback_lid] = _hydrate_look(fallback_lid, looks, sources_map)
         lk = look_cache[fallback_lid]
-        link_ready = not is_placeholder_url(purchase["product_url"])
+        # 卡片有真实购买链接用卡片的；否则回退到出处 Look 的来源页（品牌页，不是商品页）
         fb_warn = list(lk["warnings"])
-        if purchase["product_url"] and not link_ready:
-            fb_warn.append(f"单品 {iid} 的链接「{purchase['product_url']}」是占位地址，按「链接待补」处理")
+        if purchase["product_url"] and not is_placeholder_url(purchase["product_url"]):
+            link_url, link_kind = purchase["product_url"], "product"
+        else:
+            if purchase["product_url"]:
+                fb_warn.append(f"单品 {iid} 的链接「{purchase['product_url']}」是占位地址，按「链接待补」处理")
+            link_url, link_kind = lk["source_page_url"], "look_page"
+        link_ready = not is_placeholder_url(link_url)
+        if not link_ready:
+            link_url, link_kind = "", ""
         return {
             **base,
             "brand": purchase["brand"],
             "price_amount": purchase["price_amount"],
             "price_currency": purchase["price_currency"],
-            "product_url": purchase["product_url"] if link_ready else "",
+            "product_url": link_url,
             "link_ready": link_ready,
+            "link_kind": link_kind,
             "image_source": "look_fallback",
             "fallback_look_id": fallback_lid,
             "source_id": lk["source_id"],
@@ -923,6 +936,7 @@ def _hydrate_item(iid, items, looks, look_cache, preferred_look_ids, sources_map
         "price_currency": purchase["price_currency"],
         "product_url": "",
         "link_ready": False,
+        "link_kind": "",
         "image_source": "missing",
         "source_id": "",
         "sha256": "",
@@ -2351,7 +2365,7 @@ def main(argv=None):
                 for score, it, mc, mp, mw, mpr in rows:
                     price = it.get("价格") or "—"
                     desc = it.get("检索描述") or "—"
-                    print(f"  {it['Item ID']} | {it['品类']} | 色系{mc} 层位{mp} 保暖{mw} 价格{mpr} | {it['主色_色系']}（{it['主色_具体']}）| {it['单品描述（版型+特征）']} | {it['材质与厚度属性']} | {it['适用温区层']} | {price} | 检索描述：{desc} | Look {it['关联 Look IDs']}")
+                    print(f"  {it['Item ID']} | {it['品类']} | 色系{mc} 层位{mp} 保暖{mw} 价格：{mpr} | {it['主色_色系']}（{it['主色_具体']}）| {it['单品描述（版型+特征）']} | {it['材质与厚度属性']} | {it['适用温区层']} | {price} | 检索描述：{desc} | Look {it['关联 Look IDs']}")
             print(f"【Look 库】温区标记：✔ 覆盖 / △ 部分重叠 / ▽ 无交集 / – 未给温区" + (f"；按硬约束温区淘汰 {excluded} 套" if excluded else ""))
             for hits, mark, lk in look_rows:
                 print(f"  {lk['ID']} | 单品匹配分 {hits} | 温区{mark} {lk['温区']} | {lk['风格']} | {lk['适用场景']} | 痛点：{lk['解决的核心痛点']} | 避雷：{lk['避雷人群']} | 检索描述：{lk.get('检索描述') or '—'} | {lk['文件路径']}")
