@@ -1,6 +1,6 @@
 # FitMVP 单品可用素材总表（Items Approved & Featured Catalog）
 
-> 自动同步时间：`2026-12-12T05:47:16Z` · 共 **83** 条可用（可推荐单品图 → 下游 `items_db/` `ITM-`；SQLite 视图 `fitmvp_ready_items`）。
+> 自动同步时间：`2026-12-12T11:32:37Z` · 共 **83** 条可用（可推荐单品图 → 下游 `items_db/` `ITM-`；SQLite 视图 `fitmvp_ready_items`）。
 
 | ID | FitMVP 编号 | sha256 | 状态 | 品类 | 构图 | 评分 | 品牌 | 商品名 | 成分原文 | FitMVP 相对路径 | 质检备注 | 来源页 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

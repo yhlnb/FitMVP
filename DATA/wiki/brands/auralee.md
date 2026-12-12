@@ -1,6 +1,6 @@
 # Auralee（`auralee`）
 
-> 自动同步时间：`2026-12-12T05:47:16Z` · 上级索引：[wiki/index.md](../index.md)
+> 自动同步时间：`2026-12-12T11:32:37Z` · 上级索引：[wiki/index.md](../index.md)
 
 ## 品牌档案
 - **品牌名**：Auralee
