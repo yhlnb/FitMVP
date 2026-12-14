@@ -1,0 +1,123 @@
+{
+  "round": "R2-T2-dev",
+  "generated_at": "2026-12-14T14:21:42Z",
+  "results": {
+    "RC02": {
+      "pass": true,
+      "code": 0,
+      "label": "通过",
+      "reasons": [],
+      "notes": [],
+      "banned": [],
+      "划分": "dev",
+      "dims": [
+        "意图与痛点匹配",
+        "审美与搭配逻辑",
+        "去 AI 味"
+      ],
+      "judge": {
+        "valid": {
+          "意图与痛点匹配": true,
+          "审美与搭配逻辑": true,
+          "去 AI 味": true
+        },
+        "problems": [],
+        "版本": "judge-v2"
+      }
+    },
+    "RC14": {
+      "pass": true,
+      "code": 0,
+      "label": "通过",
+      "reasons": [],
+      "notes": [
+        "近似替代 ['ITM-249', 'ITM-210'] 不是用户要的色系 ['粉紫色系']，回答里要先说库内缺口，再说明这是近似色"
+      ],
+      "banned": [],
+      "划分": "dev",
+      "dims": [
+        "意图与痛点匹配",
+        "审美与搭配逻辑",
+        "去 AI 味"
+      ],
+      "judge": {
+        "valid": {
+          "意图与痛点匹配": true,
+          "审美与搭配逻辑": true,
+          "去 AI 味": false
+        },
+        "problems": [],
+        "版本": "judge-v2"
+      }
+    },
+    "RC16": {
+      "pass": true,
+      "code": 0,
+      "label": "通过",
+      "reasons": [],
+      "notes": [],
+      "banned": [],
+      "划分": "dev",
+      "dims": [
+        "意图与痛点匹配",
+        "审美与搭配逻辑",
+        "去 AI 味"
+      ],
+      "judge": {
+        "valid": {
+          "意图与痛点匹配": true,
+          "去 AI 味": true
+        },
+        "problems": [
+          "「审美与搭配逻辑」引用的原文不在回答里：「不闷」"
+        ],
+        "版本": "judge-v2"
+      }
+    },
+    "RC18": {
+      "pass": true,
+      "code": 0,
+      "label": "通过",
+      "reasons": [],
+      "notes": [],
+      "banned": [],
+      "划分": "dev",
+      "dims": [
+        "意图与痛点匹配",
+        "审美与搭配逻辑",
+        "去 AI 味"
+      ],
+      "judge": {
+        "valid": {
+          "意图与痛点匹配": true,
+          "审美与搭配逻辑": true,
+          "去 AI 味": true
+        },
+        "problems": [],
+        "版本": "judge-v2"
+      }
+    }
+  },
+  "agreement": {
+    "dev": {
+      "意图与痛点匹配": {
+        "人工": 0,
+        "judge": 4,
+        "都判过": 0,
+        "一致": 0
+      },
+      "审美与搭配逻辑": {
+        "人工": 0,
+        "judge": 3,
+        "都判过": 0,
+        "一致": 0
+      },
+      "去 AI 味": {
+        "人工": 0,
+        "judge": 4,
+        "都判过": 0,
+        "一致": 0
+      }
+    }
+  }
+}

@@ -51,8 +51,9 @@ FitMVP 入库：卡片 frontmatter 记 源ID + sha256 ──▶ validate_ids.py 
 | `items_db/` | 单品；新单品从 ITM-204 起编，V4 起一件一个文件 |
 | `concepts_db/`、`home_db/`、`arch_db/` | V4 新库：审美概念 / 思想概念 / 人物锚点、家居、建筑（P3 入库后出现） |
 | `skills/01-look-tagger.md` | 穿搭拆图、打标、入库 |
-| `skills/02-guide-flow.md` | 穿搭导购（V3） |
-| `skills/03-copy-polish.md` | 把已校验的结果写成可溯源的推荐文案 |
+| `prompts/` | 导购规则正文与工具定义，会话线（Skill）和产品线（Web 后端）共用，见 `prompts/README.md` |
+| `skills/02-guide-flow.md` | 穿搭导购：会话线怎么执行 `prompts/guide/` 的规则 |
+| `skills/03-copy-polish.md` | 文案：会话线怎么取数，规则正文在 `prompts/guide/40-answer.md` |
 | `tests/` | `validate_ids.py` 的单元测试（标准库 unittest，临时目录里搭迷你库，不碰真实数据） |
 | `fitcore/` | 导购共享核心（只用标准库）：检索、校验、回表；命令行和产品后端共用，见 `fitcore/README.md` |
 | `scripts/validate_ids.py` | FitMVP 侧唯一的代码（只用标准库）：`check` / `candidates` / `match`（在线导购，只读索引）；`lint` / `index`（离线维护）；`intent`（意图识别评测）；`gold`（金标准 JSON → Markdown 表）；`boundary`（导购判断不回写 DATA） |
