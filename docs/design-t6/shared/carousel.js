@@ -1,7 +1,7 @@
 // 唱片式 3D 轮播：拖拽、滚轮、键盘切换，带惯性，停在整张卡上。
 // 开了「减少动态效果」时退化成横向滚动列表。依赖 GSAP（window.gsap）。
 // 用法：FitCarousel(root, { items, render(item, i) -> HTMLElement, layout(d) -> {x, z, ry, s},
-//                          onFocus(item, i), onActivate(item, i), label })
+//                          onFocus(item, i), onActivate(item, i), label, wheelAxis })
 (function () {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -131,7 +131,10 @@
       "wheel",
       (e) => {
         if (reduce.matches) return;
-        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        const horiz = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+        // wheelAxis: "x" 时只接横向滚动，竖向滚动留给页面。
+        if (opts.wheelAxis === "x" && !horiz) return;
+        const delta = horiz ? e.deltaX : e.deltaY;
         e.preventDefault();
         state.wheelAcc += delta;
         if (Math.abs(state.wheelAcc) > 40 && e.timeStamp > state.wheelLock) {
@@ -154,7 +157,7 @@
 
     // 焦点不在输入框里时，整页的左右方向键都能翻卡。
     document.addEventListener("keydown", (e) => {
-      if (e.target.closest && e.target.closest("input, textarea, [contenteditable], .prompt, .rc")) return;
+      if (e.target.closest && e.target.closest("input, textarea, button, [contenteditable], .rc")) return;
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
     });
@@ -176,7 +179,8 @@
     reduce.addEventListener("change", () => setItems(state.items));
     window.addEventListener("resize", render);
     setItems(opts.items);
-    return { setItems, step, goTo, render, get index() { return current(); } };
+    const setPos = (p) => { if (state.tween) state.tween.kill(); state.pos = p; render(); };
+    return { setItems, step, goTo, setPos, render, get index() { return current(); } };
   }
 
   window.FitCarousel = FitCarousel;
