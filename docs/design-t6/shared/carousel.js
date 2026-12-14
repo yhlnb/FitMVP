@@ -42,8 +42,9 @@
       });
       stage.replaceChildren(...state.cards);
       root.classList.toggle("is-flat", reduce.matches);
+      state.shown = -1;
       render();
-      announce();
+      if (reduce.matches) announce();
     }
 
     function render() {
@@ -61,10 +62,14 @@
         el.classList.toggle("is-focus", i === focus && a < 0.5);
         el.setAttribute("aria-hidden", a > 2.5 ? "true" : "false");
       });
+      opts.onRender && opts.onRender(state.pos);
+      // 展品一转到正前方就换说明，不等动画停下。
+      if (focus !== state.shown) announce();
     }
 
     function announce() {
       const i = current();
+      state.shown = i;
       const item = state.items[i];
       if (!item) return;
       live.textContent = `第 ${i + 1} 张，共 ${n()} 张：${opts.describe ? opts.describe(item) : ""}`;
@@ -81,7 +86,6 @@
         onComplete: () => {
           state.pos = Math.round(state.pos);
           render();
-          announce();
         },
       });
     }

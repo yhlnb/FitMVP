@@ -1,0 +1,3 @@
+# 生成的展品图不进 git（公开仓库，且图片走 OSS）。用 tools/ 里的脚本按 prompts.md 重新生成。
+*.png
+cut/
