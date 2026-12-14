@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitMVP · T6 视觉方向三选一</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #101012; color: #ecebe8; font: 400 15px/1.7 "PingFang SC", "Noto Sans SC", system-ui, sans-serif; }
+  main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 60px; }
+  h1 { margin: 0 0 6px; font-size: 26px; font-weight: 600; }
+  .lead { margin: 0 0 28px; color: #a9a7a2; max-width: 70ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  a.dir { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 22px; background: #1a1a1d; color: inherit; text-decoration: none; border: 1px solid #2a2a2e; transition: border-color .2s, transform .2s; }
+  a.dir:hover { border-color: #6d6a64; transform: translateY(-2px); }
+  a.dir:focus-visible { outline: 2px solid #ecebe8; outline-offset: 3px; }
+  .chips { display: flex; gap: 6px; }
+  .chips i { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); }
+  h2 { margin: 0; font-size: 20px; font-weight: 600; }
+  .who { margin: 0; font-size: 13px; color: #a9a7a2; }
+  p { margin: 0; }
+  dl { margin: 4px 0 0; display: grid; gap: 8px; }
+  dt { font-size: 13px; color: #a9a7a2; }
+  dd { margin: 0; }
+  .note { margin-top: 28px; color: #a9a7a2; font-size: 14px; max-width: 75ch; }
+</style>
+</head>
+<body>
+<main>
+  <h1>T6 视觉方向：三选一</h1>
+  <p class="lead">三个原型共用同一套交互：唱片式 3D 轮播（拖拽、滚轮、左右键，带惯性）、点中间的卡片预填词块、发送后看示意结果。图都是库里的真实 Look；回答是固定的示意文案。区别在世界观、质感和动效。</p>
+  <div class="grid">
+    <a class="dir" href="a-darkroom/index.html">
+      <div class="chips"><i style="background:#120807"></i><i style="background:#c2301b"></i><i style="background:#ece6da"></i><i style="background:#f6efe1"></i></div>
+      <h2>A · 暗房</h2>
+      <p class="who">设计流程随机分到的方向</p>
+      <dl>
+        <dt>想法</dt><dd>房间是安全灯下的暗红，只有转到放大机下的那张照片显出原色；推荐结果像相纸显影一样从白纸里浮出来。</dd>
+        <dt>记号</dt><dd>词块被填入时画一圈蜡笔圈；单品卡排在一张印样纸上，「价格待补」用红字标出。</dd>
+        <dt>风险</dt><dd>两侧卡片被染成红色单色，看不出衣服原本的颜色，只能转到中间才看得清。</dd>
+      </dl>
+    </a>
+    <a class="dir" href="b-runway/index.html">
+      <div class="chips"><i style="background:#09090a"></i><i style="background:#17161a"></i><i style="background:#fff3dd"></i><i style="background:#a7a198"></i></div>
+      <h2>B · 秀场</h2>
+      <p class="who">我的首选</p>
+      <dl>
+        <dt>想法</dt><dd>黑场里一束追光打在台前那套上，其余的站在暗处，地板映出倒影；每套用「LOOK 编号」出场，换卡时追光从那一侧摆回来。</dd>
+        <dt>记号</dt><dd>词块被选中时有一道光扫过；单品按出场名单一行一件，价格和链接右对齐，方便扫读。</dd>
+        <dt>风险</dt><dd>「黑底 + 追光」是时尚类产品常见的做法，辨识度靠编号字体和追光动效撑。</dd>
+      </dl>
+    </a>
+    <a class="dir" href="c-canon/index.html">
+      <div class="chips"><i style="background:#0d0f14"></i><i style="background:#1c2340"></i><i style="background:#1a1d25"></i><i style="background:#a8c7fa"></i></div>
+      <h2>C · 标准</h2>
+      <p class="who">照你给的 Gemini 精选页直接做</p>
+      <dl>
+        <dt>想法</dt><dd>深蓝黑渐变、大圆角卡片、毛玻璃输入条、蓝色药丸词块，问候语开场。</dd>
+        <dt>记号</dt><dd>词块是浅蓝药丸，被填入时弹一下；单品是圆角卡片网格。</dd>
+        <dt>风险</dt><dd>最熟悉、最稳，但看起来和 Gemini 很像，FitMVP 自己的记忆点少。</dd>
+      </dl>
+    </a>
+  </div>
+  <p class="note">选定后我把它写成设计规范（DESIGN.md、交互说明、组件清单），交给 Antigravity 做前端。也可以混搭，比如「B 的秀场 + A 的显影动效」。</p>
+</main>
+</body>
+</html>
