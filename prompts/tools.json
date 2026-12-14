@@ -1,0 +1,234 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "match",
+      "description": "双库对比：把结构化查询同时和 Look 索引、单品索引比对，返回打过分的候选。只能从这里返回的候选里选。见 prompts/guide/20-retrieve.md 2.1。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "constraints": {
+            "type": "object",
+            "description": "只写用户明说的硬约束，没有就 {}",
+            "properties": {
+              "色系": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "颜色词表的色系名或同义词"
+              },
+              "品类": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "外套",
+                    "内搭",
+                    "下装",
+                    "鞋履",
+                    "包袋配饰"
+                  ]
+                }
+              },
+              "温区": {
+                "type": "string",
+                "description": "如 0–8℃、15℃"
+              },
+              "价格上限": {
+                "type": "string",
+                "description": "数字 + 可选币种：500、500元、20000 JPY"
+              }
+            },
+            "additionalProperties": false
+          },
+          "look_query": {
+            "type": "object",
+            "properties": {
+              "风格": {
+                "type": "string"
+              },
+              "适用场景": {
+                "type": "string"
+              },
+              "温区": {
+                "type": "string"
+              },
+              "解决的核心痛点": {
+                "type": "string"
+              }
+            }
+          },
+          "item_queries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "角色": {
+                  "type": "string",
+                  "enum": [
+                    "持有",
+                    "想要",
+                    "照片单品"
+                  ]
+                },
+                "品类": {
+                  "type": "string",
+                  "enum": [
+                    "外套",
+                    "内搭",
+                    "下装",
+                    "鞋履",
+                    "包袋配饰"
+                  ]
+                },
+                "主色_色系": {
+                  "type": "string"
+                },
+                "主色_具体": {
+                  "type": "string"
+                },
+                "单品描述": {
+                  "type": "string"
+                },
+                "材质与厚度属性": {
+                  "type": "string"
+                },
+                "适用温区层": {
+                  "type": "string",
+                  "description": "层位·保暖等级，如 外层·防风不保暖"
+                }
+              },
+              "required": [
+                "品类"
+              ]
+            }
+          }
+        },
+        "required": [
+          "look_query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "read_cards",
+      "description": "读取卡片原文。只能读 match 返回过的编号；Look 一次回答最多 3 张。见 2.3、4.1。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(\\d{3}|ITM-\\d{3,})$"
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "Look 编号（如 013）或单品编号（如 ITM-204）"
+          }
+        },
+        "required": [
+          "ids"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "check",
+      "description": "校验结果块：编号存在、硬约束、价格上限、单品属于推荐的 Look；通过后回表给出图片、价格、币种、商品页。写回答前必须调用并通过。见 prompts/guide/30-validate.md。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "input_type": {
+            "type": "string",
+            "enum": [
+              "图片-单品",
+              "图片-整套",
+              "文字"
+            ]
+          },
+          "constraints": {
+            "type": "object",
+            "description": "只写用户明说的硬约束，没有就 {}",
+            "properties": {
+              "色系": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "颜色词表的色系名或同义词"
+              },
+              "品类": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "外套",
+                    "内搭",
+                    "下装",
+                    "鞋履",
+                    "包袋配饰"
+                  ]
+                }
+              },
+              "温区": {
+                "type": "string",
+                "description": "如 0–8℃、15℃"
+              },
+              "价格上限": {
+                "type": "string",
+                "description": "数字 + 可选币种：500、500元、20000 JPY"
+              }
+            },
+            "additionalProperties": false
+          },
+          "inferred": {
+            "type": "object"
+          },
+          "anchor_item_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "持有或照片单品在库里的对应款"
+          },
+          "look_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "推荐的 Look，1–3 个"
+          },
+          "item_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "推荐的单品，≤5 件"
+          },
+          "alt_item_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "色系缺口时的近似替代，1–2 件"
+          }
+        },
+        "required": [
+          "query",
+          "input_type",
+          "constraints",
+          "look_ids"
+        ]
+      }
+    }
+  }
+]

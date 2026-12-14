@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## V7 · 2026-12-14 · T2：导购规则正文抽到 prompts/
+
+- 新建 `prompts/`：`guide/00-role.md`（角色、原则、红线）、`10-understand.md`（结构化查询）、`20-retrieve.md`（双库对比、精排、缺口）、`30-validate.md`（结果块 + check）、`40-answer.md`（回答写什么、取数、推荐理由、自检）、`50-output-session.md`（会话线 Markdown 格式）；`tools.json` 是 OpenAI 兼容的 `match` / `read_cards` / `check` 工具定义；`README.md` 写加载顺序、变量（`{{today}}`、`{{banned_words}}`）和两条线的工具对应。规则文本只用工具名，不写命令，不依赖某家模型。
+- `skills/02` 从 284 行改为 58 行：按 Step 0–3 指向 `prompts/guide/`，只保留会话线的工具命令、会话线独有的例外（复盘可展示过程、缺口时提示从 DATA 领图、评测轮次写文件）和 Step 4 收题；Step 编号保留作锚点，`skills/04`、`CLAUDE.md` 的引用不用改。`skills/03` 改为指向 `40-answer.md`，只留会话线取数方式。
+- 回归抽查（`eval/eval-log.md` 12.2 的 R2-T2-dev）：4 道 dev 题按新规则重答，`check` 全过；judge-v2 与 R1 同题相比没有退化（RC14 意图、审美转为 true，去 AI 味转为 false）。
 ## V7 · 2026-12-14 · T3：抽出共享核心 fitcore/
 
 - `scripts/validate_ids.py` 里在线导购要用的逻辑搬进 `fitcore/` 包（只用标准库）：`tables`（索引、颜色、温区、硬约束、价格）、`frontmatter`、`cards`、`hydrate`、`check`、`match`，新增 `api` 的 `run_check` / `run_match`，给后端 import，输入输出都是 dict。用法见 `fitcore/README.md`。

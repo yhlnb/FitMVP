@@ -7,36 +7,11 @@ description: 把通过 scripts/validate_ids.py 校验的推荐结果块，写成
 
 **目的**：只负责表达，不负责挑选。把已校验的推荐结果写成像真人安利朋友的一段话，每一句都能在库里找到出处。
 
-## 输入
+**规则正文在 `prompts/guide/40-answer.md`**（取数、回答结构、推荐卡片、购买信息、推荐理由、自检），会话线的呈现格式在 `prompts/guide/50-output-session.md`。两者和产品线共用，改文案规则改那里，不改这里。
 
-`skills/02` Step 2.5 中**已通过** `scripts/validate_ids.py check` 的结构化结果块（`look_ids`、`item_ids`、`anchor_item_ids`、`constraints`）。
-没有通过校验的结果块，不写文案。
+## 会话线怎么取数
 
-## 导购文案模式
-
-### 1. 取数：按 ID 读原文，不凭记忆
-
-1. 每个 `look_id`：在 `looks_db/index.md` 找到「文件路径」，**重新 Read 这张卡片**，只用卡片原文里的单品、颜色、面料、廓形、温区、痛点、避雷人群。
-2. 每个 `item_id`：在 `items_db/index.md` 找到该行，颜色用 `主色_具体`（必要时附 `主色_色系`），材质用「材质与厚度属性」原文。
-3. 上文对话、粗排理由里的描述不能直接复用；与原文冲突时以原文为准。
-4. 标了 `[待人工确认]` 的属性不得写成确定结论（如「真皮」），要么不提，要么写「看起来像…」。
-5. 不得提及结果块之外的 Look / Item 编号。
-
-### 2. 写法
-
-- **回答结构**（与 `skills/02` Step 3 一致）：衣服结构描述 → 内搭 → 下装 → 鞋子 → 一段推荐理由 → 邀请纠正。不出现结构化查询、粗排、结果块等过程内容（复盘时除外）。
-- 每张推荐卡附确定性图片（直接取自 `validate_ids.py check --hydrate` 回表结果的 `image_path`：单品有独立单品图 `item_asset` 优先用单品图，否则用 `look_fallback` 出处 Look 原图并注明参考图中对应单品），同一张图一次回答只放一次；回表标明 `data_ready: false` 或 `image_exists: false` 时不得展示。
-- 购买信息（价格、链接、商品名）只照抄回表结果；为空写「价格待补」「链接待补」，不在推荐理由里编价格或「性价比」结论。
-- 80–150 字，口语化：先痛点 / 上身体感，再单品细节。
-- 每个审美判断落到**廓形、比例、面料或颜色面积**上。
-- 禁用词（`CLAUDE.md` 第四节）一律不用。
-
-> ❌ 这套高级感拉满，轻松拿捏通勤。
-> ✅ 灰色粗纺大衣落肩 + 直筒到小腿，挡住胯宽；里面燕麦白针织领口贴脖，脸周提亮。
-
-### 3. 输出前自检
-
-- [ ] 禁用词扫描：出现即重写。
-- [ ] 逐句对照第 1 步读到的原文：没有「原文里没有的单品属性」，没有把 `[待人工确认]` 写成定论。
-- [ ] 只出现结果块内的编号。
-- [ ] 回答里没有 JSON / 粗排列表 / 脚本输出；鞋子已覆盖或写明缺口；每张卡的图都取自 `check --hydrate` 回表的 `image_path`（`data_ready: false` 或 `image_exists: false` 的不展示），同一张图只放一次。
+- 输入：`skills/02` Step 2.5 中**已通过** `scripts/validate_ids.py check` 的结构化结果块。没有通过校验的结果块，不写文案。
+- `read_cards`：每个 `look_id` 在 `looks_db/index.md` 找到「文件路径」，**重新 Read 这张卡片**；每个 `item_id` 读 `items_db/index.md` 的对应行。
+- 图片、价格、链接：取 `validate_ids.py check --hydrate` 回表结果里的 `image_path`、`price_amount`、`price_currency`、`product_url`、`link_kind`、`link_ready`。
+- 禁用词：`CLAUDE.md` 第四节。
