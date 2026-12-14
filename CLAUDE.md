@@ -6,10 +6,11 @@
 
 - 目标：从「内容审美」打通到「人货匹配与种草转化」。
 - 阶段（2026-12-12，`docs/design-v5-commerce-rag.md`）：长期方向仍是多领域审美探索；当前业务优先跑通穿搭的人货匹配（Look 为骨架，单品带价格、购买链接）。分两个库：**RAG 库**（`looks_db/`、`items_db/`，物品属性 + 风格 / 场景描述）与**知识沉淀库**（`concepts_db/` 审美概念 + 预留的 `rules_db/` 搭配规则）。Dify 向量库是后期改造，现阶段 Markdown 卡片仍是唯一数据源，不写 Dify 代码。
-- 本项目**不写任何前后端业务代码**，完全基于本地 Markdown 文件系统 + 渐进式检索 + 模块化 Skill 跑通闭环。
-- 唯一例外（V2）：`scripts/validate_ids.py`（仅标准库），只负责「必须由代码保证」的推荐 ID 存在性与硬约束校验、双库对比（`match`），DATA 数据边界检查（`boundary`），以及金标准 JSON 生成 Markdown 表（`gold`）；颜色受控词表见 `schema/colors.md`。它的每条规则在 `tests/test_validate_ids.py`（标准库 `unittest`）里都有一个应通过、一个应拦下的例子；改脚本后必须跑 `python3 -m unittest discover tests` 并全部通过。
-- 第二个例外（2026-12-10）：`web/`（纯静态 HTML / CSS / JS，无依赖、无服务器）只做**评测标注台**：在 Chromium 浏览器里读写 `eval/gold/` 与 `eval/cases/` 的 JSON。它不参与导购检索，不读写 `looks_db/`、`items_db/`，不写 `DATA/`。
-- 子目录 `DATA/` 是上游素材资产层（采集、质检、供数，含 Python 代码与自己的 `DATA/CLAUDE.md`），不受上条「不写代码」约束；FitMVP 侧只调用它的供数 CLI，不改它的数据。
+- 阶段（2026-12-14，`docs/design-v7-web-product.md`）：FitMVP 产品化为邀请制 Web 产品，按 v0.1–v0.5 推进（穿搭推荐 → 海淘链接 → Try-on），版本与任务在 GitHub 里程碑和 Issue 里。你同时是本项目的**项目经理兼架构**：版本规划、写 Issue 规格、数据与 Skill 层、评测、产品视觉与交互规范、代码审查、git 与 PR。和 Codex、Antigravity 的分工以及三方共用的规则（目录、分支、PR、CI）见 `AGENTS.md`，两处冲突时以 `AGENTS.md` 为准。
+- 代码边界（V7 起，原「不写业务代码」原则解除）：产品代码只写在 `fitcore/`、`prompts/`、`app/`、`deploy/` 和构建脚本里，可以引依赖。内容数据（`looks_db/`、`items_db/`、`concepts_db/`、`rules_db/`）仍是 Markdown 卡片，只通过 Skill 和 `validate_ids.py` 维护；会话线导购仍按本地 Markdown 文件系统 + 渐进式检索 + 模块化 Skill 跑，作为产品线的规则来源和基线。
+- `scripts/validate_ids.py`（仅标准库），只负责「必须由代码保证」的事：推荐 ID 与硬约束校验（`check`，`--hydrate` 只读回查 DATA 快照出图和价格）、候选与双库对比（`candidates` / `match`）、卡片体检与索引生成（`lint` / `index`）、DATA 数据边界检查（`boundary`）、评测辅助（`intent` 意图对金标准、`report` 给 `web/` 标注台生成轮次报告、`gold` 由金标准 JSON 生成 Markdown 表）；颜色受控词表见 `schema/colors.md`。它的每条规则在 `tests/test_validate_ids.py`（标准库 `unittest`）里都有一个应通过、一个应拦下的例子；改脚本后必须跑 `python3 -m unittest discover tests` 并全部通过。
+- `web/`（纯静态 HTML / CSS / JS，无依赖、无服务器）只做**评测标注台**，和产品前端 `app/client/` 分开：在 Chromium 浏览器里读写 `eval/gold/` 与 `eval/cases/` 的 JSON。它不参与导购检索，不读写 `looks_db/`、`items_db/`，不写 `DATA/`。
+- 子目录 `DATA/` 是上游素材资产层（采集、质检、供数，含 Python 代码与自己的 `DATA/CLAUDE.md`），有自己的代码；FitMVP 侧只调用它的供数 CLI，不改它的数据。
 - 数据流：`DATA/`（上游素材资产层与 LLM Wiki：采集、逐图质检，只供 `approved` / `featured` 池，契约见 `DATA/wiki/contracts/fitmvp-interface.md`）→ `looks_db/sources.md` 登记（以 sha256 为凭据）→ `skills/01` 拆解 → `looks_db/`（结构化卡片 + `index.md`）+ `items_db/index.md`（单品层汇总表，入库时同步抽取）→ `skills/02` 导购检索（`match` 硬过滤 + 模型读 `检索描述` 语义判断；知识沉淀库按需引用）→ `scripts/validate_ids.py` 校验 → `skills/03` 文案润色 → `eval/eval-log.md` 评测复盘。
 
 ## 二、路由规则
