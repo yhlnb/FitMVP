@@ -1,0 +1,68 @@
+"""在 multipart 解析器写入前限制整个请求，避免默认的 1 MiB 临时文件落盘。"""
+import base64
+from io import BytesIO
+
+from fastapi import HTTPException, Request
+from PIL import Image
+from starlette.concurrency import run_in_threadpool
+from starlette.datastructures import UploadFile
+from starlette.formparsers import MultiPartException, MultiPartParser
+
+
+MAX_IMAGE = 10 * 1024 * 1024
+MAX_BODY = MAX_IMAGE + 128 * 1024
+
+
+class MemoryParser(MultiPartParser):
+    spool_max_size = MAX_BODY + 1
+
+
+async def bounded_body(request):
+    size = 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > MAX_BODY:
+            raise HTTPException(413, "图片不能超过 10 MB。")
+        yield chunk
+
+
+def image_url(data):
+    try:
+        with Image.open(BytesIO(data), formats=("JPEG", "PNG", "WEBP")) as image:
+            mime = Image.MIME[image.format]
+            image.verify()
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
+        raise HTTPException(415, "请上传有效的 JPG、PNG 或 WebP 图片。")
+    return f"data:{mime};base64," + base64.b64encode(data).decode("ascii")
+
+
+async def read_chat(request: Request):
+    if request.headers.get("content-type", "").split(";")[0].lower() != "multipart/form-data":
+        raise HTTPException(415, "请用表单发送消息。")
+    parser = MemoryParser(request.headers, bounded_body(request), max_files=1, max_fields=2,
+                          max_part_size=64 * 1024)
+    try:
+        form = await parser.parse()
+    except MultiPartException:
+        raise HTTPException(400, "消息格式不正确。")
+    try:
+        message = form.get("message", "")
+        cid = form.get("conversation_id", "")
+        image = form.get("image")
+        if not isinstance(message, str) or not isinstance(cid, str):
+            raise HTTPException(400, "消息格式不正确。")
+        if image is None:
+            if not message.strip():
+                raise HTTPException(422, "请写下穿搭需求或上传一张图片。")
+            return cid, message, message
+        if not isinstance(image, UploadFile):
+            raise HTTPException(415, "请上传图片文件。")
+        if image.size > MAX_IMAGE:
+            raise HTTPException(413, "图片不能超过 10 MB。")
+        url = await run_in_threadpool(image_url, await image.read())
+        content = [{"type": "image_url", "image_url": {"url": url}}]
+        if message:
+            content.insert(0, {"type": "text", "text": message})
+        return cid, message, content
+    finally:
+        await form.close()

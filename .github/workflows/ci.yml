@@ -29,6 +29,35 @@ jobs:
           python3 scripts/validate_ids.py index --write > /dev/null
           git diff --exit-code
 
+  server:
+    name: API tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_DB: fitmvp_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d fitmvp_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: app/server/requirements.txt
+      - run: python3 -m pip install -r app/server/requirements.txt
+      - name: SQLite
+        run: python3 -m unittest discover -s app/server/tests
+      - name: PostgreSQL
+        env:
+          TEST_DATABASE_URL: postgresql://postgres@127.0.0.1:${{ job.services.postgres.ports[5432] }}/fitmvp_test
+        run: python3 -m unittest discover -s app/server/tests
+
   data:
     name: DATA tests
     runs-on: ubuntu-latest

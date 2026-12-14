@@ -1,0 +1,64 @@
+"""短事务存储。生成回答期间不占数据库连接，上传和工具消息不入库。"""
+import json
+import os
+from pathlib import Path
+import time
+from uuid import uuid4
+
+from sqlalchemy import create_engine, text
+from sqlalchemy.pool import StaticPool
+
+
+def database_url():
+    return os.getenv("DATABASE_URL", "postgresql+psycopg://localhost/fitmvp")
+
+
+class Store:
+    def __init__(self, url):
+        url = url.replace("postgresql://", "postgresql+psycopg://", 1)
+        options = {}
+        if url in ("sqlite://", "sqlite:///:memory:"):
+            options = dict(poolclass=StaticPool, connect_args={"check_same_thread": False})
+        self.engine = create_engine(url, **options)
+
+    def migrate(self):
+        script = Path(__file__).parent / "migrations/001_initial.sql"
+        with self.engine.begin() as conn:
+            for stmt in script.read_text(encoding="utf-8").split(";"):
+                if stmt.strip():
+                    conn.execute(text(stmt))
+
+    def history(self, cid):
+        with self.engine.connect() as conn:
+            rows = conn.execute(text("""
+                SELECT role, content FROM messages WHERE conversation_id=:cid
+                ORDER BY created_ns DESC LIMIT 20
+            """), {"cid": cid}).mappings().all()
+            return [dict(row) for row in reversed(rows)]
+
+    def save_turn(self, cid, mid, question, answer, cards):
+        now = time.time_ns()
+        with self.engine.begin() as conn:
+            conn.execute(text("INSERT INTO conversations(id) VALUES (:id) ON CONFLICT(id) DO NOTHING"),
+                         {"id": cid})
+            conn.execute(text("""
+                INSERT INTO messages(id, conversation_id, role, content, cards, created_ns)
+                VALUES (:id, :cid, :role, :content, :cards, :created)
+            """), [
+                dict(id=str(uuid4()), cid=cid, role="user", content=question, cards=None, created=now),
+                dict(id=mid, cid=cid, role="assistant", content=answer,
+                     cards=json.dumps(cards, ensure_ascii=False), created=now + 1),
+            ])
+
+    def vote(self, mid, vote):
+        with self.engine.begin() as conn:
+            result = conn.execute(text("""
+                INSERT INTO feedback(message_id, vote)
+                SELECT id, :vote FROM messages WHERE id=:mid AND role='assistant'
+                ON CONFLICT(message_id) DO UPDATE SET vote=excluded.vote, updated_at=CURRENT_TIMESTAMP
+            """), {"mid": mid, "vote": vote})
+            return result.rowcount == 1
+
+
+if __name__ == "__main__":
+    Store(database_url()).migrate()
