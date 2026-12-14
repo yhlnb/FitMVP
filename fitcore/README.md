@@ -58,5 +58,6 @@ r = fitcore.run_check(result, hydrate=True)  # 校验结果块，通过后回表
 ## 约束
 
 - 只用标准库。在线入口（`run_match`、`run_check`）只读各库的 `index.md`、`schema/` 词表和 DATA 快照，不打开卡片正文（`CLAUDE.md` 检索铁律）。
+- 包顶层导出的 `check`、`match` 是函数，和同名模块重名：要用模块里的其他函数时写 `from fitcore.check import load_banned`，不要写 `fitcore.check.load_banned`。
 - 路径一律通过 `paths` 模块的属性读取（`P.LOOKS_INDEX`），不要在模块里缓存成局部常量，否则 `set_root()` 对它不生效。
 - 改规则要在 `tests/test_validate_ids.py` 里各加一个应通过、一个应拦下的例子，跑 `python3 -m unittest discover tests`。

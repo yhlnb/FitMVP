@@ -28,7 +28,7 @@
 | 变量 | 值 |
 |---|---|
 | `{{today}}` | 当天日期，`YYYY-MM-DD`（估温区用） |
-| `{{banned_words}}` | 禁用词，用「、」连接。唯一来源是 `CLAUDE.md` 第四节，用 `fitcore.check.load_banned()` 读取 |
+| `{{banned_words}}` | 禁用词，用「、」连接。唯一来源是 `CLAUDE.md` 第四节，用 `from fitcore.check import load_banned` 读取 |
 
 会话线不替换，Claude 按字面理解：`{{today}}` 是今天，`{{banned_words}}` 是 `CLAUDE.md` 第四节的禁用词。
 
