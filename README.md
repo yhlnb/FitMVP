@@ -54,6 +54,7 @@ FitMVP 入库：卡片 frontmatter 记 源ID + sha256 ──▶ validate_ids.py 
 | `skills/02-guide-flow.md` | 穿搭导购（V3） |
 | `skills/03-copy-polish.md` | 把已校验的结果写成可溯源的推荐文案 |
 | `tests/` | `validate_ids.py` 的单元测试（标准库 unittest，临时目录里搭迷你库，不碰真实数据） |
+| `fitcore/` | 导购共享核心（只用标准库）：检索、校验、回表；命令行和产品后端共用，见 `fitcore/README.md` |
 | `scripts/validate_ids.py` | FitMVP 侧唯一的代码（只用标准库）：`check` / `candidates` / `match`（在线导购，只读索引）；`lint` / `index`（离线维护）；`intent`（意图识别评测）；`gold`（金标准 JSON → Markdown 表）；`boundary`（导购判断不回写 DATA） |
 | `web/` | 评测标注台（纯静态，Chromium 里直接读写 `eval/` 的 JSON），用法见 `web/README.md` |
 | `eval/gold/` | 金标准数据源：`intent/G*.json` 意图题、`guide/RC*.json` 导购题，一题一个文件 |

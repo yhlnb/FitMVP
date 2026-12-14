@@ -127,1305 +127,53 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-LOOKS_INDEX = ROOT / "looks_db" / "index.md"
-ITEMS_INDEX = ROOT / "items_db" / "index.md"
-COLORS = ROOT / "schema" / "colors.md"
-DIMENSIONS = ROOT / "schema" / "dimensions.md"
-INTENT_GOLD = ROOT / "eval" / "intent-gold.md"
-GOLD_DIR = ROOT / "eval" / "gold"
-
-
-def set_root(root):
-    """--root：切换项目根目录（测试用）。"""
-    global ROOT, LOOKS_INDEX, ITEMS_INDEX, COLORS, DIMENSIONS, INTENT_GOLD, GOLD_DIR
-    ROOT = Path(root).resolve()
-    LOOKS_INDEX = ROOT / "looks_db" / "index.md"
-    ITEMS_INDEX = ROOT / "items_db" / "index.md"
-    COLORS = ROOT / "schema" / "colors.md"
-    DIMENSIONS = ROOT / "schema" / "dimensions.md"
-    INTENT_GOLD = ROOT / "eval" / "intent-gold.md"
-    GOLD_DIR = ROOT / "eval" / "gold"
-    _DATA_CACHE.clear()
-
-
-LOOK_ID_RE = re.compile(r"^\d{3}$")
-ITEM_ID_RE = re.compile(r"^ITM-\d{3,}$")
-CATEGORIES = {"外套", "内搭", "下装", "鞋履", "包袋配饰"}
-SPECIAL_COLORS = {"多色/拼色", "待人工确认"}
-
-
-# ---------- 读表 ----------
-
-def read_table(path, first_col):
-    """读取 markdown 表格，返回 [ {表头: 值} ]。first_col 用来定位表头行。"""
-    rows, header = [], None
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.startswith("|"):
-            if header is not None and rows:
-                break
-            continue
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if header is None:
-            if cells and cells[0] == first_col:
-                header = cells
-            continue
-        if set(line.replace("|", "").strip()) <= set("-: "):
-            continue
-        if len(cells) != len(header):
-            raise ValueError(f"{path.name} 列数不对：{line}")
-        rows.append(dict(zip(header, cells)))
-    if header is None:
-        raise ValueError(f"{path.name} 找不到以「{first_col}」开头的表头")
-    return rows
-
-
-def load_looks():
-    return {r["ID"]: r for r in read_table(LOOKS_INDEX, "ID")}
-
-
-def load_items():
-    return {r["Item ID"]: r for r in read_table(ITEMS_INDEX, "Item ID")}
-
-
-def load_colors():
-    """返回 (色系集合, 同义词 -> 色系)。"""
-    families, synonyms = set(), {}
-    for r in read_table(COLORS, "色系"):
-        fam = r["色系"]
-        families.add(fam)
-        synonyms[fam] = fam
-        for w in re.split(r"[、,，]", r.get("同义词（用户可能这么说 → 都归到本色系）", "")):
-            w = w.strip()
-            if w:
-                synonyms.setdefault(w, fam)
-    families |= SPECIAL_COLORS
-    for s in SPECIAL_COLORS:
-        synonyms[s] = s
-    return families, synonyms
-
-
-# ---------- 温区 ----------
-
-RANGE_RE = re.compile(r"(-?\d+)\s*[–\-~～至到]\s*(-?\d+)\s*℃")
-BELOW_RE = re.compile(r"(-?\d+)\s*℃\s*以下")
-ABOVE_RE = re.compile(r"(-?\d+)\s*℃\s*以上")
-SINGLE_RE = re.compile(r"(-?\d+)\s*℃")
-
-
-def parse_ranges(text):
-    """把「单穿 12–20℃ / 叠穿 0–8℃」「5℃以下」等解析成 [(lo, hi)]。"""
-    out = [(int(a), int(b)) for a, b in RANGE_RE.findall(text)]
-    out += [(-50, int(x)) for x in BELOW_RE.findall(text)]
-    out += [(int(x), 50) for x in ABOVE_RE.findall(text)]
-    if not out:  # 单点温度，如「12℃」「12℃左右」
-        out = [(int(x), int(x)) for x in SINGLE_RE.findall(text)]
-    return out
-
-
-def overlaps(a, b):
-    return any(lo1 <= hi2 and lo2 <= hi1 for lo1, hi1 in a for lo2, hi2 in b)
-
-
-# ---------- 归一硬约束 ----------
-
-def as_list(v):
-    if v is None or v == "":
-        return []
-    return [v] if isinstance(v, str) else list(v)
-
-
-def normalize_constraints(cons, families, synonyms, errors, notes):
-    color_in = as_list(cons.get("色系"))
-    colors = []
-    for c in color_in:
-        if c in synonyms:
-            fam = synonyms[c]
-            if fam != c:
-                notes.append(f"颜色「{c}」按词表归一为「{fam}」")
-            colors.append(fam)
-        else:
-            errors.append(f"颜色「{c}」不在 schema/colors.md 词表或同义词里，请问用户更接近哪个色系")
-    cats = as_list(cons.get("品类"))
-    for c in cats:
-        if c not in CATEGORIES:
-            errors.append(f"品类「{c}」不在枚举 {sorted(CATEGORIES)} 里")
-    temp = cons.get("温区") or ""
-    temp_ranges = parse_ranges(temp) if temp else []
-    if temp and not temp_ranges:
-        errors.append(f"温区「{temp}」无法解析（应形如 16–25℃ / 5℃以下 / 18℃以上）")
-    return colors, cats, temp, temp_ranges
-
-
-def get_constraints(payload):
-    """V3 用 constraints；兼容 V2 结果块里的 gui。"""
-    return payload.get("constraints") or payload.get("gui") or {}
-
-
-# ---------- V5 · 价格与购买链接 ----------
-
-CURRENCIES = {"CNY", "JPY", "USD", "EUR", "GBP"}
-CURRENCY_WORDS = {"元": "CNY", "人民币": "CNY", "RMB": "CNY", "日元": "JPY", "円": "JPY", "美元": "USD",
-                  "欧元": "EUR", "英镑": "GBP"}
-PRICE_LIMIT_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*([A-Za-z]{3}|元|人民币|日元|円|美元|欧元|英镑)?\s*(?:以内|以下|内)?\s*$")
-PRICE_CELL_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*([A-Z]{3})\s*$")
-PLACEHOLDER_HOST_RE = re.compile(r"(^|\.)(example\.(com|org|net)|example|invalid|localhost)$", re.I)
-
-
-def _currency(word):
-    if not word:
-        return "CNY"
-    w = word.strip()
-    return CURRENCY_WORDS.get(w, CURRENCY_WORDS.get(w.upper(), w.upper()))
-
-
-def parse_price_limit(cons, errors):
-    """constraints.价格上限 → (金额, 币种)；没写返回 None。"""
-    raw = cons.get("价格上限")
-    if raw in (None, ""):
-        return None
-    m = PRICE_LIMIT_RE.match(str(raw))
-    cur = _currency(m.group(2)) if m else ""
-    if not m or cur not in CURRENCIES:
-        errors.append(f"价格上限「{raw}」无法解析（应形如 500 / 500元 / 500 CNY / 20000 JPY，币种只认 {sorted(CURRENCIES)}）")
-        return None
-    return float(m.group(1)), cur
-
-
-def parse_price_cell(text):
-    """索引「价格」列「1280 JPY」→ (1280.0, 'JPY')；空或 — 返回 None。"""
-    m = PRICE_CELL_RE.match(str(text or ""))
-    return (float(m.group(1)), m.group(2)) if m else None
-
-
-def price_mark(row, limit):
-    """单品相对价格上限的标记：✔ / 超限 / 价格待补 / 币种不同未比较；没有上限返回 –。"""
-    if not limit:
-        return "–"
-    price = parse_price_cell(row.get("价格"))
-    if price is None:
-        return "价格待补"
-    if price[1] != limit[1]:
-        return "币种不同未比较"
-    return "✔" if price[0] <= limit[0] else "超限"
-
-
-def is_placeholder_url(url):
-    """空、非 http(s)、或 example.com / localhost 等占位地址。"""
-    from urllib.parse import urlparse
-    u = str(url or "").strip()
-    if not u:
-        return True
-    pr = urlparse(u)
-    if pr.scheme not in ("http", "https") or not pr.hostname:
-        return True
-    return bool(PLACEHOLDER_HOST_RE.search(pr.hostname))
-
-
-# ---------- V4 · 通用：多表读取 ----------
-
-def read_all_tables(path, first_col):
-    """读取文件里所有以 first_col 开头的表格，合并返回 [ {表头: 值} ]（各表表头可不同）。"""
-    rows, header = [], None
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.startswith("|"):
-            header = None
-            continue
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if header is None:
-            if cells and cells[0] == first_col:
-                header = cells
-            continue
-        if set(line.replace("|", "").strip()) <= set("-: "):
-            continue
-        if len(cells) != len(header):
-            raise ValueError(f"{path.name} 列数不对：{line}")
-        rows.append(dict(zip(header, cells)))
-    return rows
-
-
-def split_cell(text, sep="、"):
-    """索引单元格里的列表：「粗粝、哑光」→ ['粗粝', '哑光']；「—」或空 → []。"""
-    text = (text or "").strip()
-    if not text or text in ("—", "-", "–"):
-        return []
-    return [x.strip() for x in re.split(sep, text) if x.strip()]
-
-
-# ---------- V4 · frontmatter（YAML 子集解析） ----------
-#
-# 只支持 schema/cards.md 用到的子集：
-#   key: 标量 / key: [a, b] / key: {a: b} / key: 后接缩进的映射或「- 」列表；
-#   列表项可以是标量，也可以是映射（- to: X 换行缩进写其余键）；# 注释；单双引号。
-# 所有标量都按字符串读（year: 2017 → "2017"），null / ~ / 空 → None。
-
-class FrontmatterError(ValueError):
-    pass
-
-
-KEY_RE = re.compile(r"^([^:\s#\[\]{}\"'][^:#]*?)\s*:(?:\s+(.*))?$")
-
-
-def strip_comment(text):
-    out, quote = [], None
-    for i, ch in enumerate(text):
-        if quote:
-            if ch == quote:
-                quote = None
-        elif ch in "\"'":
-            quote = ch
-        elif ch == "#" and (i == 0 or text[i - 1] in " \t"):
-            break
-        out.append(ch)
-    return "".join(out).rstrip()
-
-
-def split_flow(text):
-    parts, depth, quote, cur = [], 0, None, ""
-    for ch in text:
-        if quote:
-            cur += ch
-            if ch == quote:
-                quote = None
-            continue
-        if ch in "\"'":
-            quote = ch
-        elif ch in "[{":
-            depth += 1
-        elif ch in "]}":
-            depth -= 1
-        if ch == "," and depth == 0:
-            parts.append(cur)
-            cur = ""
-        else:
-            cur += ch
-    if cur.strip():
-        parts.append(cur)
-    return [p.strip() for p in parts]
-
-
-def parse_scalar(text):
-    text = text.strip()
-    if text in ("", "null", "~"):
-        return None
-    if len(text) >= 2 and text[0] == text[-1] and text[0] in "\"'":
-        return text[1:-1]
-    if text.startswith("[") and text.endswith("]"):
-        return [parse_scalar(x) for x in split_flow(text[1:-1])]
-    if text.startswith("{") and text.endswith("}"):
-        out = {}
-        for part in split_flow(text[1:-1]):
-            k, sep, v = part.partition(":")
-            if not sep:
-                raise FrontmatterError(f"无法解析的行内映射：{text}")
-            out[k.strip()] = parse_scalar(v)
-        return out
-    return text
-
-
-def _parse_block(lines, i, indent):
-    if lines[i][1].startswith("- ") or lines[i][1] == "-":
-        return _parse_list(lines, i, indent)
-    return _parse_map(lines, i, indent)
-
-
-def _parse_map(lines, i, indent):
-    out = {}
-    while i < len(lines):
-        ind, content, no = lines[i]
-        if ind < indent:
-            break
-        if ind > indent:
-            raise FrontmatterError(f"第 {no} 行缩进不对：{content}")
-        if content.startswith("- "):
-            break
-        m = KEY_RE.match(content)
-        if not m:
-            raise FrontmatterError(f"第 {no} 行不是「键: 值」：{content}")
-        key, rest = m.group(1).strip(), (m.group(2) or "").strip()
-        if key in out:
-            raise FrontmatterError(f"第 {no} 行重复的键：{key}")
-        i += 1
-        if rest:
-            out[key] = parse_scalar(rest)
-        elif i < len(lines) and (lines[i][0] > indent or (lines[i][0] == indent and lines[i][1].startswith("- "))):
-            out[key], i = _parse_block(lines, i, lines[i][0])
-        else:
-            out[key] = None
-    return out, i
-
-
-def _parse_list(lines, i, indent):
-    out = []
-    while i < len(lines):
-        ind, content, no = lines[i]
-        if ind < indent or not (content.startswith("- ") or content == "-"):
-            if ind > indent:
-                raise FrontmatterError(f"第 {no} 行缩进不对：{content}")
-            break
-        if ind > indent:
-            raise FrontmatterError(f"第 {no} 行缩进不对：{content}")
-        item = content[1:].strip()
-        if not item:
-            i += 1
-            if i < len(lines) and lines[i][0] > indent:
-                val, i = _parse_block(lines, i, lines[i][0])
-            else:
-                val = None
-            out.append(val)
-        elif KEY_RE.match(item) and not item.startswith(("[", "{", "\"", "'")):
-            lines[i] = (indent + 2, item, no)
-            val, i = _parse_map(lines, i, indent + 2)
-            out.append(val)
-        else:
-            out.append(parse_scalar(item))
-            i += 1
-    return out, i
-
-
-def parse_frontmatter(text):
-    """返回 (frontmatter dict 或 None, 正文)。"""
-    if not text.startswith("---"):
-        return None, text
-    raw = text.splitlines()
-    end = next((k for k in range(1, len(raw)) if raw[k].strip() == "---"), None)
-    if end is None:
-        raise FrontmatterError("frontmatter 没有结束的 ---")
-    lines = []
-    for no in range(1, end):
-        line = raw[no].replace("\t", "    ")
-        content = strip_comment(line).strip()
-        if not content:
-            continue
-        lines.append((len(line) - len(line.lstrip(" ")), content, no + 1))
-    if not lines:
-        return {}, "\n".join(raw[end + 1:])
-    data, i = _parse_map(lines, 0, lines[0][0])
-    if i != len(lines):
-        raise FrontmatterError(f"第 {lines[i][2]} 行无法解析：{lines[i][1]}")
-    return data, "\n".join(raw[end + 1:])
-
-
-# ---------- V4 · 维度词表 ----------
-
-def load_dimensions():
-    """读 schema/dimensions.md → {维度: {mode, limit, required, values, synonyms}}（按总表顺序）。"""
-    text = DIMENSIONS.read_text(encoding="utf-8")
-    dims = {}
-    for r in read_table(DIMENSIONS, "维度"):
-        try:
-            limit = int(r["上限"])
-        except (KeyError, ValueError):
-            raise ValueError(f"dimensions.md 维度「{r.get('维度')}」的上限不是数字")
-        dims[r["维度"]] = {"mode": r["选择方式"], "limit": limit, "required": r["必填"] == "是",
-                          "values": [], "synonyms": {}}
-    current, header = None, None
-    for line in text.splitlines():
-        m = re.match(r"^###\s*维度[:：]\s*(\S+)", line)
-        if m:
-            current, header = m.group(1), None
-            if current not in dims:
-                raise ValueError(f"dimensions.md 有「### 维度：{current}」小节，但第一节总表里没有这个维度")
-            continue
-        if line.startswith("#"):
-            current, header = None, None
-            continue
-        if current is None or not line.startswith("|"):
-            continue
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if header is None:
-            if cells[0] == "取值":
-                header = cells
-            continue
-        if set(line.replace("|", "").strip()) <= set("-: "):
-            continue
-        row = dict(zip(header, cells))
-        val = row["取值"]
-        d = dims[current]
-        d["values"].append(val)
-        d["synonyms"][val] = val
-        for w in re.split(r"[、,，]", row.get("同义词", "")):
-            w = w.strip()
-            if w and w not in ("—", "-"):
-                d["synonyms"].setdefault(w, val)
-    for name, d in dims.items():
-        if d["mode"] != "自由" and not d["values"]:
-            raise ValueError(f"dimensions.md 维度「{name}」没有取值表")
-    return dims
-
-
-# ---------- V4 · 卡片类型与库 ----------
-
-TYPES = {
-    #  type:       (库目录,        编号正则,                   可推荐)
-    "look":      ("looks_db",    r"^\d{3}$",                True),
-    "item":      ("items_db",    r"^ITM-\d{3,}$",           True),
-    "aesthetic": ("concepts_db", r"^AES-\d{3,}$",           False),
-    "idea":      ("concepts_db", r"^IDEA-\d{3,}$",          False),
-    "person":    ("concepts_db", r"^PER-\d{3,}$",           False),
-    "home":      ("home_db",     r"^HOM-\d{3,}$",           True),
-    "arch":      ("arch_db",     r"^ARC-\d{3,}$",           True),
-    "music":     ("music_db",    r"^MUS-\d{3,}$",           True),
-    "art":       ("art_db",      r"^ART-\d{3,}$",           True),
-    "film":      ("film_db",     r"^FLM-\d{3,}$",           True),
-}
-PREFIX_TYPE = {"AES": "aesthetic", "IDEA": "idea", "PER": "person", "HOM": "home", "ARC": "arch",
-               "MUS": "music", "ART": "art", "FLM": "film", "ITM": "item"}
-DB_NAMES = {"looks": "looks_db", "items": "items_db", "concepts": "concepts_db", "home": "home_db",
-            "arch": "arch_db", "music": "music_db", "art": "art_db", "film": "film_db"}
-NON_CARD_FILES = {"index.md", "sources.md", "README.md"}
-TIERS = {"草稿", "收录", "精选"}
-RECOMMENDABLE_TIERS = {"收录", "精选"}
-LINK_KINDS = {"同一创作者", "引用", "致敬", "同一场景"}
-NEIGHBOR_KINDS = {"相近", "对立"}
-HOME_CATEGORIES = {"家具", "器物", "灯具", "织物", "空间"}
-LAYER_POSITIONS = {"外层", "中层", "内层", "下装", "足部", "配饰"}
-WARMTH_LEVELS = {"透气", "轻薄", "中厚", "厚实保暖", "防风不保暖"}
-EMOTION_SUPPORT = ("质感", "结构", "体量", "色温", "明度", "饱和度")
-UNSURE = "待人工确认"
-
-COMMON_REQUIRED = ["id", "type", "title", "tier", "added"]
-TYPE_REQUIRED = {
-    "look": ["原图", "源ID", "sha256", "品牌", "季节", "风格", "场景", "温区", "痛点", "避雷", "items", "dims", "concepts",
-             "检索描述"],
-    "item": ["品类", "描述", "主色_色系", "主色_具体", "材质与厚度", "温区层", "looks", "检索描述"],
-    "aesthetic": ["dims"],
-    "idea": ["一句话释义", "衍生出的审美"],
-    "person": ["领域", "dims", "concepts"],
-    "home": ["类别", "材料", "source", "dims", "concepts"],
-    "arch": ["建筑师", "地点", "材料", "source", "dims", "concepts"],
-    "music": ["creator", "source", "dims", "concepts"],
-    "art": ["creator", "source", "dims", "concepts"],
-    "film": ["creator", "source", "dims", "concepts"],
-}
-# 带 dims 且必填维度必须有的类型（item 选填，idea 没有 dims）
-DIMS_REQUIRED_TYPES = {"look", "aesthetic", "person", "home", "arch", "music", "art", "film"}
-
-
-def type_of_id(cid):
-    cid = str(cid)
-    if LOOK_ID_RE.match(cid):
-        return "look"
-    return PREFIX_TYPE.get(cid.split("-")[0]) if "-" in cid else None
-
-
-def card_files():
-    """离线维护用：列出所有库里的卡片文件（不含 index.md / sources.md）。"""
-    out = []
-    for db in sorted(set(v[0] for v in TYPES.values())):
-        d = ROOT / db
-        if d.is_dir():
-            out += sorted(p for p in d.glob("*.md") if p.name not in NON_CARD_FILES)
-    return out
-
-
-def load_cards():
-    """离线维护用：读所有卡片的 frontmatter → (cards, errors)。cards: [{path, fm}]。"""
-    cards, errors = [], []
-    for p in card_files():
-        rel = p.relative_to(ROOT).as_posix()
-        try:
-            fm, _ = parse_frontmatter(p.read_text(encoding="utf-8"))
-        except FrontmatterError as e:
-            errors.append((rel, f"frontmatter 解析失败：{e}"))
-            continue
-        if fm is None:
-            errors.append((rel, "缺 frontmatter（V4 卡片必须以 --- 开头，见 schema/cards.md）"))
-            continue
-        cards.append({"path": rel, "fm": fm})
-    return cards, errors
-
-
-# DATA 上游快照（只读 JSON，不调用 DATA 代码）：卡片写了「源ID」时按 sha256 核对，check --hydrate 回表出图
-DATA_SNAPSHOTS = {
-    "look": "snapshot.json", "item": "items_snapshot.json",
-    "home": "home_snapshot.json", "arch": "arch_snapshot.json",
-    "aesthetic": "concepts_snapshot.json", "idea": "concepts_snapshot.json", "person": "persons_snapshot.json",
-}
-DATA_READY = {"approved", "featured"}
-_DATA_CACHE = {}
-
-
-def load_data_snapshot(ctype):
-    """返回 {DATA id: 记录}；DATA 快照不存在时返回 None（新 clone 或没有 DATA 时跳过核对）。"""
-    name = DATA_SNAPSHOTS.get(ctype)
-    if not name:
-        return None
-    path = ROOT / "DATA" / "data" / name
-    if path not in _DATA_CACHE:
-        if not path.exists():
-            _DATA_CACHE[path] = None
-        else:
-            raw = json.loads(path.read_text(encoding="utf-8"))
-            recs = raw if isinstance(raw, list) else next((v for v in raw.values() if isinstance(v, list)), [])
-            _DATA_CACHE[path] = {str(r.get("id")): r for r in recs if isinstance(r, dict)}
-    return _DATA_CACHE[path]
-
-
-def _lookup_data_record(ctype, src_id, sha12=""):
-    """优先按 源ID 查 DATA 快照；若 ID 漂移则按 sha256 前缀反查。返回 (record, drifted)。"""
-    snap = load_data_snapshot(ctype)
-    if snap is None:
-        return None, False
-    if src_id and src_id in snap:
-        return snap[src_id], False
-    sha = (sha12 or "").strip().lower()
-    if sha:
-        for rec in snap.values():
-            if str(rec.get("sha256", "")).lower().startswith(sha):
-                return rec, bool(src_id and str(rec.get("id")) != src_id)
-    return None, False
-
-
-def _to_fitmvp_data_path(rel):
-    rel = (rel or "").strip()
-    if not rel:
-        return ""
-    if rel.startswith("DATA/data/"):
-        return rel
-    return f"DATA/data/{rel.lstrip('/')}"
-
-
-V3_ORIGIN_RE = re.compile(r"原图[：:]\s*`([^`]+)`")
-V3_SRC_ID_RE = re.compile(r"源\s*ID[：:]\s*([A-Za-z0-9_.\-]+)")
-V3_SHA_RE = re.compile(r"sha256\s+([0-9a-fA-F]{12,64})")
-
-
-def _load_sources_by_card():
-    """按派生卡片号索引 looks_db/sources.md（兜底反查用）。"""
-    p = ROOT / "looks_db" / "sources.md"
-    if not p.exists():
-        return {}
-    out = {}
-    try:
-        for r in read_table(p, "源 ID"):
-            cid = (r.get("派生卡片") or "").strip()
-            if cid and cid != "-":
-                out[cid] = r
-    except ValueError:
-        return {}
-    return out
-
-
-def _extract_card_provenance(card_path, look_id=None, sources_map=None):
-    """只读单张已通过校验的卡片，提取 (源ID, sha256, 原图, 许可, source)。"""
-    prov = {"source_id": "", "sha256": "", "image_path": "", "license_note": "", "source_page_url": ""}
-    p = ROOT / card_path if card_path else None
-    if p and p.is_file():
-        text = p.read_text(encoding="utf-8")
-        try:
-            fm, _ = parse_frontmatter(text)
-        except FrontmatterError:
-            fm = None
-        if fm:
-            prov["source_id"] = str(fm.get("源ID") or "").strip()
-            prov["sha256"] = str(fm.get("sha256") or "").strip().lower()
-            prov["image_path"] = str(fm.get("原图") or "").strip()
-            prov["license_note"] = str(fm.get("许可") or "").strip()
-            prov["source_page_url"] = str(fm.get("source") or "").strip()
-        else:
-            head = "\n".join(text.splitlines()[:12])
-            m = V3_ORIGIN_RE.search(head)
-            if m:
-                prov["image_path"] = m.group(1).strip()
-            m = V3_SRC_ID_RE.search(head)
-            if m:
-                prov["source_id"] = m.group(1).strip()
-            m = V3_SHA_RE.search(head)
-            if m:
-                prov["sha256"] = m.group(1).strip().lower()
-    if look_id and sources_map and look_id in sources_map:
-        row = sources_map[look_id]
-        if not prov["source_id"]:
-            prov["source_id"] = (row.get("源 ID") or "").strip()
-        if not prov["sha256"]:
-            prov["sha256"] = (row.get("sha256") or "").strip().lower()
-        if not prov["image_path"]:
-            prov["image_path"] = (row.get("原图路径") or "").strip()
-        if not prov["source_page_url"]:
-            prov["source_page_url"] = (row.get("来源页") or "").strip()
-    return prov
-
-
-def _hydrate_look(lid, looks, sources_map):
-    row = looks.get(lid) or {}
-    card_path = row.get("文件路径", "")
-    prov = _extract_card_provenance(card_path, look_id=lid, sources_map=sources_map)
-    rec, drifted = _lookup_data_record("look", prov["source_id"], prov["sha256"])
-    warnings = []
-    data_ready = True
-    if rec is not None:
-        if drifted:
-            warnings.append(f"Look {lid} 源ID「{prov['source_id']}」已漂移，按 sha256 校准为「{rec.get('id')}」")
-        src_id = str(rec.get("id") or prov["source_id"])
-        sha12 = str(rec.get("sha256") or prov["sha256"])[:12]
-        img = _to_fitmvp_data_path(rec.get("image_path") or prov["image_path"])
-        thumb = _to_fitmvp_data_path(rec.get("thumb_path") or "")
-        status = str(rec.get("curation_status") or "")
-        if status and status not in DATA_READY:
-            data_ready = False
-            warnings.append(f"Look {lid}（{src_id}）在 DATA 状态为「{status}」，禁止对外展示")
-        brand = str(rec.get("brand") or "")
-        season = str(rec.get("season") or "")
-        url = str(rec.get("source_page_url") or prov["source_page_url"])
-        color_reliable = rec.get("color_reliable")
-        lic = str(rec.get("license_note") or prov["license_note"])
-    else:
-        src_id, sha12 = prov["source_id"], prov["sha256"][:12]
-        img, thumb, status, brand, season = prov["image_path"], "", "", "", ""
-        url, color_reliable, lic = prov["source_page_url"], None, prov["license_note"]
-        if load_data_snapshot("look") is not None and (src_id or sha12):
-            data_ready = False
-            warnings.append(f"Look {lid}（{src_id or sha12}）在 DATA/data/snapshot.json 中未找到")
-    img_exists = bool(img) and (ROOT / img).is_file()
-    if not img:
-        warnings.append(f"Look {lid} 缺少原图路径")
-    elif not img_exists:
-        warnings.append(f"Look {lid} 原图文件不存在：{img}")
-    return {
-        "id": lid,
-        "card_path": card_path,
-        "style": row.get("风格", ""),
-        "scene": row.get("适用场景", ""),
-        "temp": row.get("温区", ""),
-        "source_id": src_id,
-        "sha256": sha12,
-        "brand": brand,
-        "season": season,
-        "image_path": img,
-        "thumb_path": thumb,
-        "source_page_url": url,
-        "curation_status": status,
-        "color_reliable": color_reliable,
-        "license_note": lic,
-        "image_exists": img_exists,
-        "data_ready": data_ready,
-        "warnings": warnings,
-    }
-
-
-def _hydrate_item(iid, items, looks, look_cache, preferred_look_ids, sources_map):
-    row = items.get(iid) or {}
-    card_path = row.get("文件路径") or f"items_db/{iid}.md"
-    has_card = (ROOT / card_path).is_file()
-    prov = _extract_card_provenance(card_path) if has_card else {
-        "source_id": "", "sha256": "", "image_path": "", "license_note": "", "source_page_url": ""
-    }
-    rec, drifted = _lookup_data_record("item", prov["source_id"], prov["sha256"]) if (prov["source_id"] or prov["sha256"]) else (None, False)
-    base = {
-        "id": iid,
-        "category": row.get("品类", ""),
-        "description": row.get("单品描述（版型+特征）", ""),
-        "color_family": row.get("主色_色系", ""),
-        "color_detail": row.get("主色_具体", ""),
-        "material": row.get("材质与厚度属性", ""),
-        "temp_layer": row.get("适用温区层", ""),
-        "linked_looks": [x.strip() for x in (row.get("关联 Look IDs") or "").split("/") if x.strip()],
-    }
-    warnings = []
-    # V5 购买信息：先取卡片（索引行），DATA 有值时覆盖
-    card_price = parse_price_cell(row.get("价格"))
-    card_url = row.get("购买链接", "")
-    purchase = {
-        "brand": "" if row.get("品牌", "—") == "—" else row.get("品牌", ""),
-        "price_amount": card_price[0] if card_price else None,
-        "price_currency": card_price[1] if card_price else "",
-        "product_url": "" if card_url == "—" else card_url,
-    }
-    if rec is not None or prov["image_path"]:
-        data_ready = True
-        if rec is not None:
-            if drifted:
-                warnings.append(f"单品 {iid} 源ID「{prov['source_id']}」已漂移，按 sha256 校准为「{rec.get('id')}」")
-            src_id = str(rec.get("id") or prov["source_id"])
-            sha12 = str(rec.get("sha256") or prov["sha256"])[:12]
-            img = _to_fitmvp_data_path(rec.get("image_path") or prov["image_path"])
-            thumb = _to_fitmvp_data_path(rec.get("thumb_path") or "")
-            status = str(rec.get("curation_status") or "")
-            if status and status not in DATA_READY:
-                data_ready = False
-                warnings.append(f"单品 {iid}（{src_id}）在 DATA 状态为「{status}」，禁止对外展示")
-            shot_type = str(rec.get("item_shot_type") or "")
-            product_name = str(rec.get("product_name") or "")
-            product_url = str(rec.get("product_url") or purchase["product_url"] or "")
-            link_kind = "product" if product_url else "source_page"
-            product_url = product_url or str(rec.get("source_page_url") or prov["source_page_url"])
-            materials_raw = str(rec.get("materials_raw") or "")
-            color_name_raw = str(rec.get("color_name_raw") or "")
-            price_amount = rec.get("price_amount")
-            price_currency = str(rec.get("price_currency") or "")
-            if price_amount in (None, ""):
-                price_amount, price_currency = purchase["price_amount"], purchase["price_currency"]
-            if rec.get("brand") and not purchase["brand"]:
-                purchase["brand"] = str(rec.get("brand"))
-            lic = str(rec.get("license_note") or prov["license_note"])
-        else:
-            src_id, sha12 = prov["source_id"], prov["sha256"][:12]
-            img, thumb, status, shot_type = prov["image_path"], "", "", ""
-            product_name, product_url, materials_raw, color_name_raw = "", purchase["product_url"] or prov["source_page_url"], "", ""
-            link_kind = "product" if purchase["product_url"] else "source_page"
-            price_amount, price_currency, lic = purchase["price_amount"], purchase["price_currency"], prov["license_note"]
-        img_exists = bool(img) and (ROOT / img).is_file()
-        if not img_exists:
-            warnings.append(f"单品 {iid} 原图文件不存在：{img}")
-        link_ready = not is_placeholder_url(product_url)
-        if not link_ready:
-            if product_url:
-                warnings.append(f"单品 {iid} 的链接「{product_url}」是占位地址，按「链接待补」处理")
-            product_url = ""
-            link_kind = ""
-        return {
-            **base,
-            "image_source": "item_asset",
-            "item_shot_type": shot_type,
-            "source_id": src_id,
-            "sha256": sha12,
-            "product_name": product_name,
-            "product_url": product_url,
-            "materials_raw": materials_raw,
-            "color_name_raw": color_name_raw,
-            "price_amount": price_amount,
-            "price_currency": price_currency,
-            "brand": purchase["brand"],
-            "link_ready": link_ready,
-            "link_kind": link_kind,
-            "image_path": img,
-            "thumb_path": thumb,
-            "source_page_url": product_url,
-            "curation_status": status,
-            "license_note": lic,
-            "image_exists": img_exists,
-            "data_ready": data_ready,
-            "display_hint": f"独立单品图：{base['category']}（{base['color_detail'] or base['color_family']}）",
-            "warnings": warnings,
-        }
-
-    # 无独立单品图时，优雅回退到关联 Look 的原图
-    fallback_lid = next((lid for lid in preferred_look_ids if lid in base["linked_looks"]), None)
-    if not fallback_lid and base["linked_looks"]:
-        fallback_lid = base["linked_looks"][0]
-    if fallback_lid and fallback_lid in looks:
-        if fallback_lid not in look_cache:
-            look_cache[fallback_lid] = _hydrate_look(fallback_lid, looks, sources_map)
-        lk = look_cache[fallback_lid]
-        # 卡片有真实购买链接用卡片的；否则回退到出处 Look 的来源页（品牌页，不是商品页）
-        fb_warn = list(lk["warnings"])
-        if purchase["product_url"] and not is_placeholder_url(purchase["product_url"]):
-            link_url, link_kind = purchase["product_url"], "product"
-        else:
-            if purchase["product_url"]:
-                fb_warn.append(f"单品 {iid} 的链接「{purchase['product_url']}」是占位地址，按「链接待补」处理")
-            link_url, link_kind = lk["source_page_url"], "look_page"
-        link_ready = not is_placeholder_url(link_url)
-        if not link_ready:
-            link_url, link_kind = "", ""
-        return {
-            **base,
-            "brand": purchase["brand"],
-            "price_amount": purchase["price_amount"],
-            "price_currency": purchase["price_currency"],
-            "product_url": link_url,
-            "link_ready": link_ready,
-            "link_kind": link_kind,
-            "image_source": "look_fallback",
-            "fallback_look_id": fallback_lid,
-            "source_id": lk["source_id"],
-            "sha256": lk["sha256"],
-            "image_path": lk["image_path"],
-            "thumb_path": lk["thumb_path"],
-            "source_page_url": lk["source_page_url"],
-            "curation_status": lk["curation_status"],
-            "license_note": lk["license_note"],
-            "image_exists": lk["image_exists"],
-            "data_ready": lk["data_ready"],
-            "display_hint": f"参考 Look #{fallback_lid} 图中的「{base['category']}：{base['description']}」",
-            "warnings": fb_warn,
-        }
-    warnings.append(f"单品 {iid} 既无独立单品图，也无可用关联 Look")
-    return {
-        **base,
-        "brand": purchase["brand"],
-        "price_amount": purchase["price_amount"],
-        "price_currency": purchase["price_currency"],
-        "product_url": "",
-        "link_ready": False,
-        "link_kind": "",
-        "image_source": "missing",
-        "source_id": "",
-        "sha256": "",
-        "image_path": "",
-        "thumb_path": "",
-        "source_page_url": "",
-        "curation_status": "",
-        "license_note": "",
-        "image_exists": False,
-        "data_ready": False,
-        "display_hint": "暂无可用图片",
-        "warnings": warnings,
-    }
-
-
-def _hydrate_entity(eid, erow):
-    ctype = type_of_id(eid)
-    card_path = erow.get("文件路径", "")
-    prov = _extract_card_provenance(card_path)
-    rec, drifted = _lookup_data_record(ctype, prov["source_id"], prov["sha256"]) if ctype else (None, False)
-    warnings = []
-    data_ready = True
-    if rec is not None:
-        if drifted:
-            warnings.append(f"实体 {eid} 源ID「{prov['source_id']}」已漂移，按 sha256 校准为「{rec.get('id')}」")
-        src_id = str(rec.get("id") or prov["source_id"])
-        sha12 = str(rec.get("sha256") or prov["sha256"])[:12]
-        img = _to_fitmvp_data_path(rec.get("image_path") or prov["image_path"])
-        thumb = _to_fitmvp_data_path(rec.get("thumb_path") or "")
-        status = str(rec.get("curation_status") or "")
-        if status and status not in DATA_READY:
-            data_ready = False
-            warnings.append(f"实体 {eid}（{src_id}）在 DATA 状态为「{status}」，禁止对外展示")
-        url = str(rec.get("source_page_url") or prov["source_page_url"])
-        lic = str(rec.get("license_note") or prov["license_note"])
-    else:
-        src_id, sha12 = prov["source_id"], prov["sha256"][:12]
-        img, thumb, status = prov["image_path"], "", ""
-        url, lic = prov["source_page_url"], prov["license_note"]
-    img_exists = bool(img) and (ROOT / img).is_file()
-    if img and not img_exists:
-        warnings.append(f"实体 {eid} 原图文件不存在：{img}")
-    return {
-        "id": eid,
-        "type": ctype or "",
-        "title": erow.get("标题", ""),
-        "card_path": card_path,
-        "source_id": src_id,
-        "sha256": sha12,
-        "image_path": img,
-        "thumb_path": thumb,
-        "source_page_url": url,
-        "curation_status": status,
-        "license_note": lic,
-        "image_exists": img_exists,
-        "data_ready": data_ready,
-        "warnings": warnings,
-    }
-
-
-def hydrate_result(payload):
-    """校验通过后，按 源ID / sha256 只读回查 DATA 快照，拼出确定性的图文渲染 JSON。"""
-    looks, items = load_looks(), load_items()
-    sources_map = _load_sources_by_card()
-    look_ids = [str(x) for x in as_list(payload.get("look_ids"))]
-    item_ids = [str(x) for x in as_list(payload.get("item_ids"))]
-    anchor_ids = [str(x) for x in as_list(payload.get("anchor_item_ids"))]
-    entity_ids = [str(x) for x in as_list(payload.get("entity_ids"))]
-
-    look_cache = {}
-    h_looks = []
-    for lid in look_ids:
-        if lid not in look_cache:
-            look_cache[lid] = _hydrate_look(lid, looks, sources_map)
-        h_looks.append(look_cache[lid])
-
-    h_items = [_hydrate_item(iid, items, looks, look_cache, look_ids, sources_map) for iid in item_ids]
-    h_anchors = [_hydrate_item(iid, items, looks, look_cache, look_ids, sources_map) for iid in anchor_ids]
-    alt_ids = [str(x) for x in as_list(payload.get("alt_item_ids"))]
-    h_alts = [_hydrate_item(iid, items, looks, look_cache, look_ids, sources_map) for iid in alt_ids]
-
-    ent_idx = load_entity_index(entity_ids) if entity_ids else {}
-    h_entities = [_hydrate_entity(eid, ent_idx.get(eid) or {}) for eid in entity_ids]
-
-    all_entries = h_looks + h_items + h_anchors + h_alts + h_entities
-    all_warnings = []
-    for e in all_entries:
-        for w in e.get("warnings", []):
-            if w not in all_warnings:
-                all_warnings.append(w)
-    media_ready = all(e.get("data_ready", True) and e.get("image_exists", False) for e in all_entries)
-    return {
-        "media_ready": media_ready,
-        "warnings": all_warnings,
-        "looks": h_looks,
-        "items": h_items,
-        "anchors": h_anchors,
-        "alts": h_alts,
-        "entities": h_entities,
-    }
-
-
-def dims_of(fm):
-    out = {}
-    for k, v in (fm.get("dims") or {}).items():
-        out[k] = [str(x) for x in as_list(v) if x not in (None, "")]
-    return out
-
-
-# ---------- check 的 V4 扩展 ----------
-
-BANNED_FALLBACK = ["松弛感拉满", "高级感", "百搭", "显气质", "轻松拿捏", "氛围感十足"]
-
-
-def load_banned():
-    """从 CLAUDE.md 第四节的引用行读禁用词；读不到时用内置列表。"""
-    p = ROOT / "CLAUDE.md"
-    if p.exists():
-        in_sec = False
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if line.startswith("## "):
-                in_sec = "禁用词" in line
-                continue
-            if in_sec and line.startswith(">") and "、" in line:
-                words = [w.strip() for w in line.lstrip("> ").split("、") if w.strip()]
-                if words:
-                    return words
-    return BANNED_FALLBACK
-
-
-def load_entity_index(ids):
-    """按编号前缀读对应库的 index.md（只读索引，不读卡片）→ {id: 行}。"""
-    rows = {}
-    dbs = {TYPES[t][0] for t in (type_of_id(x) for x in ids) if t in TYPES and t not in ("look", "item")}
-    for db in dbs:
-        p = ROOT / db / "index.md"
-        if p.exists():
-            for r in read_all_tables(p, "ID"):
-                rows[r["ID"]] = r
-    return rows
-
-
-def row_profile(row, dim_names):
-    """索引行 → (概念集合, {维度: 取值集合})；索引没有这些列时返回 None。"""
-    has = "挂接概念" in row or any(d in row for d in dim_names)
-    if not has:
-        return None
-    concepts = set(split_cell(row.get("挂接概念")))
-    if row.get("类型") == "审美概念":
-        concepts.add(row["ID"])
-    dims = {d: set(split_cell(row.get(d))) - {UNSURE} for d in dim_names if d in row}
-    return concepts, dims
-
-
-def shares(profile, concepts, dims):
-    pc, pd = profile
-    if pc & set(concepts):
-        return True
-    return any(pd.get(d, set()) & set(as_list(v)) for d, v in (dims or {}).items())
-
-
-def check_v4(payload, looks, items, fails, notes):
-    entity_ids = [str(x) for x in as_list(payload.get("entity_ids"))]
-    anchors = [str(x) for x in as_list(payload.get("copy_anchors"))]
-    origin = payload.get("origin") or {}
-    copy = payload.get("copy") or ""
-    if not (entity_ids or anchors or origin or copy):
-        return
-    ent_rows = load_entity_index(entity_ids + anchors)
-    try:
-        dim_names = list(load_dimensions())
-    except (OSError, ValueError):
-        dim_names = []
-
-    def row_of(x):
-        t = type_of_id(x)
-        if t == "look":
-            return looks.get(x)
-        if t == "item":
-            r = items.get(x)
-            if r is None or "挂接概念" not in r:
-                return r
-            # 单品一般不单独挂概念：继承它所属 Look 的挂接概念
-            inherited = set(split_cell(r.get("挂接概念")))
-            for lid in split_cell(r.get("关联 Look IDs"), "/"):
-                inherited |= set(split_cell((looks.get(lid) or {}).get("挂接概念")))
-            return dict(r, 挂接概念="、".join(sorted(inherited)))
-        return ent_rows.get(x)
-
-    # 1) 新前缀的存在性、可推荐性、tier
-    valid_entities = []
-    for x in entity_ids:
-        t = type_of_id(x)
-        if t is None or t not in TYPES or not re.match(TYPES[t][1], x):
-            fails.append(f"entity_ids「{x}」编号格式不对")
-            continue
-        if t in ("look", "item"):
-            fails.append(f"entity_ids「{x}」是 {t}，请放进 look_ids / item_ids")
-            continue
-        if not TYPES[t][2]:
-            fails.append(f"「{x}」是 {t}，不可被推荐（只能作为文案锚点写进 copy_anchors）")
-            continue
-        if x not in ent_rows:
-            fails.append(f"「{x}」不在 {TYPES[t][0]}/index.md")
-            continue
-        valid_entities.append(x)
-    recommended = [str(x) for x in as_list(payload.get("look_ids")) + as_list(payload.get("item_ids"))] + valid_entities
-    for x in recommended:
-        r = row_of(x)
-        if r and "tier" in r and r["tier"] not in RECOMMENDABLE_TIERS:
-            fails.append(f"「{x}」tier =「{r['tier']}」，只有收录 / 精选能被推荐")
-
-    # 2) 关联可追溯
-    o_concepts = [str(x) for x in as_list(origin.get("concepts"))]
-    o_dims = origin.get("dims") or {}
-    if origin:
-        for x in recommended:
-            r = row_of(x)
-            if not r:
-                continue
-            prof = row_profile(r, dim_names)
-            if prof is None:
-                notes.append(f"「{x}」所在索引没有维度 / 概念列，跳过关联可追溯检查")
-            elif not shares(prof, o_concepts, o_dims):
-                fails.append(f"「{x}」和出发点没有共享的审美概念或维度值，关联不可追溯")
-
-    # 3) 文案：禁用词
-    for w in load_banned():
-        if w and w in copy:
-            fails.append(f"文案出现禁用词「{w}」")
-
-    # 4) 文案锚点
-    for x in anchors:
-        r = row_of(x)
-        if not r:
-            fails.append(f"文案锚点「{x}」不在库里，不能用作推荐理由")
-            continue
-        if "tier" in r and r["tier"] not in RECOMMENDABLE_TIERS:
-            fails.append(f"文案锚点「{x}」tier =「{r['tier']}」，只有收录 / 精选能被引用")
-        names = [r.get(k) for k in ("名称", "姓名", "标题") if r.get(k)] + split_cell(r.get("别名"))
-        if copy and names and not any(n in copy for n in names):
-            fails.append(f"文案锚点「{x}」（{names[0]}）的名称没有出现在文案里")
-        prof = row_profile(r, dim_names)
-        if prof is None:
-            continue
-        ok = False
-        for y in recommended:
-            ry = row_of(y)
-            py = row_profile(ry, dim_names) if ry else None
-            if py and (prof[0] & py[0] or any(prof[1].get(d, set()) & v for d, v in py[1].items())):
-                ok = True
-                break
-        if recommended and not ok:
-            fails.append(f"文案锚点「{x}」和本次推荐的条目没有共享的审美概念或维度值")
-
-
-# ---------- check ----------
-
-def check(payload):
-    looks, items = load_looks(), load_items()
-    families, synonyms = load_colors()
-    errors, fails, notes = [], [], []
-
-    cons = get_constraints(payload)
-    colors, cats, temp, temp_ranges = normalize_constraints(cons, families, synonyms, errors, notes)
-    look_ids = [str(x) for x in as_list(payload.get("look_ids"))]
-    item_ids = [str(x) for x in as_list(payload.get("item_ids"))]
-    anchor_ids = [str(x) for x in as_list(payload.get("anchor_item_ids"))]
-    alt_ids = [str(x) for x in as_list(payload.get("alt_item_ids"))]
-
-    price_limit = parse_price_limit(cons, errors)
-    if errors:
-        return 2, errors, notes
-
-    entity_ids = [str(x) for x in as_list(payload.get("entity_ids"))]
-    if not look_ids and not item_ids and not anchor_ids and not entity_ids and not alt_ids:
-        fails.append("结果块为空：没有任何 look_ids / item_ids / anchor_item_ids / alt_item_ids / entity_ids")
-
-    # 1) ID 存在性
-    for lid in look_ids:
-        if not LOOK_ID_RE.match(lid):
-            fails.append(f"Look ID「{lid}」格式不对（应为三位数字，如 001）")
-        elif lid not in looks:
-            fails.append(f"Look ID「{lid}」不在 looks_db/index.md")
-        else:
-            p = ROOT / looks[lid]["文件路径"]
-            if not p.exists():
-                fails.append(f"Look {lid} 的文件路径不存在：{looks[lid]['文件路径']}")
-    for iid in item_ids + anchor_ids + alt_ids:
-        if not ITEM_ID_RE.match(iid):
-            fails.append(f"Item ID「{iid}」格式不对（应为 ITM-三位数字）")
-        elif iid not in items:
-            fails.append(f"Item ID「{iid}」不在 items_db/index.md")
-
-    # 2) 硬约束
-    for lid in look_ids:
-        if lid in looks and temp_ranges:
-            lr = parse_ranges(looks[lid]["温区"])
-            if not lr:
-                fails.append(f"Look {lid} 温区「{looks[lid]['温区']}」无法解析")
-            elif not overlaps(lr, temp_ranges):
-                fails.append(f"Look {lid} 温区「{looks[lid]['温区']}」与硬约束温区「{temp}」无交集")
-    for iid in item_ids:
-        if iid not in items:
-            continue
-        it = items[iid]
-        fam = it.get("主色_色系", "")
-        if fam not in families:
-            fails.append(f"{iid} 的主色_色系「{fam}」不在受控词表（数据需修复）")
-        if colors and fam not in colors:
-            fails.append(f"{iid} 主色_色系 =「{fam}」（具体：{it.get('主色_具体', '')}），不满足硬约束色系 {colors}")
-        if cats and it["品类"] not in cats:
-            fails.append(f"{iid} 品类 =「{it['品类']}」，不满足硬约束品类 {cats}")
-        pm = price_mark(it, price_limit)
-        if pm == "超限":
-            fails.append(f"{iid} 价格 {it.get('价格')} 超过硬约束价格上限 {price_limit[0]:g} {price_limit[1]}")
-        elif pm in ("价格待补", "币种不同未比较"):
-            notes.append(f"{iid} {pm}：价格上限这一条未保证，回答里要如实说明")
-        # 一致性：推荐的单品必须出现在推荐的 Look 里（有 look_ids 时）
-        if look_ids:
-            linked = set(it["关联 Look IDs"].split("/"))
-            if not linked & set(look_ids):
-                fails.append(f"{iid} 的关联 Look「{it['关联 Look IDs']}」与本次推荐的 Look {look_ids} 无交集")
-
-    # 3) 锚点对应款（V3）：只查存在性和是否属于推荐 Look，不套硬约束色系 / 品类
-    for iid in anchor_ids:
-        if iid in items and look_ids:
-            linked = set(items[iid]["关联 Look IDs"].split("/"))
-            if not linked & set(look_ids):
-                fails.append(f"锚点 {iid} 的关联 Look「{items[iid]['关联 Look IDs']}」与本次推荐的 Look {look_ids} 无交集")
-
-    # 3b) 近似替代（V6.1）：库里没有用户要的色系时才用；不校验色系，其余照常
-    if alt_ids:
-        if not colors:
-            fails.append("alt_item_ids 只用于色系缺口：constraints 里没有色系，近似替代应写进 item_ids")
-        elif any(items[i].get("主色_色系") in colors for i in items if not cats or items[i]["品类"] in cats):
-            fails.append(f"库里有满足色系 {colors} 的单品，不是缺口，不能用 alt_item_ids 绕开色系约束")
-    for iid in alt_ids:
-        if iid not in items:
-            continue
-        it = items[iid]
-        if colors and it.get("主色_色系") in colors:
-            fails.append(f"{iid} 满足色系 {colors}，应写进 item_ids，不是近似替代")
-        if cats and it["品类"] not in cats:
-            fails.append(f"近似替代 {iid} 品类 =「{it['品类']}」，不满足硬约束品类 {cats}")
-        if price_mark(it, price_limit) == "超限":
-            fails.append(f"近似替代 {iid} 价格 {it.get('价格')} 超过硬约束价格上限 {price_limit[0]:g} {price_limit[1]}")
-        if look_ids and not set(it["关联 Look IDs"].split("/")) & set(look_ids):
-            fails.append(f"近似替代 {iid} 的关联 Look「{it['关联 Look IDs']}」与本次推荐的 Look {look_ids} 无交集")
-    if alt_ids:
-        notes.append(f"近似替代 {alt_ids} 不是用户要的色系 {colors}，回答里要先说库内缺口，再说明这是近似色")
-
-    # 4) V4：其他领域、出发点追溯、文案
-    check_v4(payload, looks, items, fails, notes)
-
-    return (1 if fails else 0), fails, notes
-
-
-# ---------- candidates ----------
-
-def candidates(color, category, temp, limit):
-    looks, items = load_looks(), load_items()
-    families, synonyms = load_colors()
-    errors, notes = [], []
-    cons = {"色系": color, "品类": category, "温区": temp}
-    colors, cats, temp, temp_ranges = normalize_constraints(cons, families, synonyms, errors, notes)
-    if errors:
-        return 2, errors, notes, [], []
-    ok_items = [
-        it for it in items.values()
-        if (not colors or it["主色_色系"] in colors) and (not cats or it["品类"] in cats)
-    ]
-    ok_looks = [
-        lk for lk in looks.values()
-        if not temp_ranges or overlaps(parse_ranges(lk["温区"]), temp_ranges)
-    ]
-    if colors or cats:
-        linked = set()
-        for it in ok_items:
-            linked |= set(it["关联 Look IDs"].split("/"))
-        ok_looks = [lk for lk in ok_looks if lk["ID"] in linked]
-        ok_look_ids = {lk["ID"] for lk in ok_looks}
-        if temp_ranges:
-            ok_items = [it for it in ok_items if set(it["关联 Look IDs"].split("/")) & ok_look_ids]
-    return 0, [], notes, ok_items[:limit], ok_looks[:limit]
-
-
-# ---------- match（V3 双库对比） ----------
-
-LAYER_ORDER = {"✔": 0, "△": 1, "–": 2, "▽": 3}
-
-
-def covers(look_ranges, q_ranges):
-    return all(any(lo <= qlo and hi >= qhi for lo, hi in look_ranges) for qlo, qhi in q_ranges)
-
-
-def split_layer(text):
-    parts = [p.strip() for p in (text or "").split("·", 1)]
-    return (parts + ["", ""])[:2]
-
-
-def match(payload, top_items, top_looks):
-    looks, items = load_looks(), load_items()
-    families, synonyms = load_colors()
-    errors, notes = [], []
-    _, _, gtemp, gtemp_ranges = normalize_constraints(get_constraints(payload), families, synonyms, errors, notes)
-    lq = payload.get("look_query") or {}
-    qtemp = lq.get("温区") or ""
-    q_ranges = parse_ranges(qtemp) if qtemp else []
-    if qtemp and not q_ranges:
-        errors.append(f"look_query 温区「{qtemp}」无法解析")
-
-    price_limit = parse_price_limit(get_constraints(payload), errors)
-    item_results, look_hits = [], {}
-    price_excluded = 0
-    for k, q in enumerate(payload.get("item_queries") or [], 1):
-        cat = q.get("品类") or ""
-        if cat and cat not in CATEGORIES:
-            errors.append(f"item_queries[{k}] 品类「{cat}」不在枚举 {sorted(CATEGORIES)} 里")
-        color = q.get("主色_色系") or ""
-        if color and color != "待人工确认":
-            if color in synonyms:
-                color = synonyms[color]
-            else:
-                errors.append(f"item_queries[{k}] 颜色「{color}」不在 schema/colors.md 词表或同义词里")
-        elif color == "待人工确认":
-            color = ""
-        q_pos, q_warm = split_layer(q.get("适用温区层"))
-        rows = []
-        for it in items.values():
-            if cat and it["品类"] != cat:
-                continue
-            m_price = price_mark(it, price_limit)
-            if m_price == "超限":
-                price_excluded += 1
-                continue
-            i_pos, i_warm = split_layer(it["适用温区层"])
-            m_color = "–" if not color else ("✔" if it["主色_色系"] == color else "✘")
-            m_pos = "–" if not q_pos else ("✔" if i_pos == q_pos else "✘")
-            m_warm = "–" if not q_warm or "待人工确认" in q_warm else ("✔" if i_warm == q_warm else "✘")
-            score = 2 * (m_color == "✔") + (m_pos == "✔") + (m_warm == "✔")
-            rows.append((score, it, m_color, m_pos, m_warm, m_price))
-        rows.sort(key=lambda r: (-r[0], r[1]["Item ID"]))
-        rows = rows[:top_items]
-        for score, it, *_ in rows:
-            if score <= 0:
-                continue
-            for lid in it["关联 Look IDs"].split("/"):
-                best = look_hits.setdefault(lid, {})
-                best[k] = max(best.get(k, 0), score)
-        item_results.append((k, q, color, rows))
-    if errors:
-        return 2, errors, notes, [], [], 0
-    if price_limit:
-        notes.append(f"价格上限 {price_limit[0]:g} {price_limit[1]}：按价格淘汰单品 {price_excluded} 次；"
-                     "「价格待补」「币种不同未比较」的单品保留，推荐时要如实说明")
-
-    look_rows, excluded = [], 0
-    for lid, lk in looks.items():
-        lr = parse_ranges(lk["温区"])
-        if gtemp_ranges and not overlaps(lr, gtemp_ranges):
-            excluded += 1
-            continue
-        if not q_ranges:
-            mark = "–"
-        elif covers(lr, q_ranges):
-            mark = "✔"
-        elif overlaps(lr, q_ranges):
-            mark = "△"
-        else:
-            mark = "▽"
-        look_rows.append((sum(look_hits.get(lid, {}).values()), mark, lk))
-    look_rows.sort(key=lambda r: (-r[0], LAYER_ORDER[r[1]], r[2]["ID"]))
-    if item_results:
-        look_rows = look_rows[:top_looks]
-    return 0, [], notes, item_results, look_rows, excluded
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from fitcore import paths as P  # noqa: E402
+from fitcore.api import run_check  # noqa: E402
+from fitcore.paths import set_root  # noqa: E402
+from fitcore.tables import (  # noqa: E402
+    CATEGORIES,
+    CURRENCIES,
+    as_list,
+    is_placeholder_url,
+    load_colors,
+    parse_price_limit,
+    parse_ranges,
+    read_all_tables,
+)
+from fitcore.cards import (  # noqa: E402
+    COMMON_REQUIRED,
+    DB_NAMES,
+    DIMS_REQUIRED_TYPES,
+    EMOTION_SUPPORT,
+    HOME_CATEGORIES,
+    LAYER_POSITIONS,
+    LINK_KINDS,
+    NEIGHBOR_KINDS,
+    TIERS,
+    TYPES,
+    TYPE_REQUIRED,
+    UNSURE,
+    WARMTH_LEVELS,
+    load_cards,
+    load_dimensions,
+)
+from fitcore.hydrate import (  # noqa: E402
+    DATA_READY,
+    DATA_SNAPSHOTS,
+    load_data_snapshot,
+)
+from fitcore.check import (  # noqa: E402
+    check,
+    dims_of,
+    load_banned,
+)
+from fitcore.match import (  # noqa: E402
+    candidates,
+    match,
+    split_layer,
+)
 
 
 # ---------- lint（V4 · 评测第一层脚本项） ----------
@@ -1670,9 +418,9 @@ def lint(paths):
         for p in paths:
             q = Path(p).resolve()
             try:
-                wanted.add(q.relative_to(ROOT).as_posix())
+                wanted.add(q.relative_to(P.ROOT).as_posix())
             except ValueError:
-                raise ValueError(f"{p} 不在项目目录 {ROOT} 里")
+                raise ValueError(f"{p} 不在项目目录 {P.ROOT} 里")
         known = {c["path"] for c in cards} | {e[0] for e in load_errors}
         for w in sorted(wanted - known):
             raise ValueError(f"{w} 不是任何库里的卡片文件")
@@ -1808,7 +556,7 @@ def run_index(db_names, write, force):
     dbs = [DB_NAMES[n] for n in db_names] if db_names else sorted(set(v[0] for v in TYPES.values()))
     out, problems = [], []
     for db in dbs:
-        d = ROOT / db
+        d = P.ROOT / db
         db_cards = [c for c in cards if c["path"].startswith(db + "/")]
         if not d.is_dir() and not db_cards:
             continue
@@ -1838,7 +586,7 @@ def run_index(db_names, write, force):
                     continue
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
-            out.append(f"已写入 {path.relative_to(ROOT).as_posix()}（{len(db_cards)} 张卡片）")
+            out.append(f"已写入 {path.relative_to(P.ROOT).as_posix()}（{len(db_cards)} 张卡片）")
         else:
             out.append(f"===== {db}/index.md（预览，未写入）=====\n{text}")
     return out, problems
@@ -2067,7 +815,7 @@ def _agree_add(stats, dims, human, judge):
 def run_agreement(cases_dir=None):
     """扫 eval/cases/guide/*/RC*.json，只算 dev 题，按 judge 版本分组统计各维一致率。
     返回 {版本: {维度: {人工, judge, 都判过, 一致, 一致率, 可信}}}。"""
-    base = Path(cases_dir) if cases_dir else ROOT / "eval" / "cases" / "guide"
+    base = Path(cases_dir) if cases_dir else P.ROOT / "eval" / "cases" / "guide"
     gold = {r["编号"]: r for r in load_gold("guide")}
     out = {}
     for f in sorted(base.glob("*/RC*.json")):
@@ -2178,12 +926,12 @@ def load_gold(name, problems=None):
     """读 eval/gold/{name}/*.json，按编号排序返回 [ {列名: 值} ]。
     problems 给了列表时把格式问题收进去，否则遇到问题直接抛 ValueError。"""
     _, cols = GOLD_SETS[name]
-    d = GOLD_DIR / name
+    d = P.GOLD_DIR / name
     if not d.is_dir():
-        raise ValueError(f"找不到 {d.relative_to(ROOT)}")
+        raise ValueError(f"找不到 {d.relative_to(P.ROOT)}")
     rows, errs = [], []
     for f in sorted(d.glob("*.json"), key=lambda p: _gold_sort_key(p.stem)):
-        where = f.relative_to(ROOT)
+        where = f.relative_to(P.ROOT)
         try:
             r = json.loads(f.read_text(encoding="utf-8"))
         except json.JSONDecodeError as e:
@@ -2266,7 +1014,7 @@ def run_gold(write):
     for name, (md_name, _) in GOLD_SETS.items():
         rows = load_gold(name, problems)
         sets[name] = rows
-        md = ROOT / "eval" / md_name
+        md = P.ROOT / "eval" / md_name
         text = md.read_text(encoding="utf-8")
         pat = re.compile(rf"<!-- gold:begin {name} -->.*?<!-- gold:end -->", re.S)
         if not pat.search(text):
@@ -2307,7 +1055,7 @@ BOUNDARY_SKIP_KEYS = {"id", "sha256", "dhash", "downstream_refs", "snapshot_at",
 
 def _boundary_doc_files():
     for name in BOUNDARY_DOCS:
-        p = ROOT / name
+        p = P.ROOT / name
         if p.is_file():
             yield p
         elif p.is_dir():
@@ -2345,11 +1093,11 @@ def boundary():
                 n_cmds += 1
                 cmd = m.group(1) or m.group(2)
                 if cmd not in BOUNDARY_ALLOWED_CMDS:
-                    problems.append(f"[命令] {path.relative_to(ROOT)}:{ln} 调用了 DATA 写入命令 `{cmd}`；"
+                    problems.append(f"[命令] {path.relative_to(P.ROOT)}:{ln} 调用了 DATA 写入命令 `{cmd}`；"
                                     f"FitMVP 只能用 {'、'.join(sorted(BOUNDARY_ALLOWED_CMDS))}")
     notes.append(f"FitMVP 文档里的 DATA 命令 {n_cmds} 处已核对")
 
-    data_dir = ROOT / "DATA" / "data"
+    data_dir = P.ROOT / "DATA" / "data"
     if not data_dir.exists():
         notes.append("没有 DATA/data/，跳过快照与品牌档案检查")
         return problems, notes
@@ -2385,12 +1133,12 @@ def boundary():
                     problems.append(f"[判断] {name} {rid}.{key} 出现 {'、'.join(hits)}：「{text[:60]}」")
     notes.append(f"DATA 快照记录 {n_recs} 条已核对")
 
-    brands = sorted((ROOT / "DATA" / "wiki" / "brands").glob("*.md"))
+    brands = sorted((P.ROOT / "DATA" / "wiki" / "brands").glob("*.md"))
     for path in brands:
         for ln, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             hits = _judgment_hits(line)
             if hits:
-                problems.append(f"[判断] {path.relative_to(ROOT)}:{ln} 出现 {'、'.join(hits)}：「{line.strip()[:60]}」")
+                problems.append(f"[判断] {path.relative_to(P.ROOT)}:{ln} 出现 {'、'.join(hits)}：「{line.strip()[:60]}」")
     notes.append(f"DATA 品牌档案 {len(brands)} 页已核对")
     return problems, notes
 
@@ -2530,22 +1278,11 @@ def main(argv=None):
         if a.cmd == "check":
             raw = sys.stdin.read() if a.file == "-" else Path(a.file).read_text(encoding="utf-8")
             payload = json.loads(raw)
-            code, reasons, notes = check(payload)
-            hydrated = hydrate_result(payload) if (code == 0 and a.hydrate) else None
-            if code == 0 and hydrated and a.strict_media and not hydrated["media_ready"]:
-                code = 1
-                reasons = reasons + hydrated["warnings"]
+            out_obj = run_check(payload, hydrate=a.hydrate, strict_media=a.strict_media)
             if a.as_json:
-                out_obj = {
-                    "ok": code == 0,
-                    "code": code,
-                    "notes": notes,
-                    "reasons": reasons,
-                }
-                if hydrated is not None:
-                    out_obj["hydrated"] = hydrated
                 print(json.dumps(out_obj, ensure_ascii=False, indent=2))
-                return code
+                return out_obj["code"]
+            code, reasons, notes, hydrated = out_obj["code"], out_obj["reasons"], out_obj["notes"], out_obj.get("hydrated")
             label = {0: "通过", 1: "不通过", 2: "输入错误"}[code]
             print(f"校验结果：{label}")
             for n in notes:

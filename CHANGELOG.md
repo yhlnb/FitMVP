@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## V7 · 2026-12-14 · T3：抽出共享核心 fitcore/
+
+- `scripts/validate_ids.py` 里在线导购要用的逻辑搬进 `fitcore/` 包（只用标准库）：`tables`（索引、颜色、温区、硬约束、价格）、`frontmatter`、`cards`、`hydrate`、`check`、`match`，新增 `api` 的 `run_check` / `run_match`，给后端 import，输入输出都是 dict。用法见 `fitcore/README.md`。
+- `validate_ids.py` 改成调用 `fitcore` 的命令行（2627 → 约 1370 行），lint / index / intent / gold / report / agreement / boundary 留在命令行里。路径改由 `fitcore.paths` 统一管理，`set_root()` 对所有模块生效并清空 DATA 快照缓存。
+- 行为不变：在真实库上对 81 组命令（20 道 dev 题的 check 五种参数组合、5 组 match 各两种参数、candidates、lint、index、gold、boundary、agreement、stdin）比对新旧输出，逐字节一致；`report` 生成的 `_report.json` 除轮次名外一致。
+- 测试 75 → 79 项：`run_check` 与 `check --json` 一致、`run_match` 结构化输出、输入错误、`set_root` 清缓存。
+
 ## V7 · 2026-12-14 · Web 产品化规划与多 Agent 分工（T1）
 
 - 设计稿 `docs/design-v7-web-product.md`（三轮拷问对齐）：邀请制 Web 产品，版本 v0.1–v0.5（穿搭推荐 → 海淘链接 A / B → Try-on）及各版过关门槛；数据三分（内容 Markdown / 商业数据在卡片 / 运行时 Postgres）；会话线（Claude）与产品线（OpenAI 兼容模型层，先 Gemini）共用 `prompts/`；FastAPI + Vite React，阿里云新加坡区；原图按 sha256 转 WebP 上 OSS 私有 bucket；29 个海淘站点先探测再分批，联盟 feed 优先；扩库目标 150 Look / 1000 单品（海淘可买 ≥ 500）。

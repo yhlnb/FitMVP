@@ -845,5 +845,44 @@ class TestLintV5(Repo):
         self.assertIn("1280 JPY", out)
 
 
+class TestFitcoreApi(Repo):
+    """fitcore：后端直接 import 的入口，结果必须和命令行一致。"""
+
+    def setUp(self):
+        super().setUp()
+        import fitcore
+        self.F = fitcore
+        fitcore.set_root(self.root)
+
+    def test_run_check_equals_cli_json(self):
+        for payload in ({"constraints": {"温区": "12℃"}, "look_ids": ["061"], "item_ids": ["ITM-204"]},
+                        {"look_ids": ["099"], "item_ids": ["ITM-999"]}):
+            f = self.write_json("_payload.json", payload)
+            code, out = self.run_cli("check", str(f), "--json")
+            got = self.F.run_check(payload)
+            self.assertEqual(got, json.loads(out))
+            self.assertEqual(got["code"], code)
+
+    def test_run_match_is_structured(self):
+        got = self.F.run_match({"look_query": {"温区": "12–16℃"}, "item_queries": [
+            {"角色": "持有", "品类": "外套", "主色_色系": "藏青色系", "适用温区层": "外层·防风不保暖"}]})
+        self.assertTrue(got["ok"])
+        self.assertFalse(got["empty"])
+        self.assertEqual(got["looks"][0]["look"]["ID"], "061")
+        self.assertEqual(got["items"][0]["candidates"][0]["item"]["品类"], "外套")
+        json.dumps(got, ensure_ascii=False)
+
+    def test_run_match_input_error(self):
+        got = self.F.run_match({"item_queries": [{"品类": "帽子"}]})
+        self.assertFalse(got["ok"])
+        self.assertEqual(got["code"], 2)
+
+    def test_set_root_clears_data_cache(self):
+        from fitcore import hydrate
+        hydrate._DATA_CACHE["look"] = {"stale": True}
+        self.F.set_root(self.root)
+        self.assertEqual(hydrate._DATA_CACHE, {})
+
+
 if __name__ == "__main__":
     unittest.main()
