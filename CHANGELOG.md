@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## V7 · 2026-12-14 · Web 产品化规划与多 Agent 分工（T1）
+
+- 设计稿 `docs/design-v7-web-product.md`（三轮拷问对齐）：邀请制 Web 产品，版本 v0.1–v0.5（穿搭推荐 → 海淘链接 A / B → Try-on）及各版过关门槛；数据三分（内容 Markdown / 商业数据在卡片 / 运行时 Postgres）；会话线（Claude）与产品线（OpenAI 兼容模型层，先 Gemini）共用 `prompts/`；FastAPI + Vite React，阿里云新加坡区；原图按 sha256 转 WebP 上 OSS 私有 bucket；29 个海淘站点先探测再分批，联盟 feed 优先；扩库目标 150 Look / 1000 单品（海淘可买 ≥ 500）。
+- 新增 `AGENTS.md`：Claude Code / Codex / Antigravity 三方共用的角色、目录、红线、worktree、分支、PR 与测试规则。
+- `CLAUDE.md`：解除「不写业务代码」原则，代码限于 `fitcore/`、`prompts/`、`app/`、`deploy/` 与构建脚本；Claude 兼任项目经理。
+- 新增 GitHub Actions CI（FitMVP unittest、boundary、lint、gold、索引是否最新；DATA pytest，跳过 2 项依赖本地原图的测试）和 PR 模板；`.gitignore` 加 `build/`、`.env`。
+- 顺带提交此前未提交的文档清理：去掉 `skills/02` 里的历史版本标注，更新 `CLAUDE.md` 对 `validate_ids.py` 子命令的说明、`skills/01` / `skills/03` 的措辞，`DATA/CLAUDE.md` 指明品牌规律回填所依据的章节。
+
 ## 2026-12-12 · DATA 回写 FitMVP 编号（link-fitmvp）
 
 - 跑 `src.wiki.manager link-fitmvp --from-fitmvp-root ..`，从 FitMVP 卡片 frontmatter 读 `源ID` / `sha256`，把 42 条编号写回 DATA `downstream_refs.fitmvp`：29 张 Look（`supplied:2026-12-10` → `061`–`089`）、13 张概念卡（`AES-001`–`013`）。

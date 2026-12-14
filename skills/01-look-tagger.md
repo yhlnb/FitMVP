@@ -95,7 +95,7 @@ cd DATA && .venv/bin/python -m src.wiki.manager lint --fitmvp-sources ../looks_d
 
 ## 4. 落盘动作（V5 · frontmatter 卡片）
 
-> 2026-12-12 起，Look 卡和单品卡都是「YAML frontmatter + Markdown 正文」，字段定义以 `schema/cards.md` 为准，`index.md` 由脚本生成，**不再手工追加索引行**。
+> Look 卡和单品卡都是「YAML frontmatter + Markdown 正文」，字段定义以 `schema/cards.md` 为准；`index.md` 由脚本生成（见 4.3），不手工编辑。
 
 ### 4.1 保存 Look 卡片
 
