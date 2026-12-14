@@ -1,6 +1,7 @@
 """用临时三库和 DATA 快照验证内容编译；只有转码测试需要 Pillow。"""
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -164,13 +165,28 @@ source: https://brand.test/item
         self.write("looks_db/061.md", "---\nid: 061\n")
         self.assertIn("looks_db/061.md", self.run_cli(success=False))
 
+    def test_symlinked_image_directory(self):
+        self.write("originals/look.jpg", "look")
+        (self.root / "DATA/data/images").symlink_to(self.root / "originals", target_is_directory=True)
+        self.put_look(hashlib.sha256(b"look").hexdigest())
+        self.assertEqual(self.run_cli("--skip-webp"), "")
+        self.assertEqual(self.read_json("images.json")[0]["image_path"], PATH)
+
+    def test_image_path_rejects_parent_components_and_absolute_paths(self):
+        for path in ("images/../look.jpg", "DATA/data/../../look.jpg", "/other/look.jpg"):
+            with self.subTest(path=path):
+                self.write("DATA/data/snapshot.json", json.dumps([
+                    {"id": "look", "sha256": DIGEST, "image_path": path},
+                ]))
+                self.assertIn("原图路径", self.run_cli("--skip-webp", success=False))
+
     def test_mismatched_file_never_transcoded(self):
         self.write(PATH, "wrong")
         self.assertIn("sha256 不符", self.run_cli())
         self.assertEqual(self.read_json("images.json"), [])
 
     @unittest.skipUnless(Image and features.check("webp"), "需要 Pillow 和 WebP 支持")
-    def test_webp_sizes_preserve_aspect_ratio_and_source(self):
+    def test_webp_preserves_aspect_ratio_without_upscaling(self):
         source = self.root / PATH
         source.parent.mkdir(parents=True)
         Image.new("RGB", (800, 1200), "white").save(source)
@@ -180,8 +196,29 @@ source: https://brand.test/item
         self.run_cli("--skip-webp")
         self.assertFalse((self.root / "build/images").exists())
         self.assertEqual(self.run_cli(), "")
-        for width in (480, 1200):
-            with Image.open(self.root / f"build/images/{width}/{digest}.webp") as image:
+        for tier, width in ((480, 480), (1200, 800)):
+            with Image.open(self.root / f"build/images/{tier}/{digest}.webp") as image:
                 self.assertEqual(image.format, "WEBP")
                 self.assertEqual(image.size, (width, width * 3 // 2))
         self.assertEqual(source.read_bytes(), original)
+
+    @unittest.skipUnless(Image and features.check("webp"), "需要 Pillow 和 WebP 支持")
+    def test_webp_save_failure_and_incremental_retry(self):
+        source = self.root / PATH
+        source.parent.mkdir(parents=True)
+        Image.new("CMYK", (320, 480)).save(source)
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        self.put_look(digest)
+        small = self.root / f"build/images/480/{digest}.webp"
+        large = self.root / f"build/images/1200/{digest}.webp"
+        small.mkdir(parents=True)  # 同名目录让 480 档写入失败
+        self.assertIn("警告", self.run_cli())
+        with Image.open(large) as image:
+            self.assertEqual(image.size, (320, 480))
+            self.assertEqual(image.mode, "RGB")
+
+        small.rmdir()
+        os.utime(large, (1, 1))
+        self.assertEqual(self.run_cli(), "")
+        self.assertTrue(small.is_file())
+        self.assertEqual(large.stat().st_mtime, 1)

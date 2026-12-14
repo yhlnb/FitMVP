@@ -3,7 +3,8 @@
 library.json 的 looks / items / concepts 按编号索引，每条保留卡片字段，
 另附 body（Markdown 正文）和 index（原索引行）。
 images.json 是按原图 SHA-256 去重的列表。卡片保留原有短哈希，
-清单用 DATA 快照或文件补全，转码输出 images/{宽度}/{完整哈希}.webp。
+清单用 DATA 快照或文件补全，转码输出 images/{宽度上限}/{完整哈希}.webp。
+已有的档位文件会跳过，修改转码参数后需移除对应旧文件才能重建。
 """
 import argparse
 import hashlib
@@ -11,6 +12,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -82,13 +84,20 @@ def image_manifest(root, library):
             if not path:
                 warn(f"{card['id']} 缺少原图路径")
                 continue
-            if not path.startswith("DATA/data/"):
-                path = "DATA/data/" + path
-            source = root / path
-            if not source.resolve().is_relative_to((root / "DATA/data").resolve()):
+            # 只检查路径分量，允许 worktree 的 images 目录软链接到本地原图库。
+            relative = Path(path)
+            if relative.is_absolute() or ".." in relative.parts:
                 raise ValueError(f"{card['id']}：原图路径超出 DATA/data/：{path}")
+            if not relative.is_relative_to("DATA/data"):
+                relative = Path("DATA/data") / relative
+            path = relative.as_posix()
+            source = root / relative
             if source.is_file():
-                actual = hashlib.sha256(source.read_bytes()).hexdigest()
+                try:
+                    actual = hashlib.sha256(source.read_bytes()).hexdigest()
+                except OSError as exc:
+                    warn(f"{path} 无法读取，跳过该图：{exc}")
+                    continue
                 if not actual.startswith(digest):
                     warn(f"{path} 与 sha256 不符，跳过该图")
                     continue
@@ -126,18 +135,34 @@ def transcode(root, images):
         source = root / entry["image_path"]
         if not source.is_file():
             continue
+        filename = f"{entry['sha256']}.webp"
+        targets = {tier: root / "build/images" / str(tier) / filename for tier in (480, 1200)}
+        pending = {tier: dest for tier, dest in targets.items() if not dest.is_file()}
+        if not pending:
+            continue
         try:
             with Image.open(source) as original:
                 image = ImageOps.exif_transpose(original)
+                if image.mode not in ("RGB", "RGBA"):
+                    image = image.convert("RGB")
         except (OSError, ValueError) as exc:
             warn(f"{source} 无法读取，跳过转码：{exc}")
             continue
-        for width in (480, 1200):
+        for tier, dest in pending.items():
+            width = min(tier, image.width)
             height = max(1, round(image.height * width / image.width))
-            dest = root / "build/images" / str(width)
-            dest.mkdir(parents=True, exist_ok=True)
-            resized = image.resize((width, height), Image.Resampling.LANCZOS)
-            resized.save(dest / f"{entry['sha256']}.webp", quality=85)
+            try:
+                output = image
+                if width < image.width:
+                    output = image.resize((width, height), Image.Resampling.LANCZOS)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                # 只在写完后发布，避免下次增量编译跳过未写完的文件。
+                with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+                    staged = Path(tmp) / filename
+                    output.save(staged, quality=85)
+                    staged.replace(dest)
+            except (OSError, ValueError) as exc:
+                warn(f"{dest} 无法保存，跳过该档：{exc}")
 
 
 def main(argv=None):
