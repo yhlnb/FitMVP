@@ -36,6 +36,20 @@ class Store:
             """), {"cid": cid}).mappings().all()
             return [dict(row) for row in reversed(rows)]
 
+    def card_ids(self, cid):
+        """只信任同一对话中已落库的助手卡片，不从历史文字提取编号。"""
+        with self.engine.connect() as conn:
+            rows = conn.execute(text("""
+                SELECT cards FROM messages
+                WHERE conversation_id=:cid AND role='assistant' AND cards IS NOT NULL
+            """), {"cid": cid}).scalars()
+            ids = set()
+            for raw in rows:
+                cards = json.loads(raw)
+                for group in ("looks", "items"):
+                    ids.update(row["id"] for row in cards[group])
+            return ids
+
     def save_turn(self, cid, mid, question, answer, cards):
         now = time.time_ns()
         with self.engine.begin() as conn:

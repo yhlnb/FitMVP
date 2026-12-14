@@ -208,6 +208,72 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(follow[0][1]["conversation_id"], meta["conversation_id"])
         self.assertEqual([m["content"] for m in self.model.requests[-1][0][1:]], [QUESTION, "工装。", "换一套"])
 
+    async def test_budget_explanation_survives_streaming_but_quotes_do_not(self):
+        explanation = "你说的 1500 元以内，这几件价格还没补上，暂时保证不了。"
+        events = await self.chat(
+            MATCH, check(item_ids=["ITM-204"], constraints={"价格上限": "1500元"}),
+            ["你说的 15", "00 元以内，这几件价格还没补上，暂时保证不了。",
+             "这件售价人民币 ", "999。", "CNY 1500 是商品售价。", "你说的 1500 美元以内。", "售价 15 元。",
+             "预算 1500 元，但这件只要 999 元。", "测试用", "词甲。"],
+            message=(None, "15℃ 穿什么，预算 1500元？"))
+        answer = "".join(d["text"] for e, d in events if e == "delta")
+        self.assertTrue(answer.startswith(explanation))
+        self.assertEqual(answer.count("1500"), 1)
+        for bad in ("999", "美元", "售价", "测试用词甲"):
+            self.assertNotIn(bad, answer)
+        self.assertEqual(events[-2][1]["items"][0]["price_label"], "价格待补")
+        stored = self.app.state.store.history(events[0][1]["conversation_id"])
+        self.assertEqual(stored[-1]["content"], answer)
+
+    async def test_currency_normalization_and_non_price_numbers(self):
+        valid = "你说的 15℃，#061 内搭选 ITM-205。预算 1,500 CNY 暂时保证不了。"
+        events = await self.chat(MATCH, check(item_ids=["ITM-205"]),
+                                 [valid, "你说的 500 元以内。", "你说的 15 元以内。"],
+                                 message=(None, "预算￥1500，气温 15℃"))
+        answer = "".join(d["text"] for e, d in events if e == "delta")
+        self.assertTrue(answer.startswith(valid))
+        self.assertNotIn("元以内", answer)
+
+    async def test_budget_only_from_current_user_message(self):
+        first = await self.chat(MATCH, check(), ["预算 1500 元暂时保证不了。"],
+                                message=(None, "预算1500，搭一套"))
+        self.assertIn("1500 元", str(first))
+        later = await self.chat(MATCH, check(constraints={"价格上限": "1500元"}),
+                                ["你说的 1500 元以内暂时保证不了。"],
+                                conversation_id=(None, first[0][1]["conversation_id"]))
+        self.assertNotIn("1500 元", str(later))
+
+    async def test_follow_up_references_only_saved_cards_in_this_conversation(self):
+        first = await self.chat(MATCH, check("062", item_ids=["ITM-206"]), ["选直筒裤。"],
+                                message=(None, "看看 #071 怎么搭"))
+        await self.chat(MATCH, check("063"), ["换一套。"])  # 另一个对话
+        comparison = "这套比上一套（#062）更正式，也能配 ITM-206。"
+        follow = await self.chat(MATCH, check("061"), ["这套比上一套（#0", "62）更正式，也能配 ITM-",
+                                                      "206。", "看看 #063。", "上一套 #071。", "#999。"],
+                                 conversation_id=(None, first[0][1]["conversation_id"]))
+        answer = "".join(d["text"] for e, d in follow if e == "delta")
+        self.assertIn(comparison, answer)
+        for other in ("#063", "#071", "#999"):
+            self.assertNotIn(other, answer)
+        self.assertEqual([r["id"] for r in follow[-2][1]["looks"]], ["061"])
+        self.assertEqual(follow[-2][1]["items"], [])
+        history = self.model.requests[-1][0][1:3]
+        self.assertTrue(all(set(row) == {"role", "content"} for row in history))
+
+    async def test_timing_logs_exclude_content_and_errors(self):
+        with self.assertLogs("uvicorn.error.fitmvp", level="INFO") as logs:
+            await self.chat(MATCH, call("private-tool"), check(), ["合成回答。"])
+            await self.chat(RuntimeError("private error"))
+        output = "\n".join(logs.output)
+        self.assertIn("round=1 model_ms=", output)
+        self.assertIn("round=1 tool=match tool_ms=", output)
+        self.assertIn("round=3 tool=check tool_ms=", output)
+        self.assertIn("first_delta_ms=", output)
+        self.assertIn("total_ms=", output)
+        self.assertIn("ok=False", output)
+        for private in (QUESTION, "合成回答", "private-tool", "private error", "ITM-204", "look_query"):
+            self.assertNotIn(private, output)
+
     async def test_upload_only_in_memory(self):
         buf = BytesIO()
         Image.new("RGB", (20, 30)).save(buf, "PNG")

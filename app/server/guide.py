@@ -2,6 +2,7 @@
 from datetime import date
 import json
 import re
+from time import perf_counter
 
 from starlette.concurrency import run_in_threadpool
 
@@ -21,7 +22,8 @@ class Prompts:
     def __init__(self, root):
         guide = root / "prompts/guide"
         sections = [(guide / name).read_text(encoding="utf-8").strip() for name in GUIDE_FILES]
-        self.template = "\n\n".join(sections).replace("{{banned_words}}", "、".join(load_banned()))
+        self.banned = load_banned()
+        self.template = "\n\n".join(sections).replace("{{banned_words}}", "、".join(self.banned))
         self.tools = load_json(root / "prompts/tools.json")
 
     def system(self):
@@ -101,28 +103,16 @@ class Turn:
         return result
 
 
-def checked_text(text, cards):
-    """按句检查，避免跨流片段的库外编号、图片或购买链接进入正文。"""
-    ids = {r["id"] for group in ("looks", "items") for r in cards[group]}
-    refs = re.findall(r"(?:#|Look\s*)([0-9]{3,})|(ITM-\d+)", text)
-    if any((look or item) not in ids for look, item in refs):
-        return "具体款式见下方卡片。"
-    if re.search(r"https?://|!\[|\]\(|<img\b|DATA/data/|data:image/|[¥￥$€£]\s*\d|"
-                 r"\d\s*(?:元|CNY|JPY|USD|EUR|GBP)", text, re.I):
-        return "详情见下方卡片。"
-    return text
-
-
-async def guide(model, prompts, catalog, history, content):
+async def guide(model, prompts, catalog, history, content, reply, timing):
     messages = [{"role": "system", "content": prompts.system()}, *history,
                 {"role": "user", "content": content}]
     turn = Turn(catalog)
     yield "status", {"stage": "understanding"}
-    for _ in range(MAX_ROUNDS):
+    for number in range(1, MAX_ROUNDS + 1):
         calls = []
         pending = ""
         writing = False
-        async for chunk in model.stream(messages, prompts.tools):
+        async for chunk in timing.model_stream(number, model.stream(messages, prompts.tools)):
             if isinstance(chunk, list):
                 calls = chunk
             elif turn.cards is not None:
@@ -132,13 +122,13 @@ async def guide(model, prompts, catalog, history, content):
                 pending += chunk
                 while boundary := re.search(r"[。！？\n]", pending):
                     end = boundary.end()
-                    yield "delta", {"text": checked_text(pending[:end], turn.cards)}
+                    yield "delta", {"text": reply.checked_text(pending[:end], turn.cards)}
                     pending = pending[end:]
         if writing:
             if calls:
                 raise ValueError("回答中不能切换工具")
             if pending:
-                yield "delta", {"text": checked_text(pending, turn.cards)}
+                yield "delta", {"text": reply.checked_text(pending, turn.cards)}
             yield "cards", turn.cards
             return
         if not calls:
@@ -147,7 +137,13 @@ async def guide(model, prompts, catalog, history, content):
         for call in calls:
             fn = call["function"]
             yield "status", {"stage": "checking" if fn["name"] == "check" else "matching"}
-            result = await run_in_threadpool(turn.invoke, fn)
+            start = perf_counter()
+            ok = False
+            try:
+                result = await run_in_threadpool(turn.invoke, fn)
+                ok = result["ok"]
+            finally:
+                timing.tool(number, fn["name"], start, ok)
             messages.append({"role": "tool", "tool_call_id": call["id"],
                              "content": json.dumps(result, ensure_ascii=False)})
             if turn.failures > MAX_RETRIES or turn.empty:

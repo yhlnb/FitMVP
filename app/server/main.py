@@ -16,6 +16,8 @@ from .catalog import Catalog, local_url
 from .db import Store, database_url
 from .guide import Prompts, guide
 from .model import ChatModel
+from .reply import ReplyFilter
+from .timing import Timing
 from .upload import read_chat
 
 
@@ -75,32 +77,41 @@ def create_app(*, root=ROOT, model=None, db_url=None, image_url=local_url):
 
     @app.post("/api/chat")
     async def chat(request: Request):
+        timing = Timing()
         cid, message, content = await read_chat(request)
         store = app.state.store
         history = []
+        history_ids = set()
         if cid:
             history = await run_in_threadpool(store.history, cid)
             if not history:
                 raise HTTPException(404, "找不到这段对话。")
+            history_ids = await run_in_threadpool(store.card_ids, cid)
         else:
             cid = str(uuid4())
+        reply = ReplyFilter(message, history_ids, app.state.prompts.banned)
         mid = str(uuid4())
 
         async def stream():
             yield event("meta", {"conversation_id": cid, "message_id": mid})
             answer = []
+            ok = False
             try:
                 async for name, data in guide(app.state.model, app.state.prompts, app.state.catalog,
-                                              history, content):
+                                              history, content, reply, timing):
                     if name == "delta":
+                        timing.delta(data["text"])
                         answer.append(data["text"])
                     if name == "cards":
                         await run_in_threadpool(store.save_turn, cid, mid, message, "".join(answer), data)
                     yield event(name, data)
+                ok = True
                 yield event("done", {"message_id": mid})
             except Exception:
                 # 模型和数据库异常可能含请求内容或凭据，不转发异常正文。
                 yield event("error", {"message": "这次搭配没能完成，请稍后重试。"})
+            finally:
+                timing.finish(ok)
 
         return StreamingResponse(stream(), media_type="text/event-stream",
                                  headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})

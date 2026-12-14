@@ -28,6 +28,10 @@ curl http://127.0.0.1:8000/api/health
 
 本地图片由 `/api/images/{480|1200}/{sha256}.webp` 提供。仅执行 `--skip-webp` 不会生成图片文件，原图缺失或 DATA 状态不可用时卡片的 `image` 为空。部署时可向 `create_app(image_url=...)` 传入接收宽度档、完整 SHA-256 的签名函数。
 
+## 对话耗时日志
+
+Uvicorn 的 `uvicorn.error.fitmvp` 日志在 INFO 级别输出耗时。用每次请求随机生成的 `trace` 关联记录。`round` 从 1 开始，每次模型请求计一轮，同一轮可以调用多个工具。`model_ms` 统计等待模型流的时间，`tool_ms` 统计单次本地工具调用。`first_delta_ms` 从进入聊天接口计到准备发出首段非空正文，只有状态事件时为空。`total_ms` 记录整轮对话请求耗时。日志不记录用户输入、回答、工具参数、图片或密钥。
+
 ## 测试
 
 `python -m unittest discover -s app/server/tests` 默认使用内存 SQLite、临时编译库和脚本模型。设置 `TEST_DATABASE_URL` 后可在独立的 PostgreSQL 测试库运行相同测试，测试库会保留合成消息和反馈。不要指向生产库。
