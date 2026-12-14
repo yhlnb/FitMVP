@@ -70,7 +70,14 @@ python3 -m unittest discover tests
 python3 scripts/validate_ids.py boundary
 python3 scripts/validate_ids.py lint
 python3 scripts/validate_ids.py gold
+python3 scripts/build_library.py --skip-webp
 python3 scripts/validate_ids.py index --write && git diff --exit-code
+```
+
+内容编译会核对三库卡片与索引的编号，生成 `build/library.json` 和 `build/images.json`。本地去掉 `--skip-webp` 并使用装有 Pillow 的 Python 可生成两档 WebP。缺图或未安装 Pillow 时会提示并继续。用 DATA 虚拟环境覆盖转码测试：
+
+```bash
+DATA/.venv/bin/python -m unittest discover -s tests -p 'test_build_library.py'
 ```
 
 DATA 的测试在 `DATA/` 下用它的虚拟环境跑；`tests/test_api.py` 里有 2 项需要本地原图，CI 里跳过：
