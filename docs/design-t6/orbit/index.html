@@ -7,7 +7,10 @@
 <title>穿搭探索</title>
 <link rel="preload" href="collection.png" as="image">
 <link rel="stylesheet" href="orbit.css">
+<link rel="stylesheet" href="reading.css">
+<script defer src="examples.js"></script>
 <script defer src="orbit.js"></script>
+<script defer src="reading.js"></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -15,6 +18,11 @@
     <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13.3 10.7 24 12Q13.3 13.3 12 24Q10.7 13.3 0 12Q10.7 10.7 12 0"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="like" viewBox="0 0 24 24"><path d="M7 10v11H3V10h4l5-8c2 0 3 1 2 7h5q3 0 2 4l-2 6q-.5 2-3 2H7"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
   </defs>
 </svg>
 <aside id="rail" aria-label="侧栏">
@@ -26,6 +34,7 @@
     <button id="space" data-view="space" aria-label="漂浮探索" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1"/><path d="M12 3.5v17M3.5 12h17"/></svg><span>漂浮探索</span></button>
     <button id="grid" data-view="grid" aria-label="单品一览" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3.5 3.5h6.7v6.7H3.5zm10.3 0h6.7v6.7h-6.7zM3.5 13.8h6.7v6.7H3.5zm10.3 0h6.7v6.7h-6.7z"/></svg><span>单品一览</span></button>
     <button id="picked" data-view="picked" aria-label="已选单品" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21 4.2 13C-1 7.2 6.6.5 12 6.6 17.4.5 25 7.2 19.8 13Z"/></svg><span>已选单品</span></button>
+    <button id="scene" aria-label="风格与场景"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 17l6-7 6 7 3-3 3 3"/><circle cx="16" cy="8" r="1.6"/></svg><span>风格与场景</span></button>
   </nav>
 </aside>
 <div id="world">
@@ -48,12 +57,29 @@
     </form>
     <p id="hint" role="status">点击卡片挑选单品，或直接说说你的想法</p>
   </div>
-  <section id="receipt" hidden>
-    <div id="stack" aria-hidden="true"></div>
-    <h2>灵感已收好</h2>
-    <p id="summary"></p>
-    <p class="note">桌面交互预览 · 暂未连接推荐服务</p>
-    <div><button id="reset">重新探索</button><button id="repeat"><svg><use href="#again"/></svg>重播入盒</button></div>
+  <section id="receipt" aria-label="对话预览" hidden>
+    <header>
+      <button id="reset"><svg><use href="#prev"/></svg>返回编辑</button>
+      <span>离线预览 · 固定示例</span>
+      <select id="scenario" aria-label="预览内容">
+        <option value="weekend">城市周末</option><option value="gallery">艺廊看展</option><option value="office">通勤办公</option>
+        <option value="v0">现有接口 v0</option><option value="missing">缺图与链接</option>
+        <option value="gap">库内缺口</option><option value="chat">澄清需求</option><option value="error">中途断线</option><option value="vote">反馈失败</option>
+      </select>
+      <select id="arrangement" aria-label="结果排版"><option value="photo">大图优先</option><option value="split">图文并排</option></select>
+      <button id="repeat"><svg><use href="#again"/></svg>重播入盒</button>
+    </header>
+    <div id="thread" tabindex="0" aria-label="对话记录"></div>
+    <footer>
+      <form id="follow">
+        <input id="attachment" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <button type="button" id="attach" aria-label="添加追问图片"></button>
+        <button type="button" id="remove" class="mini" aria-label="移除追问图片" hidden><img alt=""><svg><use href="#close"/></svg></button>
+        <input id="question" placeholder="想调整哪里？" aria-label="追问" maxlength="500" autocomplete="off">
+        <button id="ask" aria-label="发送追问"></button>
+      </form>
+      <span id="warning" role="status"></span>
+    </footer>
   </section>
 </main>
 <button id="help" class="round" aria-label="操作说明" title="操作说明"><svg viewBox="0 0 24 24"><path d="M8.5 8a3.5 3.5 0 1 1 5.3 3c-1.2.8-1.8 1-1.8 3"/><circle fill="currentColor" stroke="none" cx="12" cy="18" r="1.2"/></svg></button>
@@ -64,8 +90,18 @@
   <h2 id="about">探索单品</h2>
   <p>悬停或用 Tab 键聚焦卡片，查看单品。点击卡片或按空格选中，再点一次就能取下。</p>
   <p>可以直接写下想法，也可以添加图片。按回车或点击箭头，看看卡片怎样流入盒中。</p>
-  <p>左侧可切换漂浮视图、查看全部或已选单品。按 Esc 返回编辑。</p>
-  <p class="note">这是桌面动效原型。单品图为 AI 示意图，输入和照片只在本页预览，刷新即清空。</p>
+  <p>左侧可查看全部或已选单品，也可以从「风格与场景」填入需求。按 Esc 返回编辑。</p>
+  <p class="note">这是桌面离线原型。首页单品为 AI 示意图，回答为固定样例。输入和照片只在本页预览，刷新即清空。</p>
+</dialog>
+<dialog id="scenes" aria-labelledby="choose">
+  <form method="dialog"><button class="round" aria-label="关闭场景"><svg><use href="#close"/></svg></button></form>
+  <h2 id="choose">风格与场景</h2>
+  <p class="note">选择场景，补充到当前需求。发送前还可以修改。</p>
+  <div></div>
+</dialog>
+<dialog id="viewer" aria-label="搭配大图">
+  <form method="dialog"><button class="round" aria-label="关闭大图"><svg><use href="#close"/></svg></button></form>
+  <img alt="">
 </dialog>
 </body>
 </html>

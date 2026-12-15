@@ -293,7 +293,7 @@ function render(now){
     }
     wake();return;
   }
-  const rest=reduced.matches||focusCard!==null||$('info').open||mode!=='space';
+  const rest=reduced.matches||focusCard!==null||$('info').open||$('scenes').open||mode!=='space';
   if(!rest)tick+=dt;
   const ease=reduced.matches?1:1-Math.exp(-dt/95);
   view.x=mix(view.x,rest?0:pointer.x,ease);
@@ -376,16 +376,21 @@ function toggle(i){
   if(mode==='picked')setView('picked');
 }
 $('add').onclick=()=>$('photo').click();
-$('photo').onchange=async e=>{
+async function readPhoto(e,warn){
   const file=e.target.files[0];e.target.value='';
   if(!file)return;
   if(!['image/jpeg','image/webp','image/png'].includes(file.type)||file.size>10*1024*1024){
-    notice('请选择 10 MB 以内的 JPG、PNG 或 WebP 图片');return;
+    warn('请选择 10 MiB 以内的 JPG、PNG 或 WebP 图片');return;
   }
   const img=new Image();img.src=URL.createObjectURL(file);
-  try{await img.decode()}catch{URL.revokeObjectURL(img.src);notice('图片无法打开，请换一张');return}
+  try{await img.decode()}catch{URL.revokeObjectURL(img.src);warn('图片无法打开，请换一张');return}
+  return img.src;
+}
+$('photo').onchange=async e=>{
+  const src=await readPhoto(e,notice);
+  if(!src)return;
   if(upload)URL.revokeObjectURL(upload);
-  upload=img.src;updatePicks();
+  upload=src;updatePicks();
 };
 reduced.onchange=wake;
 function beginFlight(reverse){
@@ -394,6 +399,7 @@ function beginFlight(reverse){
   reducedTrip=reduced.matches;
   dock.style.opacity=reverse?0:1;
   document.body.className='transit';
+  if(!$('receipt').hidden)closePreview();
   $('receipt').hidden=true;
   field.hidden=false;
   field.inert=dock.inert=rail.inert=true;
@@ -425,13 +431,7 @@ function finish(awaken){
   field.hidden=true;field.style.opacity='';
   rail.inert=false;
   $('receipt').hidden=false;
-  const front=picks.length?picks:[0,1,7];
-  $('stack').replaceChildren();
-  for(const i of front){
-    const el=document.createElement('div');
-    el.className='sample';el.append(sprite(i));$('stack').append(el);
-  }
-  $('summary').textContent=[idea.value.trim(),...picks.map(i=>names[i]),upload?'已添加图片':''].filter(Boolean).join(' · ');
+  showPreview();
   if(awaken){$('blink').style.opacity=1;wake()}else clearTunnel();
   $('reset').focus({preventScroll:true});
 }
@@ -439,6 +439,7 @@ function edit(){
   phase='idle';layoutActive=false;document.body.className='';
   clearTunnel();
   field.hidden=field.inert=dock.inert=rail.inert=false;field.style.opacity='';
+  if(!$('receipt').hidden)closePreview();
   $('receipt').hidden=true;
   $('empty').hidden=mode!=='picked'||picks.length>0;
   for(const c of cards){
@@ -457,7 +458,7 @@ $('box').onsubmit=e=>{e.preventDefault();collect()};
 $('help').onclick=()=>{$('info').showModal();wake()};
 $('info').onclose=wake;
 addEventListener('keydown',e=>{
-  if(e.key!=='Escape'||$('info').open)return;
+  if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;
   if(phase!=='idle'){edit();idea.focus()}
   else if(rail.classList.contains('expanded'))collapse();
   else if(mode!=='space')setView('space');

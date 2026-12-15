@@ -30,9 +30,9 @@ svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-linejo
 #browse{font-size:14px;padding:0 20px;background:#ffffff1c;border-radius:30px}
 #browse:hover{background:#ffffff30}
 #rail:has(#picked[aria-pressed=true]) #picked svg{fill:currentColor}
-.round,#receipt button{border-radius:40px;box-shadow:inset 0 0 0 1px #e5deff3d;background:#b0aaf910;backdrop-filter:blur(14px)}
+.round{border-radius:40px;box-shadow:inset 0 0 0 1px #e5deff3d;background:#b0aaf910;backdrop-filter:blur(14px)}
 .round{width:44px;height:44px}
-.round:hover,#receipt button:hover{background:#c7beff30}
+.round:hover{background:#c7beff30}
 #help{position:absolute;bottom:4.5vh;right:var(--side);height:35px;width:35px;min-height:35px;color:#d2cfe2;z-index:5}
 #field{isolation:isolate;z-index:1;pointer-events:none}
 .card{pointer-events:auto}
@@ -86,24 +86,8 @@ svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-linejo
 .done #rail button:is(:hover,[aria-pressed=true]){color:#17181c;background:#1517260d}
 .done #world{color:#242432;background:radial-gradient(ellipse at 52% 41%,#fff 8%,#efeff6 60%,#dadde9 116%)}
 .done button:focus-visible{outline-color:#585679}
-#receipt{position:absolute;top:49%;left:50%;width:min(620px,75vw);transform:translate(-50%,-50%);text-align:center}
-#stack{position:relative;height:clamp(140px,27vh,310px);margin-bottom:clamp(34px,6.5vh,70px)}
-.sample{position:absolute;top:0;left:50%;height:100%;aspect-ratio:180/228;border-radius:12px;box-shadow:0 1px 1px #87879788,0 18px 32px -9px #35374c44, inset 0 1px 1px #fffe;transform:translateX(-50%)}
-.sample:first-child{transform:translate(-112%,9%) rotate(-17deg)}
-.sample:last-child{transform:translate(12%,9%) rotate(17deg)}
-.sample:nth-child(2){z-index:1}
-.sample:only-child{transform:translate(-50%,2%) rotate(-5deg)}
-.sample:first-child:nth-last-child(2){transform:translate(-93%,6%) rotate(-11deg)}
-.sample:nth-child(2):last-child{transform:translate(-7%,6%) rotate(11deg)}
 h2{font-weight:500;font-size:25px;letter-spacing:.08em}
-#summary{font-size:17px;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .note{color:#bdb8cf;font-size:13px}
-#receipt button{padding:0 22px;margin:18px 5px 0}
-#receipt #reset{background:#1d1e28;color:#fff}
-#receipt #reset:hover{background:#34364b}
-#receipt #repeat{box-shadow:inset 0 0 0 1px #2a284638}
-#receipt #repeat:hover{background:#fff9}
-#receipt .note{color:#62647b}
 dialog{color:var(--white);background:#1f1c30;padding:27px 34px;width:min(440px,90vw);border:none;border-radius:22px;box-shadow:0 12px 64px #020110aa}
 dialog::backdrop{background:#080617b0;backdrop-filter:blur(8px)}
 dialog form{float:right}
