@@ -16,7 +16,7 @@ function paragraph(parent,cls,text){
 }
 function sceneText(key){
   const s=scenes[key];
-  return '帮我搭一套 '+s.title+' 穿搭，'+s.temp;
+  return s.temp+'，'+s.title+'怎么穿？';
 }
 for(const [key,s] of Object.entries(scenes)){
   const b=document.createElement('button');
@@ -35,8 +35,8 @@ for(const [key,s] of Object.entries(scenes)){
 }
 $('scene').onclick=()=>{collapse();$('scenes').showModal()};
 $('scenes').onclose=wake;
-$('arrangement').onchange=()=>$('receipt').classList.toggle('split',$('arrangement').value==='split');
-$('scenario').onchange=()=>showPreview(true);
+$('demos').onclick=()=>$('previewOptions').showModal();
+scenario.onchange=()=>{$('previewOptions').close();showPreview(true)};
 $('attach').append($('add').firstElementChild.cloneNode(true));
 $('ask').append($('send').firstElementChild.cloneNode(true));
 $('attach').onclick=()=>$('attachment').click();
@@ -84,60 +84,106 @@ function showPreview(change=false){
   startTurn(change?sample:idea.value.trim(),change?'':upload,change?[]:picks,key);
 }
 
-// 卡片只读固定样例；示例里的匹配类型是待对齐的设计字段。
-function resultCard(key){
+// 只对确知取景位置的演示图展示局部。缺图时保留单品入口。
+function itemPicture(id,item,missing){
+  const frame=document.createElement('span');
+  frame.className='itemPicture';
+  frame.textContent='单品图待补';
+  if(missing||!item.detail)return frame;
+  const [x,y,width]=item.detail;
+  const img=new Image();
+  img.alt=item.short+'，搭配原图局部';
+  img.draggable=false;
+  img.style.width=10000/width+'%';
+  img.style.transform='translate(-'+x+'%,-'+y+'%)';
+  img.onerror=()=>{
+    if(img.src.includes('/1200/'))img.src=photoPath(id,480);
+    else img.remove();
+  };
+  img.src=photoPath(id,1200);
+  frame.append(img);
+  return frame;
+}
+
+function productDetails(id,item,missing){
+  const look=examples[id], sale=look.purchase;
+  const picture=itemPicture(id,item,missing);
+  $('detailImage').replaceChildren(picture);
+  $('photoCredit').textContent='';
+  $('productTitle').textContent=item.short;
+  $('description').textContent=item.name;
+  $('price').textContent=sale.price_label||'价格待补';
+  const destination=$('destination');
+  destination.textContent='链接待补';
+  if(!missing&&/^https?:\/\//i.test(sale.product_url)){
+    const link=document.createElement('a');
+    link.href=sale.product_url;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.innerHTML='<span></span>'+icon('external');
+    link.firstChild.textContent=sale.link_label;
+    const host=document.createElement('small');
+    host.textContent=link.hostname;
+    link.firstChild.append(host);
+    destination.replaceChildren(link);
+  }
+  $('source').href=look.source_page_url;
+  $('source').hidden=!missing&&sale.product_url===look.source_page_url;
+  const full=$('viewLook');
+  full.disabled=true;
+  full.textContent='暂无整套图片';
+  const photo=picture.querySelector('img');
+  if(photo)photo.onload=()=>{
+    if(!picture.isConnected)return;
+    $('photoCredit').textContent='搭配原图局部';
+    full.disabled=false;
+    full.textContent='查看整套搭配';
+    full.onclick=()=>{
+      const large=$('viewer').querySelector('img');
+      large.src=photo.src;
+      large.alt=look.title;
+      $('viewer').showModal();
+    };
+  };
+  $('product').showModal();
+}
+
+// 编号只用于关联本轮样例，界面只呈现穿搭建议和单品信息。
+function resultCard(key,intro){
   const ids=scenes[key]&&key!=='weekend'?[scenes[key].id]:['061','064'];
   const card=document.createElement('section');
   card.className='result';
   card.tabIndex=0;
   card.setAttribute('aria-label','搭配推荐');
-  card.innerHTML='<div class="plate"></div><div class="caption"><nav aria-label="切换搭配">'+
+  card.innerHTML='<div class="items"></div><div class="options">'+
+    '<nav aria-label="切换搭配">'+
     '<button aria-label="上一套">'+icon('prev')+'</button><span aria-live="polite"></span>'+
-    '<button aria-label="下一套">'+icon('next')+'</button></nav><div class="copy"></div></div>'+
-    '<div class="items"></div>';
-  const plate=card.querySelector('.plate'), nav=card.querySelector('nav');
+    '<button aria-label="下一套">'+icon('next')+'</button></nav></div>';
+  card.prepend(intro);
+  const note=paragraph(intro,'styling','');
+  const longQuestion=intro.querySelector('.long');
+  if(longQuestion)card.prepend(longQuestion);
+  const items=card.querySelector('.items'), nav=card.querySelector('nav');
   const [prev,next]=nav.querySelectorAll('button');
   nav.hidden=ids.length===1;
   let index=0;
   function renderLook(at){
-    const restoreFocus=card.contains(document.activeElement);
+    const focus=[...items.children].indexOf(document.activeElement);
     index=(at+ids.length)%ids.length;
     const id=ids[index], look=examples[id];
-    const missing=key==='missing', reference=id==='064';
-    const link=label=>'<a href="'+look.source_page_url+'" target="_blank" rel="noopener noreferrer">'+label+icon('external')+'</a>';
     nav.querySelector('span').textContent=(index+1)+' / '+ids.length;
-    function fallback(){
-      plate.innerHTML='<span>暂缺搭配图 · #'+id+'</span>';
-    }
-    if(missing)fallback();
-    else{
-      plate.innerHTML='<button aria-label="放大搭配图"><img alt="#'+id+' '+look.title+'">'+icon('zoom')+'</button>';
-      const img=plate.querySelector('img');
-      img.onerror=()=>{
-        if(!plate.contains(img))return;
-        if(img.src.includes('/1200/'))img.src=photoPath(id,480);
-        else fallback();
-      };
-      img.src=photoPath(id,1200);
-      plate.firstChild.onclick=()=>{
-        const large=$('viewer').querySelector('img');
-        large.src=img.src;large.alt=img.alt;
-        $('viewer').showModal();
-      };
-    }
-    const [style,scene,season]=look.title.split(' · ');
-    const match=key==='v0'?'':reference?'<strong class="reference">风格参考</strong>':'<strong>精确命中</strong>';
-    card.querySelector('.copy').innerHTML=
-      '<h2>'+style+'</h2><div class="byline"><i>#'+id+'</i>'+
-      '<span class="season">'+scene+' · '+season+'</span>'+match+'</div>'+
-      (reference&&match?'<p class="difference">同样是工装搭配，这套单穿适合 12–20℃，比需求的下限高 2℃。</p>':'')+
-      (key==='v0'?'':'<p>'+notes[id]+'</p>')+link('查看出处');
-    const list=card.querySelector('.items');
-    list.innerHTML='<h3>搭配单品</h3><div>'+look.items.map(item=>
-      '<section><small>'+item.id+'</small><h4>'+item.name+'</h4><div>价格待补'+
-      (missing?'<span>链接待补</span>':link('品牌页（同款待找）'))+'</div></section>'
-    ).join('')+'</div>';
-    if(restoreFocus&&!card.contains(document.activeElement))card.focus({preventScroll:true});
+    note.textContent=key==='v0'?'':notes[id];
+    items.replaceChildren(...look.items.map(item=>{
+      const button=document.createElement('button');
+      button.className='piece';
+      button.setAttribute('aria-haspopup','dialog');
+      button.setAttribute('aria-label',item.short+'，查看单品详情');
+      button.innerHTML='<span class="labelRow">'+item.short+icon('next')+'</span>';
+      button.prepend(itemPicture(id,item,key==='missing'));
+      button.onclick=()=>productDetails(id,item,key==='missing');
+      return button;
+    }));
+    if(focus>=0)items.children[focus].focus({preventScroll:true});
   }
   prev.onclick=()=>renderLook(index-1);
   next.onclick=()=>renderLook(index+1);
@@ -147,17 +193,17 @@ function resultCard(key){
     renderLook(index+(e.key==='ArrowLeft'?-1:1));
   };
   let start;
-  plate.onpointerdown=e=>{
+  items.onpointerdown=e=>{
     if(nav.hidden)return;
     start=e.clientX;
     e.target.setPointerCapture(e.pointerId);
   };
-  plate.onpointerup=e=>{
+  items.onpointerup=e=>{
     if(start===undefined)return;
     if(Math.abs(e.clientX-start)>48)renderLook(index+(e.clientX<start?1:-1));
     start=undefined;
   };
-  plate.onpointercancel=()=>{start=undefined};
+  items.onpointercancel=()=>{start=undefined};
   renderLook(0);
   return card;
 }
@@ -187,7 +233,9 @@ function feedback(turn,fail){
     bar.append(button);
   }
   bar.append(notice);
-  turn.append(bar);
+  const pager=turn.querySelector('.options nav');
+  if(pager)pager.before(bar);
+  else turn.append(bar);
 }
 thread.onscroll=()=>{following=thread.scrollHeight-thread.scrollTop-thread.clientHeight<32};
 function followEnd(){if(following)thread.scrollTop=thread.scrollHeight}
@@ -199,27 +247,43 @@ async function startTurn(text,src,selected,key){
   lock(true);
   warn('');
   const turn=document.createElement('article');
-  const request=paragraph(turn,'request',[...selected.map(i=>names[i]),text].filter(Boolean).join(' · '));
+  const intro=document.createElement('div');
+  intro.className='intro';
+  turn.append(intro);
+  const request=document.createElement('h2');
+  request.className='request';
+  intro.append(request);
+  for(const i of selected){
+    const chip=document.createElement('span');
+    chip.className='chosen';
+    chip.setAttribute('role','img');
+    chip.setAttribute('aria-label',names[i]);
+    chip.title=names[i];
+    chip.append(sprite(i));
+    request.append(chip);
+  }
+  request.append(text||(selected.length>1?'这些怎么搭？':'这件怎么搭？'));
+  if(text.length>52)request.classList.add('long');
   if(src){
     const img=new Image();img.src=src;img.alt='参考图';request.prepend(img);
   }
   thread.append(turn);
   following=true;
-  const answer=paragraph(turn,'answer','');
+  const answer=paragraph(intro,'answer','');
   const status=paragraph(turn,'progress','正在理解需求…');
   status.setAttribute('role','status');
   followEnd();
-  const scene=scenes[key]||scenes.weekend;
+  const scene=scenes[key]?key:'weekend';
   const events=[
-    ['delta',key==='gap'?'你想找分趾鞋。':key==='chat'?'我们先定一下场合。':'这次看'+scene.title+'，气温 '+scene.temp+'。']
+    ['delta',key==='gap'?'你想找分趾鞋。':key==='chat'?'我们先定一下场合。':{weekend:'用一件工装夹克搭直筒牛仔裤，',office:'长大衣配阔腿裤，',gallery:'西装和长裙选同一种浅米灰，'}[scene]]
   ];
   if(key==='chat')events.push(['delta','你准备穿去哪里？']);
   else{
     events.push(['status','正在找搭配…']);
     if(key==='error')events.push(['error']);
-    else if(key==='gap')events.push(['gap','当前库内缺口：没有符合要求的分趾鞋。愿意试试其他鞋头形状吗？']);
+    else if(key==='gap')events.push(['gap','暂时没找到合适的分趾鞋。愿意试试其他鞋头形状吗？']);
     else{
-      const detail={weekend:'选一件短工装夹克，下面接直筒裤。',office:'长大衣和阔腿裤能让上下的线条连起来。',gallery:'同色西装和长裙能让上下连成一片。'}[scenes[key]?key:'weekend'];
+      const detail={weekend:'脚下换双乐福鞋。',office:'把上下的线条连起来。',gallery:'再穿一双黑色厚底鞋。'}[scene];
       events.push(['status','正在核对单品…']);
       if(key==='v0')events.push(['delta',detail],['cards']);
       else events.push(['cards'],['status','正在整理回答…'],['delta',detail]);
@@ -231,13 +295,13 @@ async function startTurn(text,src,selected,key){
     if(type==='status')status.textContent=value;
     if(type==='delta')answer.append(value);
     if(type==='cards'){
-      const card=resultCard(key);
+      const card=resultCard(key,intro);
       turn.insertBefore(card,status);
-      // 先读整套搭配，不因下方单品和反馈出现而直接滚过大图。
+      // 保留本轮问题和单品的位置，后续状态更新不抢走滚动。
       if(following){
-        const plate=card.querySelector('.plate').getBoundingClientRect();
+        const bounds=card.getBoundingClientRect();
         const area=thread.getBoundingClientRect();
-        thread.scrollTop+=Math.max(0,Math.min(plate.bottom-area.bottom+8,plate.top-area.top-8));
+        thread.scrollTop+=Math.max(0,Math.min(bounds.bottom-area.bottom+8,bounds.top-area.top-8));
         following=false;
       }
     }

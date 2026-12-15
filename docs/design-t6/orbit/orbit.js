@@ -453,7 +453,7 @@ $('reset').onclick=()=>{
   if(reduced.matches){edit();idea.focus();return}
   clearTunnel();beginFlight(true);
 };
-$('repeat').onclick=()=>{edit();collect()};
+$('repeat').onclick=()=>{$('previewOptions').close();edit();collect()};
 $('box').onsubmit=e=>{e.preventDefault();collect()};
 $('help').onclick=()=>{$('info').showModal();wake()};
 $('info').onclose=wake;

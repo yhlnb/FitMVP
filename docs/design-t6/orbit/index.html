@@ -60,14 +60,7 @@
   <section id="receipt" aria-label="对话预览" hidden>
     <header>
       <button id="reset"><svg><use href="#prev"/></svg>返回编辑</button>
-      <span>离线预览 · 固定示例</span>
-      <select id="scenario" aria-label="预览内容">
-        <option value="weekend">城市周末</option><option value="gallery">艺廊看展</option><option value="office">通勤办公</option>
-        <option value="v0">现有接口 v0</option><option value="missing">缺图与链接</option>
-        <option value="gap">库内缺口</option><option value="chat">澄清需求</option><option value="error">中途断线</option><option value="vote">反馈失败</option>
-      </select>
-      <select id="arrangement" aria-label="结果排版"><option value="photo">大图优先</option><option value="split">图文并排</option></select>
-      <button id="repeat"><svg><use href="#again"/></svg>重播入盒</button>
+      <button id="demos" aria-haspopup="dialog">切换示例</button>
     </header>
     <div id="thread" tabindex="0" aria-label="对话记录"></div>
     <footer>
@@ -98,6 +91,32 @@
   <h2 id="choose">风格与场景</h2>
   <p class="note">选择场景，补充到当前需求。发送前还可以修改。</p>
   <div></div>
+</dialog>
+<dialog id="previewOptions" aria-labelledby="demoTitle">
+  <form method="dialog"><button class="round" aria-label="关闭示例"><svg><use href="#close"/></svg></button></form>
+      <h2 id="demoTitle">切换示例</h2>
+      <select id="scenario" aria-label="预览内容">
+        <option value="weekend">城市周末</option><option value="gallery">艺廊看展</option><option value="office">通勤办公</option>
+        <option value="v0">简短回答</option><option value="missing">缺图与链接</option>
+        <option value="gap">没找到合适单品</option><option value="chat">澄清需求</option><option value="error">中途断线</option><option value="vote">反馈失败</option>
+      </select>
+      <button id="repeat"><svg><use href="#again"/></svg>重播收牌动画</button>
+  <p class="note">本页展示固定回答，切换会清空当前对话。</p>
+</dialog>
+<dialog id="product" aria-labelledby="productTitle">
+  <form method="dialog"><button class="round" aria-label="关闭单品详情"><svg><use href="#close"/></svg></button></form>
+  <div id="detailImage"></div>
+  <div class="productText">
+    <small id="photoCredit"></small>
+    <h2 id="productTitle"></h2>
+    <p id="description"></p>
+    <p id="price"></p>
+    <div id="destination"></div>
+    <div class="origin">
+      <button id="viewLook"></button>
+      <a id="source" target="_blank" rel="noopener noreferrer">查看出处<svg><use href="#external"/></svg></a>
+    </div>
+  </div>
 </dialog>
 <dialog id="viewer" aria-label="搭配大图">
   <form method="dialog"><button class="round" aria-label="关闭大图"><svg><use href="#close"/></svg></button></form>
