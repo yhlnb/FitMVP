@@ -41,7 +41,7 @@ FitMVP 是邀请制的 AI 穿搭导购 Web 产品：用户用对话（文字 + �
 2. **DATA 只读**：FitMVP 侧对 `DATA/` 只能用 `export-fitmvp`、`domain-export`、`resolve`、`lint`、`link-fitmvp` 五个命令；导购判断（风格、场景、单品拆分等）不写回 DATA。`python3 scripts/validate_ids.py boundary` 强制检查。
 3. **原图不进 Git**：`DATA/data/images/`、`DATA/data/thumbs/`、`build/` 都不提交；线上图片走 OSS 私有 bucket + 签名 URL。
 4. **仓库是公开的**：密钥、`.env`、内测用户的对话原文、照片、昵称一律不进仓库。密钥走环境变量，提供 `.env.example`。
-5. **模型可替换**：后端只通过 OpenAI 兼容协议（Chat Completions + 工具调用 + 图片输入）调模型；规则文本不依赖某家模型的专有特性。
+5. **模型可替换**：后端只通过 OpenAI 兼容协议（Chat Completions + 流式 + 图片输入）调模型，每次回答固定 2 次调用（`docs/design-v7-web-product.md` 3.5）；规则文本不依赖某家模型的专有特性。
 6. **文案禁用词**：面向用户的文案不得空洞堆砌「松弛感拉满、高级感、百搭、显气质、轻松拿捏、氛围感十足」，判断要落回廓形、比例、面料、颜色面积等具体依据。界面语言是中文。
 
 ## 5. Git 与 PR
