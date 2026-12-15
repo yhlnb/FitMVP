@@ -12,7 +12,7 @@ class ChatModel:
     def __init__(self, client: httpx.AsyncClient):
         self.client = client
         self.base_url = os.getenv("MODEL_BASE_URL", DEFAULT_URL).rstrip("/")
-        self.name = os.getenv("MODEL_NAME", "gemini-4-neon")
+        self.name = os.getenv("MODEL_NAME", "gemini-3.8-flash")
         gemini = self.base_url == DEFAULT_URL.rstrip("/")
         default = "gemini-3.1-flash-lite" if gemini and "MODEL_NAME" not in os.environ else self.name
         self.fast = os.getenv("UNDERSTAND_MODEL") or default

@@ -17,6 +17,7 @@ EMPTY = {"looks": [], "items": [], "gaps": []}
 GAP = "当前库内缺口：没有找到符合这些条件的搭配。"
 SENTENCE = re.compile(r"[。！？\n]")
 ANSWER = re.compile(r"(?m)^===ANSWER===\r?\n")
+FENCE = re.compile(r"^```(?:json)?[ \t]*\r?\n?(.*?)\r?\n?```$", re.S | re.I)
 
 
 class Prompts:
@@ -37,8 +38,11 @@ class Invalid(Exception):
 
 
 def parse_object(raw):
+    text = raw.strip()
+    if fenced := FENCE.match(text):
+        text = fenced.group(1).strip()
     try:
-        value = json.loads(raw)
+        value = json.loads(text)
     except ValueError:
         raise Invalid("请按约定输出合法 JSON 对象") from None
     if not isinstance(value, dict):
@@ -68,6 +72,7 @@ def search(raw, catalog):
         raise Invalid("查询字段格式错误") from None
     if not result["ok"]:
         raise Invalid("、".join(result["reasons"]))
+    result["looks"] = result["looks"][:6]
     cards = [catalog.library["looks"][hit["look"]["ID"]] for hit in result["looks"]]
     return dict(context, query=q, candidates=result, look_cards=cards)
 
@@ -142,17 +147,26 @@ async def understand(stream, reply, emitted):
     yield "query", pending
 
 
-def public_text(part, reply, cards):
+def public_text(part, reply, cards, *, strict=False):
     if any(marker in part for marker in ("===QUERY===", "===ANSWER===", "{", "}")):
-        raise ValueError("正文中出现内部协议")
+        if strict:
+            raise ValueError("正文中出现内部协议")
+        return ""
     return reply.checked_text(part, cards)
 
 
-async def write(stream, context, catalog, reply, timing, number):
+async def capture(stream, parts):
+    async for chunk in stream:
+        parts.append(chunk)
+        yield chunk
+
+
+async def write(stream, context, catalog, reply, timing, number, has_recap=False):
     chat = context["route"] == "chat"
     cards = EMPTY if chat else None
     pending = ""
     wrote = False
+    need_sep = has_recap
     async for chunk in stream:
         pending += chunk
         if cards is None:
@@ -166,13 +180,23 @@ async def write(stream, context, catalog, reply, timing, number):
             yield "status", {"stage": "writing"}
         while end := SENTENCE.search(pending):
             part, pending = pending[:end.end()], pending[end.end():]
-            wrote |= bool(part.strip())
-            yield "delta", {"text": public_text(part, reply, cards)}
+            text = public_text(part, reply, cards, strict=chat)
+            if text:
+                if need_sep:
+                    text = "\n\n" + text
+                    need_sep = False
+                wrote = True
+                yield "delta", {"text": text}
     if cards is None:
         raise Invalid("缺少 ===ANSWER=== 分隔行")
     if pending.strip():
-        yield "delta", {"text": public_text(pending, reply, cards)}
-    elif not wrote:
+        text = public_text(pending, reply, cards, strict=chat)
+        if text:
+            if need_sep:
+                text = "\n\n" + text
+            wrote = True
+            yield "delta", {"text": text}
+    if not wrote:
         raise ValueError("正文为空")
     if chat:
         yield "cards", cards
@@ -190,24 +214,31 @@ async def guide(model, prompts, catalog, history, content, reply, timing):
         first = context is None
         if first or context["route"] == "chat":
             yield "status", {"stage": "understanding" if first else "writing"}
+        raw = []
+        query_raw = None
         try:
             async with aclosing(model.stream(messages, understand=first)) as source:
-                async with aclosing(timing.model_stream(number, source)) as stream:
+                async with aclosing(timing.model_stream(number, source)) as timed:
+                    stream = capture(timed, raw)
                     if first:
                         async for event, data in understand(stream, reply, bool(recap)):
                             if event == "delta":
                                 recap += data["text"]
                                 yield event, data
                             else:
+                                query_raw = data
                                 yield "status", {"stage": "matching"}
                                 context = await local(timing, number, search, data, catalog)
                     else:
-                        async for event in write(stream, context, catalog, reply, timing, number):
+                        async for event in write(stream, context, catalog, reply, timing, number, bool(recap)):
                             yield event
                         return
         except Invalid as exc:
             if number >= (2 if first else 3):
                 raise
+            previous = query_raw if (first and query_raw is not None) else "".join(raw)
+            if previous.strip():
+                messages.append({"role": "assistant", "content": previous})
             messages.append({"role": "user", "content": f"上次输出未通过，请修正后重新输出：{exc}"})
             continue
         context.update(user_text=message, recap=recap)

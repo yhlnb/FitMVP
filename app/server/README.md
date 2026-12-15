@@ -12,7 +12,7 @@ python -m app.server.db
 python -m uvicorn app.server.main:app --host 127.0.0.1 --port 8000
 ```
 
-运行前设置 `MODEL_API_KEY`。默认采用 [Gemini 的 OpenAI 兼容端点](https://ai.google.dev/gemini-api/docs/openai)，也可读取 `GEMINI_API_KEY`。更换模型时同时设置 `MODEL_BASE_URL`、`MODEL_NAME` 和 `MODEL_API_KEY`，详见 [.env.example](.env.example)。配置从进程环境读取。服务不会自动加载 .env。模型需支持 Chat Completions 流，理解阶段还需支持图片输入。仅配置 Gemini 密钥时，默认用 Gemini 3.1 Flash-Lite 理解、Gemini 4 Neon 写作。
+运行前设置 `MODEL_API_KEY`。默认采用 [Gemini 的 OpenAI 兼容端点](https://ai.google.dev/gemini-api/docs/openai)，也可读取 `GEMINI_API_KEY`。更换模型时同时设置 `MODEL_BASE_URL`、`MODEL_NAME` 和 `MODEL_API_KEY`，详见 [.env.example](.env.example)。配置从进程环境读取。服务不会自动加载 .env。模型需支持 Chat Completions 流，理解阶段还需支持图片输入。仅配置 Gemini 密钥时，默认用 Gemini 3.1 Flash-Lite 理解、Gemini 3.8 Flash 写作。
 
 `UNDERSTAND_MODEL` 只覆盖第一次调用的型号，显式指定 `MODEL_NAME` 且未设置理解型号时两次都用该型号。两阶段共用端点和密钥。`UNDERSTAND_REASONING_EFFORT` 在 Gemini 默认端点默认为 `low`，其他端点默认省略，设为空字符串可显式关闭这个参数。
 

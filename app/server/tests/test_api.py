@@ -165,6 +165,8 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
     async def test_retry_then_last_passed_check_only(self):
         events = await self.chat(MATCH, [check("074") + "\n===ANSWER===\n丢弃。"], check("062", item_ids=["ITM-206"]),
                                  ["#062 直筒裤。"])
+        self.assertEqual(self.model.requests[2][0][-2]["role"], "assistant")
+        self.assertIn("074", self.model.requests[2][0][-2]["content"])
         self.assertIn("look_cards", str(self.model.requests[2][0][-1]))
         self.assertNotIn("丢弃", str(events))
         self.assertEqual([e for e, _ in events].count("cards"), 1)
@@ -214,9 +216,45 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_repair_match_once_without_repeating_recap(self):
         events = await self.chat(plan("复述。", category="未知品类"), plan("重复。"), check(), ["回答。"])
-        self.assertEqual([v["text"] for k, v in events if k == "delta"], ["复述。", "回答。"])
+        self.assertEqual([v["text"] for k, v in events if k == "delta"], ["复述。", "\n\n回答。"])
         self.assertEqual(self.model.result(-1)["recap"], "复述。")
+        retry_assistant = self.model.requests[1][0][-2]
+        self.assertEqual(retry_assistant["role"], "assistant")
+        self.assertEqual(json.loads(retry_assistant["content"])["query"]["item_queries"], [{"品类": "未知品类"}])
+        self.assertNotIn("复述", retry_assistant["content"])
         self.assertIn("未知品类", str(self.model.requests[1][0][-1]))
+
+    async def test_empty_item_queries_caps_look_cards(self):
+        events = await self.chat(plan(category=None), [check("074") + "\n===ANSWER===\n丢弃。"], check("061"), ["好。"])
+        look_cards = self.model.result(1)["look_cards"]
+        self.assertLessEqual(len(look_cards), 6)
+        self.assertEqual(len(look_cards), 6)
+        self.assertNotIn("原文 074", str(look_cards))
+        self.assertEqual([r["id"] for r in cards_of(events)["looks"]], ["061"])
+        self.assertEqual(events[-1][0], "done")
+
+    async def test_drop_braces_or_protocol_after_cards(self):
+        events = await self.chat(MATCH, check(), ["夹克到胯。", "尺码按 {M} 选。", "后面。"])
+        self.assertEqual(events[-1][0], "done")
+        answer = "".join(d["text"] for e, d in events if e == "delta")
+        self.assertEqual(answer, "夹克到胯。后面。")
+        self.assertNotIn("{", answer)
+        stored = self.app.state.store.history(events[0][1]["conversation_id"])
+        self.assertEqual(stored[-1]["content"], answer)
+
+    async def test_fenced_json_in_both_stages(self):
+        fenced_plan = [
+            "周末穿工装。\n===QUERY===\n```json\n"
+            + json.dumps({"route": "recommend", "image_notes": "",
+                          "query": {"look_query": {"温区": "15℃"}, "item_queries": [], "constraints": {}}})
+            + "\n```"
+        ]
+        fenced_block = f"```json\n{check('061')}\n```"
+        events = await self.chat(fenced_plan, fenced_block, ["短夹克到胯。"])
+        self.assertEqual(events[-1][0], "done")
+        self.assertEqual(len(self.model.requests), 2)
+        self.assertEqual([r["id"] for r in cards_of(events)["looks"]], ["061"])
+        self.assertEqual([d["text"] for e, d in events if e == "delta"], ["周末穿工装。", "\n\n短夹克到胯。"])
 
     async def test_no_unlisted_item_or_relaxed_budget(self):
         for first, block in [(MATCH, check(look_ids=[], item_ids=["ITM-205"])),
@@ -233,7 +271,7 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
     async def test_recap_filter_and_chat(self):
         events = await self.chat(plan("预算 1500 元。#061。测试用词甲。"), check(), ["好。"],
                                  message=(None, "预算1500元"))
-        self.assertEqual([d["text"] for k, d in events if k == "delta"], ["预算 1500 元。", "好。"])
+        self.assertEqual([d["text"] for k, d in events if k == "delta"], ["预算 1500 元。", "\n\n好。"])
         follow = await self.chat(CHAT, ["上次的 #061。#062。"],
                                  conversation_id=(None, events[0][1]["conversation_id"]))
         self.assertIn("#061", str(follow))
@@ -416,7 +454,7 @@ class ProtocolTest(unittest.IsolatedAsyncioTestCase):
         with patch.dict(os.environ, {}, clear=True):
             model = ChatModel(None)
             self.assertEqual((model.fast, model.name, model.effort),
-                             ("gemini-3.1-flash-lite", "gemini-4-neon", "low"))
+                             ("gemini-3.1-flash-lite", "gemini-3.8-flash", "low"))
             os.environ.update(MODEL_BASE_URL="https://example.test/v1", MODEL_NAME="custom",
                               GEMINI_API_KEY="private")
             model = ChatModel(None)
