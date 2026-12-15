@@ -80,6 +80,13 @@ python3 scripts/validate_ids.py index --write && git diff --exit-code
 DATA/.venv/bin/python -m unittest discover -s tests -p 'test_build_library.py'
 ```
 
+后端在仓库根目录用独立虚拟环境运行，安装依赖后执行以下命令。测试用脚本模型和临时编译库，默认使用内存 SQLite。CI 另用独立 PostgreSQL 测试库设置 `TEST_DATABASE_URL`，重复执行相同测试。
+
+```bash
+python3 -m pip install -r app/server/requirements.txt
+python3 -m unittest discover -s app/server/tests
+```
+
 DATA 的测试在 `DATA/` 下用它的虚拟环境跑；`tests/test_api.py` 里有 2 项需要本地原图，CI 里跳过：
 
 ```bash

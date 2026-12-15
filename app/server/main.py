@@ -1,0 +1,122 @@
+"""FitMVP v0 API. Run from the repository root with uvicorn app.server.main:app."""
+from contextlib import asynccontextmanager
+import json
+from pathlib import Path
+from typing import Literal
+from uuid import uuid4
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, StreamingResponse
+import httpx
+from pydantic import BaseModel
+from starlette.concurrency import run_in_threadpool
+
+import fitcore
+from .catalog import Catalog, local_url
+from .db import Store, database_url
+from .guide import Prompts, guide
+from .model import ChatModel
+from .reply import ReplyFilter
+from .timing import Timing
+from .upload import read_chat
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class Feedback(BaseModel):
+    message_id: str
+    vote: Literal["up", "down"]
+
+
+def event(name, data):
+    return f"event: {name}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+def create_app(*, root=ROOT, model=None, db_url=None, image_url=local_url):
+    @asynccontextmanager
+    async def lifespan(app):
+        fitcore.set_root(root)
+        app.state.prompts = Prompts(root)
+        app.state.catalog = Catalog(root / "build", image_url)
+        store = app.state.store = Store(db_url or database_url())
+        try:
+            await run_in_threadpool(store.migrate)
+            async with httpx.AsyncClient(timeout=60) as client:
+                app.state.model = model or ChatModel(client)
+                yield
+        finally:
+            store.engine.dispose()
+            fitcore.set_root(ROOT)
+
+    app = FastAPI(lifespan=lifespan)
+
+    @app.get("/api/health")
+    def health():
+        return {"ok": True}
+
+    @app.get("/api/entrances")
+    def entrances():
+        return app.state.catalog.home()
+
+    @app.get("/api/images/{width}/{digest}.webp")
+    def image(width: int, digest: str):
+        hashes = app.state.catalog.hashes
+        if width not in (480, 1200) or digest not in hashes.get(digest[:12], set()):
+            raise HTTPException(404, "找不到图片。")
+        path = root / "build/images" / str(width) / f"{digest}.webp"
+        if not path.is_file():
+            raise HTTPException(404, "找不到图片。")
+        return FileResponse(path, media_type="image/webp")
+
+    @app.post("/api/feedback")
+    def feedback(body: Feedback):
+        if not app.state.store.vote(body.message_id, body.vote):
+            raise HTTPException(404, "找不到这条回答。")
+        return {"ok": True}
+
+    @app.post("/api/chat")
+    async def chat(request: Request):
+        timing = Timing()
+        cid, message, content = await read_chat(request)
+        store = app.state.store
+        history = []
+        history_ids = set()
+        if cid:
+            history = await run_in_threadpool(store.history, cid)
+            if not history:
+                raise HTTPException(404, "找不到这段对话。")
+            history_ids = await run_in_threadpool(store.card_ids, cid)
+        else:
+            cid = str(uuid4())
+        reply = ReplyFilter(message, history_ids, app.state.prompts.banned)
+        mid = str(uuid4())
+
+        async def stream():
+            yield event("meta", {"conversation_id": cid, "message_id": mid})
+            answer = []
+            ok = False
+            try:
+                async for name, data in guide(app.state.model, app.state.prompts, app.state.catalog,
+                                              history, content, reply, timing):
+                    if name == "delta":
+                        timing.delta(data["text"])
+                        answer.append(data["text"])
+                    if name == "cards":
+                        await run_in_threadpool(store.save_turn, cid, mid, message, "".join(answer), data)
+                    yield event(name, data)
+                ok = True
+                yield event("done", {"message_id": mid})
+            except Exception:
+                # 模型和数据库异常可能含请求内容或凭据，不转发异常正文。
+                yield event("error", {"message": "这次搭配没能完成，请稍后重试。"})
+            finally:
+                timing.finish(ok)
+
+        return StreamingResponse(stream(), media_type="text/event-stream",
+                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    return app
+
+
+app = create_app()
