@@ -234,6 +234,26 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(answer.startswith(valid))
         self.assertNotIn("元以内", answer)
 
+    async def test_unitless_limit_preserves_budget_but_not_counts_or_temperature(self):
+        valid = "单件 1500 元以内这条暂时保证不了。最多 3 套，气温不超过 15℃。"
+        events = await self.chat(
+            MATCH, check(), [valid, "预算 1200 元。", "预算 3 元。", "预算 15 元。"],
+            message=(None, "周六去看展，单件不超过 1500，最多 3 套，气温不超过 15℃"))
+        answer = "".join(d["text"] for e, d in events if e == "delta")
+        self.assertTrue(answer.startswith(valid))
+        self.assertNotIn("预算", answer)
+
+    async def test_colloquial_cny_budget_and_item_prices(self):
+        valid = "你说的 1500 元以内。预算 1500 块钱。"
+        events = await self.chat(
+            MATCH, check(item_ids=["ITM-205"]),
+            [valid, "ITM-205 要 1200 块。", "ITM-205 要 1500 块", "钱。", "预算 1200 块。"],
+            message=(None, "预算 1500 块，想买件内搭"))
+        answer = "".join(d["text"] for e, d in events if e == "delta")
+        self.assertTrue(answer.startswith(valid))
+        self.assertNotIn("ITM-205", answer)
+        self.assertNotIn("1200", answer)
+
     async def test_budget_only_from_current_user_message(self):
         first = await self.chat(MATCH, check(), ["预算 1500 元暂时保证不了。"],
                                 message=(None, "预算1500，搭一套"))

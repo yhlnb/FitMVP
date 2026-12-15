@@ -5,13 +5,16 @@ import re
 from fitcore.tables import CURRENCIES, CURRENCY_WORDS
 
 
-UNITS = {**CURRENCY_WORDS, "¥": "CNY", "￥": "CNY", "$": "USD", "€": "EUR", "£": "GBP"}
+UNITS = {**CURRENCY_WORDS, "块": "CNY", "块钱": "CNY",
+         "¥": "CNY", "￥": "CNY", "$": "USD", "€": "EUR", "£": "GBP"}
 UNIT = "|".join(map(re.escape, sorted(CURRENCIES | UNITS.keys(), key=len, reverse=True)))
 AMOUNT = re.compile(
     rf"(?:(?P<before>{UNIT})\s*)?(?P<number>\d+(?:,\d{{3}})*(?:\.\d+)?)"
     rf"(?:\s*(?P<after>{UNIT}))?", re.I)
 BUDGET_BEFORE = re.compile(r"(?:预算|价格上限|预算上限|价位)[为是到在：:约\s*]*$")
 LIMIT_BEFORE = re.compile(r"(?:不超过|最多|控制在|你说的|你提的)[\s*]*$")
+# 只在数字独立结束或接预算用语时推断金额，避免把「最多 3 套」「你说的 15℃」记成预算。
+BARE_LIMIT_END = re.compile(r"^[ \t*]*(?:$|[，。！？、；：,.!?;:）)\n]|左右|的|以内|以下|之内)")
 BUDGET_AFTER = re.compile(r"^[\s*]*(?:以内|以下|之内|内(?!搭|层|里)|的?预算|的?上限)")
 LINK = re.compile(r"https?://|!\[|\]\(|<img\b|DATA/data/|data:image/", re.I)
 
@@ -22,9 +25,12 @@ def amounts(text):
         before, number, after = match.groups()
         left = text[max(0, match.start() - 24):match.start()]
         right = text[match.end():match.end() + 24]
+        limit = LIMIT_BEFORE.search(left)
         budget = bool(BUDGET_BEFORE.search(left))
         if before or after:
-            budget = budget or bool(LIMIT_BEFORE.search(left) or BUDGET_AFTER.match(right))
+            budget = budget or bool(limit or BUDGET_AFTER.match(right))
+        elif limit and BARE_LIMIT_END.match(right):
+            budget = True
         elif not budget and not re.match(r"^\s*(?:以内|的?预算)", right):
             continue
         else:
