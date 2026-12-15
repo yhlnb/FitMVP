@@ -1,4 +1,5 @@
-"""一次回答有独立的候选集、读卡额度和校验结果；不把工具输出直接推给前端。"""
+"""先理解，再选款写作。模型只输出文本，检索与回表均由服务端执行。"""
+from contextlib import aclosing
 from datetime import date
 import json
 import re
@@ -8,149 +9,241 @@ from starlette.concurrency import run_in_threadpool
 
 import fitcore
 from fitcore.check import load_banned
-from .catalog import load_json
 
 
-GUIDE_FILES = ("00-role.md", "10-understand.md", "20-retrieve.md", "30-validate.md",
-               "40-answer.md", "50-output-web.md")
-MAX_ROUNDS = 12
-MAX_RETRIES = 2
+UNDERSTAND = ("00-role", "10-understand", "15-output-understand-web")
+WRITE = ("00-role", "20-retrieve", "25-candidates-web", "30-validate", "40-answer", "50-output-web")
+EMPTY = {"looks": [], "items": [], "gaps": []}
 GAP = "当前库内缺口：没有找到符合这些条件的搭配。"
+SENTENCE = re.compile(r"[。！？\n]")
+ANSWER = re.compile(r"(?m)^===ANSWER===\r?\n")
+FENCE = re.compile(r"^```(?:json)?[ \t]*\r?\n?(.*?)\r?\n?```$", re.S | re.I)
 
 
 class Prompts:
     def __init__(self, root):
         guide = root / "prompts/guide"
-        sections = [(guide / name).read_text(encoding="utf-8").strip() for name in GUIDE_FILES]
         self.banned = load_banned()
-        self.template = "\n\n".join(sections).replace("{{banned_words}}", "、".join(self.banned))
-        self.tools = load_json(root / "prompts/tools.json")
+        self.sections = {k: (guide / f"{k}.md").read_text(encoding="utf-8").strip()
+                         for k in set(UNDERSTAND + WRITE)}
 
-    def system(self):
-        return self.template.replace("{{today}}", date.today().isoformat())
-
-
-def failure(reason):
-    return {"ok": False, "reasons": [reason]}
+    def system(self, files):
+        text = "\n\n".join(self.sections[k] for k in files)
+        return text.replace("{{banned_words}}", "、".join(self.banned)).replace(
+            "{{today}}", date.today().isoformat())
 
 
-class Turn:
-    def __init__(self, catalog):
-        self.catalog = catalog
-        self.marks = {}
-        self.candidates = set()
-        self.read_looks = set()
-        self.cards = None
-        self.failures = 0
-        self.empty = False
+class Invalid(Exception):
+    """可修复的模型输出错误。已发复述保留，卡片下发后不再补调。"""
 
-    def match(self, args):
-        result = fitcore.run_match(args)
-        if result["ok"]:
-            self.empty = result["empty"]
-            self.marks.update({hit["look"]["ID"]: hit["temp_mark"] for hit in result["looks"]})
-            self.candidates.update(self.marks)
-            for group in result["items"]:
-                self.candidates.update(hit["item"]["Item ID"] for hit in group["candidates"])
+
+def parse_object(raw):
+    text = raw.strip()
+    if fenced := FENCE.match(text):
+        text = fenced.group(1).strip()
+    try:
+        value = json.loads(text)
+    except ValueError:
+        raise Invalid("请按约定输出合法 JSON 对象") from None
+    if not isinstance(value, dict):
+        raise Invalid("需要 JSON 对象")
+    return value
+
+
+def search(raw, catalog):
+    plan = parse_object(raw)
+    route, notes = plan.get("route"), plan.get("image_notes")
+    if not isinstance(notes, str) or route not in ("recommend", "chat"):
+        raise Invalid("请检查 route 和 image_notes")
+    context = {"route": route, "image_notes": notes}
+    if route == "chat":
+        if "query" in plan:
+            raise Invalid("chat 不应包含 query")
+        return context
+    q = plan.get("query")
+    if not (isinstance(q, dict) and set(q) == {"constraints", "look_query", "item_queries"}
+            and isinstance(q["constraints"], dict)
+            and isinstance(q.get("look_query"), dict) and isinstance(q.get("item_queries"), list)
+            and all(isinstance(row, dict) for row in q["item_queries"])):
+        raise Invalid("查询需要 constraints、look_query 对象和 item_queries 数组")
+    try:
+        result = fitcore.run_match(q, top_looks=6)
+    except (ValueError, TypeError, AttributeError, KeyError):
+        raise Invalid("查询字段格式错误") from None
+    if not result["ok"]:
+        raise Invalid("、".join(result["reasons"]))
+    result["looks"] = result["looks"][:6]
+    cards = [catalog.library["looks"][hit["look"]["ID"]] for hit in result["looks"]]
+    return dict(context, query=q, candidates=result, look_cards=cards)
+
+
+def select(raw, context, catalog):
+    block = parse_object(raw)
+    keys = ("look_ids", "item_ids", "alt_item_ids", "anchor_item_ids")
+    for key in keys:
+        ids = block.get(key, [])
+        if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
+            raise Invalid(f"{key} 需要字符串数组")
+    if "look_ids" not in block or block.get("entity_ids"):
+        raise Invalid("需要 look_ids，不能选择其他领域编号")
+    if not any(block.get(k) for k in keys):
+        return dict(EMPTY, gaps=[GAP])
+    if (len(block["look_ids"]) > 3 or len(block.get("item_ids", [])) > 5
+            or len(block.get("alt_item_ids", [])) > 2):
+        raise Invalid("最多推荐 3 套 Look、5 件单品和 2 件近似替代")
+    result = context["candidates"]
+    marks = {hit["look"]["ID"]: hit["temp_mark"] for hit in result["looks"]}
+    if not set(block["look_ids"]) <= marks.keys():
+        raise Invalid("只允许选择 look_cards 中的 Look")
+    allowed = {hit["item"]["Item ID"] for group in result["items"] for hit in group["candidates"]}
+    # 仅接受编号，校验条件来自理解阶段，购买信息来自回表。
+    payload = {k: block.get(k, []) for k in keys}
+    payload["constraints"] = context["query"]["constraints"]
+    checked = fitcore.run_check(payload, hydrate=True)
+    if not checked["ok"]:
+        raise Invalid("、".join(checked["reasons"]))
+    rows = checked["hydrated"]
+    for group in ("items", "anchors", "alts"):
+        for item in rows[group]:
+            if item["id"] not in allowed and not set(block["look_ids"]).intersection(item["linked_looks"]):
+                raise Invalid("只能选择候选或已选 Look 中的单品")
+    return catalog.cards(rows, marks)
+
+
+async def local(timing, number, fn, *args):
+    start = perf_counter()
+    ok = False
+    try:
+        result = await run_in_threadpool(fn, *args)
+        ok = True
         return result
+    finally:
+        timing.tool(number, "match" if fn is search else "check", start, ok)
 
-    def read_cards(self, args):
-        ids = args.get("ids")
-        if not isinstance(ids, list) or not 1 <= len(ids) <= 8 or not all(isinstance(i, str) for i in ids):
-            return failure("ids 必须是 1–8 个编号组成的列表")
-        if not self.candidates.issuperset(ids):
-            return failure("只能读取本轮 match 返回过的编号")
-        library = self.catalog.library
-        looks = self.read_looks.union(i for i in ids if i in library["looks"])
-        if len(looks) > 3:
-            return failure("一次回答最多读取 3 张不同的 Look")
-        self.read_looks = looks
-        return {"ok": True, "cards": [library["looks"].get(i) or library["items"][i] for i in ids]}
 
-    def check(self, args):
-        result = fitcore.run_check(args, hydrate=True)
-        if not result["ok"]:
-            return result
-        rows = result["hydrated"]
-        if any(r["id"] not in self.marks for r in rows["looks"]):
-            return failure("只能选择本轮 match 返回过的 Look")
-        if len(rows["looks"]) > 3 or len(rows["items"]) > 5 or len(rows["alts"]) > 2:
-            return failure("最多推荐 3 套 Look、5 件单品和 2 件近似替代")
-        # 已选 Look 中用来补位的单品可能不属于最初的单品查询。
-        for group in ("items", "anchors", "alts"):
-            for item in rows[group]:
-                if item["id"] not in self.candidates and not any(
-                    look["id"] in item["linked_looks"] for look in rows["looks"]
-                ):
-                    return failure("只能从 match 候选或选中的 Look 中选单品")
-        self.cards = self.catalog.cards(rows, self.marks)
-        return result
+async def understand(stream, reply, emitted):
+    # 分隔符和复述都可能跨片段。复述结束后只收集 JSON。
+    pending = ""
+    internal = False
+    line_start = True
+    async for chunk in stream:
+        pending += chunk
+        if internal:
+            continue
+        while boundary := SENTENCE.search(pending):
+            part, pending = pending[:boundary.end()], pending[boundary.end():]
+            if part.strip() == "===QUERY===" and line_start:
+                internal = True
+                break
+            line_start = part.endswith("\n")
+            if any(c in part for c in ("===", "{", "}", "```")):
+                raise Invalid("复述与查询之间需要独占一行的 ===QUERY===")
+            if not emitted and part.strip():
+                text = reply.checked_text(part.strip(), EMPTY, recap=True)
+                if text:
+                    yield "delta", {"text": text}
+    if not internal:
+        raise Invalid("缺少 ===QUERY=== 分隔行")
+    yield "query", pending
 
-    def invoke(self, fn):
-        name = fn["name"]
-        handlers = {"match": self.match, "read_cards": self.read_cards, "check": self.check}
-        if name not in handlers:
-            return failure("未知工具")
-        try:
-            args = json.loads(fn["arguments"])
-            if not isinstance(args, dict):
-                raise ValueError
-            result = handlers[name](args)
-        except (ValueError, TypeError, AttributeError, KeyError):
-            result = failure("工具参数格式错误，请按工具定义修正")
-        if name == "check" and not result["ok"]:
-            self.failures += 1
-        return result
+
+def public_text(part, reply, cards, *, strict=False):
+    if any(marker in part for marker in ("===QUERY===", "===ANSWER===", "{", "}")):
+        if strict:
+            raise ValueError("正文中出现内部协议")
+        return ""
+    return reply.checked_text(part, cards)
+
+
+async def capture(stream, parts):
+    async for chunk in stream:
+        parts.append(chunk)
+        yield chunk
+
+
+async def write(stream, context, catalog, reply, timing, number, has_recap=False):
+    chat = context["route"] == "chat"
+    cards = EMPTY if chat else None
+    pending = ""
+    wrote = False
+    need_sep = has_recap
+
+    def emit(part):
+        nonlocal wrote, need_sep
+        text = public_text(part, reply, cards, strict=chat and not wrote)
+        if not text or (not wrote and not text.strip()):
+            return None
+        if need_sep:
+            text = "\n\n" + text
+            need_sep = False
+        wrote = True
+        return text
+
+    async for chunk in stream:
+        pending += chunk
+        if cards is None:
+            boundary = ANSWER.search(pending)
+            if not boundary:
+                continue
+            yield "status", {"stage": "checking"}
+            cards = await local(timing, number, select, pending[:boundary.start()], context, catalog)
+            pending = pending[boundary.end():]
+            yield "cards", cards
+            yield "status", {"stage": "writing"}
+        while end := SENTENCE.search(pending):
+            part, pending = pending[:end.end()], pending[end.end():]
+            if text := emit(part):
+                yield "delta", {"text": text}
+    if cards is None:
+        raise Invalid("缺少 ===ANSWER=== 分隔行")
+    if pending.strip():
+        if text := emit(pending):
+            yield "delta", {"text": text}
+    if not wrote:
+        raise ValueError("正文为空")
+    if chat:
+        yield "cards", cards
 
 
 async def guide(model, prompts, catalog, history, content, reply, timing):
-    messages = [{"role": "system", "content": prompts.system()}, *history,
+    recap = ""
+    message = content if isinstance(content, str) else next(
+        (part["text"] for part in content if part["type"] == "text"), "")
+    messages = [{"role": "system", "content": prompts.system(UNDERSTAND)}, *history,
                 {"role": "user", "content": content}]
-    turn = Turn(catalog)
-    yield "status", {"stage": "understanding"}
-    for number in range(1, MAX_ROUNDS + 1):
-        calls = []
-        pending = ""
-        writing = False
-        async for chunk in timing.model_stream(number, model.stream(messages, prompts.tools)):
-            if isinstance(chunk, list):
-                calls = chunk
-            elif turn.cards is not None:
-                if not writing:
-                    yield "status", {"stage": "writing"}
-                    writing = True
-                pending += chunk
-                while boundary := re.search(r"[。！？\n]", pending):
-                    end = boundary.end()
-                    yield "delta", {"text": reply.checked_text(pending[:end], turn.cards)}
-                    pending = pending[end:]
-        if writing:
-            if calls:
-                raise ValueError("回答中不能切换工具")
-            if pending:
-                yield "delta", {"text": reply.checked_text(pending, turn.cards)}
-            yield "cards", turn.cards
-            return
-        if not calls:
-            break
-        messages.append({"role": "assistant", "content": None, "tool_calls": calls})
-        for call in calls:
-            fn = call["function"]
-            yield "status", {"stage": "checking" if fn["name"] == "check" else "matching"}
-            start = perf_counter()
-            ok = False
-            try:
-                result = await run_in_threadpool(turn.invoke, fn)
-                ok = result["ok"]
-            finally:
-                timing.tool(number, fn["name"], start, ok)
-            messages.append({"role": "tool", "tool_call_id": call["id"],
-                             "content": json.dumps(result, ensure_ascii=False)})
-            if turn.failures > MAX_RETRIES or turn.empty:
-                break
-        if turn.failures > MAX_RETRIES or turn.empty:
-            break
-
-    yield "status", {"stage": "writing"}
-    yield "delta", {"text": GAP}
-    yield "cards", {"looks": [], "items": [], "gaps": [GAP]}
+    context = None
+    # 两阶段共用一次修复。第一阶段重试后必须给第二阶段留一次调用。
+    for number in range(1, 4):
+        first = context is None
+        if first or context["route"] == "chat":
+            yield "status", {"stage": "understanding" if first else "writing"}
+        raw = []
+        query_raw = None
+        try:
+            async with aclosing(model.stream(messages, understand=first)) as source:
+                async with aclosing(timing.model_stream(number, source)) as timed:
+                    stream = capture(timed, raw)
+                    if first:
+                        async for event, data in understand(stream, reply, bool(recap)):
+                            if event == "delta":
+                                recap += data["text"]
+                                yield event, data
+                            else:
+                                query_raw = data
+                                yield "status", {"stage": "matching"}
+                                context = await local(timing, number, search, data, catalog)
+                    else:
+                        async for event in write(stream, context, catalog, reply, timing, number, bool(recap)):
+                            yield event
+                        return
+        except Invalid as exc:
+            if number >= (2 if first else 3):
+                raise
+            previous = query_raw if (first and query_raw is not None) else "".join(raw)
+            if previous.strip():
+                messages.append({"role": "assistant", "content": previous})
+            messages.append({"role": "user", "content": f"上次输出未通过，请修正后重新输出：{exc}"})
+            continue
+        context.update(user_text=message, recap=recap)
+        messages = [{"role": "system", "content": prompts.system(WRITE)}, *history,
+                    {"role": "user", "content": json.dumps(context, ensure_ascii=False, separators=(",", ":"))}]

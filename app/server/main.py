@@ -94,6 +94,7 @@ def create_app(*, root=ROOT, model=None, db_url=None, image_url=local_url):
 
         async def stream():
             yield event("meta", {"conversation_id": cid, "message_id": mid})
+            cards = None
             answer = []
             ok = False
             try:
@@ -103,8 +104,11 @@ def create_app(*, root=ROOT, model=None, db_url=None, image_url=local_url):
                         timing.delta(data["text"])
                         answer.append(data["text"])
                     if name == "cards":
-                        await run_in_threadpool(store.save_turn, cid, mid, message, "".join(answer), data)
+                        cards = data
                     yield event(name, data)
+                if cards is None:
+                    raise ValueError("缺少结果")
+                await run_in_threadpool(store.save_turn, cid, mid, message, "".join(answer), cards)
                 ok = True
                 yield event("done", {"message_id": mid})
             except Exception:
