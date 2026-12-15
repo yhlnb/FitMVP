@@ -1,4 +1,4 @@
-"""临时库使用正式编译器；模型只按脚本发工具调用和文字，不访问网络。"""
+"""临时库使用正式编译器；模型只按脚本流式返回文本，不访问网络。"""
 from datetime import date
 import hashlib
 from io import BytesIO
@@ -16,6 +16,8 @@ import httpx
 from PIL import Image
 from sqlalchemy import text
 
+from app.server.guide import understand
+from app.server.reply import ReplyFilter
 from app.server.main import ROOT, create_app
 from app.server.model import ChatModel
 from app.server.upload import MAX_IMAGE
@@ -35,7 +37,7 @@ def make_library(root):
          "curation_status": "approved", "source_page_url": "https://brand.test/look"}
     ]))
     index = "| ID | 风格 | 温区 | 文件路径 |\n|---|---|---|---|\n"
-    for lid in ("061", "062", "063", "071"):
+    for lid in ("061", "062", "063", "071", "072", "073", "074"):
         path = f"looks_db/{lid}.md"
         index += f"| {lid} | 工装 | 10–18℃ | {path} |\n"
         fields = ""
@@ -57,19 +59,26 @@ def make_library(root):
     return digest
 
 
-def call(name, **args):
-    return {"id": name, "type": "function",
-            "function": {"name": name, "arguments": json.dumps(args, ensure_ascii=False)}}
-
-
-MATCH = call("match", look_query={"温区": "15℃"}, item_queries=[{"品类": "外套"}])
-EMPTY = call("match", constraints={"温区": "42℃"}, look_query={})
 QUESTION = "周末 15℃ 怎么穿？"
 
 
+def plan(recap="", category="外套", **constraints):
+    query = {"look_query": {"温区": "15℃"}, "item_queries": [{"品类": category}] if category else [],
+             "constraints": constraints}
+    return [recap + "\n===QU", "ERY===\r\n", json.dumps(
+        {"route": "recommend", "query": query, "image_notes": ""})]
+
+
+MATCH = plan()
+CHAT = ['===QUERY===\n{"route":"chat","image_notes":"图片里看不出服装"}']
+
+
 def check(lid="061", **kwargs):
-    return call("check", query=QUESTION, input_type="文字", look_ids=[lid],
-                constraints=kwargs.pop("constraints", {}), **kwargs)
+    return json.dumps({"look_ids": [lid], **kwargs})
+
+
+def cards_of(events):
+    return next(data for event, data in events if event == "cards")
 
 
 class Script:
@@ -77,16 +86,15 @@ class Script:
         self.steps = []
         self.requests = []
 
-    async def stream(self, messages, tools):
-        self.requests.append((messages.copy(), tools))
+    async def stream(self, messages, *, understand):
+        self.requests.append((messages.copy(), understand))
         step = self.steps.pop(0)
         if isinstance(step, Exception):
             raise step
-        if isinstance(step, dict):
-            yield [step]
-        else:
-            for part in step:
-                yield part
+        for part in step:
+            if isinstance(part, Exception):
+                raise part
+            yield part
 
     def result(self, request_index):
         return json.loads(self.requests[request_index][0][-1]["content"])
@@ -108,7 +116,10 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
             transport=httpx.ASGITransport(app=self.app), base_url="http://test"))
 
     async def chat(self, *steps, **fields):
+        # 结果块和正文属于同一次调用，分隔行特意跨片段。
         self.model.steps = list(steps)
+        if len(steps) >= 3 and isinstance(steps[-2], str):
+            self.model.steps[-2:] = [[steps[-2], "\n===ANS", "WER===\n", *steps[-1]]]
         files = {"message": (None, QUESTION), **fields}
         response = await self.client.post("/api/chat", files=files)
         self.assertEqual(response.status_code, 200, response.text)
@@ -121,21 +132,25 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
         return events
 
     async def test_full_guide(self):
-        events = await self.chat(MATCH, call("read_cards", ids=["061", "ITM-204"]),
+        events = await self.chat(plan("周末穿工装。"),
                                  check(item_ids=["ITM-205"], anchor_item_ids=["ITM-204"]),
                                  ["**#061 工装**。", "选圆领衫。"])
-        self.assertEqual([e for e, _ in events], ["meta"] + ["status"] * 5 + ["delta"] * 2 + ["cards", "done"])
-        self.assertEqual([d["stage"] for e, d in events if e == "status"],
-                         ["understanding", "matching", "matching", "checking", "writing"])
+        self.assertEqual([e for e, _ in events if e != "status"],
+                         ["meta", "delta", "cards", "delta", "delta", "done"])
         self.assertEqual(events[0][1]["message_id"], events[-1][1]["message_id"])
-        messages, tools = self.model.requests[0]
-        self.assertEqual([t["function"]["name"] for t in tools], ["match", "read_cards", "check"])
-        system = messages[0]["content"]
-        for value in (date.today().isoformat(), "测试用词甲、测试用词乙", "输出格式 · 产品线"):
-            self.assertIn(value, system)
-        self.assertNotIn("{{", system)
-        self.assertEqual(self.model.result(2)["cards"][0]["body"], "原文 061")
-        cards = events[-2][1]
+        self.assertEqual([r[1] for r in self.model.requests], [True, False])
+        first, second = [r[0][0]["content"] for r in self.model.requests]
+        self.assertIn(date.today().isoformat(), first)
+        self.assertIn("测试用词甲、测试用词乙", first)
+        self.assertIn("===QUERY===", first)
+        self.assertNotIn("===ANSWER===", first)
+        self.assertIn("===ANSWER===", second)
+        self.assertNotIn("{{", first + second)
+        look_cards = self.model.result(1)["look_cards"]
+        self.assertEqual(len(look_cards), 6)
+        self.assertIn("原文 061", str(look_cards))
+        self.assertNotIn("原文 074", str(look_cards))
+        cards = cards_of(events)
         look = cards["looks"][0]
         self.assertEqual(look["temp_mark"], "✔")
         self.assertEqual(look["item_ids"], ["ITM-205", "ITM-204"])
@@ -148,11 +163,12 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(anchor["image"]["from_look"], "061")
 
     async def test_retry_then_last_passed_check_only(self):
-        events = await self.chat(MATCH, check("099"), check(), check("062", item_ids=["ITM-206"]),
+        events = await self.chat(MATCH, [check("074") + "\n===ANSWER===\n丢弃。"], check("062", item_ids=["ITM-206"]),
                                  ["#062 直筒裤。"])
-        self.assertIn("099", self.model.result(2)["reasons"][0])
+        self.assertIn("look_cards", str(self.model.requests[2][0][-1]))
+        self.assertNotIn("丢弃", str(events))
         self.assertEqual([e for e, _ in events].count("cards"), 1)
-        cards = events[-2][1]
+        cards = cards_of(events)
         self.assertEqual([r["id"] for r in cards["looks"]], ["062"])
         item = cards["items"][0]
         self.assertEqual((item["price_label"], item["link_label"]), ("价格待补", "链接待补"))
@@ -160,37 +176,75 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(item["image"])
 
     async def test_alt_and_model_cannot_supply_purchase_data(self):
-        events = await self.chat(MATCH, check(alt_item_ids=["ITM-204"], constraints={"色系": ["白色系"]},
-                                              price_amount=7, product_url="https://fake.test"),
+        events = await self.chat(plan(色系=["白色系"]),
+                                 check(alt_item_ids=["ITM-204"], price_amount=7, product_url="https://fake.test"),
                                  ["近似色。", "款号ITM-", "999。售价 7", "元。", "https:", "//fake.test"])
         self.assertNotIn("fake.test", str(events))
         self.assertNotIn("ITM-999", str(events))
         self.assertNotIn("7元", str(events))
-        cards = events[-2][1]
+        cards = cards_of(events)
         self.assertTrue(cards["gaps"])
         self.assertEqual(cards["items"][0]["role"], "alt")
         self.assertIsNone(cards["items"][0]["price_amount"])
 
-    async def test_no_candidates_or_exhausted_retries(self):
-        for steps in ([EMPTY], [MATCH, check("099"), check("099"), check("099")], [["推荐 #099"]]):
-            with self.subTest(steps=steps):
-                self.model.requests.clear()
-                events = await self.chat(*steps)
-                self.assertEqual(len(self.model.requests), len(steps))
-                self.assertEqual(events[-1][0], "done")
-                self.assertEqual(events[-2][1]["items"], [])
-                self.assertEqual(events[-2][1]["looks"], [])
-                self.assertIn("库内缺口", str(events))
-                self.assertNotIn("099", str([v for k, v in events if k == "delta"]))
+    async def test_no_candidates(self):
+        events = await self.chat(plan(category=None, 温区="42℃"), '{"look_ids":[]}', ["暂无合适款。"])
+        self.assertTrue(cards_of(events)["gaps"])
+        self.assertEqual(events[-1][0], "done")
+        self.assertTrue(self.model.result(1)["candidates"]["empty"])
 
-    async def test_read_cards_restricted_across_calls(self):
-        await self.chat(MATCH, call("read_cards", ids=["ITM-205"]), call("read_cards", ids=["061", "062"]),
-                        call("read_cards", ids=["061", "063"]), call("read_cards", ids=["071"]),
-                        check(), ["工装。"])
-        self.assertFalse(self.model.result(2)["ok"])
-        self.assertTrue(self.model.result(3)["ok"])
-        self.assertTrue(self.model.result(4)["ok"])
-        self.assertFalse(self.model.result(5)["ok"])
+    async def test_shared_retry_and_no_leaks(self):
+        bad = ["先看周末。\n===QUERY===\n{"]
+        for steps in ((bad, bad), (bad, MATCH, check("099"), ["不应显示。"]),
+                      (MATCH, [check("099")+"\n===ANSWER===\n"], check("099"), ["不应显示。"])):
+            self.model.requests.clear()
+            events = await self.chat(*steps)
+            self.assertLessEqual(len(self.model.requests), 3)
+            self.assertEqual(events[-1][0], "error")
+            self.assertLessEqual(str(events).count("先看周末"), 1)
+            for hidden in ("不应显示", "===QUERY", "099", "库内缺口"):
+                self.assertNotIn(hidden, str(events))
+
+    async def test_hard_constraints_and_cap(self):
+        for block in (check(constraints={}), check(look_ids=["061", "062", "063", "071"])):
+            first = plan(温区="42℃") if "constraints" in block else MATCH
+            events = await self.chat(first, [block+"\n===ANSWER===\n"], '{"look_ids":[]}', ["暂无。"])
+            self.assertFalse(cards_of(events)["looks"])
+            self.assertEqual(events[-1][0], "done")
+
+    async def test_repair_match_once_without_repeating_recap(self):
+        events = await self.chat(plan("复述。", category="未知品类"), plan("重复。"), check(), ["回答。"])
+        self.assertEqual([v["text"] for k, v in events if k == "delta"], ["复述。", "回答。"])
+        self.assertEqual(self.model.result(-1)["recap"], "复述。")
+        self.assertIn("未知品类", str(self.model.requests[1][0][-1]))
+
+    async def test_no_unlisted_item_or_relaxed_budget(self):
+        for first, block in [(MATCH, check(look_ids=[], item_ids=["ITM-205"])),
+                             (plan(价格上限="500"), check(item_ids=["ITM-205"], constraints={}))]:
+            events = await self.chat(first, [block + "\n===ANSWER===\n"], check(), ["好。"])
+            self.assertEqual(cards_of(events)["items"], [])
+            self.assertEqual(events[-1][0], "done")
+
+    async def test_chat_protocol_leak(self):
+        events = await self.chat(CHAT, ['{"look_ids":["061"]}\n===ANSWER===\n内容。'])
+        self.assertEqual(events[-1][0], "error")
+        self.assertNotIn("look_ids", str(events))
+
+    async def test_recap_filter_and_chat(self):
+        events = await self.chat(plan("预算 1500 元。#061。测试用词甲。"), check(), ["好。"],
+                                 message=(None, "预算1500元"))
+        self.assertEqual([d["text"] for k, d in events if k == "delta"], ["预算 1500 元。", "好。"])
+        follow = await self.chat(CHAT, ["上次的 #061。#062。"],
+                                 conversation_id=(None, events[0][1]["conversation_id"]))
+        self.assertIn("#061", str(follow))
+        self.assertNotIn("#062", str(follow))
+        self.assertNotIn("candidates", self.model.result(-1))
+        self.assertEqual(cards_of(follow), {"looks": [], "items": [], "gaps": []})
+
+    async def test_interrupted_after_cards_not_persisted(self):
+        events = await self.chat(MATCH, check(), ["半句。", RuntimeError()])
+        self.assertEqual(events[-1][0], "error")
+        self.assertFalse(self.app.state.store.history(events[0][1]["conversation_id"]))
 
     async def test_change_vote_and_follow_up(self):
         events = await self.chat(MATCH, check(), ["工装。"])
@@ -203,10 +257,10 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(conn.execute(text("SELECT vote FROM feedback WHERE message_id=:id"),
                                           {"id": mid}).scalars().all(), ["down"])
             saved = conn.execute(text("SELECT cards FROM messages WHERE id=:id"), {"id": mid}).scalar()
-            self.assertEqual(json.loads(saved), events[-2][1])
-        follow = await self.chat(EMPTY, conversation_id=(None, meta["conversation_id"]), message=(None, "换一套"))
+            self.assertEqual(json.loads(saved), cards_of(events))
+        follow = await self.chat(CHAT, ["好的。"], conversation_id=(None, meta["conversation_id"]), message=(None, "换一套"))
         self.assertEqual(follow[0][1]["conversation_id"], meta["conversation_id"])
-        self.assertEqual([m["content"] for m in self.model.requests[-1][0][1:]], [QUESTION, "工装。", "换一套"])
+        self.assertEqual([m["content"] for m in self.model.requests[-2][0][1:]], [QUESTION, "工装。", "换一套"])
 
     async def test_budget_explanation_survives_streaming_but_quotes_do_not(self):
         explanation = "你说的 1500 元以内，这几件价格还没补上，暂时保证不了。"
@@ -221,7 +275,7 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(answer.count("1500"), 1)
         for bad in ("999", "美元", "售价", "测试用词甲"):
             self.assertNotIn(bad, answer)
-        self.assertEqual(events[-2][1]["items"][0]["price_label"], "价格待补")
+        self.assertEqual(cards_of(events)["items"][0]["price_label"], "价格待补")
         stored = self.app.state.store.history(events[0][1]["conversation_id"])
         self.assertEqual(stored[-1]["content"], answer)
 
@@ -275,19 +329,19 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
         self.assertIn(comparison, answer)
         for other in ("#063", "#071", "#999"):
             self.assertNotIn(other, answer)
-        self.assertEqual([r["id"] for r in follow[-2][1]["looks"]], ["061"])
-        self.assertEqual(follow[-2][1]["items"], [])
+        self.assertEqual([r["id"] for r in cards_of(follow)["looks"]], ["061"])
+        self.assertEqual(cards_of(follow)["items"], [])
         history = self.model.requests[-1][0][1:3]
         self.assertTrue(all(set(row) == {"role", "content"} for row in history))
 
     async def test_timing_logs_exclude_content_and_errors(self):
         with self.assertLogs("uvicorn.error.fitmvp", level="INFO") as logs:
-            await self.chat(MATCH, call("private-tool"), check(), ["合成回答。"])
+            await self.chat(MATCH, check(), ["合成回答。"])
             await self.chat(RuntimeError("private error"))
         output = "\n".join(logs.output)
         self.assertIn("round=1 model_ms=", output)
         self.assertIn("round=1 tool=match tool_ms=", output)
-        self.assertIn("round=3 tool=check tool_ms=", output)
+        self.assertIn("round=2 tool=check tool_ms=", output)
         self.assertIn("first_delta_ms=", output)
         self.assertIn("total_ms=", output)
         self.assertIn("ok=False", output)
@@ -299,10 +353,12 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
         Image.new("RGB", (20, 30)).save(buf, "PNG")
         data = buf.getvalue().ljust(MAX_IMAGE, b"\0")
         with patch.object(tempfile.SpooledTemporaryFile, "rollover", side_effect=AssertionError):
-            events = await self.chat(EMPTY, message=(None, ""), image=("demo.png", data, "image/png"))
+            events = await self.chat(CHAT, ["请换一张图片？"], message=(None, ""), image=("demo.png", data, "image/png"))
             r = await self.client.post("/api/chat", files={"image": ("large.png", data + b"x")})
             self.assertEqual(r.status_code, 413)
-        content = self.model.requests[-1][0][-1]["content"]
+        self.assertNotIn("base64", str(self.model.requests[-1]))
+        self.assertEqual(self.model.result(-1)["image_notes"], "图片里看不出服装")
+        content = self.model.requests[-2][0][-1]["content"]
         self.assertTrue(content[0]["image_url"]["url"].startswith("data:image/png;base64,"))
         history = self.app.state.store.history(events[0][1]["conversation_id"])
         self.assertNotIn("base64", str(history))
@@ -342,18 +398,40 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
 
 
 class ProtocolTest(unittest.IsolatedAsyncioTestCase):
-    async def test_streamed_tool_arguments_and_metadata(self):
-        def respond(request):
-            self.assertEqual(str(request.url), "https://model.test/v1/chat/completions")
-            self.assertEqual(request.headers["authorization"], "Bearer test")
-            self.assertTrue(json.loads(request.content)["stream"])
-            parts = [{"index": 0, "id": "c", "function": {"name": "match", "arguments": "{"}},
-                     {"index": 0, "function": {"arguments": "}"}, "extra_content": {"token": "test"}}]
-            lines = [json.dumps({"choices": [{"delta": {"tool_calls": [p]}}]}) for p in parts]
-            return httpx.Response(200, text="".join(f"data: {line}\n\n" for line in lines + ["[DONE]"]))
+    async def test_first_sentence_precedes_query(self):
+        progress = []
 
-        with patch.dict(os.environ, MODEL_API_KEY="test", MODEL_BASE_URL="https://model.test/v1"):
+        async def chunks():
+            yield "周末穿什么？"
+            progress.append("query")
+            yield "\n===QUERY===\n{}"
+
+        events = understand(chunks(), ReplyFilter("", set(), []), False)
+        self.assertEqual(await anext(events), ("delta", {"text": "周末穿什么？"}))
+        self.assertFalse(progress)
+        self.assertEqual(await anext(events), ("query", "{}"))
+        await events.aclose()
+
+    def test_model_defaults_and_custom_endpoint(self):
+        with patch.dict(os.environ, {}, clear=True):
+            model = ChatModel(None)
+            self.assertEqual((model.fast, model.name, model.effort),
+                             ("gemini-3.1-flash-lite", "gemini-4-neon", "low"))
+            os.environ.update(MODEL_BASE_URL="https://example.test/v1", MODEL_NAME="custom",
+                              GEMINI_API_KEY="private")
+            model = ChatModel(None)
+            self.assertEqual((model.fast, model.name, model.effort, model.key),
+                             ("custom", "custom", "", None))
+
+    async def test_text_protocol(self):
+        def respond(request):
+            payload = json.loads(request.content)
+            self.assertNotIn("tools", payload)
+            self.assertEqual(payload["model"], "fast")
+            self.assertEqual(payload["reasoning_effort"], "low")
+            return httpx.Response(200, text='data: {"choices":[{"delta":{"content":"好"}}]}\n\ndata: [DONE]\n')
+
+        with patch.dict(os.environ, MODEL_API_KEY="test", MODEL_BASE_URL="https://model.test/v1",
+                        UNDERSTAND_MODEL="fast", UNDERSTAND_REASONING_EFFORT="low"):
             async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
-                chunks = [c async for c in ChatModel(client).stream([], [])]
-        self.assertEqual(chunks[0][0]["function"], {"name": "match", "arguments": "{}"})
-        self.assertEqual(chunks[0][0]["extra_content"], {"token": "test"})
+                self.assertEqual([c async for c in ChatModel(client).stream([], understand=True)], ["好"])
