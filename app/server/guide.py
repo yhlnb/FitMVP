@@ -167,6 +167,18 @@ async def write(stream, context, catalog, reply, timing, number, has_recap=False
     pending = ""
     wrote = False
     need_sep = has_recap
+
+    def emit(part):
+        nonlocal wrote, need_sep
+        text = public_text(part, reply, cards, strict=chat and not wrote)
+        if not text or (not wrote and not text.strip()):
+            return None
+        if need_sep:
+            text = "\n\n" + text
+            need_sep = False
+        wrote = True
+        return text
+
     async for chunk in stream:
         pending += chunk
         if cards is None:
@@ -180,21 +192,12 @@ async def write(stream, context, catalog, reply, timing, number, has_recap=False
             yield "status", {"stage": "writing"}
         while end := SENTENCE.search(pending):
             part, pending = pending[:end.end()], pending[end.end():]
-            text = public_text(part, reply, cards, strict=chat)
-            if text:
-                if need_sep:
-                    text = "\n\n" + text
-                    need_sep = False
-                wrote = True
+            if text := emit(part):
                 yield "delta", {"text": text}
     if cards is None:
         raise Invalid("缺少 ===ANSWER=== 分隔行")
     if pending.strip():
-        text = public_text(pending, reply, cards, strict=chat)
-        if text:
-            if need_sep:
-                text = "\n\n" + text
-            wrote = True
+        if text := emit(pending):
             yield "delta", {"text": text}
     if not wrote:
         raise ValueError("正文为空")

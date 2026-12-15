@@ -242,6 +242,22 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
         stored = self.app.state.store.history(events[0][1]["conversation_id"])
         self.assertEqual(stored[-1]["content"], answer)
 
+    async def test_blank_body_errors_and_leading_blank_lines_trimmed(self):
+        blank = await self.chat(plan("复述。"), check(), ["\n\n"])
+        self.assertEqual(blank[-1][0], "error")
+        self.assertEqual([d["text"] for e, d in blank if e == "delta"], ["复述。"])
+        self.assertFalse(self.app.state.store.history(blank[0][1]["conversation_id"]))
+
+        leading = await self.chat(plan("复述。"), check(), ["\n\n", "第一句。"])
+        self.assertEqual(leading[-1][0], "done")
+        self.assertEqual([d["text"] for e, d in leading if e == "delta"], ["复述。", "\n\n第一句。"])
+
+    async def test_chat_drops_braces_after_first_delta(self):
+        events = await self.chat(CHAT, ["好的，谢谢。", "比如 {M} 码。", "还有别的吗？"])
+        self.assertEqual(events[-1][0], "done")
+        answer = "".join(d["text"] for e, d in events if e == "delta")
+        self.assertEqual(answer, "好的，谢谢。还有别的吗？")
+
     async def test_fenced_json_in_both_stages(self):
         fenced_plan = [
             "周末穿工装。\n===QUERY===\n```json\n"
