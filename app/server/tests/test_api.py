@@ -162,6 +162,37 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((anchor["role"], anchor["link_label"]), ("anchor", "品牌页（同款待找）"))
         self.assertEqual(anchor["image"]["from_look"], "061")
 
+    async def test_styling_notes_follow_selected_looks(self):
+        notes = {"062": "外套敞开穿。", "061": "  把衬衫下摆收进裤腰。  ", "063": "未选中的说明。"}
+        block = check(look_ids=["061", "062"], styling_notes=notes)
+        events = await self.chat(plan("周末穿工装。"), block, ["搭配建议。"])
+        looks = cards_of(events)["looks"]
+        self.assertEqual({row["id"]: row["styling_note"] for row in looks},
+                         {"061": "把衬衫下摆收进裤腰。", "062": "外套敞开穿。"})
+        self.assertNotIn("未选中的说明", str(events))
+        self.assertEqual([event for event, _ in events if event != "status"],
+                         ["meta", "delta", "cards", "delta", "done"])
+        self.assertEqual(len(self.model.requests), 2)
+
+    async def test_bad_styling_note_is_omitted_individually(self):
+        for note in ("#061", "061", "ITM-204", "测试用词甲", "https://fake.test", "预算 500 元。",
+                     "===QUERY===", "  ", 7, ["外套敞开穿。"]):
+            with self.subTest(note=note):
+                block = check(look_ids=["061", "062"], styling_notes={"061": note, "062": "10℃ 时加件开衫。"})
+                events = await self.chat(MATCH, block, ["搭配建议。"], message=(None, "预算 500 元。"))
+                looks = {row["id"]: row for row in cards_of(events)["looks"]}
+                self.assertNotIn("styling_note", looks["061"])
+                self.assertEqual(looks["062"]["styling_note"], "10℃ 时加件开衫。")
+
+    async def test_styling_notes_optional_and_scoped_to_valid_attempt(self):
+        for block in (check(), check(styling_notes=["加件针织衫。"])):
+            events = await self.chat(MATCH, block, ["搭配建议。"])
+            self.assertNotIn("styling_note", cards_of(events)["looks"][0])
+        failed = check(look_ids=["061", "074"], styling_notes={"061": "无效结果的说明。"})
+        events = await self.chat(MATCH, [failed + "\n===ANSWER===\n"], check(), ["搭配建议。"])
+        self.assertNotIn("无效结果的说明", str(events))
+        self.assertNotIn("styling_note", cards_of(events)["looks"][0])
+
     async def test_retry_then_last_passed_check_only(self):
         events = await self.chat(MATCH, [check("074") + "\n===ANSWER===\n丢弃。"], check("062", item_ids=["ITM-206"]),
                                  ["#062 直筒裤。"])
