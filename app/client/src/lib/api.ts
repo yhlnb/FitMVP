@@ -1,0 +1,216 @@
+import type { Entrance, SseEvent, VoteValue } from '../types';
+
+export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+export const ALLOWED_IMAGE_TYPES = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+]);
+
+export async function validateImageFile(
+  file: File,
+): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
+  if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+    return { ok: false, error: '请选择 JPG、PNG 或 WebP 格式的图片' };
+  }
+  if (file.size > MAX_IMAGE_BYTES) {
+    return { ok: false, error: '图片大小不能超过 10 MiB' };
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    if (typeof img.decode === 'function') {
+      await img.decode();
+    }
+    return { ok: true, url };
+  } catch {
+    URL.revokeObjectURL(url);
+    return { ok: false, error: '图片无法打开或已损坏，请换一张' };
+  }
+}
+
+export async function fetchEntrances(signal?: AbortSignal): Promise<Entrance[]> {
+  const res = await fetch('/api/entrances', { signal });
+  if (!res.ok) {
+    throw new Error('场景入口加载失败');
+  }
+  const data = (await res.json()) as unknown;
+  if (!Array.isArray(data)) {
+    throw new Error('场景入口格式异常');
+  }
+  return (data as Entrance[]).slice(0, 16);
+}
+
+export async function sendFeedback(
+  messageId: string,
+  vote: VoteValue,
+): Promise<void> {
+  const res = await fetch('/api/feedback', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message_id: messageId, vote }),
+  });
+  if (!res.ok) {
+    throw new Error('反馈未保存，请重试');
+  }
+}
+
+async function readErrorMessage(res: Response): Promise<string> {
+  try {
+    const data = (await res.json()) as { detail?: unknown; message?: unknown };
+    if (typeof data.detail === 'string' && data.detail.trim()) {
+      return data.detail.trim();
+    }
+    if (typeof data.message === 'string' && data.message.trim()) {
+      return data.message.trim();
+    }
+  } catch {
+    // ignore json parse failure
+  }
+  if (res.status === 413) return '图片不能超过 10 MiB。';
+  if (res.status === 415) return '请上传有效的 JPG、PNG 或 WebP 图片。';
+  if (res.status === 422) return '请写下穿搭需求或上传一张图片。';
+  return '请求没有成功，请稍后重试。';
+}
+
+function parseSseBlock(block: string): SseEvent | null {
+  const lines = block.split(/\r?\n/);
+  let eventName = 'message';
+  const dataLines: string[] = [];
+  for (const line of lines) {
+    if (!line || line.startsWith(':')) continue;
+    if (line.startsWith('event:')) {
+      eventName = line.slice(6).trim();
+    } else if (line.startsWith('data:')) {
+      dataLines.push(line.slice(5).trimStart());
+    }
+  }
+  if (dataLines.length === 0) return null;
+  const rawData = dataLines.join('\n');
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(rawData);
+  } catch {
+    return null;
+  }
+  if (
+    eventName === 'meta' ||
+    eventName === 'status' ||
+    eventName === 'delta' ||
+    eventName === 'cards' ||
+    eventName === 'done' ||
+    eventName === 'error'
+  ) {
+    return { type: eventName, data: parsed } as SseEvent;
+  }
+  return null;
+}
+
+export interface StreamChatParams {
+  message: string;
+  image?: File | null;
+  conversationId?: string | null;
+  signal?: AbortSignal;
+  onEvent: (event: SseEvent) => void;
+}
+
+export async function streamChat({
+  message,
+  image,
+  conversationId,
+  signal,
+  onEvent,
+}: StreamChatParams): Promise<{ resetConversation: boolean }> {
+  const postForm = async (cid: string | null | undefined) => {
+    const form = new FormData();
+    form.append('message', message);
+    if (cid) {
+      form.append('conversation_id', cid);
+    }
+    if (image) {
+      form.append('image', image);
+    }
+    return fetch('/api/chat', {
+      method: 'POST',
+      body: form,
+      signal,
+    });
+  };
+
+  let resetConversation = false;
+  let res = await postForm(conversationId);
+
+  // 续聊时传了未知的 conversation_id 返回 404，按新对话处理
+  if (res.status === 404 && conversationId) {
+    resetConversation = true;
+    res = await postForm(null);
+  }
+
+  if (!res.ok) {
+    const errMsg = await readErrorMessage(res);
+    onEvent({ type: 'error', data: { message: errMsg } });
+    return { resetConversation };
+  }
+
+  if (!res.body) {
+    onEvent({
+      type: 'error',
+      data: { message: '连接中断，这次回答没有完成，请重试。' },
+    });
+    return { resetConversation };
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let sawTerminal = false;
+
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const parts = buffer.split(/\r?\n\r?\n/);
+      buffer = parts.pop() ?? '';
+      for (const part of parts) {
+        const ev = parseSseBlock(part);
+        if (!ev) continue;
+        if (ev.type === 'done' || ev.type === 'error') {
+          sawTerminal = true;
+        }
+        onEvent(ev);
+      }
+    }
+    const tail = buffer + decoder.decode();
+    if (tail.trim()) {
+      const ev = parseSseBlock(tail);
+      if (ev) {
+        if (ev.type === 'done' || ev.type === 'error') {
+          sawTerminal = true;
+        }
+        onEvent(ev);
+      }
+    }
+  } catch (err) {
+    if (signal?.aborted) {
+      return { resetConversation };
+    }
+    onEvent({
+      type: 'error',
+      data: { message: '连接中断，这次回答没有完成，请重试。' },
+    });
+    return { resetConversation };
+  } finally {
+    reader.releaseLock();
+  }
+
+  if (!sawTerminal && !signal?.aborted) {
+    onEvent({
+      type: 'error',
+      data: { message: '连接中断，这次回答没有完成，请重试。' },
+    });
+  }
+
+  return { resetConversation };
+}

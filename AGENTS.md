@@ -87,6 +87,14 @@ python3 -m pip install -r app/server/requirements.txt
 python3 -m unittest discover -s app/server/tests
 ```
 
+前端在 `app/client/` 下用 Node.js 22+ 安装依赖后运行组件测试与生产构建：
+
+```bash
+npm --prefix app/client ci
+npm --prefix app/client test
+npm --prefix app/client run build
+```
+
 DATA 的测试在 `DATA/` 下用它的虚拟环境跑；`tests/test_api.py` 里有 2 项需要本地原图，CI 里跳过：
 
 ```bash
