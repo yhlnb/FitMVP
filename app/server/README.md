@@ -36,7 +36,7 @@ curl http://127.0.0.1:8000/api/health
 
 理解格式或检索输入错误、选款校验失败共用一次补调。已发复述不会重复，失败选款的正文不下发。额度耗尽或流中断以 `error` 结束，不保存半轮记录。
 
-推荐时，第二次调用可在结果块中用 `styling_notes` 按 Look 编号提供穿法说明。后端只把本轮已选且校验通过的说明放入 SSE 的 `cards.looks[].styling_note`。说明缺失或被过滤时省略该字段，前端展示整体正文。
+推荐时，第二次调用在结果块中用 `styling_notes` 按 Look 编号提供穿法说明（写法见 `prompts/guide/25-candidates-web.md` 25.6），每条不超过 80 字。后端只把本轮已选且校验通过的说明放入 SSE 的 `cards.looks[].styling_note`。说明缺失或被过滤时省略该字段，前端展示整体正文。
 
 ## 对话耗时日志
 
