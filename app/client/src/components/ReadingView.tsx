@@ -463,7 +463,10 @@ export function ReadingView({
       `article[data-turn-id="${turnId}"]`,
     );
     if (!article) return;
-    thread.scrollTop = Math.max(0, article.offsetTop - 24);
+    // 按与 #thread 的相对位置计算；offsetTop 相对的是外层 #receipt，会多算 #thread 自身的偏移
+    const offset =
+      article.getBoundingClientRect().top - thread.getBoundingClientRect().top;
+    thread.scrollTop = Math.max(0, thread.scrollTop + offset - 24);
   };
 
   useEffect(() => {
