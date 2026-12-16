@@ -458,6 +458,9 @@ class EntranceTest(unittest.IsolatedAsyncioTestCase):
                     transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
                 entries = (await client.get("/api/entrances")).json()
                 self.assertTrue(8 <= len(entries) <= 12)
+                by_look = {entry["look_id"]: entry for entry in entries}
+                self.assertEqual(by_look["069"]["chips"]["场景"], "城市日常")
+                self.assertEqual(by_look["075"]["subtitle"], "暗黑廓形，适合 0–8℃")
                 for key in ("id", "look_id", "title"):
                     self.assertEqual(len({entry[key] for entry in entries}), len(entries))
                 for entry in entries:
