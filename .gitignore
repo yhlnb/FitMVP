@@ -6,3 +6,6 @@ DATA/.venv/
 .impeccable/
 build/
 .env
+app/client/node_modules/
+app/client/dist/
+*.tsbuildinfo
