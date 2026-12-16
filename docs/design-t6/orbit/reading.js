@@ -105,9 +105,30 @@ function itemPicture(id,item,missing){
   return frame;
 }
 
-function productDetails(id,item,missing){
+// v0.1 上线版：单品还没有独立图，主图用整张搭配原图，完整显示。
+function lookPicture(id,cls){
+  const look=examples[id];
+  const frame=document.createElement('span');
+  frame.className=cls;
+  frame.textContent='搭配图待补 · '+look.title;
+  const img=new Image();
+  img.alt=look.title;
+  img.draggable=false;
+  img.onload=()=>frame.replaceChildren(img);
+  img.onerror=()=>{if(img.src.includes('/1200/'))img.src=photoPath(id,480)};
+  img.src=photoPath(id,1200);
+  return frame;
+}
+function openViewer(id){
+  const large=$('viewer').querySelector('img');
+  large.src=photoPath(id,1200);
+  large.alt=examples[id].title;
+  $('viewer').showModal();
+}
+
+function productDetails(id,item,missing,whole){
   const look=examples[id], sale=look.purchase;
-  const picture=itemPicture(id,item,missing);
+  const picture=whole?lookPicture(id,'itemPicture whole'):itemPicture(id,item,missing);
   $('detailImage').replaceChildren(picture);
   $('photoCredit').textContent='';
   $('productTitle').textContent=item.short;
@@ -130,8 +151,14 @@ function productDetails(id,item,missing){
   $('source').href=look.source_page_url;
   $('source').hidden=!missing&&sale.product_url===look.source_page_url;
   const full=$('viewLook');
+  full.hidden=Boolean(whole);
   full.disabled=true;
   full.textContent='暂无整套图片';
+  if(whole){
+    $('photoCredit').textContent='搭配原图，单品图待补';
+    $('product').showModal();
+    return;
+  }
   const photo=picture.querySelector('img');
   if(photo)photo.onload=()=>{
     if(!picture.isConnected)return;
@@ -148,11 +175,33 @@ function productDetails(id,item,missing){
   $('product').showModal();
 }
 
+// v0.1 上线版的单品清单：品类、名称、价格、链接类型，整行打开详情。
+function launchRows(id){
+  const look=examples[id], sale=look.purchase;
+  const list=document.createElement('div');
+  list.className='rows';
+  for(const item of look.items){
+    const row=document.createElement('button');
+    row.className='row';
+    row.setAttribute('aria-haspopup','dialog');
+    row.setAttribute('aria-label',item.category+'，'+item.short+'，'+sale.price_label+'，查看单品详情');
+    row.innerHTML='<span class="cat"></span><span class="name"></span><span class="price"></span><span class="kind"></span>'+icon('next');
+    const [cat,name,price,kind]=row.children;
+    cat.textContent=item.category;
+    name.textContent=item.short;
+    price.textContent=sale.price_label||'价格待补';
+    kind.textContent=/^https?:\/\//i.test(sale.product_url)?(sale.link_kind==='product'?'商品页':'品牌页'):'链接待补';
+    row.onclick=()=>productDetails(id,item,false,true);
+    list.append(row);
+  }
+  return list;
+}
+
 // 编号只用于关联本轮样例，界面只呈现穿搭建议和单品信息。
 function resultCard(key,intro){
   const ids=scenes[key]&&key!=='weekend'?[scenes[key].id]:['061','064'];
   const card=document.createElement('section');
-  card.className='result';
+  card.className=key==='launch'?'result launch':'result';
   card.tabIndex=0;
   card.setAttribute('aria-label','搭配推荐');
   card.innerHTML='<div class="items"></div><div class="options">'+
@@ -168,11 +217,21 @@ function resultCard(key,intro){
   nav.hidden=ids.length===1;
   let index=0;
   function renderLook(at){
-    const focus=[...items.children].indexOf(document.activeElement);
+    const focus=[...items.querySelectorAll('button')].indexOf(document.activeElement);
     index=(at+ids.length)%ids.length;
     const id=ids[index], look=examples[id];
     nav.querySelector('span').textContent=(index+1)+' / '+ids.length;
-    note.textContent=key==='v0'?'':notes[id];
+    note.textContent=key==='v0'||key==='launch'?'':notes[id];
+    if(key==='launch'){
+      const picture=document.createElement('button');
+      picture.className='lookButton';
+      picture.setAttribute('aria-label',look.title+'，查看搭配大图');
+      picture.append(lookPicture(id,'lookPicture'));
+      picture.onclick=()=>openViewer(id);
+      items.replaceChildren(picture,launchRows(id));
+      if(focus>=0)items.querySelectorAll('button')[focus]?.focus({preventScroll:true});
+      return;
+    }
     items.replaceChildren(...look.items.map(item=>{
       const button=document.createElement('button');
       button.className='piece';
@@ -183,7 +242,7 @@ function resultCard(key,intro){
       button.onclick=()=>productDetails(id,item,key==='missing');
       return button;
     }));
-    if(focus>=0)items.children[focus].focus({preventScroll:true});
+    if(focus>=0)items.querySelectorAll('button')[focus]?.focus({preventScroll:true});
   }
   prev.onclick=()=>renderLook(index-1);
   next.onclick=()=>renderLook(index+1);
