@@ -16,6 +16,9 @@ import httpx
 from PIL import Image
 from sqlalchemy import text
 
+import fitcore
+from fitcore.tables import load_looks
+from app.server.catalog import load_json
 from app.server.guide import understand
 from app.server.reply import ReplyFilter
 from app.server.main import ROOT, create_app
@@ -23,7 +26,7 @@ from app.server.model import ChatModel
 from app.server.upload import MAX_IMAGE
 
 
-def make_library(root):
+def make_library(root, *, all_images=False):
     for folder in ("looks_db", "items_db", "concepts_db", "DATA/data/images"):
         (root / folder).mkdir(parents=True)
     for folder in ("prompts", "schema"):
@@ -37,11 +40,12 @@ def make_library(root):
          "curation_status": "approved", "source_page_url": "https://brand.test/look"}
     ]))
     index = "| ID | 风格 | 温区 | 文件路径 |\n|---|---|---|---|\n"
-    for lid in ("061", "062", "063", "071", "072", "073", "074"):
+    # 从真实索引取编号，避免按配置生成虚构的入口 Look。
+    for lid in sorted(load_looks()):
         path = f"looks_db/{lid}.md"
         index += f"| {lid} | 工装 | 10–18℃ | {path} |\n"
         fields = ""
-        if lid == "061":
+        if all_images or lid == "061":
             fields = f"源ID: look\n原图: DATA/data/images/look.jpg\nsha256: {digest[:12]}\n"
         (root / path).write_text(f'---\nid: "{lid}"\ntype: look\ntitle: 工装 {lid}\n{fields}---\n原文 {lid}\n')
     (root / "looks_db/index.md").write_text(index)
@@ -436,19 +440,52 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
             r = await self.client.post("/api/feedback", json={"message_id": "unknown", "vote": vote})
             self.assertEqual(r.status_code, code)
 
-    async def test_health_entrances_local_webp_and_error(self):
+    async def test_health_invalid_image_width_and_error(self):
         self.assertTrue((await self.client.get("/api/health")).json()["ok"])
-        entries = (await self.client.get("/api/entrances")).json()
-        self.assertTrue(all(e["look_id"] in self.app.state.catalog.library["looks"] for e in entries))
-        for key in ("w480", "w1200"):
-            url = next(e["image"][key] for e in entries if e["look_id"] == "061")
-            r = await self.client.get(url)
-            self.assertEqual(r.headers["content-type"], "image/webp")
-            self.assertEqual(Image.open(BytesIO(r.content)).format, "WEBP")
         self.assertEqual((await self.client.get(f"/api/images/900/{self.digest}.webp")).status_code, 404)
         events = await self.chat(RuntimeError("private error"))
         self.assertEqual([k for k, _ in events], ["meta", "status", "error"])
         self.assertNotIn("private error", str(events))
+
+
+class EntranceTest(unittest.IsolatedAsyncioTestCase):
+    async def test_entrances_with_both_image_sizes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_library(root, all_images=True)
+            app = create_app(root=root, db_url="sqlite://")
+            async with app.router.lifespan_context(app), httpx.AsyncClient(
+                    transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+                entries = (await client.get("/api/entrances")).json()
+                self.assertTrue(8 <= len(entries) <= 12)
+                by_look = {entry["look_id"]: entry for entry in entries}
+                self.assertEqual(by_look["069"]["chips"]["场景"], "城市日常")
+                self.assertEqual(by_look["075"]["subtitle"], "暗黑廓形，适合 0–8℃")
+                for key in ("id", "look_id", "title"):
+                    self.assertEqual(len({entry[key] for entry in entries}), len(entries))
+                for entry in entries:
+                    self.assertIn(entry["look_id"], app.state.catalog.library["looks"])
+                    self.assertIn(entry["title"], entry["prompt"].format(**entry["chips"]))
+                    for key in ("w480", "w1200"):
+                        response = await client.get(entry["image"][key])
+                        self.assertEqual(response.headers["content-type"], "image/webp")
+                        self.assertEqual(Image.open(BytesIO(response.content)).format, "WEBP")
+
+    async def test_invalid_entrance_prevents_startup(self):
+        def invalid_config(path):
+            if path.name == "entrances.json":
+                return [{"look_id": "999"}]
+            return load_json(path)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_library(root)
+            app = create_app(root=root, db_url="sqlite://")
+            self.addCleanup(fitcore.set_root, ROOT)
+            with patch("app.server.catalog.load_json", side_effect=invalid_config):
+                with self.assertRaisesRegex(ValueError, "入口 Look 无效：999"):
+                    async with app.router.lifespan_context(app):
+                        self.fail("无效的入口不应启动成功")
 
 
 class ProtocolTest(unittest.IsolatedAsyncioTestCase):
