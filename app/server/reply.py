@@ -46,17 +46,20 @@ class ReplyFilter:
         self.history_ids = history_ids
         self.banned = banned
 
-    def checked_text(self, text, cards, *, recap=False):
+    def checked_text(self, text, cards, *, recap=False, styling=False):
+        # 逐套说明禁止编号和协议标记，允许温度、衣长等穿法细节。
+        if styling and re.search(r"(?:#|Look|ITM-)\s*\d+|(?<!\d)0\d{2}(?!\d)|===|[{}]|```", text, re.I):
+            return ""
         # 历史编号只供正文对比，不参与本轮工具选款或卡片组装。
         ids = {r["id"] for group in ("looks", "items") for r in cards[group]}
         if not recap:
             ids.update(self.history_ids)
         refs = re.findall(r"(?:#|Look\s*)([0-9]{3,})|(ITM-\d+)", text)
         if any((look or item) not in ids for look, item in refs):
-            return "" if recap else "具体款式见下方卡片。"
+            return "" if recap or styling else "具体款式见下方卡片。"
         if LINK.search(text) or any(word in text for word in self.banned):
-            return "" if recap else "详情见下方卡片。"
+            return "" if recap or styling else "详情见下方卡片。"
         # 即使数字相同，用户给的预算也不能用作商品报价。
-        if any(not budget or value not in self.amounts for value, budget in amounts(text)):
-            return "" if recap else "详情见下方卡片。"
+        if any(styling or not budget or value not in self.amounts for value, budget in amounts(text)):
+            return "" if recap or styling else "详情见下方卡片。"
         return text

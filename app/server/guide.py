@@ -77,7 +77,7 @@ def search(raw, catalog):
     return dict(context, query=q, candidates=result, look_cards=cards)
 
 
-def select(raw, context, catalog):
+def select(raw, context, catalog, reply):
     block = parse_object(raw)
     keys = ("look_ids", "item_ids", "alt_item_ids", "anchor_item_ids")
     for key in keys:
@@ -107,7 +107,16 @@ def select(raw, context, catalog):
         for item in rows[group]:
             if item["id"] not in allowed and not set(block["look_ids"]).intersection(item["linked_looks"]):
                 raise Invalid("只能选择候选或已选 Look 中的单品")
-    return catalog.cards(rows, marks)
+    cards = catalog.cards(rows, marks)
+    notes = block.get("styling_notes")
+    if isinstance(notes, dict):
+        for look in cards["looks"]:
+            note = notes.get(look["id"])
+            if isinstance(note, str) and len(note.strip()) <= 80:
+                text = reply.checked_text(note.strip(), cards, styling=True)
+                if text:
+                    look["styling_note"] = text
+    return cards
 
 
 async def local(timing, number, fn, *args):
@@ -186,7 +195,7 @@ async def write(stream, context, catalog, reply, timing, number, has_recap=False
             if not boundary:
                 continue
             yield "status", {"stage": "checking"}
-            cards = await local(timing, number, select, pending[:boundary.start()], context, catalog)
+            cards = await local(timing, number, select, pending[:boundary.start()], context, catalog, reply)
             pending = pending[boundary.end():]
             yield "cards", cards
             yield "status", {"stage": "writing"}
