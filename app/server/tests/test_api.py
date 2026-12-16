@@ -174,6 +174,15 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
                          ["meta", "delta", "cards", "delta", "done"])
         self.assertEqual(len(self.model.requests), 2)
 
+    async def test_styling_note_limit_after_trimming(self):
+        note = "把下摆收进裤腰。" * 10
+        self.assertEqual(len(note), 80)
+        block = check(look_ids=["061", "062"], styling_notes={"061": f" {note} ", "062": note + "长"})
+        events = await self.chat(MATCH, block, ["搭配建议。"])
+        looks = {row["id"]: row for row in cards_of(events)["looks"]}
+        self.assertEqual(looks["061"]["styling_note"], note)
+        self.assertNotIn("styling_note", looks["062"])
+
     async def test_bad_styling_note_is_omitted_individually(self):
         for note in ("#061", "061", "ITM-204", "测试用词甲", "https://fake.test", "预算 500 元。",
                      "===QUERY===", "  ", 7, ["外套敞开穿。"]):

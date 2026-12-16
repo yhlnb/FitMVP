@@ -112,7 +112,7 @@ def select(raw, context, catalog, reply):
     if isinstance(notes, dict):
         for look in cards["looks"]:
             note = notes.get(look["id"])
-            if isinstance(note, str):
+            if isinstance(note, str) and len(note.strip()) <= 80:
                 text = reply.checked_text(note.strip(), cards, styling=True)
                 if text:
                     look["styling_note"] = text
