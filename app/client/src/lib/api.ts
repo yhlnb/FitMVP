@@ -139,12 +139,24 @@ export async function streamChat({
   };
 
   let resetConversation = false;
-  let res = await postForm(conversationId);
+  let res: Response;
+  try {
+    res = await postForm(conversationId);
 
-  // 续聊时传了未知的 conversation_id 返回 404，按新对话处理
-  if (res.status === 404 && conversationId) {
-    resetConversation = true;
-    res = await postForm(null);
+    // 续聊时传了未知的 conversation_id 返回 404，按新对话处理
+    if (res.status === 404 && conversationId) {
+      resetConversation = true;
+      res = await postForm(null);
+    }
+  } catch {
+    if (signal?.aborted) {
+      return { resetConversation };
+    }
+    onEvent({
+      type: 'error',
+      data: { message: '网络暂时无法连接，请检查网络后重试。' },
+    });
+    return { resetConversation };
   }
 
   if (!res.ok) {

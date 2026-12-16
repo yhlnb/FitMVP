@@ -52,6 +52,8 @@ interface ReadingViewProps {
 
 interface TurnArticleProps {
   turn: ChatTurn;
+  isStreaming: boolean;
+  canRetry: boolean;
   onChangeLookIndex: (turnLocalId: string, nextIndex: number) => void;
   onOpenItemDetail: (item: ItemCard, look: LookCard | null, trigger: HTMLElement | null) => void;
   onOpenLightbox: (image: ImageAsset, title: string, trigger: HTMLElement | null) => void;
@@ -62,6 +64,8 @@ interface TurnArticleProps {
 
 function TurnArticle({
   turn,
+  isStreaming,
+  canRetry,
   onChangeLookIndex,
   onOpenItemDetail,
   onOpenLightbox,
@@ -218,9 +222,15 @@ function TurnArticle({
         <div className="failure" role="alert">
           <p>{turn.errorMessage || '这次搭配没能完成，请稍后重试。'}（回答未完成）</p>
           <div className="failureActions">
-            <button type="button" onClick={() => onRetryTurn(turn.localId)}>
-              重试
-            </button>
+            {canRetry && (
+              <button
+                type="button"
+                disabled={isStreaming}
+                onClick={() => onRetryTurn(turn.localId)}
+              >
+                重试
+              </button>
+            )}
             <button type="button" onClick={() => onEditFailedTurn(turn.localId)}>
               修改需求
             </button>
@@ -437,25 +447,42 @@ export function ReadingView({
 }: ReadingViewProps) {
   const threadRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const followBottomRef = useRef(true);
+  const scrolledCardsTurnRef = useRef<string | null>(null);
 
   const lastTurn = turns[turns.length - 1];
+  const lastTurnId = lastTurn?.localId ?? null;
+  const hasLastTurnCards = Boolean(
+    lastTurn?.cards &&
+      (lastTurn.cards.looks.length > 0 || lastTurn.cards.items.length > 0),
+  );
 
-  useEffect(() => {
-    const thread = threadRef.current;
-    if (!thread || !visible) return;
-    if (followBottomRef.current) {
-      thread.scrollTop = thread.scrollHeight;
-    }
-  }, [visible, turns.length, lastTurn?.answerText, lastTurn?.stage]);
-
-  const handleThreadScroll = () => {
+  const scrollTurnIntoView = (turnId: string) => {
     const thread = threadRef.current;
     if (!thread) return;
-    const distanceFromBottom =
-      thread.scrollHeight - thread.scrollTop - thread.clientHeight;
-    followBottomRef.current = distanceFromBottom <= 32;
+    const article = thread.querySelector<HTMLElement>(
+      `article[data-turn-id="${turnId}"]`,
+    );
+    if (!article) return;
+    thread.scrollTop = Math.max(0, article.offsetTop - 24);
   };
+
+  useEffect(() => {
+    if (!visible || !lastTurnId) return;
+    scrollTurnIntoView(lastTurnId);
+  }, [visible, lastTurnId]);
+
+  useEffect(() => {
+    if (!hasLastTurnCards && scrolledCardsTurnRef.current === lastTurnId) {
+      scrolledCardsTurnRef.current = null;
+    }
+  }, [lastTurnId, hasLastTurnCards]);
+
+  useEffect(() => {
+    if (!visible || !lastTurnId || !hasLastTurnCards) return;
+    if (scrolledCardsTurnRef.current === lastTurnId) return;
+    scrolledCardsTurnRef.current = lastTurnId;
+    scrollTurnIntoView(lastTurnId);
+  }, [visible, lastTurnId, hasLastTurnCards]);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -489,7 +516,6 @@ export function ReadingView({
       return;
     }
     onFollowWarning(null);
-    followBottomRef.current = true;
     onSubmitFollowUp();
   };
 
@@ -515,12 +541,13 @@ export function ReadingView({
         ref={threadRef}
         id="thread"
         tabIndex={0}
-        onScroll={handleThreadScroll}
       >
-        {turns.map((turn) => (
+        {turns.map((turn, idx) => (
           <TurnArticle
             key={turn.localId}
             turn={turn}
+            isStreaming={isStreaming}
+            canRetry={idx === turns.length - 1}
             onChangeLookIndex={onChangeLookIndex}
             onOpenItemDetail={onOpenItemDetail}
             onOpenLightbox={onOpenLightbox}

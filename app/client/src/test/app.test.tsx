@@ -2,6 +2,8 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
+import { ReadingView } from '../components/ReadingView';
+import { streamChat } from '../lib/api';
 import {
   appendDraftPrompt,
   fillEntrancePrompt,
@@ -576,5 +578,200 @@ describe('App SSE flows & v0.1 / full rendering', () => {
       expect(screen.getByText('已作为新对话继续回答。')).toBeInTheDocument();
     });
     expect(chatCalls).toBe(3);
+  });
+
+  it('emits an error event and allows retry when fetch rejects offline, and stays silent on abort', async () => {
+    let chatCalls = 0;
+    fetchMock.mockImplementation((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url === '/api/entrances') {
+        return Promise.resolve(new Response(JSON.stringify([]), { status: 200 }));
+      }
+      if (url === '/api/chat') {
+        chatCalls += 1;
+        if (chatCalls === 1) {
+          return Promise.reject(new TypeError('Failed to fetch'));
+        }
+        return Promise.resolve(
+          makeSseResponse([
+            sse('meta', { conversation_id: 'conv-net', message_id: 'm-net' }),
+            sse('delta', { text: '网络恢复后回答成功。' }),
+            sse('cards', { looks: [], items: [], gaps: [] }),
+            sse('done', { message_id: 'm-net' }),
+          ]),
+        );
+      }
+      return Promise.reject(new Error(`Unexpected fetch: ${url}`));
+    });
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(screen.getByPlaceholderText('今天想怎么穿？'), '断网测试');
+    await user.click(screen.getByRole('button', { name: '发送需求' }));
+
+    await waitFor(() => {
+      expect(screen.getByText(/网络暂时无法连接/)).toBeVisible();
+    });
+    expect(screen.queryByText('正在理解需求')).not.toBeInTheDocument();
+
+    // Retry succeeds after network recovers
+    await user.click(screen.getByRole('button', { name: '重试' }));
+    await waitFor(() => {
+      expect(screen.getByText('网络恢复后回答成功。')).toBeInTheDocument();
+    });
+
+    // Aborted POST resolves cleanly without emitting error event
+    const ac = new AbortController();
+    fetchMock.mockImplementationOnce(() => {
+      ac.abort();
+      return Promise.reject(new DOMException('Aborted', 'AbortError'));
+    });
+    const events: unknown[] = [];
+    await streamChat({
+      message: '中断测试',
+      signal: ac.signal,
+      onEvent: (ev) => events.push(ev),
+    });
+    expect(events).toEqual([]);
+  });
+
+  it('only shows retry on the latest failed turn and disables retry while streaming', async () => {
+    let chatCalls = 0;
+    let releaseThirdStream = () => {};
+
+    fetchMock.mockImplementation((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url === '/api/entrances') {
+        return Promise.resolve(new Response(JSON.stringify([]), { status: 200 }));
+      }
+      if (url === '/api/chat') {
+        chatCalls += 1;
+        if (chatCalls === 1) {
+          return Promise.resolve(
+            makeSseResponse([
+              sse('meta', { conversation_id: 'conv-hist', message_id: 'm1' }),
+              sse('delta', { text: '第一轮成功。' }),
+              sse('cards', { looks: [], items: [], gaps: [] }),
+              sse('done', { message_id: 'm1' }),
+            ]),
+          );
+        }
+        if (chatCalls === 2) {
+          return Promise.resolve(
+            makeSseResponse([
+              sse('meta', { conversation_id: 'conv-hist', message_id: 'm2' }),
+              sse('error', { message: '第二轮失败。' }),
+            ]),
+          );
+        }
+        const encoder = new TextEncoder();
+        const stream = new ReadableStream<Uint8Array>({
+          start(controller) {
+            controller.enqueue(
+              encoder.encode(
+                sse('meta', { conversation_id: 'conv-hist', message_id: 'm3' }) +
+                  sse('status', { stage: 'understanding' }),
+              ),
+            );
+            releaseThirdStream = () => {
+              controller.enqueue(
+                encoder.encode(
+                  sse('delta', { text: '第三轮完成。' }) +
+                    sse('cards', { looks: [], items: [], gaps: [] }) +
+                    sse('done', { message_id: 'm3' }),
+                ),
+              );
+              controller.close();
+            };
+          },
+        });
+        return Promise.resolve(
+          new Response(stream, {
+            status: 200,
+            headers: { 'Content-Type': 'text/event-stream' },
+          }),
+        );
+      }
+      return Promise.reject(new Error(`Unexpected fetch: ${url}`));
+    });
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(screen.getByPlaceholderText('今天想怎么穿？'), '第一轮');
+    await user.click(screen.getByRole('button', { name: '发送需求' }));
+    await waitFor(() => {
+      expect(screen.getByText('第一轮成功。')).toBeVisible();
+    });
+
+    // Second turn fails -> retry is available on the latest turn
+    const followInput = screen.getByPlaceholderText('想调整哪里？');
+    await user.type(followInput, '第二轮失败追问');
+    await user.click(screen.getByRole('button', { name: '发送追问' }));
+    await waitFor(() => {
+      expect(screen.getByText(/第二轮失败。（回答未完成）/)).toBeVisible();
+    });
+    expect(screen.getByRole('button', { name: '重试' })).toBeEnabled();
+
+    // Start a third turn while second turn failed -> earlier turn no longer shows Retry
+    await user.type(followInput, '第三轮新追问');
+    await user.click(screen.getByRole('button', { name: '发送追问' }));
+    await waitFor(() => {
+      expect(screen.getByText('正在理解需求')).toBeVisible();
+    });
+    expect(screen.queryByRole('button', { name: '重试' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '修改需求' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '发送追问' })).toBeDisabled();
+
+    // Complete third turn -> follow-up input becomes usable again
+    releaseThirdStream();
+    await waitFor(() => {
+      expect(screen.getByText('第三轮完成。')).toBeVisible();
+    });
+    expect(screen.getByRole('button', { name: '发送追问' })).toBeEnabled();
+  });
+
+  it('disables retry button on ReadingView when isStreaming is true', () => {
+    render(
+      <ReadingView
+        visible
+        isStreaming
+        turns={[
+          {
+            localId: 't-1',
+            messageId: null,
+            userText: '失败问题',
+            userImageUrl: null,
+            userImageFile: null,
+            answerText: '',
+            stage: null,
+            cards: null,
+            activeLookIndex: 0,
+            status: 'error',
+            errorMessage: '已中断',
+            vote: null,
+            votePending: false,
+            voteError: null,
+            firstDeltaVisibleAt: null,
+          },
+        ]}
+        followDraft=""
+        followImage={null}
+        followWarning={null}
+        onFollowDraftChange={vi.fn()}
+        onFollowImageChange={vi.fn()}
+        onFollowWarning={vi.fn()}
+        onSubmitFollowUp={vi.fn()}
+        onReturnToEdit={vi.fn()}
+        onChangeLookIndex={vi.fn()}
+        onOpenItemDetail={vi.fn()}
+        onOpenLightbox={vi.fn()}
+        onVote={vi.fn()}
+        onRetryTurn={vi.fn()}
+        onEditFailedTurn={vi.fn()}
+      />,
+    );
+    expect(screen.getByRole('button', { name: '重试' })).toBeDisabled();
   });
 });

@@ -125,6 +125,19 @@ export function App() {
     sessionTokenRef.current += 1;
     abortRef.current?.abort();
     abortRef.current = null;
+    setTurns((prev) => {
+      if (!prev.some((t) => t.status === 'streaming')) return prev;
+      return prev.map((t) =>
+        t.status === 'streaming'
+          ? {
+              ...t,
+              stage: null,
+              status: 'error',
+              errorMessage: '已中断',
+            }
+          : t,
+      );
+    });
   }, []);
 
   const returnToEditImmediately = useCallback(() => {
@@ -422,14 +435,15 @@ export function App() {
 
   const handleRetryTurn = useCallback(
     (turnLocalId: string) => {
-      const target = turns.find((t) => t.localId === turnLocalId);
-      if (!target) return;
+      if (turns.some((t) => t.status === 'streaming')) return;
+      const lastTurn = turns[turns.length - 1];
+      if (!lastTurn || lastTurn.localId !== turnLocalId) return;
       void runChatTurn({
-        message: target.userText,
-        imageFile: target.userImageFile,
-        existingImageUrl: target.userImageUrl,
+        message: lastTurn.userText,
+        imageFile: lastTurn.userImageFile,
+        existingImageUrl: lastTurn.userImageUrl,
         useConversationId: conversationId,
-        replaceTurnLocalId: target.localId,
+        replaceTurnLocalId: lastTurn.localId,
       });
     },
     [turns, conversationId, runChatTurn],
