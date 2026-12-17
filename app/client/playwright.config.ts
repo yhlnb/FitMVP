@@ -10,18 +10,13 @@ function resolvePythonExecutable(): string {
   if (process.env.PYTHON) {
     return process.env.PYTHON;
   }
-  const candidates =
+  const venvPython =
     process.platform === 'win32'
-      ? [
-          path.join(repoRoot, 'build/server-venv/Scripts/python.exe'),
-          path.join(process.env.LOCALAPPDATA || '', 'Python/bin/python.exe'),
-        ]
-      : [path.join(repoRoot, 'build/server-venv/bin/python')];
+      ? path.join(repoRoot, 'build/server-venv/Scripts/python.exe')
+      : path.join(repoRoot, 'build/server-venv/bin/python');
 
-  for (const candidate of candidates) {
-    if (candidate && fs.existsSync(candidate)) {
-      return candidate;
-    }
+  if (fs.existsSync(venvPython)) {
+    return venvPython;
   }
   return process.platform === 'win32' ? 'python' : 'python3';
 }

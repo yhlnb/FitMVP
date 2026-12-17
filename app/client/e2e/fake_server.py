@@ -3,6 +3,14 @@
 使用正式编译器构建隔离的临时内容库（含合成几何卡片图与两档 WebP），
 启动真实的 FastAPI 应用（fitcore 检索、校验、回表、文案过滤与 SQLite 存储），
 仅将模型适配层替换为确定性的假流式实现，确保本地与 CI 浏览器回归稳定、不访问外网。
+
+与真实库的依赖约定：
+- 临时 Look 索引为精简 5 列（真实 `looks_db/index.md` 为 20 列），仅包含当前
+  `fitcore.run_match` / `run_check` 校验所需的 ID、风格、适用场景、温区、文件路径列；
+- 临时单品表借用 `ITM-204` 等编号，但按测试需求显式构造了「有价+商品页」「价格待补+
+  品牌页」「价格待补+链接待补」等组合，不代表真实 `items_db/` 的商业字段；
+- 启动时会从真实仓库读取 `load_looks()` 的全部 Look ID 以通过 `entrances.json` 校验，
+  且假模型路由依赖 `061`、`063`、`071` 编号在真实索引中存在。
 """
 from __future__ import annotations
 
@@ -391,18 +399,19 @@ class FakeGuideModel:
 
     async def stream(self, messages, *, understand: bool = False):
         history = messages[1:-1]
+        history_turns = len(history) // 2
         last_content = messages[-1]["content"]
 
         if understand:
-            chunks = self._plan_understand(last_content, has_history=len(history) >= 2)
+            chunks = self._plan_understand(last_content, history_turns=history_turns)
         else:
             context = json.loads(last_content)
-            chunks = self._plan_write(context, has_history=len(history) >= 2)
+            chunks = self._plan_write(context, history_turns=history_turns)
 
         for chunk in chunks:
             yield chunk
 
-    def _plan_understand(self, content, *, has_history: bool) -> list[str]:
+    def _plan_understand(self, content, *, history_turns: int) -> list[str]:
         text, has_image = extract_user_input(content)
 
         if has_image:
@@ -445,8 +454,11 @@ class FakeGuideModel:
                     "item_queries": [{"品类": "外套", "主色_色系": "粉紫色系"}],
                 },
             }
-        elif has_history or "降温" in text or "0–8℃" in text or "通勤办公" in text:
-            recap = "收到降温通勤的调整需求，按 0–8℃ 为你换成厚实挡风的灰阶长款毛呢大衣方案。"
+        elif history_turns > 0:
+            # 0–8℃ 追问修正方案严格由后端真实传入的会话历史触发，不靠关键词兜底
+            recap = (
+                f"已承接前 {history_turns} 轮对话，天更冷时按 0–8℃ 为你换成厚实挡风的灰阶长款毛呢大衣方案。"
+            )
             payload = {
                 "route": "recommend",
                 "image_notes": "",
@@ -485,13 +497,12 @@ class FakeGuideModel:
             json.dumps(payload, ensure_ascii=False),
         ]
 
-    def _plan_write(self, context: dict, *, has_history: bool) -> list[str]:
+    def _plan_write(self, context: dict, *, history_turns: int) -> list[str]:
         if context.get("route") == "chat":
             return ["不用客气，随时告诉我你要去的场景、气温或想搭的单品。"]
 
         query = context.get("query") or {}
         constraints = query.get("constraints") or {}
-        user_text = str(context.get("user_text") or "")
         image_notes = str(context.get("image_notes") or "")
 
         if constraints.get("温区") == "40℃":
@@ -525,7 +536,7 @@ class FakeGuideModel:
                 "围绕你上传的深靛蓝短款牛仔工装夹克，内搭选**米白酒红细针提花开衫**丰富门襟色彩面积；"
                 "下装接**卡其沙高腰宽直筒牛仔裤**，用上短下长的廓形对比把腰线抬高。"
             )
-        elif has_history or constraints.get("温区") == "5℃" or "降温" in user_text:
+        elif history_turns > 0:
             selection = {
                 "look_ids": ["071"],
                 "item_ids": ["ITM-249", "ITM-251"],
@@ -534,7 +545,7 @@ class FakeGuideModel:
                 },
             }
             body = (
-                "降温到 0–8℃ 后，外层换成**炭灰立领落肩长毛呢大衣**，双面羊毛呢厚实垂坠、衣长到小腿挡风；"
+                "相比上一轮的薄夹克，外层换成**炭灰立领落肩长毛呢大衣**，双面羊毛呢厚实垂坠、衣长到小腿挡风；"
                 "下装搭同色系**打褶宽阔腿法兰绒西裤**，纵向顺色拉长下半身线条。"
             )
         else:

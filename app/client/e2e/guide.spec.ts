@@ -147,8 +147,8 @@ test.describe('FitMVP v0.1 主流程浏览器端到端回归', () => {
     await expect(upvoteBtn).toBeVisible();
     await expect(downvoteBtn).toBeVisible();
 
-    // 等待切入最终浅色阅读完成态（2.45s 动画收尾后 body.done）
-    await expect(page.locator('body')).toHaveClass('done');
+    // 等待切入最终浅色阅读完成态（2.45s 动画收尾后 body 含 done 类）
+    await expect(page.locator('body')).toHaveClass(/\bdone\b/);
 
     // 4. 核对首套推荐（#061）：标题、正文、穿法说明、Look 原图、「价格待补」与真实价格并存
     await expect(firstTurn.locator('h2.request')).toHaveText(
@@ -251,18 +251,17 @@ test.describe('FitMVP v0.1 主流程浏览器端到端回归', () => {
       '落肩短款牛仔工装夹克',
     );
 
-    // 2. 在底部追问框发起降温通勤修正，验证同一会话携带历史续聊
+    // 2. 在底部追问框发送不含温区/品类关键词的追问，严格验证会话历史传到了后端
     const followInput = page.locator('#question');
     await expect(followInput).toBeEnabled();
-    await followInput.fill('如果傍晚降温到 0–8℃ 通勤办公穿呢？');
+    await followInput.fill('那冷一点的时候呢？');
     await page.getByRole('button', { name: '发送追问' }).click();
 
     await expect(turns).toHaveCount(2);
     const secondTurn = turns.nth(1);
     await expect(secondTurn.getByRole('button', { name: '赞' })).toBeVisible();
-    await expect(secondTurn.locator('h2.request')).toHaveText(
-      '如果傍晚降温到 0–8℃ 通勤办公穿呢？',
-    );
+    await expect(secondTurn.locator('h2.request')).toHaveText('那冷一点的时候呢？');
+    await expect(secondTurn.locator('.answer')).toContainText('已承接前 1 轮对话');
     await expect(secondTurn.locator('.answer')).toContainText(
       '炭灰立领落肩长毛呢大衣',
     );
