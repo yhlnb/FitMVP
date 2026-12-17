@@ -10,4 +10,5 @@ app/client/node_modules/
 app/client/dist/
 app/client/playwright-report/
 app/client/test-results/
+app/client/e2e-screenshots/
 *.tsbuildinfo
