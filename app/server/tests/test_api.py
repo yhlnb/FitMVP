@@ -457,7 +457,7 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("base64", str(self.model.requests[-1]))
         self.assertEqual(self.model.result(-1)["image_notes"], "图片里看不出服装")
         content = self.model.requests[-2][0][-1]["content"]
-        self.assertTrue(content[0]["image_url"]["url"].startswith("data:image/png;base64,"))
+        self.assertTrue(content[0]["image_url"]["url"].startswith("data:image/jpeg;base64,"))
         history = self.app.state.store.history(events[0][1]["conversation_id"])
         self.assertNotIn("base64", str(history))
         self.assertEqual(history[0]["content"], "")
