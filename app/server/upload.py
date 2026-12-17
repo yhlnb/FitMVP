@@ -3,7 +3,7 @@ import base64
 from io import BytesIO
 
 from fastapi import HTTPException, Request
-from PIL import Image
+from PIL import Image, ImageOps
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
@@ -11,6 +11,8 @@ from starlette.formparsers import MultiPartException, MultiPartParser
 
 MAX_IMAGE = 10 * 1024 * 1024
 MAX_BODY = MAX_IMAGE + 128 * 1024
+MAX_PIXELS = 40_000_000
+MAX_EDGE = 1280
 
 
 class MemoryParser(MultiPartParser):
@@ -27,13 +29,32 @@ async def bounded_body(request):
 
 
 def image_url(data):
+    formats = ("JPEG", "PNG", "WEBP")
+    output = BytesIO()
     try:
-        with Image.open(BytesIO(data), formats=("JPEG", "PNG", "WEBP")) as image:
-            mime = Image.MIME[image.format]
+        with Image.open(BytesIO(data), formats=formats) as image:
+            if image.width * image.height > MAX_PIXELS:
+                raise HTTPException(415, "图片尺寸过大")
             image.verify()
-    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
+        # verify 后必须重新打开。转正后只传像素，不透传定位、拍摄参数或注释。
+        with Image.open(BytesIO(data), formats=formats) as image:
+            ImageOps.exif_transpose(image, in_place=True)
+            if image.mode == "RGB" and not image.has_transparency_data:
+                rgb = image
+            elif image.has_transparency_data:
+                rgba = image if image.mode == "RGBA" else image.convert("RGBA")
+                rgb = Image.new("RGB", image.size, "white")
+                rgb.paste(rgba, mask=rgba.getchannel("A"))
+            else:
+                rgb = image.convert("RGB")
+            rgb.thumbnail((MAX_EDGE, MAX_EDGE), Image.Resampling.LANCZOS)
+            rgb.info.clear()
+            rgb.save(output, "JPEG", quality=85)
+    except Image.DecompressionBombError:
+        raise HTTPException(415, "图片尺寸过大")
+    except (OSError, ValueError, SyntaxError):
         raise HTTPException(415, "请上传有效的 JPG、PNG 或 WebP 图片。")
-    return f"data:{mime};base64," + base64.b64encode(data).decode("ascii")
+    return "data:image/jpeg;base64," + base64.b64encode(output.getvalue()).decode("ascii")
 
 
 async def read_chat(request: Request):
