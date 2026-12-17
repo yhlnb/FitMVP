@@ -1,4 +1,5 @@
 """临时库使用正式编译器；模型只按脚本流式返回文本，不访问网络。"""
+import asyncio
 from datetime import date
 import hashlib
 from io import BytesIO
@@ -19,6 +20,7 @@ from sqlalchemy import text
 import fitcore
 from fitcore.tables import load_looks
 from app.server.catalog import load_json
+from app.server.guards import ChatGuard
 from app.server.guide import understand
 from app.server.reply import ReplyFilter
 from app.server.main import ROOT, create_app
@@ -135,6 +137,89 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(events[0][0], "meta")
         return events
 
+    async def test_trimmed_message_limit(self):
+        message = "衣" * 1000
+        events = await self.chat(CHAT, ["好的。"], message=(None, f" {message}\n"))
+        self.assertEqual(self.app.state.store.history(events[0][1]["conversation_id"])[0]["content"], message)
+        for extra in ({}, {"image": ("invalid.png", b"invalid")}):
+            response = await self.client.post("/api/chat", files={"message": (None, message + "服"), **extra})
+            self.assertEqual(response.status_code, 422)
+            self.assertEqual(response.json()["detail"], "需求请控制在 1000 字以内。")
+
+    async def test_sixth_request_limited_even_with_spoofed_forwarding(self):
+        with patch("app.server.guards.monotonic", return_value=0) as clock:
+            for _ in range(5):
+                await self.chat(CHAT, ["好的。"])
+            clock.return_value = 1.5
+            response = await self.client.post("/api/chat", files={"message": (None, QUESTION)},
+                                              headers={"X-Forwarded-For": "192.0.2.1"})
+            self.assertEqual(response.status_code, 429)
+            self.assertEqual(response.headers["retry-after"], "59")
+            clock.return_value = 60
+            await self.chat(CHAT, ["好的。"])
+
+    async def test_daily_limit_and_trusted_proxy(self):
+        with patch.dict(os.environ, TRUSTED_PROXY="127.0.0.1", CHAT_PER_DAY="1", CHAT_PER_MINUTE="1"):
+            self.app.state.guard = ChatGuard()
+        async def send(chain):
+            self.model.steps = [CHAT, ["好的。"]]
+            return await self.client.post("/api/chat", files={"message": (None, QUESTION)},
+                                          headers={"X-Forwarded-For": chain})
+        with patch("app.server.guards.monotonic", return_value=0) as clock:
+            self.assertEqual((await send("192.0.2.1")).status_code, 200)
+            denied = await send("192.0.2.2, 192.0.2.1")
+            self.assertEqual(denied.status_code, 429)
+            self.assertEqual(denied.headers["retry-after"], "86400")
+            self.assertEqual((await send("192.0.2.2")).status_code, 200)
+            clock.return_value = 86400
+            self.assertEqual((await send("192.0.2.1")).status_code, 200)
+            self.assertEqual(len(self.app.state.guard.hits), 1)
+
+    async def test_concurrent_followup_and_cancel(self):
+        first = await self.chat(CHAT, ["好的。"])
+        cid = first[0][1]["conversation_id"]
+        fields = {"conversation_id": (None, cid)}
+        started = asyncio.Event()
+
+        async def stalled(*args, **kwargs):
+            started.set()
+            await asyncio.Event().wait()
+            yield "不会到达"
+
+        with patch.object(self.model, "stream", stalled):
+            task = asyncio.create_task(self.chat(**fields))
+            try:
+                await asyncio.wait_for(started.wait(), 3)
+                denied = await self.client.post("/api/chat", files={"message": (None, QUESTION), **fields})
+                self.assertEqual(denied.status_code, 409)
+                self.assertEqual(denied.json()["detail"], "上一条还在回答，请稍等。")
+            finally:
+                task.cancel()
+                with self.assertRaises(asyncio.CancelledError):
+                    await task
+        self.assertEqual(len(self.app.state.store.history(cid)), 2)
+        self.assertEqual((await self.chat(CHAT, ["好的。"], **fields))[-1][0], "done")
+
+    async def test_guide_timeout_after_partial_text(self):
+        with patch.dict(os.environ, GUIDE_TIMEOUT_SECONDS="0.05"):
+            self.app.state.guard = ChatGuard()
+        closed = asyncio.Event()
+
+        async def stalled(*args, **kwargs):
+            try:
+                yield "先看外套。"
+                await asyncio.Event().wait()
+            finally:
+                closed.set()
+
+        with patch.object(self.model, "stream", stalled):
+            events = await asyncio.wait_for(self.chat(), 3)
+        self.assertEqual(events[-1], ("error", {"message": "回答超时，请重试。"}))
+        self.assertTrue(closed.is_set())
+        cid = events[0][1]["conversation_id"]
+        self.assertEqual(self.app.state.store.history(cid), [])
+        self.assertNotIn(cid, self.app.state.guard.active)
+
     async def test_full_guide(self):
         events = await self.chat(plan("周末穿工装。"),
                                  check(item_ids=["ITM-205"], anchor_item_ids=["ITM-204"]),
@@ -188,6 +273,7 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("styling_note", looks["062"])
 
     async def test_bad_styling_note_is_omitted_individually(self):
+        self.app.state.guard.minute = 30  # 多组独立的过滤样例
         for note in ("#061", "061", "ITM-204", "测试用词甲", "https://fake.test", "预算 500 元。",
                      "===QUERY===", "  ", 7, ["外套敞开穿。"]):
             with self.subTest(note=note):

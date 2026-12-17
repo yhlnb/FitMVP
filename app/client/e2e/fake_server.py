@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -581,6 +582,7 @@ def main() -> None:
         tmp_root = Path(tmp_dir)
         build_fixture_library(tmp_root)
         db_path = tmp_root / "e2e.sqlite3"
+        os.environ.setdefault("CHAT_PER_MINUTE", "30")  # 同一地址连续跑多轮浏览器用例
         app = create_app(
             root=tmp_root,
             model=FakeGuideModel(),

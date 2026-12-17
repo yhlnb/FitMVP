@@ -9,6 +9,7 @@ from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException, MultiPartParser
 
 
+MAX_MESSAGE = 1000
 MAX_IMAGE = 10 * 1024 * 1024
 MAX_BODY = MAX_IMAGE + 128 * 1024
 
@@ -51,8 +52,11 @@ async def read_chat(request: Request):
         image = form.get("image")
         if not isinstance(message, str) or not isinstance(cid, str):
             raise HTTPException(400, "消息格式不正确。")
+        message = message.strip()
+        if len(message) > MAX_MESSAGE:
+            raise HTTPException(422, f"需求请控制在 {MAX_MESSAGE} 字以内。")
         if image is None:
-            if not message.strip():
+            if not message:
                 raise HTTPException(422, "请写下穿搭需求或上传一张图片。")
             return cid, message, message
         if not isinstance(image, UploadFile):
