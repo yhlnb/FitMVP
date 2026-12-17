@@ -95,6 +95,13 @@ npm --prefix app/client test
 npm --prefix app/client run build
 ```
 
+浏览器端到端测试同时启动真实 FastAPI 后端（假模型与临时编译库）和前端生产预览，需先安装后端 Python 依赖与 Playwright Chromium。设置 `E2E_SCREENSHOT_DIR=<目录>` 可按需导出关键界面截图：
+
+```bash
+npx --prefix app/client playwright install --with-deps chromium
+npm --prefix app/client run test:e2e
+```
+
 DATA 的测试在 `DATA/` 下用它的虚拟环境跑；`tests/test_api.py` 里有 2 项需要本地原图，CI 里跳过：
 
 ```bash

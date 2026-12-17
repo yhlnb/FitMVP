@@ -8,4 +8,6 @@ build/
 .env
 app/client/node_modules/
 app/client/dist/
+app/client/playwright-report/
+app/client/test-results/
 *.tsbuildinfo
