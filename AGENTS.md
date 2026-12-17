@@ -59,6 +59,7 @@ FitMVP 是邀请制的 AI 穿搭导购 Web 产品：用户用对话（文字 + �
 - **PR**：
   - 一个 Issue 一个 PR，描述按 `.github/pull_request_template.md` 填写。
   - 第一行写依赖：「依赖 #X，请先合 #X」，没有依赖写「无依赖」。叠在别人分支上的 PR，前一个合并后由作者 rebase。
+  - 验收截图不提交进仓库，PR 里贴 CI 产物里的图或直接拖图上传。
   - CI 必须是绿的。
   - Codex 和 Antigravity 的 PR 由 Claude 审查并在 PR 里留结论；没审过的不提交给用户合并。
   - 不推送 main，不合并 PR，不改别人的分支。
@@ -95,7 +96,7 @@ npm --prefix app/client test
 npm --prefix app/client run build
 ```
 
-浏览器端到端测试同时启动真实 FastAPI 后端（假模型与临时编译库）和前端生产预览，需先安装后端 Python 依赖与 Playwright Chromium。设置 `E2E_SCREENSHOT_DIR=<目录>` 可按需导出关键界面截图：
+浏览器端到端测试同时启动真实 FastAPI 后端（假模型与临时编译库）和前端生产预览，需先安装后端 Python 依赖与 Playwright Chromium。CI 会设置 `E2E_SCREENSHOT_DIR` 并将截图作为产物上传（失败时附带 `test-results/`）；本地查看截图时可将该环境变量指向被忽略的目录（如 `app/client/e2e-screenshots`），不提交进仓库：
 
 ```bash
 npx --prefix app/client playwright install --with-deps chromium
