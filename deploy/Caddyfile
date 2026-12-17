@@ -1,0 +1,37 @@
+{
+	admin off
+}
+
+{$SITE_HOST} {
+	header Strict-Transport-Security "max-age=31536000"
+	request_body {
+		max_size 10616832
+	}
+	reverse_proxy app:8000 {
+		flush_interval -1
+		transport http {
+			read_timeout 120s
+		}
+	}
+}
+
+# 仅在 edge 内网接受固定模型路径，应用无公网路由。
+http://:8080 {
+	bind 172.30.166.2
+	@chat {
+		method POST
+		path /v1/chat/completions
+	}
+	handle @chat {
+		rewrite * {$MODEL_PATH}
+		reverse_proxy https://{$MODEL_HOST} {
+			header_up Host {$MODEL_HOST}
+			flush_interval -1
+			transport http {
+				dial_timeout 10s
+				read_timeout 30s
+			}
+		}
+	}
+	respond 404
+}
