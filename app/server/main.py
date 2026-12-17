@@ -1,11 +1,12 @@
 """FitMVP v0 API. Run from the repository root with uvicorn app.server.main:app."""
-from contextlib import asynccontextmanager
+import asyncio
+from contextlib import aclosing, asynccontextmanager
 import json
 from pathlib import Path
 from typing import Literal
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse
 import httpx
 from pydantic import BaseModel
@@ -14,11 +15,11 @@ from starlette.concurrency import run_in_threadpool
 import fitcore
 from .catalog import Catalog, local_url
 from .db import Store, database_url
+from .guards import guarded_chat, ChatGuard
 from .guide import Prompts, guide
 from .model import ChatModel
 from .reply import ReplyFilter
 from .timing import Timing
-from .upload import read_chat
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,13 +37,14 @@ def event(name, data):
 def create_app(*, root=ROOT, model=None, db_url=None, image_url=local_url):
     @asynccontextmanager
     async def lifespan(app):
+        app.state.guard = ChatGuard()
         fitcore.set_root(root)
         app.state.prompts = Prompts(root)
         app.state.catalog = Catalog(root / "build", image_url)
         store = app.state.store = Store(db_url or database_url())
         try:
             await run_in_threadpool(store.migrate)
-            async with httpx.AsyncClient(timeout=60) as client:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(30, connect=10)) as client:
                 app.state.model = model or ChatModel(client)
                 yield
         finally:
@@ -76,19 +78,17 @@ def create_app(*, root=ROOT, model=None, db_url=None, image_url=local_url):
         return {"ok": True}
 
     @app.post("/api/chat")
-    async def chat(request: Request):
+    async def chat(turn=Depends(guarded_chat)):
         timing = Timing()
-        cid, message, content = await read_chat(request)
+        cid, existing, message, content = turn
         store = app.state.store
         history = []
         history_ids = set()
-        if cid:
+        if existing:
             history = await run_in_threadpool(store.history, cid)
             if not history:
                 raise HTTPException(404, "找不到这段对话。")
             history_ids = await run_in_threadpool(store.card_ids, cid)
-        else:
-            cid = str(uuid4())
         reply = ReplyFilter(message, history_ids, app.state.prompts.banned)
         mid = str(uuid4())
 
@@ -98,19 +98,23 @@ def create_app(*, root=ROOT, model=None, db_url=None, image_url=local_url):
             answer = []
             ok = False
             try:
-                async for name, data in guide(app.state.model, app.state.prompts, app.state.catalog,
-                                              history, content, reply, timing):
-                    if name == "delta":
-                        timing.delta(data["text"])
-                        answer.append(data["text"])
-                    if name == "cards":
-                        cards = data
-                    yield event(name, data)
+                events = guide(app.state.model, app.state.prompts, app.state.catalog,
+                               history, content, reply, timing)
+                async with asyncio.timeout(app.state.guard.timeout), aclosing(events):
+                    async for name, data in events:
+                        if name == "delta":
+                            timing.delta(data["text"])
+                            answer.append(data["text"])
+                        if name == "cards":
+                            cards = data
+                        yield event(name, data)
                 if cards is None:
                     raise ValueError("缺少结果")
                 await run_in_threadpool(store.save_turn, cid, mid, message, "".join(answer), cards)
                 ok = True
                 yield event("done", {"message_id": mid})
+            except (TimeoutError, httpx.TimeoutException):
+                yield event("error", {"message": "回答超时，请重试。"})
             except Exception:
                 # 模型和数据库异常可能含请求内容或凭据，不转发异常正文。
                 yield event("error", {"message": "这次搭配没能完成，请稍后重试。"})
