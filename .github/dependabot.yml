@@ -1,0 +1,18 @@
+# 依赖更新 PR 按普通 PR 走审查（AGENTS.md 第 5 节），合并仍由用户。
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /app/server
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+  - package-ecosystem: npm
+    directory: /app/client
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
