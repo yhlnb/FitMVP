@@ -351,3 +351,9 @@
 
 ## [2026-12-12] lint | 发现 0 项（err=0, warn=0）
 - 总计 802 张（可用 388 · 待审 0），错误 0 项，警告 0 项
+
+## [2026-12-19] retail-probe | 29 个海淘零售站可采性探测（FitMVP #36）
+- 命令：python -m src.pipeline.retail_probe；结果 data/retail_probe.json；报告 wiki/sources/retail-sites.md
+- 可采性 5/5：SSENSE、Moda Operandi、HBX、END.、Antonioli、TheDoubleF、LN-CC、Slam Jam、DSM、Lane Crawford、Selfridges、The Outnet、Shopbop
+- 价格要 JS 渲染：Mytheresa、Nordstrom；首页 403 或超时：其余 14 个
+- 推荐首批：SSENSE、LN-CC、Antonioli、HBX、END. Clothing（待用户拍板）

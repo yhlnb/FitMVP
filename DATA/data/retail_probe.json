@@ -1,0 +1,2486 @@
+[
+  {
+    "slug": "ssense",
+    "name": "SSENSE",
+    "category": "platform",
+    "base_url": "https://www.ssense.com/en-us",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "sitemaps": [
+        "https://www.ssense.com/sitemap.xml",
+        "https://www.ssense.com/sitemap_image.xml",
+        "https://www.ssense.com/sitemap_cn.xml",
+        "https://www.ssense.com/sitemap_cn_image.xml",
+        "https://www.ssense.com/sitemap_kr.xml",
+        "https://www.ssense.com/sitemap_kr_image.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 531182
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.ssense.com/sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 10
+        },
+        {
+          "url": "https://www.ssense.com/sitemap_products_list_0.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": true,
+          "locs": 2031
+        },
+        {
+          "url": "https://www.ssense.com/sitemap_designers_list_0.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1804
+        }
+      ],
+      "product_urls_found": 15
+    },
+    "products": [
+      {
+        "url": "https://www.ssense.com/en-us/women/product/pushbutton/green-polyester-shorts/9754551",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "235",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "Pushbutton",
+        "has_next_data": false,
+        "title": "Green Polyester Shorts",
+        "has_image": true
+      },
+      {
+        "url": "https://www.ssense.com/en-us/women/product/colleen-allen/ssense-exclusive-bridal-capsule-silk-bustle-maxi-skirt/17691231",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "638",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "COLLEEN ALLEN",
+        "has_next_data": false,
+        "title": "SSENSE Exclusive Bridal Capsule Silk Bustle Maxi Skirt",
+        "has_image": true
+      },
+      {
+        "url": "https://www.ssense.com/en-us/women/product/hereu/brown-tilla-shearling-loafers/19556341",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "387",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "HEREU",
+        "has_next_data": false,
+        "title": "Brown Tilla Shearling Loafers",
+        "has_image": true
+      }
+    ],
+    "bot_vendors": [
+      "cloudflare"
+    ],
+    "library_brands_seen": [
+      "auralee",
+      "drakes",
+      "jil_sander",
+      "lemaire",
+      "mfpen",
+      "noah",
+      "our_legacy",
+      "prada",
+      "ralph_lauren",
+      "studio_nicholson",
+      "sunflower",
+      "yoke"
+    ],
+    "requests": 8,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": true,
+      "product_pages_sampled": 3,
+      "product_pages_ok": 3,
+      "price_in_html": "3/3",
+      "price_sources": [
+        "jsonld"
+      ],
+      "structure_stable": true,
+      "library_brand_hits": 12,
+      "crawlability_score": 5
+    }
+  },
+  {
+    "slug": "mytheresa",
+    "name": "Mytheresa",
+    "category": "platform",
+    "base_url": "https://www.mytheresa.com/us/en",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "sitemaps": [
+        "https://www.mytheresa.com/sitemap.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 1475236
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.mytheresa.com/sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 235
+        },
+        {
+          "url": "https://www.mytheresa.com/sitemaps/US_en_Part1.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": true,
+          "locs": 48337
+        },
+        {
+          "url": "https://www.mytheresa.com/sitemaps/en_designer_bio_part_1.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1011
+        }
+      ],
+      "product_urls_found": 15
+    },
+    "products": [
+      {
+        "url": "https://www.mytheresa.com/us/en/women/velvet-lilith-cotton-t-shirt-white-p00143513",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": false,
+        "price": null,
+        "currency": null,
+        "price_source": null,
+        "brand": null,
+        "has_next_data": false,
+        "title": "",
+        "has_image": false
+      },
+      {
+        "url": "https://www.mytheresa.com/us/en/kids/gucci-kids-leather-belt-black-p00372335",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": false,
+        "price": null,
+        "currency": null,
+        "price_source": null,
+        "brand": null,
+        "has_next_data": false,
+        "title": "",
+        "has_image": false
+      },
+      {
+        "url": "https://www.mytheresa.com/us/en/life/bottega-veneta-intrecciato-leather-iphone-x-xs-case-black-p00434662",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": false,
+        "price": null,
+        "currency": null,
+        "price_source": null,
+        "brand": null,
+        "has_next_data": false,
+        "title": "",
+        "has_image": false
+      }
+    ],
+    "bot_vendors": [
+      "akamai"
+    ],
+    "library_brands_seen": [
+      "auralee",
+      "jil_sander",
+      "lemaire",
+      "noah",
+      "our_legacy",
+      "prada",
+      "ralph_lauren",
+      "studio_nicholson",
+      "sunflower"
+    ],
+    "requests": 8,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": true,
+      "product_pages_sampled": 3,
+      "product_pages_ok": 3,
+      "price_in_html": "0/3",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 9,
+      "crawlability_score": 3
+    }
+  },
+  {
+    "slug": "net_a_porter",
+    "name": "Net-a-Porter",
+    "category": "platform",
+    "base_url": "https://www.net-a-porter.com/en-us/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 403
+    },
+    "home": {
+      "status": 403,
+      "blocked": "http_403",
+      "bytes": 396
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.net-a-porter.com/sitemap.xml",
+          "status": 403,
+          "blocked": "http_403",
+          "truncated": false
+        }
+      ],
+      "product_urls_found": 0
+    },
+    "products": [],
+    "bot_vendors": [],
+    "library_brands_seen": [],
+    "requests": 3,
+    "summary": {
+      "robots_reachable": false,
+      "robots_allow_products": false,
+      "home_ok": false,
+      "product_pages_sampled": 0,
+      "product_pages_ok": 0,
+      "price_in_html": "0/0",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 0,
+      "crawlability_score": 0
+    }
+  },
+  {
+    "slug": "mr_porter",
+    "name": "Mr Porter",
+    "category": "platform",
+    "base_url": "https://www.mrporter.com/en-us/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 403
+    },
+    "home": {
+      "status": 403,
+      "blocked": "http_403",
+      "bytes": 384
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.mrporter.com/sitemap.xml",
+          "status": 403,
+          "blocked": "http_403",
+          "truncated": false
+        }
+      ],
+      "product_urls_found": 0
+    },
+    "products": [],
+    "bot_vendors": [],
+    "library_brands_seen": [],
+    "requests": 3,
+    "summary": {
+      "robots_reachable": false,
+      "robots_allow_products": false,
+      "home_ok": false,
+      "product_pages_sampled": 0,
+      "product_pages_ok": 0,
+      "price_in_html": "0/0",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 0,
+      "crawlability_score": 0
+    }
+  },
+  {
+    "slug": "luisaviaroma",
+    "name": "LuisaViaRoma",
+    "category": "platform",
+    "base_url": "https://www.luisaviaroma.com/en-us/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "sitemaps": [
+        "https://www.luisaviaroma.com/storage/seo/sitemap/sitemapindex-it1.xml",
+        "https://www.luisaviaroma.com/storage/seo/sitemap/sitemapindexbrand-it1.xml",
+        "https://www.luisaviaroma.com/storage/seo/sitemap/sitemapindex-en1.xml",
+        "https://www.luisaviaroma.com/storage/seo/sitemap/sitemapindexbrand-en1.xml",
+        "https://www.luisaviaroma.com/storage/seo/sitemap/sitemapindex-fr1.xml",
+        "https://www.luisaviaroma.com/storage/seo/sitemap/sitemapindexbrand-fr1.xml",
+        "https://www.luisaviaroma.com/storage/seo/sitemap/sitemapindex-es1.xml",
+        "https://www.luisaviaroma.com/storage/seo/sitemap/sitemapindexbrand-es1.xml",
+        "https://www.luisaviaroma.com/storage/seo/sitemap/sitemapindex-de1.xml",
+        "https://www.luisaviaroma.com/storage/seo/sitemap/sitemapindexbrand-de1.xml",
+        "https://www.luisaviaroma.com/storage/seo/sitemap/sitemapindex-zh1.xml",
+        "https://www.luisaviaroma.com/storage/seo/sitemap/sitemapindexbrand-zh1.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 403,
+      "blocked": "http_403",
+      "bytes": 5773
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.luisaviaroma.com/storage/seo/sitemap/sitemapindex-it1.xml",
+          "status": 403,
+          "blocked": "http_403",
+          "truncated": false
+        },
+        {
+          "url": "https://www.luisaviaroma.com/storage/seo/sitemap/sitemapindexbrand-it1.xml",
+          "status": 403,
+          "blocked": "http_403",
+          "truncated": false
+        }
+      ],
+      "product_urls_found": 0
+    },
+    "products": [],
+    "bot_vendors": [
+      "cloudflare"
+    ],
+    "library_brands_seen": [],
+    "requests": 4,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": false,
+      "home_ok": false,
+      "product_pages_sampled": 0,
+      "product_pages_ok": 0,
+      "price_in_html": "0/0",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 0,
+      "crawlability_score": 0
+    }
+  },
+  {
+    "slug": "cettire",
+    "name": "Cettire",
+    "category": "platform",
+    "base_url": "https://www.cettire.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "sitemaps": [
+        "https://www.cettire.com/sitemap.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 403,
+      "blocked": "http_403",
+      "bytes": 771
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.cettire.com/sitemap.xml",
+          "status": 403,
+          "blocked": "http_403",
+          "truncated": false
+        }
+      ],
+      "product_urls_found": 0
+    },
+    "products": [],
+    "bot_vendors": [
+      "datadome",
+      "forter"
+    ],
+    "library_brands_seen": [],
+    "requests": 3,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": false,
+      "home_ok": false,
+      "product_pages_sampled": 0,
+      "product_pages_ok": 0,
+      "price_in_html": "0/0",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 0,
+      "crawlability_score": 0
+    }
+  },
+  {
+    "slug": "fwrd",
+    "name": "FWRD",
+    "category": "platform",
+    "base_url": "https://www.fwrd.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": "error:ReadTimeout"
+    },
+    "home": {
+      "status": null,
+      "blocked": "error:RemoteProtocolError",
+      "bytes": 0
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.fwrd.com/sitemap.xml",
+          "status": null,
+          "blocked": "error:ReadTimeout",
+          "truncated": false
+        }
+      ],
+      "product_urls_found": 0
+    },
+    "products": [],
+    "bot_vendors": [],
+    "library_brands_seen": [],
+    "requests": 3,
+    "summary": {
+      "robots_reachable": false,
+      "robots_allow_products": false,
+      "home_ok": false,
+      "product_pages_sampled": 0,
+      "product_pages_ok": 0,
+      "price_in_html": "0/0",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 0,
+      "crawlability_score": 0
+    }
+  },
+  {
+    "slug": "moda_operandi",
+    "name": "Moda Operandi",
+    "category": "platform",
+    "base_url": "https://www.modaoperandi.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "sitemaps": [
+        "https://www.modaoperandi.com/sitemap_index.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 580272
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.modaoperandi.com/sitemap_index.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 5
+        },
+        {
+          "url": "https://www.modaoperandi.com/sitemap_new_products.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1000
+        },
+        {
+          "url": "https://www.modaoperandi.com/sitemap_designers.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1793
+        }
+      ],
+      "product_urls_found": 15
+    },
+    "products": [
+      {
+        "url": "https://www.modaoperandi.com/women/p/naeem-khan/crystal-embellished-caftan-maxi-dress/784984",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "4995.00",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "Naeem Khan",
+        "has_next_data": false,
+        "title": "Crystal-Embellished Caftan Maxi Dress",
+        "has_image": true
+      },
+      {
+        "url": "https://www.modaoperandi.com/home/p/carl-friedrik/the-packing-cubes/778688",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "95.00",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "Carl Friedrik",
+        "has_next_data": false,
+        "title": "The Packing Cubes",
+        "has_image": true
+      },
+      {
+        "url": "https://www.modaoperandi.com/women/p/oscar-de-la-renta/rose-stud-earrings/784706",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "480.00",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "Oscar de la Renta",
+        "has_next_data": false,
+        "title": "Rose Stud Earrings",
+        "has_image": true
+      }
+    ],
+    "bot_vendors": [],
+    "library_brands_seen": [
+      "noah",
+      "prada",
+      "ralph_lauren",
+      "yoke"
+    ],
+    "requests": 8,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": true,
+      "product_pages_sampled": 3,
+      "product_pages_ok": 3,
+      "price_in_html": "3/3",
+      "price_sources": [
+        "jsonld"
+      ],
+      "structure_stable": true,
+      "library_brand_hits": 4,
+      "crawlability_score": 5
+    }
+  },
+  {
+    "slug": "24s",
+    "name": "24S",
+    "category": "platform",
+    "base_url": "https://www.24s.com/en-us/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 403
+    },
+    "home": {
+      "status": 403,
+      "blocked": "http_403",
+      "bytes": 379
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.24s.com/sitemap.xml",
+          "status": 403,
+          "blocked": "http_403",
+          "truncated": false
+        }
+      ],
+      "product_urls_found": 0
+    },
+    "products": [],
+    "bot_vendors": [
+      "akamai"
+    ],
+    "library_brands_seen": [],
+    "requests": 3,
+    "summary": {
+      "robots_reachable": false,
+      "robots_allow_products": false,
+      "home_ok": false,
+      "product_pages_sampled": 0,
+      "product_pages_ok": 0,
+      "price_in_html": "0/0",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 0,
+      "crawlability_score": 0
+    }
+  },
+  {
+    "slug": "hbx",
+    "name": "HBX",
+    "category": "platform",
+    "base_url": "https://hbx.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "sitemaps": [
+        "https://hbx.com/s3/feed/sitemap.xml",
+        "https://hbx.com/s3/feed/product-sitemap.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 747444
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://hbx.com/s3/feed/sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1018
+        },
+        {
+          "url": "https://hbx.com/s3/feed/product-sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1
+        },
+        {
+          "url": "https://hbx.com/s3/feed/product-sitemap-1.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 10636
+        }
+      ],
+      "product_urls_found": 15
+    },
+    "products": [
+      {
+        "url": "https://hbx.com/men/brands/nike/air-zoom-lwp-16",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": false,
+        "price": "55",
+        "currency": null,
+        "price_source": "microdata",
+        "brand": null,
+        "has_next_data": false,
+        "title": "Nike Air Zoom LWP '16 - Retro grey sneakers with Zoom Air comfort | HBX - Globally Curated",
+        "has_image": true
+      },
+      {
+        "url": "https://hbx.com/women/brands/nensi-dojaka/front-key-hole-floor-length-dress-chocolate",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": false,
+        "price": "305",
+        "currency": null,
+        "price_source": "microdata",
+        "brand": null,
+        "has_next_data": false,
+        "title": "Nensi Dojaka - Front Key-Hole Floor Length Dress | HBX - Globally Curated Fashion and Life",
+        "has_image": true
+      },
+      {
+        "url": "https://hbx.com/men/brands/entire-studios/heavy-hood-3",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": false,
+        "price": "70",
+        "currency": null,
+        "price_source": "microdata",
+        "brand": null,
+        "has_next_data": false,
+        "title": "Entire Studios HEAVY HOOD - Vintage washed organic cotton fleece hoodie in washed black. |",
+        "has_image": true
+      }
+    ],
+    "bot_vendors": [],
+    "library_brands_seen": [
+      "jil_sander",
+      "lemaire",
+      "noah",
+      "our_legacy",
+      "prada",
+      "sunflower",
+      "yoke"
+    ],
+    "requests": 8,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": true,
+      "product_pages_sampled": 3,
+      "product_pages_ok": 3,
+      "price_in_html": "3/3",
+      "price_sources": [
+        "microdata"
+      ],
+      "structure_stable": true,
+      "library_brand_hits": 7,
+      "crawlability_score": 5
+    }
+  },
+  {
+    "slug": "end_clothing",
+    "name": "END. Clothing",
+    "category": "boutique",
+    "base_url": "https://www.endclothing.com/us",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "sitemaps": [
+        "https://www.endclothing.com/sitemap.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 1105687
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.endclothing.com/sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 508
+        },
+        {
+          "url": "https://www.endclothing.com/sitemap_agentic_discovery.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1
+        },
+        {
+          "url": "https://www.endclothing.com/sitemap_products_1.xml?from=11015752450386&amp;to=11100088435026",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 993
+        }
+      ],
+      "product_urls_found": 15
+    },
+    "products": [
+      {
+        "url": "https://www.endclothing.com/products/end-gift-card-gb",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "50.00",
+        "currency": "GBP",
+        "price_source": "jsonld",
+        "brand": "END. LABEL",
+        "has_next_data": false,
+        "title": "END. Gift Card",
+        "has_image": true
+      },
+      {
+        "url": "https://www.endclothing.com/products/carhartt-wip-cooler-bag-i034760-hzxx",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "77.00",
+        "currency": "GBP",
+        "price_source": "jsonld",
+        "brand": "Carhartt WIP",
+        "has_next_data": false,
+        "title": "Carhartt WIP Cooler Bag",
+        "has_image": true
+      },
+      {
+        "url": "https://www.endclothing.com/products/adidas-adicolour-bag-kd7851",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "29.00",
+        "currency": "GBP",
+        "price_source": "jsonld",
+        "brand": "adidas",
+        "has_next_data": false,
+        "title": "adidas Adicolour Bag",
+        "has_image": true
+      }
+    ],
+    "bot_vendors": [
+      "cloudflare"
+    ],
+    "library_brands_seen": [
+      "auralee",
+      "drakes",
+      "jil_sander",
+      "our_legacy",
+      "prada",
+      "studio_nicholson"
+    ],
+    "requests": 8,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": true,
+      "product_pages_sampled": 3,
+      "product_pages_ok": 3,
+      "price_in_html": "3/3",
+      "price_sources": [
+        "jsonld"
+      ],
+      "structure_stable": true,
+      "library_brand_hits": 6,
+      "crawlability_score": 5
+    }
+  },
+  {
+    "slug": "antonioli",
+    "name": "Antonioli",
+    "category": "boutique",
+    "base_url": "https://www.antonioli.eu/en/US",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "host": "antonioli.eu",
+      "sitemaps": [
+        "https://antonioli.eu/sitemap.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 1563138,
+      "final_host": "antonioli.eu"
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://antonioli.eu/sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1596
+        },
+        {
+          "url": "https://antonioli.eu/sitemap_agentic_discovery.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1
+        },
+        {
+          "url": "https://antonioli.eu/sitemap_products_1.xml?from=7426981134514&amp;to=10128621928790",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1013
+        }
+      ],
+      "product_urls_found": 15
+    },
+    "products": [
+      {
+        "url": "https://antonioli.eu/products/man-ann-demeulemeester-shoes-boots-2102ma07365-099",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "555.0",
+        "currency": "EUR",
+        "price_source": "jsonld",
+        "brand": "ANN DEMEULEMEESTER",
+        "has_next_data": false,
+        "title": "ANN DEMEULEMEESTER STIVALI NERI UOMO ",
+        "has_image": true
+      },
+      {
+        "url": "https://antonioli.eu/products/unisex-bless-accessories-home-lifestyle-multiplugbangles-black",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "455.0",
+        "currency": "EUR",
+        "price_source": "jsonld",
+        "brand": "BLESS",
+        "has_next_data": false,
+        "title": "Bangles Mulitplug",
+        "has_image": true
+      },
+      {
+        "url": "https://antonioli.eu/products/man-kvadrat-raf-simons-accessories-home-lifestyle-520063-1062-extra-large",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "600.0",
+        "currency": "EUR",
+        "price_source": "jsonld",
+        "brand": "KVADRAT/ RAF SIMONS",
+        "has_next_data": false,
+        "title": "Extra Large Bathrobe",
+        "has_image": true
+      }
+    ],
+    "bot_vendors": [
+      "cloudflare"
+    ],
+    "library_brands_seen": [
+      "jil_sander",
+      "lemaire",
+      "our_legacy",
+      "prada",
+      "ralph_lauren",
+      "studio_nicholson",
+      "sunflower"
+    ],
+    "requests": 9,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": true,
+      "product_pages_sampled": 3,
+      "product_pages_ok": 3,
+      "price_in_html": "3/3",
+      "price_sources": [
+        "jsonld"
+      ],
+      "structure_stable": true,
+      "library_brand_hits": 7,
+      "crawlability_score": 5
+    }
+  },
+  {
+    "slug": "thedoublef",
+    "name": "TheDoubleF",
+    "category": "boutique",
+    "base_url": "https://www.thedoublef.com/us_en/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "sitemaps": [
+        "https://www.thedoublef.com/sitemap.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 757336
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.thedoublef.com/sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 562
+        },
+        {
+          "url": "https://www.thedoublef.com/sitemap_agentic_discovery.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1
+        },
+        {
+          "url": "https://www.thedoublef.com/sitemap_products_1.xml?from=7806337613902&amp;to=7809544454222",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 794
+        }
+      ],
+      "product_urls_found": 15
+    },
+    "products": [
+      {
+        "url": "https://www.thedoublef.com/products/pink-long-draped-skirt-dries-van-noten-0108109067-p-drvno-313",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "218.75",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "DRIES VAN NOTEN",
+        "has_next_data": false,
+        "title": "Pink long draped skirt",
+        "has_image": true
+      },
+      {
+        "url": "https://www.thedoublef.com/products/shorts-yellow-orange-red-striped-mini-rodini-2463011800co-q-miro-mu",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "53.0",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "MINI RODINI",
+        "has_next_data": false,
+        "title": "Shorts yellow/orange/red striped",
+        "has_image": true
+      },
+      {
+        "url": "https://www.thedoublef.com/products/two-pairs-of-socks-with-panda-and-cat-motif-mini-rodini-2576012400co-r-miro-mu",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "24.0",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "MINI RODINI",
+        "has_next_data": false,
+        "title": "Two pairs of socks with panda and cat motif",
+        "has_image": true
+      }
+    ],
+    "bot_vendors": [
+      "cloudflare"
+    ],
+    "library_brands_seen": [
+      "auralee",
+      "lemaire",
+      "our_legacy",
+      "ralph_lauren",
+      "sefr"
+    ],
+    "requests": 8,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": true,
+      "product_pages_sampled": 3,
+      "product_pages_ok": 3,
+      "price_in_html": "3/3",
+      "price_sources": [
+        "jsonld"
+      ],
+      "structure_stable": true,
+      "library_brand_hits": 5,
+      "crawlability_score": 5
+    }
+  },
+  {
+    "slug": "ln_cc",
+    "name": "LN-CC",
+    "category": "boutique",
+    "base_url": "https://www.ln-cc.com/en/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "sitemaps": [
+        "https://www.ln-cc.com/sitemap_index.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-category_0.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-product_0.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-product_1.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-product_2.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-product_3.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-product_4.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-product_5.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-product_6.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-product_7.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-product_8.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-product_9.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-product_10.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-product_11.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-product_12.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-product_13.xml",
+        "https://www.ln-cc.com/ko-kr/sitemap-product_14.xml",
+        "https://www.ln-cc.com/zh-cn/sitemap-category_0.xml",
+        "https://www.ln-cc.com/zh-cn/sitemap-product_0.xml",
+        "https://www.ln-cc.com/zh-cn/sitemap-product_1.xml",
+        "https://www.ln-cc.com/zh-cn/sitemap-product_2.xml",
+        "https://www.ln-cc.com/zh-cn/sitemap-product_3.xml",
+        "https://www.ln-cc.com/zh-cn/sitemap-product_4.xml",
+        "https://www.ln-cc.com/zh-cn/sitemap-product_5.xml",
+        "https://www.ln-cc.com/zh-cn/sitemap-product_6.xml",
+        "https://www.ln-cc.com/zh-cn/sitemap-product_7.xml",
+        "https://www.ln-cc.com/zh-cn/sitemap-product_8.xml",
+        "https://www.ln-cc.com/zh-cn/sitemap-product_9.xml",
+        "https://www.ln-cc.com/zh-cn/sitemap-product_10.xml",
+        "https://www.ln-cc.com/zh-cn/sitemap-product_11.xml",
+        "https://www.ln-cc.com/zh-cn/sitemap-product_12.xml",
+        "https://www.ln-cc.com/zh-cn/sitemap-product_13.xml",
+        "https://www.ln-cc.com/zh-hk/sitemap-category_0.xml",
+        "https://www.ln-cc.com/zh-hk/sitemap-product_0.xml",
+        "https://www.ln-cc.com/zh-hk/sitemap-product_1.xml",
+        "https://www.ln-cc.com/zh-hk/sitemap-product_2.xml",
+        "https://www.ln-cc.com/zh-hk/sitemap-product_3.xml",
+        "https://www.ln-cc.com/zh-hk/sitemap-product_4.xml",
+        "https://www.ln-cc.com/zh-hk/sitemap-product_5.xml",
+        "https://www.ln-cc.com/zh-hk/sitemap-product_6.xml",
+        "https://www.ln-cc.com/zh-hk/sitemap-product_7.xml",
+        "https://www.ln-cc.com/zh-hk/sitemap-product_8.xml",
+        "https://www.ln-cc.com/zh-hk/sitemap-product_9.xml",
+        "https://www.ln-cc.com/zh-hk/sitemap-product_10.xml",
+        "https://www.ln-cc.com/zh-hk/sitemap-product_11.xml",
+        "https://www.ln-cc.com/zh-hk/sitemap-product_12.xml",
+        "https://www.ln-cc.com/zh-hk/sitemap-product_13.xml",
+        "https://www.ln-cc.com/zh-tw/sitemap-category_0.xml",
+        "https://www.ln-cc.com/zh-tw/sitemap-product_0.xml",
+        "https://www.ln-cc.com/zh-tw/sitemap-product_1.xml",
+        "https://www.ln-cc.com/zh-tw/sitemap-product_2.xml",
+        "https://www.ln-cc.com/zh-tw/sitemap-product_3.xml",
+        "https://www.ln-cc.com/zh-tw/sitemap-product_4.xml",
+        "https://www.ln-cc.com/zh-tw/sitemap-product_5.xml",
+        "https://www.ln-cc.com/zh-tw/sitemap-product_6.xml",
+        "https://www.ln-cc.com/zh-tw/sitemap-product_7.xml",
+        "https://www.ln-cc.com/zh-tw/sitemap-product_8.xml",
+        "https://www.ln-cc.com/zh-tw/sitemap-product_9.xml",
+        "https://www.ln-cc.com/zh-tw/sitemap-product_10.xml",
+        "https://www.ln-cc.com/zh-tw/sitemap-product_11.xml",
+        "https://www.ln-cc.com/zh-tw/sitemap-product_12.xml",
+        "https://www.ln-cc.com/zh-tw/sitemap-product_13.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 1167855
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.ln-cc.com/sitemap_index.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 586
+        },
+        {
+          "url": "https://www.ln-cc.com/sitemap_0.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1
+        },
+        {
+          "url": "https://www.ln-cc.com/de-at/sitemap-page_0.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 11
+        },
+        {
+          "url": "https://www.ln-cc.com/de-ch/sitemap-page_0.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 11
+        },
+        {
+          "url": "https://www.ln-cc.com/de-de/sitemap-page_0.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 11
+        }
+      ],
+      "product_urls_found": 0,
+      "product_sample_source": "home_links"
+    },
+    "products": [
+      {
+        "url": "https://www.ln-cc.com/en-us/sal0365037pin.html",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "205.00",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "Salomon",
+        "has_next_data": false,
+        "title": "XT-EVO Sneakers",
+        "has_image": true
+      }
+    ],
+    "bot_vendors": [
+      "cloudflare"
+    ],
+    "library_brands_seen": [
+      "jil_sander",
+      "lemaire",
+      "margaret_howell",
+      "mfpen",
+      "noah",
+      "our_legacy",
+      "prada",
+      "ssstein",
+      "studio_nicholson"
+    ],
+    "requests": 8,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": true,
+      "product_pages_sampled": 1,
+      "product_pages_ok": 1,
+      "price_in_html": "1/1",
+      "price_sources": [
+        "jsonld"
+      ],
+      "structure_stable": true,
+      "library_brand_hits": 9,
+      "crawlability_score": 5
+    }
+  },
+  {
+    "slug": "slam_jam",
+    "name": "Slam Jam",
+    "category": "boutique",
+    "base_url": "https://www.slamjam.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "host": "slamjam.com",
+      "sitemaps": [
+        "https://slamjam.com/sitemap.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 1446060,
+      "final_host": "slamjam.com"
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://slamjam.com/sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 169
+        },
+        {
+          "url": "https://slamjam.com/sitemap_agentic_discovery.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1
+        },
+        {
+          "url": "https://slamjam.com/sitemap_products_1.xml?from=6957583073464&amp;to=8966644236493",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1001
+        }
+      ],
+      "product_urls_found": 15
+    },
+    "products": [
+      {
+        "url": "https://slamjam.com/products/digital-gift-card",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "25.0",
+        "currency": "EUR",
+        "price_source": "jsonld",
+        "brand": "Slam Jam",
+        "has_next_data": false,
+        "title": "Digital Gift Card",
+        "has_image": true
+      },
+      {
+        "url": "https://slamjam.com/products/slam-jam-clothing-devo-reverse-evolution-track-top-grey-j232968",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "120.0",
+        "currency": "EUR",
+        "price_source": "jsonld",
+        "brand": "Slam Jam",
+        "has_next_data": false,
+        "title": "Devo Reverse Evolution Track Top Grey",
+        "has_image": true
+      },
+      {
+        "url": "https://slamjam.com/products/mister-green-clothing-n-1-hoodie-grey-j250473",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "78.0",
+        "currency": "EUR",
+        "price_source": "jsonld",
+        "brand": "Mister Green",
+        "has_next_data": false,
+        "title": "N°1 Hooded Sweatshirt Grey",
+        "has_image": true
+      }
+    ],
+    "bot_vendors": [
+      "cloudflare"
+    ],
+    "library_brands_seen": [
+      "jil_sander",
+      "noah",
+      "our_legacy",
+      "prada"
+    ],
+    "requests": 9,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": true,
+      "product_pages_sampled": 3,
+      "product_pages_ok": 3,
+      "price_in_html": "3/3",
+      "price_sources": [
+        "jsonld"
+      ],
+      "structure_stable": true,
+      "library_brand_hits": 4,
+      "crawlability_score": 5
+    }
+  },
+  {
+    "slug": "dover_street_market",
+    "name": "Dover Street Market",
+    "category": "boutique",
+    "base_url": "https://shop.doverstreetmarket.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "sitemaps": [
+        "https://shop.doverstreetmarket.com/sitemap.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 623331
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://shop.doverstreetmarket.com/sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 19
+        },
+        {
+          "url": "https://shop.doverstreetmarket.com/sitemap_agentic_discovery.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1
+        },
+        {
+          "url": "https://shop.doverstreetmarket.com/sitemap_products_1.xml?from=6216894120092&amp;to=7152473211142",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1001
+        }
+      ],
+      "product_urls_found": 15
+    },
+    "products": [
+      {
+        "url": "https://shop.doverstreetmarket.com/products/eau-de-parfum-50ml-natural-spray",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "90.0",
+        "currency": "GBP",
+        "price_source": "jsonld",
+        "brand": "CDG Parfum",
+        "has_next_data": false,
+        "title": "CDG Parfum - Eau de Parfum - (50ml)",
+        "has_image": true
+      },
+      {
+        "url": "https://shop.doverstreetmarket.com/products/play-t-shirt-white",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "75.0",
+        "currency": "GBP",
+        "price_source": "jsonld",
+        "brand": "Play",
+        "has_next_data": false,
+        "title": "Play - T-Shirt - (White)",
+        "has_image": true
+      },
+      {
+        "url": "https://shop.doverstreetmarket.com/products/cdg-wallet-embossed-logotype-brown-sa0110el",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "171.0",
+        "currency": "GBP",
+        "price_source": "jsonld",
+        "brand": "CDG Wallet",
+        "has_next_data": false,
+        "title": "CDG Wallet - Embossed Logo Wallet - (Brown SA0110EL)",
+        "has_image": true
+      }
+    ],
+    "bot_vendors": [
+      "cloudflare"
+    ],
+    "library_brands_seen": [
+      "auralee",
+      "lemaire",
+      "mfpen",
+      "our_legacy",
+      "prada"
+    ],
+    "requests": 8,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": true,
+      "product_pages_sampled": 3,
+      "product_pages_ok": 3,
+      "price_in_html": "3/3",
+      "price_sources": [
+        "jsonld"
+      ],
+      "structure_stable": true,
+      "library_brand_hits": 5,
+      "crawlability_score": 5
+    }
+  },
+  {
+    "slug": "lane_crawford",
+    "name": "Lane Crawford",
+    "category": "boutique",
+    "base_url": "https://www.lanecrawford.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "sitemaps": [
+        "https://www.lanecrawford.com/sitemap.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 253729
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.lanecrawford.com/sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 22162
+        }
+      ],
+      "product_urls_found": 15
+    },
+    "products": [
+      {
+        "url": "http://www.lanecrawford.com/product/la-mer/the-brilliance-white-lotion/_/OYO265/product.lc",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": false,
+        "price": "930.0",
+        "currency": "HKD",
+        "price_source": "meta",
+        "brand": null,
+        "has_next_data": false,
+        "title": "LA MER | The Brilliance White Lotion 200ml | Beauty | Lane Crawford - Shop Designer Brands",
+        "has_image": true
+      },
+      {
+        "url": "http://www.lanecrawford.com/product/bamford-watch-department/audemars-piguet-royal-oak-offshore-watch/_/AQA595/product.lc",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": false,
+        "price": "294000.0",
+        "currency": "HKD",
+        "price_source": "meta",
+        "brand": null,
+        "has_next_data": false,
+        "title": "BAMFORD WATCH DEPARTMENT | Audemars Piguet 'Royal Oak Offshore' watch | Women | Lane Crawf",
+        "has_image": true
+      },
+      {
+        "url": "http://www.lanecrawford.com/product/rag-bone/-depot-tech-cotton-jacket/_/VRB545/product.lc",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": false,
+        "price": "2635.0",
+        "currency": "HKD",
+        "price_source": "meta",
+        "brand": null,
+        "has_next_data": false,
+        "title": "RAG & BONE | 'Depot' tech cotton jacket | Men | Lane Crawford - Shop Designer Brands Onlin",
+        "has_image": true
+      }
+    ],
+    "bot_vendors": [],
+    "library_brands_seen": [
+      "lemaire",
+      "prada",
+      "ralph_lauren",
+      "sunflower",
+      "yoke"
+    ],
+    "requests": 6,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": true,
+      "product_pages_sampled": 3,
+      "product_pages_ok": 3,
+      "price_in_html": "3/3",
+      "price_sources": [
+        "meta"
+      ],
+      "structure_stable": true,
+      "library_brand_hits": 5,
+      "crawlability_score": 5
+    }
+  },
+  {
+    "slug": "selfridges",
+    "name": "Selfridges",
+    "category": "department",
+    "base_url": "https://www.selfridges.com/US/en/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "sitemaps": [
+        "https://www.selfridges.com/sitemap.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 955460
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.selfridges.com/sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 27
+        },
+        {
+          "url": "https://www.selfridges.com/sitemap_GB_en_1.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 0
+        },
+        {
+          "url": "https://www.selfridges.com/sitemap_GB_zh_1.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1001
+        },
+        {
+          "url": "https://www.selfridges.com/sitemap_US_en_1.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1001
+        },
+        {
+          "url": "https://www.selfridges.com/sitemap_HK_en_1.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1001
+        }
+      ],
+      "product_urls_found": 0,
+      "product_sample_source": "home_links"
+    },
+    "products": [
+      {
+        "url": "https://www.selfridges.com/US/en/product/the-north-face-leather-pack-1996-nuptse-leather-jacket_R04724842/",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "1310.00",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "THE NORTH FACE",
+        "has_next_data": false,
+        "title": "Leather Pack 1996 Nuptse Leather Jacket",
+        "has_image": true
+      },
+      {
+        "url": "https://www.selfridges.com/US/en/product/charlotte-chesnais-petit-round-trip-pave-18ct-yellow-gold-and-056ct-diamond-ring_R04748454/",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "8545.00",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "CHARLOTTE CHESNAIS",
+        "has_next_data": false,
+        "title": "Petit Round Trip Pavé 18ct Yellow-Gold and 0.56ct Diamond Ring",
+        "has_image": true
+      },
+      {
+        "url": "https://www.selfridges.com/US/en/product/selfridges-the-mask-library-bundle-worth-89_R04727163/",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "42.50",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "SELFRIDGES",
+        "has_next_data": false,
+        "title": "The Mask Library Bundle Worth £89",
+        "has_image": true
+      }
+    ],
+    "bot_vendors": [
+      "cloudflare"
+    ],
+    "library_brands_seen": [
+      "prada",
+      "ralph_lauren"
+    ],
+    "requests": 10,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": true,
+      "product_pages_sampled": 3,
+      "product_pages_ok": 3,
+      "price_in_html": "3/3",
+      "price_sources": [
+        "jsonld"
+      ],
+      "structure_stable": true,
+      "library_brand_hits": 2,
+      "crawlability_score": 5
+    }
+  },
+  {
+    "slug": "harrods",
+    "name": "Harrods",
+    "category": "department",
+    "base_url": "https://www.harrods.com/en-us/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 403
+    },
+    "home": {
+      "status": 403,
+      "blocked": "http_403",
+      "bytes": 807
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.harrods.com/sitemap.xml",
+          "status": 403,
+          "blocked": "http_403",
+          "truncated": false
+        }
+      ],
+      "product_urls_found": 0
+    },
+    "products": [],
+    "bot_vendors": [
+      "akamai"
+    ],
+    "library_brands_seen": [],
+    "requests": 3,
+    "summary": {
+      "robots_reachable": false,
+      "robots_allow_products": false,
+      "home_ok": false,
+      "product_pages_sampled": 0,
+      "product_pages_ok": 0,
+      "price_in_html": "0/0",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 0,
+      "crawlability_score": 0
+    }
+  },
+  {
+    "slug": "saks",
+    "name": "Saks Fifth Avenue",
+    "category": "department",
+    "base_url": "https://www.saksfifthavenue.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 403
+    },
+    "home": {
+      "status": 403,
+      "blocked": "http_403",
+      "bytes": 779
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.saksfifthavenue.com/sitemap.xml",
+          "status": 403,
+          "blocked": "http_403",
+          "truncated": false
+        }
+      ],
+      "product_urls_found": 0
+    },
+    "products": [],
+    "bot_vendors": [
+      "datadome"
+    ],
+    "library_brands_seen": [],
+    "requests": 3,
+    "summary": {
+      "robots_reachable": false,
+      "robots_allow_products": false,
+      "home_ok": false,
+      "product_pages_sampled": 0,
+      "product_pages_ok": 0,
+      "price_in_html": "0/0",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 0,
+      "crawlability_score": 0
+    }
+  },
+  {
+    "slug": "neiman_marcus",
+    "name": "Neiman Marcus",
+    "category": "department",
+    "base_url": "https://www.neimanmarcus.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 403
+    },
+    "home": {
+      "status": 403,
+      "blocked": "http_403",
+      "bytes": 776
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.neimanmarcus.com/sitemap.xml",
+          "status": 403,
+          "blocked": "http_403",
+          "truncated": false
+        }
+      ],
+      "product_urls_found": 0
+    },
+    "products": [],
+    "bot_vendors": [
+      "datadome"
+    ],
+    "library_brands_seen": [],
+    "requests": 3,
+    "summary": {
+      "robots_reachable": false,
+      "robots_allow_products": false,
+      "home_ok": false,
+      "product_pages_sampled": 0,
+      "product_pages_ok": 0,
+      "price_in_html": "0/0",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 0,
+      "crawlability_score": 0
+    }
+  },
+  {
+    "slug": "nordstrom",
+    "name": "Nordstrom",
+    "category": "department",
+    "base_url": "https://www.nordstrom.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "sitemaps": [
+        "https://www.nordstrom.com/sitemap.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 255980
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.nordstrom.com/sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 93
+        },
+        {
+          "url": "https://www.nordstrom.com/dse-ncom-sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 108
+        },
+        {
+          "url": "https://www.nordstrom.com/ncom-brand-sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 7598
+        },
+        {
+          "url": "https://www.nordstrom.com/product-sitemap-1.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 10000
+        }
+      ],
+      "product_urls_found": 15
+    },
+    "products": [
+      {
+        "url": "https://www.nordstrom.com/s/caprize-bronze-earrings/8557910",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": false,
+        "price": null,
+        "currency": null,
+        "price_source": null,
+        "brand": null,
+        "has_next_data": false,
+        "title": "",
+        "has_image": false
+      },
+      {
+        "url": "https://www.nordstrom.com/s/serpenti-forever-square-shoulder-bag-met/2493942",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": false,
+        "price": null,
+        "currency": null,
+        "price_source": null,
+        "brand": null,
+        "has_next_data": false,
+        "title": "",
+        "has_image": false
+      },
+      {
+        "url": "https://www.nordstrom.com/s/sheer-magic-sparkle-cotton-blend-crew-socks/6848114",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": false,
+        "price": null,
+        "currency": null,
+        "price_source": null,
+        "brand": null,
+        "has_next_data": false,
+        "title": "",
+        "has_image": false
+      }
+    ],
+    "bot_vendors": [],
+    "library_brands_seen": [
+      "aton",
+      "drakes",
+      "jil_sander",
+      "lemaire",
+      "noah",
+      "our_legacy",
+      "prada",
+      "ralph_lauren",
+      "sunflower",
+      "yoke"
+    ],
+    "requests": 9,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": true,
+      "product_pages_sampled": 3,
+      "product_pages_ok": 3,
+      "price_in_html": "0/3",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 10,
+      "crawlability_score": 3
+    }
+  },
+  {
+    "slug": "bergdorf_goodman",
+    "name": "Bergdorf Goodman",
+    "category": "department",
+    "base_url": "https://www.bergdorfgoodman.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 403
+    },
+    "home": {
+      "status": 403,
+      "blocked": "http_403",
+      "bytes": 779
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.bergdorfgoodman.com/sitemap.xml",
+          "status": 403,
+          "blocked": "http_403",
+          "truncated": false
+        }
+      ],
+      "product_urls_found": 0
+    },
+    "products": [],
+    "bot_vendors": [
+      "datadome"
+    ],
+    "library_brands_seen": [],
+    "requests": 3,
+    "summary": {
+      "robots_reachable": false,
+      "robots_allow_products": false,
+      "home_ok": false,
+      "product_pages_sampled": 0,
+      "product_pages_ok": 0,
+      "price_in_html": "0/0",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 0,
+      "crawlability_score": 0
+    }
+  },
+  {
+    "slug": "bloomingdales",
+    "name": "Bloomingdale's",
+    "category": "department",
+    "base_url": "https://www.bloomingdales.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 403
+    },
+    "home": {
+      "status": 403,
+      "blocked": "http_403",
+      "bytes": 12236
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.bloomingdales.com/sitemap.xml",
+          "status": 403,
+          "blocked": "http_403",
+          "truncated": false
+        }
+      ],
+      "product_urls_found": 0
+    },
+    "products": [],
+    "bot_vendors": [],
+    "library_brands_seen": [],
+    "requests": 3,
+    "summary": {
+      "robots_reachable": false,
+      "robots_allow_products": false,
+      "home_ok": false,
+      "product_pages_sampled": 0,
+      "product_pages_ok": 0,
+      "price_in_html": "0/0",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 0,
+      "crawlability_score": 0
+    }
+  },
+  {
+    "slug": "yoox",
+    "name": "YOOX",
+    "category": "off_price",
+    "base_url": "https://www.yoox.com/us/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": "error:ConnectError"
+    },
+    "home": {
+      "status": 403,
+      "blocked": "http_403",
+      "bytes": 373
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.yoox.com/sitemap.xml",
+          "status": 403,
+          "blocked": "http_403",
+          "truncated": false
+        }
+      ],
+      "product_urls_found": 0
+    },
+    "products": [],
+    "bot_vendors": [
+      "akamai"
+    ],
+    "library_brands_seen": [],
+    "requests": 3,
+    "summary": {
+      "robots_reachable": false,
+      "robots_allow_products": false,
+      "home_ok": false,
+      "product_pages_sampled": 0,
+      "product_pages_ok": 0,
+      "price_in_html": "0/0",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 0,
+      "crawlability_score": 0
+    }
+  },
+  {
+    "slug": "the_outnet",
+    "name": "The Outnet",
+    "category": "off_price",
+    "base_url": "https://www.theoutnet.com/en-us/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "host": "theoutnet.com",
+      "sitemaps": [
+        "https://theoutnet.com/sitemap.xml",
+        "https://theoutnet.com/sitemap.xml",
+        "https://theoutnet.com/sitemap.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 590946,
+      "final_host": "theoutnet.com"
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://theoutnet.com/sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 423
+        },
+        {
+          "url": "https://theoutnet.com/sitemap/products/1.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 94
+        },
+        {
+          "url": "https://theoutnet.com/sitemap/products/2.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 147
+        },
+        {
+          "url": "https://theoutnet.com/sitemap/products/3.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 124
+        }
+      ],
+      "product_urls_found": 45
+    },
+    "products": [
+      {
+        "url": "https://theoutnet.com/products/fringed-metallic-printed-linen-blend-gauze-scarf",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "345",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "Brunello Cucinelli",
+        "has_next_data": false,
+        "title": "Fringed metallic printed linen-blend gauze scarf",
+        "has_image": true
+      },
+      {
+        "url": "https://theoutnet.com/products/nanushka-okobor-mini-skirt-with-detachable-waist-tie",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "71",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "Nanushka",
+        "has_next_data": false,
+        "title": "Nanushka OKOBOR™ Mini Skirt with Detachable Waist Tie",
+        "has_image": true
+      },
+      {
+        "url": "https://theoutnet.com/products/rag-bone-lance-wool-and-linen-blend-twill-coat",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "250",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "Rag & Bone",
+        "has_next_data": false,
+        "title": "rag & bone Lance Wool and Linen-Blend Twill Coat",
+        "has_image": true
+      }
+    ],
+    "bot_vendors": [
+      "cloudflare"
+    ],
+    "library_brands_seen": [
+      "jil_sander"
+    ],
+    "requests": 10,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": true,
+      "product_pages_sampled": 3,
+      "product_pages_ok": 3,
+      "price_in_html": "3/3",
+      "price_sources": [
+        "jsonld"
+      ],
+      "structure_stable": true,
+      "library_brand_hits": 1,
+      "crawlability_score": 5
+    }
+  },
+  {
+    "slug": "shopbop",
+    "name": "Shopbop",
+    "category": "off_price",
+    "base_url": "https://www.shopbop.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "sitemaps": [
+        "https://www.shopbop.com/sitemap-index.xml"
+      ],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 684193
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.shopbop.com/sitemap-index.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 6
+        },
+        {
+          "url": "https://www.shopbop.com/sitemap.xml.gz",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 40885
+        },
+        {
+          "url": "https://www.shopbop.com/sitemap-shopbop-mens.xml.gz",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 8969
+        }
+      ],
+      "product_urls_found": 30
+    },
+    "products": [
+      {
+        "url": "https://www.shopbop.com/berlin-illesteva/vp/v=1/1512702685.htm",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "156",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "Illesteva",
+        "has_next_data": false,
+        "title": "Berlin Sunglasses",
+        "has_image": true
+      },
+      {
+        "url": "https://www.shopbop.com/marissa-dress-eywasouls-malibu/vp/v=1/1504229437.htm",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "365",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "Eywasouls Malibu",
+        "has_next_data": false,
+        "title": "Marissa Dress",
+        "has_image": true
+      },
+      {
+        "url": "https://www.shopbop.com/1991-loose-garment-dye-jeans/vp/v=1/1565646215.htm",
+        "robots_allowed": true,
+        "status": 200,
+        "blocked": null,
+        "jsonld_product": true,
+        "price": "148",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "Madewell",
+        "has_next_data": false,
+        "title": "1991 Loose Garment Dye Jeans",
+        "has_image": true
+      }
+    ],
+    "bot_vendors": [],
+    "library_brands_seen": [
+      "jil_sander",
+      "lemaire",
+      "noah",
+      "our_legacy",
+      "prada",
+      "ralph_lauren",
+      "sunflower",
+      "yoke"
+    ],
+    "requests": 8,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": true,
+      "product_pages_sampled": 3,
+      "product_pages_ok": 3,
+      "price_in_html": "3/3",
+      "price_sources": [
+        "jsonld"
+      ],
+      "structure_stable": true,
+      "library_brand_hits": 8,
+      "crawlability_score": 5
+    }
+  },
+  {
+    "slug": "gilt",
+    "name": "Gilt",
+    "category": "off_price",
+    "base_url": "https://www.gilt.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 403
+    },
+    "home": {
+      "status": 403,
+      "blocked": "http_403",
+      "bytes": 768
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.gilt.com/sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 3
+        },
+        {
+          "url": "https://www.gilt.com/sitemap_sections_gilt.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 8
+        },
+        {
+          "url": "https://www.gilt.com/sitemap_brands_gilt.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 3390
+        },
+        {
+          "url": "https://www.gilt.com/sitemap_catnav_gilt.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 256
+        }
+      ],
+      "product_urls_found": 0
+    },
+    "products": [],
+    "bot_vendors": [
+      "datadome"
+    ],
+    "library_brands_seen": [
+      "prada"
+    ],
+    "requests": 6,
+    "summary": {
+      "robots_reachable": false,
+      "robots_allow_products": false,
+      "home_ok": false,
+      "product_pages_sampled": 0,
+      "product_pages_ok": 0,
+      "price_in_html": "0/0",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 1,
+      "crawlability_score": 0
+    }
+  },
+  {
+    "slug": "saks_off_5th",
+    "name": "Saks OFF 5TH",
+    "category": "off_price",
+    "base_url": "https://www.saksoff5th.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200
+    },
+    "home": {
+      "status": 200,
+      "blocked": null,
+      "bytes": 2255
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.saksoff5th.com/sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 0
+        }
+      ],
+      "product_urls_found": 0,
+      "product_sample_source": "home_links"
+    },
+    "products": [],
+    "bot_vendors": [],
+    "library_brands_seen": [],
+    "requests": 3,
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": false,
+      "home_ok": true,
+      "product_pages_sampled": 0,
+      "product_pages_ok": 0,
+      "price_in_html": "0/0",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 0,
+      "crawlability_score": 1
+    }
+  }
+]

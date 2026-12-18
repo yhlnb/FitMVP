@@ -68,4 +68,8 @@ cd /Users/nemo/Documents/FitMVP/DATA
 
 # 4. 一键刷新各 Shopify 官网价格带并回写 wiki/brands/{slug}.md
 .venv/bin/python -m src.pipeline.fetch_prices --write
+
+# 5. 海淘零售站可采性探测（robots / 反爬 / 商品页价格），结果写 data/retail_probe.json，结论见 wiki/sources/retail-sites.md
+.venv/bin/python -m src.pipeline.retail_probe            # 全部 29 站
+.venv/bin/python -m src.pipeline.retail_probe --sites ssense end_clothing
 ```
