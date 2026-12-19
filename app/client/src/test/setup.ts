@@ -30,12 +30,5 @@ if (typeof HTMLDialogElement !== 'undefined') {
   }
 }
 
-if (!URL.createObjectURL) {
-  URL.createObjectURL = vi.fn(() => 'blob:mock-url');
-}
-if (!URL.revokeObjectURL) {
-  URL.revokeObjectURL = vi.fn();
-}
-
 // Silence jsdom's unimplemented canvas getContext warning
 HTMLCanvasElement.prototype.getContext = vi.fn(() => null);

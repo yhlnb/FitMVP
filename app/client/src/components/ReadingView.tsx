@@ -496,17 +496,11 @@ export function ReadingView({
       onFollowWarning(result.error);
       return;
     }
-    if (followImage) {
-      URL.revokeObjectURL(followImage.previewUrl);
-    }
     onFollowWarning(null);
     onFollowImageChange({ file, previewUrl: result.url });
   };
 
   const handleRemoveFollowImage = () => {
-    if (followImage) {
-      URL.revokeObjectURL(followImage.previewUrl);
-    }
     onFollowImageChange(null);
   };
 

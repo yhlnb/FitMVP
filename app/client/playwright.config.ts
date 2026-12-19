@@ -57,6 +57,7 @@ export default defineConfig({
     {
       command: `"${pythonBin}" e2e/fake_server.py --host 127.0.0.1 --port ${apiPort}`,
       url: `${apiUrl}/api/health`,
+      env: { PUBLIC_ORIGIN: clientUrl, E2E_PASSPHRASE: '浏览器测试口令' },
       timeout: 60_000,
       reuseExistingServer: !process.env.CI,
     },

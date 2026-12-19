@@ -16,22 +16,46 @@ export async function validateImageFile(
   if (file.size > MAX_IMAGE_BYTES) {
     return { ok: false, error: '图片大小不能超过 10 MiB' };
   }
-  const url = URL.createObjectURL(file);
+  // CSP 仅允许同源和 data: 图片。预览只保留小图，提交仍使用原始文件。
+  let bitmap: ImageBitmap | undefined;
   try {
-    const img = new Image();
-    img.src = url;
-    if (typeof img.decode === 'function') {
-      await img.decode();
-    }
-    return { ok: true, url };
+    bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 480 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error();
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    return { ok: true, url: canvas.toDataURL() };
   } catch {
-    URL.revokeObjectURL(url);
     return { ok: false, error: '图片无法打开或已损坏，请换一张' };
+  } finally {
+    bitmap?.close();
   }
 }
 
-export async function fetchEntrances(signal?: AbortSignal): Promise<Entrance[]> {
-  const res = await fetch('/api/entrances', { signal });
+type RequestLogin = () => Promise<void>;
+
+async function sessionFetch(url: string, init: RequestInit, requestLogin?: RequestLogin) {
+  const response = await fetch(url, init);
+  if (response.status !== 401 || !requestLogin) return response;
+  // 后端在处理请求前返回 401，重新登录后只重试一次。
+  await requestLogin();
+  return fetch(url, init);
+}
+
+export async function login(passphrase: string): Promise<void> {
+  const response = await fetch('/api/session', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ passphrase }),
+  });
+  if (!response.ok) throw new Error(await readErrorMessage(response));
+}
+
+export async function fetchEntrances(signal?: AbortSignal, requestLogin?: RequestLogin): Promise<Entrance[]> {
+  const res = await sessionFetch('/api/entrances', { signal }, requestLogin);
   if (!res.ok) {
     throw new Error('场景入口加载失败');
   }
@@ -45,12 +69,13 @@ export async function fetchEntrances(signal?: AbortSignal): Promise<Entrance[]> 
 export async function sendFeedback(
   messageId: string,
   vote: VoteValue,
+  requestLogin?: RequestLogin,
 ): Promise<void> {
-  const res = await fetch('/api/feedback', {
+  const res = await sessionFetch('/api/feedback', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ message_id: messageId, vote }),
-  });
+  }, requestLogin);
   if (!res.ok) {
     throw new Error('反馈未保存，请重试');
   }
@@ -112,6 +137,7 @@ export interface StreamChatParams {
   image?: File | null;
   conversationId?: string | null;
   signal?: AbortSignal;
+  requestLogin?: RequestLogin;
   onEvent: (event: SseEvent) => void;
 }
 
@@ -120,6 +146,7 @@ export async function streamChat({
   image,
   conversationId,
   signal,
+  requestLogin,
   onEvent,
 }: StreamChatParams): Promise<{ resetConversation: boolean }> {
   const postForm = async (cid: string | null | undefined) => {
@@ -131,11 +158,11 @@ export async function streamChat({
     if (image) {
       form.append('image', image);
     }
-    return fetch('/api/chat', {
+    return sessionFetch('/api/chat', {
       method: 'POST',
       body: form,
       signal,
-    });
+    }, requestLogin);
   };
 
   let resetConversation = false;
