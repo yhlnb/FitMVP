@@ -1,7 +1,7 @@
 # 海淘零售站可采性探测（FitMVP #36）
 
 > 探测日期：2026-12-18 至 2026-12-19。命令：`.venv/bin/python -m src.pipeline.retail_probe`，原始结果在 `data/retail_probe.json`。
-> 站点清单来自 `../../../docs/design-v7-web-product.md` 第五节（29 个），另加用户 2026-12-19 追加的 Farfetch（发发奇），共 30 个。本页只记客观探测事实与可采性排序；首批站点由用户拍板。
+> 站点清单来自 `../../../docs/design-v7-web-product.md` 第五节（29 个），另加用户 2026-12-19 追加的 Farfetch（发发奇），共 30 个。本页只记客观探测事实与可采性排序；首批站点已由用户选定，见第三节。
 
 ## 一、探测方法
 
@@ -90,7 +90,7 @@
 | — | Farfetch | 1 | 18 | 契合度最高，但首页和商品页 403 |
 | — | 其余 14 个 | 0–1 | — | 403、超时，或没取到商品页 |
 
-**推荐首批（5 个）**：SSENSE、LN-CC、END. Clothing、TheDoubleF、Antonioli。
+**首批站点（用户 2026-12-19 选定，5 个）**：SSENSE、LN-CC、END. Clothing、TheDoubleF、Antonioli。
 - 五家合计覆盖库内 21 个品牌中的 15 个。没覆盖到的是 Aimé Leon Dore、ATON、COMOLI、Graphpaper、J.Press、J.Press Originals；其中 Aimé Leon Dore、ATON、COMOLI、J.Press 在 Farfetch 有品牌页。
 - 抽到的商品页都能从静态 HTML 读到价格，不用浏览器渲染。
 - 币种分散（USD / EUR / GBP），入库时要统一换算口径。这件事放到 v0.3 定。

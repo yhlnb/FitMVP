@@ -362,3 +362,7 @@
 - Farfetch：robots 与 sitemap 可读，首页和 3 个商品页 403；库内品牌重合 18 个，为 30 站最多
 - 修正：品牌匹配区分普通词与品牌名并读取 Shopify 品牌分类页；sitemap URL 解码 XML 实体；截断的 gzip 不再中断整轮；每站跑完即存盘
 - 推荐首批改为：SSENSE、LN-CC、END. Clothing、TheDoubleF、Antonioli（HBX 转备选，待用户拍板）
+
+## [2026-12-19] retail-probe | 用户选定首批海淘站点（FitMVP #36）
+- SSENSE、LN-CC、END. Clothing、TheDoubleF、Antonioli
+- 采集前待办：查五家服务条款；LN-CC 多抽几个商品页；SSENSE 固定一个地区
