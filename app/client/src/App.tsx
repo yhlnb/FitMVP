@@ -46,6 +46,8 @@ export function App() {
   const [draft, setDraft] = useState('');
   const [upload, setUpload] = useState<UploadedImage | null>(null);
   const [hintMessage, setHintMessage] = useState<string | null>(null);
+  const [hintIsError, setHintIsError] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [flashingCardId, setFlashingCardId] = useState<string | null>(null);
 
   const [conversationId, setConversationId] = useState<string | null>(null);
@@ -75,16 +77,36 @@ export function App() {
   const abortRef = useRef<AbortController | null>(null);
   const sessionTokenRef = useRef(0);
 
-  const showHint = useCallback((message: string) => {
+  const showHint = useCallback((message: string, isError = false) => {
     setHintMessage(message);
+    setHintIsError(isError);
     if (hintTimerRef.current !== null) {
       window.clearTimeout(hintTimerRef.current);
-    }
-    hintTimerRef.current = window.setTimeout(() => {
-      setHintMessage(null);
       hintTimerRef.current = null;
-    }, 3400);
+    }
+    if (!isError) {
+      hintTimerRef.current = window.setTimeout(() => {
+        setHintMessage(null);
+        setHintIsError(false);
+        hintTimerRef.current = null;
+      }, 3400);
+    }
   }, []);
+
+  const handleDraftChange = useCallback(
+    (value: string) => {
+      setDraft(value);
+      if (hintMessage) {
+        if (hintTimerRef.current !== null) {
+          window.clearTimeout(hintTimerRef.current);
+          hintTimerRef.current = null;
+        }
+        setHintMessage(null);
+        setHintIsError(false);
+      }
+    },
+    [hintMessage],
+  );
 
   const loadEntrances = useCallback(async () => {
     setEntrancesLoading(true);
@@ -127,6 +149,7 @@ export function App() {
     sessionTokenRef.current += 1;
     abortRef.current?.abort();
     abortRef.current = null;
+    setSubmitting(false);
     setTurns((prev) => {
       if (!prev.some((t) => t.status === 'streaming')) return prev;
       return prev.map((t) =>
@@ -191,6 +214,11 @@ export function App() {
       if (lightboxState || detailState || scenesOpen || helpOpen) return;
       if (phase !== 'idle') {
         returnToEditImmediately();
+      } else if (submitting) {
+        cancelActiveStream();
+        window.setTimeout(() => {
+          ideaInputRef.current?.focus({ preventScroll: true });
+        }, 0);
       } else if (sidebarExpanded) {
         setSidebarExpanded(false);
       } else if (viewMode !== 'space') {
@@ -205,13 +233,16 @@ export function App() {
     scenesOpen,
     helpOpen,
     phase,
+    submitting,
     sidebarExpanded,
     viewMode,
+    cancelActiveStream,
     returnToEditImmediately,
   ]);
 
   const handleSelectEntrance = useCallback(
     (entrance: Entrance, fromDialog = false) => {
+      if (submitting) return;
       const filled = fillEntrancePrompt(entrance);
       const appended = appendDraftPrompt(draft, filled);
       if (!appended.ok) {
@@ -240,7 +271,7 @@ export function App() {
         ideaInputRef.current?.focus();
       }, 0);
     },
-    [draft, phase, returnToEditImmediately, showHint],
+    [submitting, draft, phase, returnToEditImmediately, showHint],
   );
 
   const runChatTurn = useCallback(
@@ -250,14 +281,20 @@ export function App() {
       previewUrl: string | null;
       useConversationId: string | null;
       replaceTurnLocalId?: string;
+      resetThread?: boolean;
+      onAccepted?: () => void;
+      onRejected?: (message: string) => void;
     }) => {
       cancelActiveStream();
       const token = sessionTokenRef.current;
       const controller = new AbortController();
       abortRef.current = controller;
+      setSubmitting(true);
 
       const localId = params.replaceTurnLocalId ?? createTurnId();
-      const freshTurn: ChatTurn = {
+      let turnInserted = Boolean(params.replaceTurnLocalId);
+
+      const buildFreshTurn = (): ChatTurn => ({
         localId,
         messageId: null,
         userText: params.message,
@@ -273,157 +310,197 @@ export function App() {
         votePending: false,
         voteError: null,
         firstDeltaVisibleAt: null,
-      };
-
-      setTurns((prev) => {
-        if (params.replaceTurnLocalId) {
-          return prev.map((t) => (t.localId === localId ? freshTurn : t));
-        }
-        return [...prev, freshTurn];
       });
+
+      if (params.replaceTurnLocalId) {
+        const freshTurn = buildFreshTurn();
+        setTurns((prev) => prev.map((t) => (t.localId === localId ? freshTurn : t)));
+      }
+
+      const ensureTurnInserted = () => {
+        if (turnInserted) return;
+        turnInserted = true;
+        const freshTurn = buildFreshTurn();
+        setTurns((prev) => (params.resetThread ? [freshTurn] : [...prev, freshTurn]));
+        params.onAccepted?.();
+      };
 
       let metaConversationId: string | null = null;
 
-      await streamChat({
-        message: params.message,
-        image: params.imageFile,
-        conversationId: params.useConversationId,
-        signal: controller.signal,
-        requestLogin,
-        onEvent: (ev) => {
-          if (sessionTokenRef.current !== token) return;
+      try {
+        const result = await streamChat({
+          message: params.message,
+          image: params.imageFile,
+          conversationId: params.useConversationId,
+          signal: controller.signal,
+          requestLogin,
+          onAccepted: () => {
+            if (sessionTokenRef.current !== token) return;
+            setSubmitting(false);
+            ensureTurnInserted();
+          },
+          onEvent: (ev) => {
+            if (sessionTokenRef.current !== token) return;
+            if (!turnInserted) return;
 
-          if (ev.type === 'meta') {
-            metaConversationId = ev.data.conversation_id;
-            setTurns((prev) =>
-              prev.map((t) =>
-                t.localId === localId
-                  ? { ...t, messageId: ev.data.message_id }
-                  : t,
-              ),
-            );
-            return;
-          }
-
-          if (ev.type === 'status') {
-            setTurns((prev) =>
-              prev.map((t) =>
-                t.localId === localId ? { ...t, stage: ev.data.stage } : t,
-              ),
-            );
-            return;
-          }
-
-          if (ev.type === 'delta') {
-            const text = ev.data.text ?? '';
-            if (!text) return;
-            const now = performance.now();
-            setTurns((prev) =>
-              prev.map((t) =>
-                t.localId === localId
-                  ? {
-                      ...t,
-                      answerText: t.answerText + text,
-                      firstDeltaVisibleAt:
-                        t.firstDeltaVisibleAt ?? (text.trim() ? now : null),
-                    }
-                  : t,
-              ),
-            );
-            return;
-          }
-
-          if (ev.type === 'cards') {
-            setTurns((prev) =>
-              prev.map((t) =>
-                t.localId === localId
-                  ? { ...t, cards: ev.data, activeLookIndex: 0 }
-                  : t,
-              ),
-            );
-            return;
-          }
-
-          if (ev.type === 'done') {
-            if (metaConversationId) {
-              setConversationId(metaConversationId);
+            if (ev.type === 'meta') {
+              metaConversationId = ev.data.conversation_id;
+              setTurns((prev) =>
+                prev.map((t) =>
+                  t.localId === localId
+                    ? { ...t, messageId: ev.data.message_id }
+                    : t,
+                ),
+              );
+              return;
             }
-            setTurns((prev) =>
-              prev.map((t) =>
-                t.localId === localId
-                  ? {
-                      ...t,
-                      messageId: ev.data.message_id || t.messageId,
-                      stage: null,
-                      status: 'done',
-                    }
-                  : t,
-              ),
-            );
-            return;
-          }
 
-          if (ev.type === 'error') {
-            setTurns((prev) =>
-              prev.map((t) =>
-                t.localId === localId
-                  ? {
-                      ...t,
-                      stage: null,
-                      status: 'error',
-                      errorMessage:
-                        ev.data.message || '这次搭配没能完成，请稍后重试。',
-                    }
-                  : t,
-              ),
-            );
-          }
-        },
-      });
+            if (ev.type === 'status') {
+              setTurns((prev) =>
+                prev.map((t) =>
+                  t.localId === localId ? { ...t, stage: ev.data.stage } : t,
+                ),
+              );
+              return;
+            }
+
+            if (ev.type === 'delta') {
+              const text = ev.data.text ?? '';
+              if (!text) return;
+              const now = performance.now();
+              setTurns((prev) =>
+                prev.map((t) =>
+                  t.localId === localId
+                    ? {
+                        ...t,
+                        answerText: t.answerText + text,
+                        firstDeltaVisibleAt:
+                          t.firstDeltaVisibleAt ?? (text.trim() ? now : null),
+                      }
+                    : t,
+                ),
+              );
+              return;
+            }
+
+            if (ev.type === 'cards') {
+              setTurns((prev) =>
+                prev.map((t) =>
+                  t.localId === localId
+                    ? { ...t, cards: ev.data, activeLookIndex: 0 }
+                    : t,
+                ),
+              );
+              return;
+            }
+
+            if (ev.type === 'done') {
+              if (metaConversationId) {
+                setConversationId(metaConversationId);
+              }
+              setTurns((prev) =>
+                prev.map((t) =>
+                  t.localId === localId
+                    ? {
+                        ...t,
+                        messageId: ev.data.message_id || t.messageId,
+                        stage: null,
+                        status: 'done',
+                      }
+                    : t,
+                ),
+              );
+              return;
+            }
+
+            if (ev.type === 'error') {
+              setTurns((prev) =>
+                prev.map((t) =>
+                  t.localId === localId
+                    ? {
+                        ...t,
+                        stage: null,
+                        status: 'error',
+                        errorMessage:
+                          ev.data.message || '这次搭配没能完成，请稍后重试。',
+                      }
+                    : t,
+                ),
+              );
+            }
+          },
+        });
+
+        if (sessionTokenRef.current !== token) return;
+        if (result.rejectedStatus && result.errorMessage && params.onRejected) {
+          params.onRejected(result.errorMessage);
+        }
+      } finally {
+        if (sessionTokenRef.current === token) {
+          setSubmitting(false);
+        }
+      }
     },
     [cancelActiveStream, requestLogin],
   );
 
   const handleFirstSubmit = useCallback(() => {
+    if (submitting) return;
     const message = draft.trim();
     const imageFile = upload?.file ?? null;
     if (!message && !imageFile) return;
-
-    setSidebarExpanded(false);
-    setHintMessage(null);
-    setConversationId(null);
-    setTurns([]);
-    setPhaseStartedAt(performance.now());
-    setPhase('collecting');
 
     void runChatTurn({
       message,
       imageFile,
       previewUrl: upload?.previewUrl ?? null,
       useConversationId: null,
+      resetThread: true,
+      onAccepted: () => {
+        setSidebarExpanded(false);
+        setHintMessage(null);
+        setHintIsError(false);
+        setConversationId(null);
+        setPhaseStartedAt(performance.now());
+        setPhase('collecting');
+      },
+      onRejected: (errMsg) => {
+        showHint(errMsg, true);
+        window.setTimeout(() => {
+          ideaInputRef.current?.focus({ preventScroll: true });
+        }, 0);
+      },
     });
-  }, [draft, upload, runChatTurn]);
+  }, [submitting, draft, upload, runChatTurn, showHint]);
 
   const handleFollowUpSubmit = useCallback(() => {
+    if (submitting) return;
     const message = followDraft.trim();
     const imageFile = followImage?.file ?? null;
     if (!message && !imageFile) return;
-
-    setFollowImage(null);
-    setFollowDraft('');
-    setFollowWarning(null);
 
     void runChatTurn({
       message,
       imageFile,
       previewUrl: followImage?.previewUrl ?? null,
       useConversationId: conversationId,
+      onAccepted: () => {
+        setFollowImage(null);
+        setFollowDraft('');
+        setFollowWarning(null);
+      },
+      onRejected: (errMsg) => {
+        setFollowWarning(errMsg);
+        window.setTimeout(() => {
+          followInputRef.current?.focus({ preventScroll: true });
+        }, 0);
+      },
     });
-  }, [followDraft, followImage, conversationId, runChatTurn]);
+  }, [submitting, followDraft, followImage, conversationId, runChatTurn]);
 
   const handleRetryTurn = useCallback(
     (turnLocalId: string) => {
-      if (turns.some((t) => t.status === 'streaming')) return;
+      if (submitting || turns.some((t) => t.status === 'streaming')) return;
       const lastTurn = turns[turns.length - 1];
       if (!lastTurn || lastTurn.localId !== turnLocalId) return;
       void runChatTurn({
@@ -434,7 +511,7 @@ export function App() {
         replaceTurnLocalId: lastTurn.localId,
       });
     },
-    [turns, conversationId, runChatTurn],
+    [submitting, turns, conversationId, runChatTurn],
   );
 
   const handleEditFailedTurn = useCallback(
@@ -564,9 +641,11 @@ export function App() {
         draft={draft}
         upload={upload}
         hintMessage={hintMessage}
+        hintIsError={hintIsError}
+        submitting={submitting}
         flashingCardId={flashingCardId}
         ideaInputRef={ideaInputRef}
-        onDraftChange={setDraft}
+        onDraftChange={handleDraftChange}
         onUploadChange={setUpload}
         onShowHint={showHint}
         onSelectEntrance={(entry) => handleSelectEntrance(entry, false)}
@@ -590,6 +669,7 @@ export function App() {
           visible={inReading}
           turns={turns}
           isStreaming={isStreaming}
+          isSubmitting={submitting}
           followDraft={followDraft}
           followImage={followImage}
           followWarning={followWarning}

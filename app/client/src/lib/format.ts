@@ -1,7 +1,34 @@
 import type { Entrance, ItemCard, ItemRole } from '../types';
 
-export const MAX_DRAFT_LENGTH = 500;
+export const MAX_DRAFT_LENGTH = 1000;
+export const DRAFT_COUNTER_THRESHOLD = 800;
 export const LONG_REQUEST_THRESHOLD = 52;
+
+export function countDraftChars(text: string): number {
+  return Array.from(text.trim()).length;
+}
+
+export interface DraftLimitState {
+  count: number;
+  remaining: number;
+  isOver: boolean;
+  showCounter: boolean;
+  label: string;
+}
+
+export function getDraftLimitState(
+  text: string,
+  maxLen: number = MAX_DRAFT_LENGTH,
+): DraftLimitState {
+  const count = countDraftChars(text);
+  const remaining = maxLen - count;
+  const isOver = remaining < 0;
+  const showCounter = count >= DRAFT_COUNTER_THRESHOLD;
+  const label = isOver
+    ? `已超出 ${Math.abs(remaining)} 字`
+    : `剩余 ${remaining} 字`;
+  return { count, remaining, isOver, showCounter, label };
+}
 
 export const STATUS_LABELS: Record<string, string> = {
   understanding: '正在理解需求',
@@ -33,7 +60,7 @@ export function appendDraftPrompt(
     return { ok: true, value: current };
   }
   const next = trimmedCurrent ? `${trimmedCurrent}，${trimmedAddition}` : trimmedAddition;
-  if (next.length > maxLen) {
+  if (countDraftChars(next) > maxLen) {
     return {
       ok: false,
       reason: '当前输入已经较长，请先精简一下再追加场景。',

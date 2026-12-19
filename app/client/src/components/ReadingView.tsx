@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { validateImageFile } from '../lib/api';
 import {
   LONG_REQUEST_THRESHOLD,
+  MAX_DRAFT_LENGTH,
   filterVisibleGaps,
+  getDraftLimitState,
   getItemDisplayLink,
   getItemDisplayPrice,
   getRoleTag,
@@ -32,6 +34,7 @@ interface ReadingViewProps {
   visible: boolean;
   turns: ChatTurn[];
   isStreaming: boolean;
+  isSubmitting?: boolean;
   followDraft: string;
   followImage: UploadedImage | null;
   followWarning: string | null;
@@ -428,6 +431,7 @@ export function ReadingView({
   visible,
   turns,
   isStreaming,
+  isSubmitting = false,
   followDraft,
   followImage,
   followWarning,
@@ -504,9 +508,17 @@ export function ReadingView({
     onFollowImageChange(null);
   };
 
+  const isBusy = isStreaming || isSubmitting;
+  const followLimit = getDraftLimitState(followDraft);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (isStreaming) return;
+    if (isBusy) return;
+    if (followLimit.isOver) {
+      onFollowWarning(`需求请控制在 ${MAX_DRAFT_LENGTH} 字以内。`);
+      followInputRef?.current?.focus();
+      return;
+    }
     if (!followDraft.trim() && !followImage) {
       onFollowWarning('请写下想调整的地方，或上传一张参考图');
       followInputRef?.current?.focus();
@@ -543,7 +555,7 @@ export function ReadingView({
           <TurnArticle
             key={turn.localId}
             turn={turn}
-            isStreaming={isStreaming}
+            isStreaming={isBusy}
             canRetry={idx === turns.length - 1}
             onChangeLookIndex={onChangeLookIndex}
             onOpenItemDetail={onOpenItemDetail}
@@ -556,11 +568,26 @@ export function ReadingView({
       </div>
 
       <footer>
-        {followWarning && (
-          <span id="warning" role="alert">
-            {followWarning}
-          </span>
-        )}
+        <div className="followMeta">
+          {visible && isSubmitting && (
+            <span className="sendingHint" role="status" aria-live="polite">
+              正在发送…
+            </span>
+          )}
+          {!isSubmitting && followWarning && (
+            <span id="warning" role="alert">
+              {followWarning}
+            </span>
+          )}
+          {followLimit.showCounter && (
+            <span
+              className={`charCount${followLimit.isOver ? ' over' : ''}`}
+              aria-live="polite"
+            >
+              {followLimit.label}
+            </span>
+          )}
+        </div>
         <form id="follow" onSubmit={handleSubmit}>
           <input
             ref={fileInputRef}
@@ -572,7 +599,7 @@ export function ReadingView({
           <button
             type="button"
             aria-label="添加参考图"
-            disabled={isStreaming}
+            disabled={isBusy}
             onClick={() => fileInputRef.current?.click()}
           >
             <IconPlus />
@@ -584,7 +611,7 @@ export function ReadingView({
               className="followThumb"
               aria-label="移除参考图"
               title="移除参考图"
-              disabled={isStreaming}
+              disabled={isBusy}
               onClick={handleRemoveFollowImage}
             >
               <img src={followImage.previewUrl} alt="" />
@@ -597,9 +624,10 @@ export function ReadingView({
             id="question"
             type="text"
             value={followDraft}
-            disabled={isStreaming}
+            disabled={isBusy}
+            aria-invalid={followLimit.isOver || undefined}
             placeholder={
-              isStreaming
+              isBusy
                 ? '正在生成回答…'
                 : followImage
                   ? '想怎么搭配这张图？'
@@ -609,12 +637,18 @@ export function ReadingView({
               onFollowDraftChange(e.target.value);
               if (followWarning) onFollowWarning(null);
             }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing && followLimit.isOver) {
+                e.preventDefault();
+                onFollowWarning(`需求请控制在 ${MAX_DRAFT_LENGTH} 字以内。`);
+              }
+            }}
           />
           <button
             id="ask"
             type="submit"
             aria-label="发送追问"
-            disabled={isStreaming}
+            disabled={isBusy || followLimit.isOver}
           >
             <IconArrowUp />
           </button>

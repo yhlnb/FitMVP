@@ -407,4 +407,66 @@ test.describe('FitMVP v0.1 主流程浏览器端到端回归', () => {
     assertNoProtocolLeaks((await page.locator('#receipt').textContent()) || '');
     expect(errors).toEqual([]);
   });
+
+  test('输入框与追问框 1000 字限长、计数提示与超限拦截', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const errors = attachConsoleErrorGuard(page);
+
+    let chatRequests = 0;
+    page.on('request', (req) => {
+      if (req.url().includes('/api/chat') && req.method() === 'POST') {
+        chatRequests += 1;
+      }
+    });
+
+    await page.goto('/');
+
+    const ideaInput = page.locator('#idea');
+    const sendBtn = page.getByRole('button', { name: '发送需求' });
+
+    // 接近上限显示剩余字数
+    await ideaInput.fill('穿'.repeat(950));
+    await expect(page.locator('#dock .charCount')).toHaveText('剩余 50 字');
+    await expect(sendBtn).toBeEnabled();
+
+    // 超出上限：提示已超出、禁用发送、回车不触发请求
+    await ideaInput.fill('穿'.repeat(1001));
+    await expect(page.locator('#dock .charCount')).toHaveText('已超出 1 字');
+    await expect(sendBtn).toBeDisabled();
+    await ideaInput.press('Enter');
+    await expect(page.locator('#hint')).toHaveText('需求请控制在 1000 字以内。');
+    expect(chatRequests).toBe(0);
+
+    // 删回 1000 字可正常发送进入阅读页
+    await ideaInput.fill('穿'.repeat(1000));
+    await expect(page.locator('#dock .charCount')).toHaveText('剩余 0 字');
+    await expect(sendBtn).toBeEnabled();
+    await sendBtn.click();
+
+    await expect(page.locator('#receipt')).toBeVisible();
+    const firstTurn = page.locator('#thread article').first();
+    await expect(firstTurn.getByRole('button', { name: '赞' })).toBeVisible();
+    expect(chatRequests).toBe(1);
+
+    // 追问框同样校验 1000 字上限
+    const followInput = page.locator('#question');
+    const askBtn = page.getByRole('button', { name: '发送追问' });
+
+    await followInput.fill('搭'.repeat(980));
+    await expect(page.locator('#receipt .charCount')).toHaveText('剩余 20 字');
+    await expect(askBtn).toBeEnabled();
+
+    await followInput.fill('搭'.repeat(1001));
+    await expect(page.locator('#receipt .charCount')).toHaveText('已超出 1 字');
+    await expect(askBtn).toBeDisabled();
+    await followInput.press('Enter');
+    await expect(page.locator('#warning')).toHaveText('需求请控制在 1000 字以内。');
+    expect(chatRequests).toBe(1);
+
+    await followInput.fill('那换成冷一点的天气呢？');
+    await expect(page.locator('#receipt .charCount')).toHaveCount(0);
+    await expect(askBtn).toBeEnabled();
+
+    expect(errors).toEqual([]);
+  });
 });

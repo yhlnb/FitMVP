@@ -376,6 +376,7 @@ svg {
 }
 
 #box,
+.dockMeta,
 #hint,
 #picks {
   z-index: 3;
@@ -499,15 +500,42 @@ svg {
   color: #d4d1e0;
 }
 
+.dockMeta {
+  position: absolute;
+  top: calc(100% + 23px);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 #hint {
   text-align: center;
   font-size: 13px;
   color: var(--hint);
   letter-spacing: 0.05em;
   margin: 0;
-  position: absolute;
-  top: calc(100% + 23px);
-  width: 100%;
+}
+
+#hint.error {
+  color: #ff9c8a;
+}
+
+.charCount {
+  font-size: 12px;
+  color: var(--hint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.charCount.over {
+  color: #ff9c8a;
+}
+
+#send:disabled {
+  opacity: 0.45;
 }
 
 #picks {
@@ -1465,12 +1493,39 @@ dialog p {
   padding: 2px;
 }
 
+.followMeta {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.followMeta:empty {
+  display: none;
+}
+
 #warning {
-  display: block;
+  display: inline-block;
   text-align: center;
   color: #86492c;
   font-size: 14px;
-  margin-bottom: 8px;
+}
+
+.sendingHint {
+  display: inline-block;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#receipt .charCount {
+  color: var(--muted);
+}
+
+#receipt .charCount.over {
+  color: #a63a2a;
 }
 
 @media (max-height: 800px) {

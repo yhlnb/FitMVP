@@ -81,7 +81,25 @@ export async function sendFeedback(
   }
 }
 
-async function readErrorMessage(res: Response): Promise<string> {
+export const REJECTED_INPUT_STATUSES = new Set([409, 422, 429]);
+
+function parseRetryAfterSeconds(headerValue: string | null): number | null {
+  if (!headerValue) return null;
+  const trimmed = headerValue.trim();
+  if (!trimmed) return null;
+  if (/^\d+(\.\d+)?$/.test(trimmed)) {
+    const seconds = Math.ceil(Number(trimmed));
+    return Number.isFinite(seconds) && seconds > 0 ? seconds : null;
+  }
+  const timestamp = Date.parse(trimmed);
+  if (Number.isFinite(timestamp)) {
+    const diff = Math.ceil((timestamp - Date.now()) / 1000);
+    return diff > 0 ? diff : null;
+  }
+  return null;
+}
+
+async function extractBodyErrorMessage(res: Response): Promise<string | null> {
   try {
     const data = (await res.json()) as { detail?: unknown; message?: unknown };
     if (typeof data.detail === 'string' && data.detail.trim()) {
@@ -93,10 +111,43 @@ async function readErrorMessage(res: Response): Promise<string> {
   } catch {
     // ignore json parse failure
   }
+  return null;
+}
+
+function formatRetryWait(seconds: number): string {
+  if (seconds < 60) {
+    return `${seconds} 秒`;
+  }
+  if (seconds < 3600) {
+    return `${Math.ceil(seconds / 60)} 分钟`;
+  }
+  return `${Math.ceil(seconds / 3600)} 小时`;
+}
+
+async function readErrorMessage(res: Response): Promise<string> {
+  const bodyMsg = await extractBodyErrorMessage(res);
+  if (bodyMsg) {
+    return bodyMsg;
+  }
   if (res.status === 413) return '图片不能超过 10 MiB。';
   if (res.status === 415) return '请上传有效的 JPG、PNG 或 WebP 图片。';
   if (res.status === 422) return '请写下穿搭需求或上传一张图片。';
   return '请求没有成功，请稍后重试。';
+}
+
+async function readChatErrorMessage(res: Response): Promise<string> {
+  if (res.status === 429) {
+    const seconds = parseRetryAfterSeconds(res.headers.get('Retry-After'));
+    if (seconds !== null) {
+      return `提问太频繁，请 ${formatRetryWait(seconds)}后再试`;
+    }
+    const bodyMsg = await extractBodyErrorMessage(res);
+    return bodyMsg ?? '提问太频繁，请稍后再试';
+  }
+  if (res.status === 409) {
+    return '上一条还在回答，请稍等';
+  }
+  return readErrorMessage(res);
 }
 
 function parseSseBlock(block: string): SseEvent | null {
@@ -138,7 +189,14 @@ export interface StreamChatParams {
   conversationId?: string | null;
   signal?: AbortSignal;
   requestLogin?: RequestLogin;
+  onAccepted?: () => void;
   onEvent: (event: SseEvent) => void;
+}
+
+export interface StreamChatResult {
+  resetConversation: boolean;
+  rejectedStatus?: number;
+  errorMessage?: string;
 }
 
 export async function streamChat({
@@ -147,8 +205,9 @@ export async function streamChat({
   conversationId,
   signal,
   requestLogin,
+  onAccepted,
   onEvent,
-}: StreamChatParams): Promise<{ resetConversation: boolean }> {
+}: StreamChatParams): Promise<StreamChatResult> {
   const postForm = async (cid: string | null | undefined) => {
     const form = new FormData();
     form.append('message', message);
@@ -179,6 +238,7 @@ export async function streamChat({
     if (signal?.aborted) {
       return { resetConversation };
     }
+    onAccepted?.();
     onEvent({
       type: 'error',
       data: { message: '网络暂时无法连接，请检查网络后重试。' },
@@ -187,10 +247,21 @@ export async function streamChat({
   }
 
   if (!res.ok) {
-    const errMsg = await readErrorMessage(res);
+    const errMsg = await readChatErrorMessage(res);
+    if (REJECTED_INPUT_STATUSES.has(res.status)) {
+      onEvent({ type: 'error', data: { message: errMsg } });
+      return {
+        resetConversation,
+        rejectedStatus: res.status,
+        errorMessage: errMsg,
+      };
+    }
+    onAccepted?.();
     onEvent({ type: 'error', data: { message: errMsg } });
     return { resetConversation };
   }
+
+  onAccepted?.();
 
   if (!res.body) {
     onEvent({

@@ -1,12 +1,15 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
 import { ReadingView } from '../components/ReadingView';
-import { streamChat } from '../lib/api';
+import { login, streamChat } from '../lib/api';
 import {
+  MAX_DRAFT_LENGTH,
   appendDraftPrompt,
+  countDraftChars,
   fillEntrancePrompt,
+  getDraftLimitState,
   getItemDisplayLink,
   getItemDisplayPrice,
   shouldUseFullLayout,
@@ -185,6 +188,38 @@ describe('format & layout helpers', () => {
       url: null,
       host: null,
     });
+  });
+
+  it('tracks the 1000-char draft limit by trimmed Unicode code points', () => {
+    expect(MAX_DRAFT_LENGTH).toBe(1000);
+    expect(countDraftChars('  😀a  ')).toBe(2);
+
+    const normal = getDraftLimitState('短需求');
+    expect(normal.showCounter).toBe(false);
+    expect(normal.isOver).toBe(false);
+
+    const near = getDraftLimitState('字'.repeat(950));
+    expect(near.showCounter).toBe(true);
+    expect(near.isOver).toBe(false);
+    expect(near.remaining).toBe(50);
+    expect(near.label).toBe('剩余 50 字');
+
+    const exact = getDraftLimitState(`  ${'字'.repeat(1000)}  `);
+    expect(exact.showCounter).toBe(true);
+    expect(exact.isOver).toBe(false);
+    expect(exact.remaining).toBe(0);
+    expect(exact.label).toBe('剩余 0 字');
+
+    const over = getDraftLimitState('字'.repeat(1002));
+    expect(over.showCounter).toBe(true);
+    expect(over.isOver).toBe(true);
+    expect(over.remaining).toBe(-2);
+    expect(over.label).toBe('已超出 2 字');
+
+    const appendedOk = appendDraftPrompt('字'.repeat(990), '短');
+    expect(appendedOk.ok).toBe(true);
+    const appendedOver = appendDraftPrompt('字'.repeat(999), '长一点');
+    expect(appendedOver.ok).toBe(false);
   });
 });
 
@@ -773,5 +808,367 @@ describe('App SSE flows & v0.1 / full rendering', () => {
       />,
     );
     expect(screen.getByRole('button', { name: '重试' })).toBeDisabled();
+  });
+
+  it('shows exact 429, 409, and 422 messages on homepage without clearing input', async () => {
+    let mode: '429' | '429-no-header' | '409' | '422' = '429';
+    fetchMock.mockImplementation((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url === '/api/entrances') {
+        return Promise.resolve(new Response(JSON.stringify([]), { status: 200 }));
+      }
+      if (url === '/api/chat') {
+        if (mode === '429') {
+          return Promise.resolve(
+            new Response(JSON.stringify({ detail: '提问太频繁，请稍后再试。' }), {
+              status: 429,
+              headers: { 'Retry-After': '12' },
+            }),
+          );
+        }
+        if (mode === '429-no-header') {
+          return Promise.resolve(
+            new Response(JSON.stringify({ detail: '提问太频繁，请稍后再试。' }), {
+              status: 429,
+            }),
+          );
+        }
+        if (mode === '409') {
+          return Promise.resolve(
+            new Response(JSON.stringify({ detail: '上一条还在回答，请稍等。' }), {
+              status: 409,
+            }),
+          );
+        }
+        return Promise.resolve(
+          new Response(JSON.stringify({ detail: '需求请控制在 1000 字以内。' }), {
+            status: 422,
+          }),
+        );
+      }
+      return Promise.reject(new Error(`Unexpected fetch: ${url}`));
+    });
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    const input = screen.getByPlaceholderText('今天想怎么穿？') as HTMLInputElement;
+    await user.type(input, '周末 15℃ 复古工装');
+
+    // 429 with Retry-After
+    await user.click(screen.getByRole('button', { name: '发送需求' }));
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent('提问太频繁，请 12 秒后再试');
+    });
+    expect(input.value).toBe('周末 15℃ 复古工装');
+    expect(document.getElementById('receipt')).toHaveAttribute('hidden');
+
+    // 429 without Retry-After falls back to backend detail
+    mode = '429-no-header';
+    await user.click(screen.getByRole('button', { name: '发送需求' }));
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent('提问太频繁，请稍后再试。');
+    });
+    expect(input.value).toBe('周末 15℃ 复古工装');
+
+    // 409 concurrent reply
+    mode = '409';
+    await user.click(screen.getByRole('button', { name: '发送需求' }));
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent('上一条还在回答，请稍等');
+    });
+    expect(input.value).toBe('周末 15℃ 复古工装');
+
+    // 422 shows backend detail verbatim
+    mode = '422';
+    await user.click(screen.getByRole('button', { name: '发送需求' }));
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent('需求请控制在 1000 字以内。');
+    });
+    expect(input.value).toBe('周末 15℃ 复古工装');
+  });
+
+  it('shows 429, 409, and 422 messages on follow-up without clearing draft or appending failed turns', async () => {
+    let chatCall = 0;
+    fetchMock.mockImplementation((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url === '/api/entrances') {
+        return Promise.resolve(new Response(JSON.stringify([]), { status: 200 }));
+      }
+      if (url === '/api/chat') {
+        chatCall += 1;
+        if (chatCall === 1) {
+          return Promise.resolve(
+            makeSseResponse([
+              sse('meta', { conversation_id: 'conv-guard', message_id: 'm1' }),
+              sse('delta', { text: '第一轮正常回答。' }),
+              sse('cards', { looks: [], items: [], gaps: [] }),
+              sse('done', { message_id: 'm1' }),
+            ]),
+          );
+        }
+        if (chatCall === 2) {
+          return Promise.resolve(
+            new Response(JSON.stringify({ detail: '提问太频繁，请稍后再试。' }), {
+              status: 429,
+              headers: { 'Retry-After': '8' },
+            }),
+          );
+        }
+        if (chatCall === 3) {
+          return Promise.resolve(
+            new Response(JSON.stringify({ detail: '上一条还在回答，请稍等。' }), {
+              status: 409,
+            }),
+          );
+        }
+        return Promise.resolve(
+          new Response(JSON.stringify({ detail: '需求文案不符合要求，请调整。' }), {
+            status: 422,
+          }),
+        );
+      }
+      return Promise.reject(new Error(`Unexpected fetch: ${url}`));
+    });
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(screen.getByPlaceholderText('今天想怎么穿？'), '第一轮');
+    await user.click(screen.getByRole('button', { name: '发送需求' }));
+    await waitFor(() => {
+      expect(screen.getByText('第一轮正常回答。')).toBeVisible();
+    });
+
+    const followInput = screen.getByPlaceholderText('想调整哪里？') as HTMLInputElement;
+    await user.type(followInput, '把裤子换成深灰西裤');
+
+    // 429
+    await user.click(screen.getByRole('button', { name: '发送追问' }));
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent('提问太频繁，请 8 秒后再试');
+    });
+    expect(followInput.value).toBe('把裤子换成深灰西裤');
+    expect(document.querySelectorAll('#thread article')).toHaveLength(1);
+
+    // 409
+    await user.click(screen.getByRole('button', { name: '发送追问' }));
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent('上一条还在回答，请稍等');
+    });
+    expect(followInput.value).toBe('把裤子换成深灰西裤');
+    expect(document.querySelectorAll('#thread article')).toHaveLength(1);
+
+    // 422
+    await user.click(screen.getByRole('button', { name: '发送追问' }));
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent('需求文案不符合要求，请调整。');
+    });
+    expect(followInput.value).toBe('把裤子换成深灰西裤');
+    expect(document.querySelectorAll('#thread article')).toHaveLength(1);
+  });
+
+  it('enforces 1000-char limit in UI and allows direct retry after timeout error event', async () => {
+    let chatCalls = 0;
+    fetchMock.mockImplementation((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url === '/api/entrances') {
+        return Promise.resolve(new Response(JSON.stringify([]), { status: 200 }));
+      }
+      if (url === '/api/chat') {
+        chatCalls += 1;
+        if (chatCalls === 1) {
+          return Promise.resolve(
+            makeSseResponse([
+              sse('meta', { conversation_id: 'conv-timeout', message_id: 'm-t1' }),
+              sse('status', { stage: 'understanding' }),
+              sse('error', { message: '回答超时，请重试。' }),
+            ]),
+          );
+        }
+        return Promise.resolve(
+          makeSseResponse([
+            sse('meta', { conversation_id: 'conv-timeout', message_id: 'm-t2' }),
+            sse('delta', { text: '重发后回答成功。' }),
+            sse('cards', { looks: [], items: [], gaps: [] }),
+            sse('done', { message_id: 'm-t2' }),
+          ]),
+        );
+      }
+      return Promise.reject(new Error(`Unexpected fetch: ${url}`));
+    });
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    const input = screen.getByPlaceholderText('今天想怎么穿？') as HTMLInputElement;
+    const sendBtn = screen.getByRole('button', { name: '发送需求' });
+
+    fireEvent.change(input, { target: { value: '字'.repeat(950) } });
+    expect(screen.getByText('剩余 50 字')).toBeVisible();
+    expect(sendBtn).toBeEnabled();
+
+    fireEvent.change(input, { target: { value: '字'.repeat(1001) } });
+    expect(screen.getByText('已超出 1 字')).toBeVisible();
+    expect(sendBtn).toBeDisabled();
+    fireEvent.submit(input.closest('form')!);
+    expect(chatCalls).toBe(0);
+    expect(screen.getByRole('alert')).toHaveTextContent('需求请控制在 1000 字以内。');
+
+    fireEvent.change(input, { target: { value: '字'.repeat(1000) } });
+    expect(screen.getByText('剩余 0 字')).toBeVisible();
+    expect(sendBtn).toBeEnabled();
+
+    await user.click(sendBtn);
+    await waitFor(() => {
+      expect(screen.getByText(/回答超时，请重试。/)).toBeVisible();
+    });
+    expect(screen.getByText('字'.repeat(1000))).toBeInTheDocument();
+
+    // Direct retry succeeds
+    await user.click(screen.getByRole('button', { name: '重试' }));
+    await waitFor(() => {
+      expect(screen.getByText('重发后回答成功。')).toBeVisible();
+    });
+    expect(chatCalls).toBe(2);
+  });
+
+  it('keeps backend detail on login 429 and formats chat Retry-After in seconds, minutes, and hours', async () => {
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify({ detail: '尝试次数过多，请稍后再试。' }), {
+        status: 429,
+        headers: { 'Retry-After': '900' },
+      }),
+    );
+    await expect(login('wrong')).rejects.toThrow('尝试次数过多，请稍后再试。');
+
+    const cases: Array<[string, string]> = [
+      ['12', '提问太频繁，请 12 秒后再试'],
+      ['59', '提问太频繁，请 59 秒后再试'],
+      ['60', '提问太频繁，请 1 分钟后再试'],
+      ['61', '提问太频繁，请 2 分钟后再试'],
+      ['3600', '提问太频繁，请 1 小时后再试'],
+      ['52133', '提问太频繁，请 15 小时后再试'],
+    ];
+
+    for (const [retryAfter, expected] of cases) {
+      fetchMock.mockResolvedValueOnce(
+        new Response(JSON.stringify({ detail: '提问太频繁，请稍后再试。' }), {
+          status: 429,
+          headers: { 'Retry-After': retryAfter },
+        }),
+      );
+      const events: unknown[] = [];
+      const result = await streamChat({
+        message: '测限流单位',
+        onEvent: (ev) => events.push(ev),
+      });
+      expect(result.rejectedStatus).toBe(429);
+      expect(result.errorMessage).toBe(expected);
+      expect(events).toEqual([{ type: 'error', data: { message: expected } }]);
+    }
+  });
+
+  it('shows sending feedback, locks scene cards, and cancels with Esc on delayed response', async () => {
+    let chatCalls = 0;
+    let firstSignal: AbortSignal | undefined;
+    let releaseFollowUp = () => {};
+
+    fetchMock.mockImplementation((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url === '/api/entrances') {
+        return Promise.resolve(
+          new Response(JSON.stringify(SAMPLE_ENTRANCES), { status: 200 }),
+        );
+      }
+      if (url === '/api/chat') {
+        chatCalls += 1;
+        if (chatCalls === 1) {
+          firstSignal = init?.signal ?? undefined;
+          return new Promise<Response>((_, reject) => {
+            firstSignal?.addEventListener('abort', () => {
+              reject(new DOMException('Aborted', 'AbortError'));
+            });
+          });
+        }
+        if (chatCalls === 2) {
+          return Promise.resolve(
+            makeSseResponse([
+              sse('meta', { conversation_id: 'conv-delay', message_id: 'm1' }),
+              sse('delta', { text: '首轮完成。' }),
+              sse('cards', { looks: [], items: [], gaps: [] }),
+              sse('done', { message_id: 'm1' }),
+            ]),
+          );
+        }
+        return new Promise<Response>((resolve) => {
+          releaseFollowUp = () => {
+            resolve(
+              makeSseResponse([
+                sse('meta', { conversation_id: 'conv-delay', message_id: 'm2' }),
+                sse('delta', { text: '追问完成。' }),
+                sse('cards', { looks: [], items: [], gaps: [] }),
+                sse('done', { message_id: 'm2' }),
+              ]),
+            );
+          };
+        });
+      }
+      return Promise.reject(new Error(`Unexpected fetch: ${url}`));
+    });
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    const weekendCard = await screen.findByRole('button', { name: /城市周末/ });
+    const ideaInput = screen.getByPlaceholderText('今天想怎么穿？') as HTMLInputElement;
+    const sendBtn = screen.getByRole('button', { name: '发送需求' });
+
+    await user.type(ideaInput, '原始需求');
+    await user.click(sendBtn);
+
+    // 等待期间显示「正在发送…」，输入、发送和场景卡片都锁定
+    await waitFor(() => {
+      expect(screen.getByText('正在发送…')).toBeVisible();
+    });
+    expect(ideaInput).toBeDisabled();
+    expect(sendBtn).toBeDisabled();
+    expect(weekendCard).toBeDisabled();
+    await user.click(weekendCard);
+    expect(ideaInput.value).toBe('原始需求');
+
+    // Esc 取消发送，恢复输入框并保留原内容
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(ideaInput).toBeEnabled();
+    });
+    expect(firstSignal?.aborted).toBe(true);
+    expect(ideaInput.value).toBe('原始需求');
+    expect(sendBtn).toBeEnabled();
+    expect(weekendCard).toBeEnabled();
+    expect(screen.queryByText('正在发送…')).not.toBeInTheDocument();
+
+    // 重发进入阅读页
+    await user.click(sendBtn);
+    await waitFor(() => {
+      expect(screen.getByText('首轮完成。')).toBeVisible();
+    });
+
+    // 追问延迟响应时，追问框外也有可见「正在发送…」提示且保留草稿
+    const followInput = screen.getByPlaceholderText('想调整哪里？') as HTMLInputElement;
+    await user.type(followInput, '换一件深色外套');
+    await user.click(screen.getByRole('button', { name: '发送追问' }));
+
+    await waitFor(() => {
+      expect(screen.getByText('正在发送…')).toBeVisible();
+    });
+    expect(followInput.value).toBe('换一件深色外套');
+    expect(followInput).toBeDisabled();
+
+    releaseFollowUp();
+    await waitFor(() => {
+      expect(screen.getByText('追问完成。')).toBeVisible();
+    });
+    expect(screen.queryByText('正在发送…')).not.toBeInTheDocument();
   });
 });
