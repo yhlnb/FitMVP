@@ -507,6 +507,7 @@ def sync_wiki(
         "- **上游 ↔ FitMVP 对接契约**：[contracts/fitmvp-interface.md](contracts/fitmvp-interface.md)",
         "- **LLM 质检评估标准与 Badcase 台账**：[../eval/eval-log.md](../eval/eval-log.md)",
         "- **未采集 / 受阻品牌探活记录**：[brands/_unreachable.md](brands/_unreachable.md)",
+        "- **海淘零售站可采性探测（FitMVP #36）**：[sources/retail-sites.md](sources/retail-sites.md)",
         "- **只追加操作日志**：[log.md](log.md)",
         "",
         "## 三、品牌档案与质检进度",
