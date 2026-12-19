@@ -13,6 +13,8 @@ product pages. It records objective facts only:
   other hits are kept separately as unconfirmed
 
 It never bypasses robots.txt, WAF challenges, CAPTCHAs or logins, and never downloads images.
+Sites whose terms forbid automated access are skipped, even when named with --sites. A good score is
+not permission to collect: retail product data comes from affiliate feeds or written authorisation.
 """
 
 from __future__ import annotations
@@ -48,11 +50,12 @@ class RetailSite:
     category: str
     base_url: str
     sitemap_hint: str = ""  # substring of the child sitemap that lists product pages, when names are not obvious
+    automation_prohibited: bool = False  # terms of service forbid automated access (read 2026-12-19)
 
 
 RETAIL_SITES: Tuple[RetailSite, ...] = (
     # 综合奢侈品与设计师平台
-    RetailSite("ssense", "SSENSE", "platform", "https://www.ssense.com/en-us"),
+    RetailSite("ssense", "SSENSE", "platform", "https://www.ssense.com/en-us", automation_prohibited=True),
     RetailSite("mytheresa", "Mytheresa", "platform", "https://www.mytheresa.com/us/en", "US_en_Part"),
     RetailSite("net_a_porter", "Net-a-Porter", "platform", "https://www.net-a-porter.com/en-us/"),
     RetailSite("mr_porter", "Mr Porter", "platform", "https://www.mrporter.com/en-us/"),
@@ -61,7 +64,7 @@ RETAIL_SITES: Tuple[RetailSite, ...] = (
     RetailSite("fwrd", "FWRD", "platform", "https://www.fwrd.com/"),
     RetailSite("moda_operandi", "Moda Operandi", "platform", "https://www.modaoperandi.com/"),
     RetailSite("24s", "24S", "platform", "https://www.24s.com/en-us/"),
-    RetailSite("hbx", "HBX", "platform", "https://hbx.com/"),
+    RetailSite("hbx", "HBX", "platform", "https://hbx.com/", automation_prohibited=True),
     # 用户 2026-12-19 追加，不在设计稿第五节的 29 个站里
     RetailSite("farfetch", "Farfetch", "platform", "https://www.farfetch.com/"),
     # 知名买手店
@@ -70,7 +73,13 @@ RETAIL_SITES: Tuple[RetailSite, ...] = (
     RetailSite("thedoublef", "TheDoubleF", "boutique", "https://www.thedoublef.com/us_en/"),
     RetailSite("ln_cc", "LN-CC", "boutique", "https://www.ln-cc.com/en/"),
     RetailSite("slam_jam", "Slam Jam", "boutique", "https://www.slamjam.com/"),
-    RetailSite("dover_street_market", "Dover Street Market", "boutique", "https://shop.doverstreetmarket.com/"),
+    RetailSite(
+        "dover_street_market",
+        "Dover Street Market",
+        "boutique",
+        "https://shop.doverstreetmarket.com/",
+        automation_prohibited=True,
+    ),
     RetailSite("lane_crawford", "Lane Crawford", "boutique", "https://www.lanecrawford.com/"),
     # 海外高端百货
     RetailSite("selfridges", "Selfridges", "department", "https://www.selfridges.com/US/en/"),
@@ -583,8 +592,16 @@ def _save(results: Dict[str, Dict[str, Any]], out_path: Path) -> List[Dict[str, 
     return rows
 
 
+def select_sites(slugs: Optional[Sequence[str]] = None) -> Tuple[List[RetailSite], List[RetailSite]]:
+    """(to probe, skipped because their terms forbid automated access)."""
+    wanted = [s for s in RETAIL_SITES if not slugs or s.slug in slugs]
+    return [s for s in wanted if not s.automation_prohibited], [s for s in wanted if s.automation_prohibited]
+
+
 def run(slugs: Optional[Sequence[str]] = None, *, out_path: Path = RETAIL_PROBE_PATH, interval: float = 2.0) -> List[Dict[str, Any]]:
-    sites = [s for s in RETAIL_SITES if not slugs or s.slug in slugs]
+    sites, skipped = select_sites(slugs)
+    for site in skipped:
+        print(f"[skip] {site.name}: terms of service forbid automated access", flush=True)
     brands = library_brands()
     existing: Dict[str, Dict[str, Any]] = {}
     if out_path.exists():

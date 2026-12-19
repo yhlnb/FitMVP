@@ -366,3 +366,7 @@
 ## [2026-12-19] retail-probe | 用户选定首批海淘站点（FitMVP #36）
 - SSENSE、LN-CC、END. Clothing、TheDoubleF、Antonioli
 - 采集前待办：查五家服务条款；LN-CC 多抽几个商品页；SSENSE 固定一个地区
+
+## [2026-12-19] retail-probe | 海淘数据路线改为联盟 feed 优先，未获授权不爬（FitMVP #36）
+- 读过 8 家条款：SSENSE、HBX、Dover Street Market 明文禁止自动采集；END.、Antonioli 禁止未经授权复制；TheDoubleF、LN-CC 没写；Slam Jam 没读到正文
+- retail_probe 跳过明文禁止的 3 家；首批五家不变，数据改从联盟 feed 或书面授权来

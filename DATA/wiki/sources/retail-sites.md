@@ -92,18 +92,51 @@
 
 **首批站点（用户 2026-12-19 选定，5 个）**：SSENSE、LN-CC、END. Clothing、TheDoubleF、Antonioli。
 - 五家合计覆盖库内 21 个品牌中的 15 个。没覆盖到的是 Aimé Leon Dore、ATON、COMOLI、Graphpaper、J.Press、J.Press Originals；其中 Aimé Leon Dore、ATON、COMOLI、J.Press 在 Farfetch 有品牌页。
-- 抽到的商品页都能从静态 HTML 读到价格，不用浏览器渲染。
 - 币种分散（USD / EUR / GBP），入库时要统一换算口径。这件事放到 v0.3 定。
 - 备选：Slam Jam、Dover Street Market、HBX。
 - **更正**：本页初版推荐的是 HBX 而不是 TheDoubleF。初版的品牌匹配会把 `cotton-yoke-shirt` 这类商品名算成品牌，又漏读了 Shopify 站的品牌分类页；修正后 HBX 重合从 7 降到 5，TheDoubleF 从 5 升到 8。
-- **采集前还要做**：本次只查了 `robots.txt`，没查各站服务条款；LN-CC 要多抽几个商品页确认。
+- **数据来源**：探测只说明技术上能读到，不代表允许采集。读过条款后，路线改为联盟 feed 优先、未获授权不爬，见第四节。
 
-## 四、联盟计划（供用户决定是否申请 feed）
+## 四、服务条款与数据路线（2026-12-19）
 
-> 设计稿已定「先本地爬取，暂不申请」。下表只列公开信息；来源大多是第三方目录，说法互相矛盾的标「待核实」，申请时以各站官方页面为准，由用户本人操作。
+**路线：联盟 feed 优先，未获授权不爬。** 设计依据见 `../../../docs/design-v7-web-product.md` 第五节。下表是对条款原文的阅读摘要，不是法律意见；条款会变，申请前要重读。
+
+| 站点 | 自动采集 | 复制、展示商品图 | 放链接 | 原文 |
+|---|---|---|---|---|
+| SSENSE（首批） | 明文禁止（robots、抓取、数据挖掘） | 商业用途须书面许可 | 商业用途须书面许可 | [条款](https://www.ssense.com/en-us/terms-conditions)，2026-02-14 版 |
+| END. Clothing（首批） | 没单独写；只许个人非商业使用 | 禁止复制站点内容 | 须书面许可 | [条款](https://www.endclothing.com/en-us/policies/terms-of-service)，2026-04-12 版 |
+| Antonioli（首批） | 没单独写；只许个人非商业使用 | 未经授权禁止复制、发布 | 没写 | [条款](https://antonioli.eu/en-us/pages/site-policy) |
+| TheDoubleF（首批） | 没找到相关规定 | 没找到相关规定 | 没找到 | [条款](https://www.thedoublef.com/en-us/pages/terms-conditions) |
+| LN-CC（首批） | 没找到相关规定 | 没找到相关规定 | 没找到 | [条款](https://www.ln-cc.com/en-us/read-terms-and-conditions) |
+| HBX | 明文禁止 | 须书面许可 | 没写 | [条款](https://hbx.com/terms) |
+| Dover Street Market | 明文禁止，除非书面同意 | 限个人非商业使用 | 可链首页 | [条款](https://shop.doverstreetmarket.com/pages/faqs_terms-and-conditions_our-terms-and-conditions-of-sale) |
+| Slam Jam | 没读到条款正文 | 同左 | 同左 | [条款页](https://slamjam.com/pages/terms-and-conditions) |
+| 其余 22 个 | 没查 | 没查 | 没查 | — |
+
+- 条款没写不等于允许，商品图通常仍有版权。没查过条款的站一律按未授权处理。
+- 本页第二节的探测在查条款之前完成，也属于自动访问。`retail_probe` 现在会跳过 SSENSE、HBX、Dover Street Market，不再对它们发请求。
+
+**首批五家的下一步**（申请由用户本人提交）：
+
+| 站点 | 怎么申请 | 已确认能拿到什么 |
+|---|---|---|
+| END. Clothing | [Impact](https://www.endclothing.com/en-us/pages/affiliate-program) | 官方页写明提供商品 feed、商品信息和图片 |
+| Antonioli | [CJ Affiliate](https://antonioli.eu/en-us/pages/affiliates) | 官方页写明商品 feed 每日更新 |
+| SSENSE | [发邮件到 affiliates@ssense.com](https://www.ssense.com/en-us/affiliates) | 官方页提到可使用商品目录，没写格式 |
+| TheDoubleF | 在 CJ 里确认（只有[第三方目录](https://www.affilitizer.com/programs/thedoublef.com)列出） | 待核实 |
+| LN-CC | 没查到联盟计划，发邮件问授权 | 答复前不采 |
+
+拿到 feed 后，先核对协议是否允许展示图片、用于 AI 推荐，再入库。
+
+## 五、联盟计划
+
+> 下表只列公开信息；来源大多是第三方目录，说法互相矛盾的标「待核实」，申请时以各站官方页面为准，由用户本人操作。
 
 | 站点 | 联盟计划 | 网络 | 依据 |
 |---|---|---|---|
+| Antonioli | 有 | CJ Affiliate | 官方 affiliates 页 |
+| TheDoubleF | 有 | CJ Affiliate（待核实） | 第三方目录 |
+| HBX、Slam Jam | 有联盟页 | 待核实 | 官方联盟页，没读到网络 |
 | SSENSE | 有 | 待核实（官方页让发邮件 affiliates@ssense.com；第三方目录有 Rakuten、Skimlinks、CJ 等不同说法） | 官方 affiliates 页 |
 | Mytheresa | 有 | CJ Affiliate、Rakuten；达人走 LTK、ShopMy | 官方 affiliate 页 |
 | Mr Porter / Net-a-Porter / The Outnet | 有 | Mr Porter 条款签在 Partnerize；Net-a-Porter、The Outnet 待核实 | 官方条款 PDF、官方 affiliates 页 |
@@ -115,16 +148,16 @@
 | Harrods | 有 | Rakuten Advertising（待核实） | 第三方目录 |
 | YOOX | 有 | 待核实（第三方说 Rakuten、Partnerize、Awin） | 第三方目录 |
 | Cettire | 有 | 待核实（FlexOffers 有收录） | 第三方目录 |
-| 其余（HBX、Antonioli、TheDoubleF、LN-CC、Slam Jam、DSM、Lane Crawford、Selfridges、Saks、Neiman Marcus、Nordstrom、Bergdorf、Moda Operandi、24S、Shopbop、Gilt、Saks OFF 5TH） | 未查到 | 待核实 | — |
+| 其余（LN-CC、DSM、Lane Crawford、Selfridges、Saks、Neiman Marcus、Nordstrom、Bergdorf、Moda Operandi、24S、Shopbop、Gilt、Saks OFF 5TH） | 未查到 | 待核实 | — |
 
 注意：403 的站以后要用，可以走联盟 feed，或联系网站申请授权、加白名单。其中查到有联盟计划的是 Farfetch、Net-a-Porter、Mr Porter、YOOX、Harrods、Bloomingdale's、Cettire、LuisaViaRoma。如果只申请一家，优先 Farfetch，它的品牌重合最多。
 
-## 五、复跑
+## 六、复跑
 
 ```bash
 cd DATA
 .venv/bin/python -m src.pipeline.retail_probe --list                 # 列出 30 个站点 slug
-.venv/bin/python -m src.pipeline.retail_probe --sites ssense ln_cc   # 只复跑指定站，结果合并进 data/retail_probe.json
+.venv/bin/python -m src.pipeline.retail_probe --sites ln_cc thedoublef   # 只复跑指定站，结果合并进 data/retail_probe.json
 ```
 
-站点的反爬策略会变。首批采集前一周内要复跑一次。
+探测只用来了解技术情况，不是采集授权。条款禁止自动访问的站（`automation_prohibited=True`）会被跳过，点名也不跑；已有的历史结果保留。新加站点前先读条款。

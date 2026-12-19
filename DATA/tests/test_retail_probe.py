@@ -17,6 +17,7 @@ from src.pipeline.retail_probe import (
     parse_robots,
     pick_product_urls,
     rank_child_sitemaps,
+    select_sites,
     split_brand_hits,
     summarize,
 )
@@ -208,3 +209,13 @@ def test_ambiguous_brand_names_need_segment_evidence():
     # distinctive name in a product slug counts; a yoke detail or a "Noah" jacket by another label does not
     assert split_brand_hits([], ["our_legacy", "yoke", "noah"]) == (["our_legacy"], ["noah", "yoke"])
     assert split_brand_hits(["yoke"], ["yoke"]) == (["yoke"], [])
+
+
+def test_sites_whose_terms_forbid_automation_are_never_selected():
+    prohibited = {"ssense", "hbx", "dover_street_market"}
+    to_probe, skipped = select_sites()
+    assert {s.slug for s in skipped} == prohibited
+    assert len(to_probe) == 27 and not prohibited & {s.slug for s in to_probe}
+    # naming a site explicitly does not override its terms
+    to_probe, skipped = select_sites(["ssense", "ln_cc"])
+    assert [s.slug for s in to_probe] == ["ln_cc"] and [s.slug for s in skipped] == ["ssense"]
