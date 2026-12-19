@@ -1,4 +1,5 @@
 # 依赖更新 PR 按普通 PR 走审查（AGENTS.md 第 5 节），合并仍由用户。
+# 小版本合成一个 PR，大版本仍单独开，方便逐个判断。
 version: 2
 updates:
   - package-ecosystem: pip
@@ -6,13 +7,22 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
   - package-ecosystem: npm
     directory: /app/client
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
