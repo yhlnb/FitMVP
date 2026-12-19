@@ -22,7 +22,7 @@
     "home": {
       "status": 200,
       "blocked": null,
-      "bytes": 531182
+      "bytes": 529554
     },
     "sitemap": {
       "fetched": [
@@ -38,59 +38,59 @@
           "status": 200,
           "blocked": null,
           "truncated": true,
-          "locs": 2031
+          "locs": 2038
         },
         {
           "url": "https://www.ssense.com/sitemap_designers_list_0.xml",
           "status": 200,
           "blocked": null,
           "truncated": false,
-          "locs": 1804
+          "locs": 1803
         }
       ],
       "product_urls_found": 15
     },
     "products": [
       {
-        "url": "https://www.ssense.com/en-us/women/product/pushbutton/green-polyester-shorts/9754551",
+        "url": "https://www.ssense.com/en-us/women/product/totme/taupe-bar-naplack-pump-heels/730076952",
         "robots_allowed": true,
         "status": 200,
         "blocked": null,
         "jsonld_product": true,
-        "price": "235",
+        "price": "945",
         "currency": "USD",
         "price_source": "jsonld",
-        "brand": "Pushbutton",
+        "brand": "TOTEME",
         "has_next_data": false,
-        "title": "Green Polyester Shorts",
+        "title": "Taupe Bar Naplack Pump Heels",
         "has_image": true
       },
       {
-        "url": "https://www.ssense.com/en-us/women/product/colleen-allen/ssense-exclusive-bridal-capsule-silk-bustle-maxi-skirt/17691231",
+        "url": "https://www.ssense.com/en-ca/women/product/off-white/black-jitney-quote-card-case/19319061",
         "robots_allowed": true,
         "status": 200,
         "blocked": null,
         "jsonld_product": true,
-        "price": "638",
-        "currency": "USD",
+        "price": "224",
+        "currency": "CAD",
         "price_source": "jsonld",
-        "brand": "COLLEEN ALLEN",
+        "brand": "Off-White",
         "has_next_data": false,
-        "title": "SSENSE Exclusive Bridal Capsule Silk Bustle Maxi Skirt",
+        "title": "Black Jitney Quote Card Case",
         "has_image": true
       },
       {
-        "url": "https://www.ssense.com/en-us/women/product/hereu/brown-tilla-shearling-loafers/19556341",
+        "url": "https://www.ssense.com/en-ca/women/product/jacquemus/off-white-les-sculptures-la-saudade-brodee-minidress/14910961",
         "robots_allowed": true,
         "status": 200,
         "blocked": null,
         "jsonld_product": true,
-        "price": "387",
-        "currency": "USD",
+        "price": "249",
+        "currency": "CAD",
         "price_source": "jsonld",
-        "brand": "HEREU",
+        "brand": "JACQUEMUS",
         "has_next_data": false,
-        "title": "Brown Tilla Shearling Loafers",
+        "title": "Off-White Les Sculptures 'La Saudade brodée' Minidress",
         "has_image": true
       }
     ],
@@ -112,6 +112,7 @@
       "yoke"
     ],
     "requests": 8,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": true,
@@ -145,7 +146,7 @@
     "home": {
       "status": 200,
       "blocked": null,
-      "bytes": 1475236
+      "bytes": 1476251
     },
     "sitemap": {
       "fetched": [
@@ -224,14 +225,16 @@
       "auralee",
       "jil_sander",
       "lemaire",
-      "noah",
       "our_legacy",
       "prada",
       "ralph_lauren",
-      "studio_nicholson",
-      "sunflower"
+      "studio_nicholson"
     ],
     "requests": 8,
+    "library_brands_unconfirmed": [
+      "noah",
+      "sunflower"
+    ],
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": true,
@@ -241,7 +244,7 @@
       "price_in_html": "0/3",
       "price_sources": [],
       "structure_stable": false,
-      "library_brand_hits": 9,
+      "library_brand_hits": 7,
       "crawlability_score": 3
     }
   },
@@ -257,7 +260,7 @@
     "home": {
       "status": 403,
       "blocked": "http_403",
-      "bytes": 396
+      "bytes": 394
     },
     "sitemap": {
       "fetched": [
@@ -274,6 +277,7 @@
     "bot_vendors": [],
     "library_brands_seen": [],
     "requests": 3,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": false,
       "robots_allow_products": false,
@@ -316,6 +320,7 @@
     "bot_vendors": [],
     "library_brands_seen": [],
     "requests": 3,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": false,
       "robots_allow_products": false,
@@ -358,7 +363,7 @@
     "home": {
       "status": 403,
       "blocked": "http_403",
-      "bytes": 5773
+      "bytes": 5774
     },
     "sitemap": {
       "fetched": [
@@ -383,6 +388,7 @@
     ],
     "library_brands_seen": [],
     "requests": 4,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": false,
@@ -434,6 +440,7 @@
     ],
     "library_brands_seen": [],
     "requests": 3,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": false,
@@ -458,7 +465,7 @@
     },
     "home": {
       "status": null,
-      "blocked": "error:RemoteProtocolError",
+      "blocked": "error:ReadTimeout",
       "bytes": 0
     },
     "sitemap": {
@@ -466,7 +473,7 @@
         {
           "url": "https://www.fwrd.com/sitemap.xml",
           "status": null,
-          "blocked": "error:ReadTimeout",
+          "blocked": "error:RemoteProtocolError",
           "truncated": false
         }
       ],
@@ -476,6 +483,7 @@
     "bot_vendors": [],
     "library_brands_seen": [],
     "requests": 3,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": false,
       "robots_allow_products": false,
@@ -507,7 +515,7 @@
     "home": {
       "status": 200,
       "blocked": null,
-      "bytes": 580272
+      "bytes": 581513
     },
     "sitemap": {
       "fetched": [
@@ -537,56 +545,57 @@
     },
     "products": [
       {
-        "url": "https://www.modaoperandi.com/women/p/naeem-khan/crystal-embellished-caftan-maxi-dress/784984",
+        "url": "https://www.modaoperandi.com/women/p/dima-ayad/metallic-kaftan-cotton-blend-maxi-dress/785526",
         "robots_allowed": true,
         "status": 200,
         "blocked": null,
         "jsonld_product": true,
-        "price": "4995.00",
+        "price": "1125.00",
         "currency": "USD",
         "price_source": "jsonld",
-        "brand": "Naeem Khan",
+        "brand": "Dima Ayad",
         "has_next_data": false,
-        "title": "Crystal-Embellished Caftan Maxi Dress",
+        "title": "Metallic Kaftan Cotton-Blend Maxi Dress",
         "has_image": true
       },
       {
-        "url": "https://www.modaoperandi.com/home/p/carl-friedrik/the-packing-cubes/778688",
+        "url": "https://www.modaoperandi.com/women/p/monse/embroidered-double-layered-wool-cardigan/785402",
         "robots_allowed": true,
         "status": 200,
         "blocked": null,
         "jsonld_product": true,
-        "price": "95.00",
+        "price": "1290.00",
         "currency": "USD",
         "price_source": "jsonld",
-        "brand": "Carl Friedrik",
+        "brand": "MONSE",
         "has_next_data": false,
-        "title": "The Packing Cubes",
+        "title": "Embroidered Double-Layered Wool Cardigan",
         "has_image": true
       },
       {
-        "url": "https://www.modaoperandi.com/women/p/oscar-de-la-renta/rose-stud-earrings/784706",
+        "url": "https://www.modaoperandi.com/women/p/love-shack-fancy/eluneth-satin-bikini-top/785168",
         "robots_allowed": true,
         "status": 200,
         "blocked": null,
         "jsonld_product": true,
-        "price": "480.00",
+        "price": "245.00",
         "currency": "USD",
         "price_source": "jsonld",
-        "brand": "Oscar de la Renta",
+        "brand": "LoveShackFancy",
         "has_next_data": false,
-        "title": "Rose Stud Earrings",
+        "title": "Eluneth Satin Bikini Top",
         "has_image": true
       }
     ],
     "bot_vendors": [],
     "library_brands_seen": [
-      "noah",
-      "prada",
-      "ralph_lauren",
-      "yoke"
+      "prada"
     ],
     "requests": 8,
+    "library_brands_unconfirmed": [
+      "noah",
+      "yoke"
+    ],
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": true,
@@ -598,7 +607,7 @@
         "jsonld"
       ],
       "structure_stable": true,
-      "library_brand_hits": 4,
+      "library_brand_hits": 1,
       "crawlability_score": 5
     }
   },
@@ -633,6 +642,7 @@
     ],
     "library_brands_seen": [],
     "requests": 3,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": false,
       "robots_allow_products": false,
@@ -665,7 +675,7 @@
     "home": {
       "status": 200,
       "blocked": null,
-      "bytes": 747444
+      "bytes": 756062
     },
     "sitemap": {
       "fetched": [
@@ -688,7 +698,7 @@
           "status": 200,
           "blocked": null,
           "truncated": false,
-          "locs": 10636
+          "locs": 10653
         }
       ],
       "product_urls_found": 15
@@ -709,31 +719,31 @@
         "has_image": true
       },
       {
-        "url": "https://hbx.com/women/brands/nensi-dojaka/front-key-hole-floor-length-dress-chocolate",
+        "url": "https://hbx.com/men/brands/grocery/grocery-x-adam-lister-basketball-card-series-t-shirt-3-blk",
         "robots_allowed": true,
         "status": 200,
         "blocked": null,
-        "jsonld_product": false,
-        "price": "305",
-        "currency": null,
-        "price_source": "microdata",
-        "brand": null,
+        "jsonld_product": true,
+        "price": "55",
+        "currency": "USD",
+        "price_source": "jsonld",
+        "brand": "Grocery",
         "has_next_data": false,
-        "title": "Nensi Dojaka - Front Key-Hole Floor Length Dress | HBX - Globally Curated Fashion and Life",
+        "title": "Grocery X Adam Lister Basketball Card Series T-Shirt",
         "has_image": true
       },
       {
-        "url": "https://hbx.com/men/brands/entire-studios/heavy-hood-3",
+        "url": "https://hbx.com/women/brands/new-balance/9060-24-sea-salt-concrete-silver-metallic",
         "robots_allowed": true,
         "status": 200,
         "blocked": null,
         "jsonld_product": false,
-        "price": "70",
+        "price": "85",
         "currency": null,
         "price_source": "microdata",
         "brand": null,
         "has_next_data": false,
-        "title": "Entire Studios HEAVY HOOD - Vintage washed organic cotton fleece hoodie in washed black. |",
+        "title": "New Balance 9060 - Breathable mesh & suede sneakers with ABZORB & SBS cushioning | HBX - G",
         "has_image": true
       }
     ],
@@ -741,13 +751,15 @@
     "library_brands_seen": [
       "jil_sander",
       "lemaire",
-      "noah",
       "our_legacy",
       "prada",
-      "sunflower",
       "yoke"
     ],
     "requests": 8,
+    "library_brands_unconfirmed": [
+      "noah",
+      "sunflower"
+    ],
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": true,
@@ -756,11 +768,116 @@
       "product_pages_ok": 3,
       "price_in_html": "3/3",
       "price_sources": [
+        "jsonld",
         "microdata"
       ],
-      "structure_stable": true,
-      "library_brand_hits": 7,
-      "crawlability_score": 5
+      "structure_stable": false,
+      "library_brand_hits": 5,
+      "crawlability_score": 4
+    }
+  },
+  {
+    "slug": "farfetch",
+    "name": "Farfetch",
+    "category": "platform",
+    "base_url": "https://www.farfetch.com/",
+    "probed_on": "2026-12-19",
+    "robots": {
+      "status": 200,
+      "sitemaps": [],
+      "crawl_delay": null,
+      "root_allowed_for_star": true,
+      "root_allowed_for_bot": true
+    },
+    "home": {
+      "status": 403,
+      "blocked": "http_403",
+      "bytes": 368
+    },
+    "sitemap": {
+      "fetched": [
+        {
+          "url": "https://www.farfetch.com/sitemap.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1073
+        },
+        {
+          "url": "https://www.farfetch.com/sitemaps/sitemaps-farfetch-com/us-sitemap-products-1.xml.gz",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 50000
+        },
+        {
+          "url": "https://www.farfetch.com/sitemaps/sitemaps-farfetch-com/us-sitemap-brands-1.xml.gz",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 9436
+        }
+      ],
+      "product_urls_found": 15
+    },
+    "products": [
+      {
+        "url": "https://www.farfetch.com/shopping/men/malo-short-sleeve-knitted-polo-shirt-item-41714894.aspx",
+        "robots_allowed": true,
+        "status": 403,
+        "blocked": "http_403"
+      },
+      {
+        "url": "https://www.farfetch.com/shopping/women/longchamp-le-pliage-one-l-tote-bag-item-36103224.aspx",
+        "robots_allowed": true,
+        "status": 403,
+        "blocked": "http_403"
+      },
+      {
+        "url": "https://www.farfetch.com/shopping/women/burberry-wool-blend-track-pants-item-23872151.aspx",
+        "robots_allowed": true,
+        "status": 403,
+        "blocked": "http_403"
+      }
+    ],
+    "bot_vendors": [
+      "akamai"
+    ],
+    "library_brands_seen": [
+      "aime_leon_dore",
+      "aton",
+      "auralee",
+      "comoli",
+      "drakes",
+      "j_press",
+      "jil_sander",
+      "lemaire",
+      "margaret_howell",
+      "mfpen",
+      "noah",
+      "our_legacy",
+      "prada",
+      "ralph_lauren",
+      "sefr",
+      "ssstein",
+      "studio_nicholson",
+      "sunflower"
+    ],
+    "requests": 8,
+    "library_brands_unconfirmed": [
+      "yoke"
+    ],
+    "summary": {
+      "robots_reachable": true,
+      "robots_allow_products": true,
+      "home_ok": false,
+      "product_pages_sampled": 3,
+      "product_pages_ok": 0,
+      "price_in_html": "0/3",
+      "price_sources": [],
+      "structure_stable": false,
+      "library_brand_hits": 18,
+      "crawlability_score": 1
     }
   },
   {
@@ -781,7 +898,7 @@
     "home": {
       "status": 200,
       "blocked": null,
-      "bytes": 1105687
+      "bytes": 1098756
     },
     "sitemap": {
       "fetched": [
@@ -800,7 +917,14 @@
           "locs": 1
         },
         {
-          "url": "https://www.endclothing.com/sitemap_products_1.xml?from=11015752450386&amp;to=11100088435026",
+          "url": "https://www.endclothing.com/sitemap_collections_1.xml?from=682943054162&to=696132338002",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 668
+        },
+        {
+          "url": "https://www.endclothing.com/sitemap_products_1.xml?from=11015752450386&to=11100088435026",
           "status": 200,
           "blocked": null,
           "truncated": false,
@@ -860,11 +984,14 @@
       "auralee",
       "drakes",
       "jil_sander",
+      "mfpen",
       "our_legacy",
       "prada",
+      "ralph_lauren",
       "studio_nicholson"
     ],
-    "requests": 8,
+    "requests": 9,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": true,
@@ -876,7 +1003,7 @@
         "jsonld"
       ],
       "structure_stable": true,
-      "library_brand_hits": 6,
+      "library_brand_hits": 8,
       "crawlability_score": 5
     }
   },
@@ -899,7 +1026,7 @@
     "home": {
       "status": 200,
       "blocked": null,
-      "bytes": 1563138,
+      "bytes": 1562665,
       "final_host": "antonioli.eu"
     },
     "sitemap": {
@@ -919,11 +1046,18 @@
           "locs": 1
         },
         {
-          "url": "https://antonioli.eu/sitemap_products_1.xml?from=7426981134514&amp;to=10128621928790",
+          "url": "https://antonioli.eu/sitemap_collections_1.xml?from=272490070194&to=657080648022",
           "status": 200,
           "blocked": null,
           "truncated": false,
-          "locs": 1013
+          "locs": 1000
+        },
+        {
+          "url": "https://antonioli.eu/sitemap_products_1.xml?from=7426981134514&to=10127481700694",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 1001
         }
       ],
       "product_urls_found": 15
@@ -984,7 +1118,8 @@
       "studio_nicholson",
       "sunflower"
     ],
-    "requests": 9,
+    "requests": 10,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": true,
@@ -1018,7 +1153,7 @@
     "home": {
       "status": 200,
       "blocked": null,
-      "bytes": 757336
+      "bytes": 757335
     },
     "sitemap": {
       "fetched": [
@@ -1037,14 +1172,28 @@
           "locs": 1
         },
         {
-          "url": "https://www.thedoublef.com/sitemap_products_1.xml?from=7806337613902&amp;to=7809544454222",
+          "url": "https://www.thedoublef.com/sitemap_collections_1.xml?from=303309094990&to=303378628686",
           "status": 200,
           "blocked": null,
           "truncated": false,
-          "locs": 794
+          "locs": 1000
+        },
+        {
+          "url": "https://www.thedoublef.com/sitemap_products_1.xml?from=7806337613902&to=7809646461006",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 806
+        },
+        {
+          "url": "https://www.thedoublef.com/sitemap_products_2.xml?from=7809647378510&to=7848024408142",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 780
         }
       ],
-      "product_urls_found": 15
+      "product_urls_found": 30
     },
     "products": [
       {
@@ -1062,31 +1211,31 @@
         "has_image": true
       },
       {
-        "url": "https://www.thedoublef.com/products/shorts-yellow-orange-red-striped-mini-rodini-2463011800co-q-miro-mu",
+        "url": "https://www.thedoublef.com/products/grey-cotton-shorts-the-attico-260wcq00013jjf007a-s-attic-841",
         "robots_allowed": true,
         "status": 200,
         "blocked": null,
         "jsonld_product": true,
-        "price": "53.0",
+        "price": "155.25",
         "currency": "USD",
         "price_source": "jsonld",
-        "brand": "MINI RODINI",
+        "brand": "THE ATTICO",
         "has_next_data": false,
-        "title": "Shorts yellow/orange/red striped",
+        "title": "Grey cotton Shorts",
         "has_image": true
       },
       {
-        "url": "https://www.thedoublef.com/products/two-pairs-of-socks-with-panda-and-cat-motif-mini-rodini-2576012400co-r-miro-mu",
+        "url": "https://www.thedoublef.com/products/sneakers-superstar-hi-mist-stone-wonder-white-gold-metallic-adidas-statement-jq7633sue-q-adist-sc",
         "robots_allowed": true,
         "status": 200,
         "blocked": null,
         "jsonld_product": true,
-        "price": "24.0",
+        "price": "132.0",
         "currency": "USD",
         "price_source": "jsonld",
-        "brand": "MINI RODINI",
+        "brand": "adidas by Wales Bonner",
         "has_next_data": false,
-        "title": "Two pairs of socks with panda and cat motif",
+        "title": "Sneakers Superstar Hi Mist Stone/Wonder White/Gold Metallic",
         "has_image": true
       }
     ],
@@ -1095,12 +1244,16 @@
     ],
     "library_brands_seen": [
       "auralee",
+      "jil_sander",
       "lemaire",
       "our_legacy",
+      "prada",
       "ralph_lauren",
-      "sefr"
+      "sefr",
+      "studio_nicholson"
     ],
-    "requests": 8,
+    "requests": 10,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": true,
@@ -1112,7 +1265,7 @@
         "jsonld"
       ],
       "structure_stable": true,
-      "library_brand_hits": 5,
+      "library_brand_hits": 8,
       "crawlability_score": 5
     }
   },
@@ -1195,7 +1348,7 @@
     "home": {
       "status": 200,
       "blocked": null,
-      "bytes": 1167855
+      "bytes": 1167612
     },
     "sitemap": {
       "fetched": [
@@ -1245,7 +1398,7 @@
         "status": 200,
         "blocked": null,
         "jsonld_product": true,
-        "price": "205.00",
+        "price": "164.00",
         "currency": "USD",
         "price_source": "jsonld",
         "brand": "Salomon",
@@ -1269,6 +1422,7 @@
       "studio_nicholson"
     ],
     "requests": 8,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": true,
@@ -1303,7 +1457,7 @@
     "home": {
       "status": 200,
       "blocked": null,
-      "bytes": 1446060,
+      "bytes": 1446317,
       "final_host": "slamjam.com"
     },
     "sitemap": {
@@ -1323,7 +1477,14 @@
           "locs": 1
         },
         {
-          "url": "https://slamjam.com/sitemap_products_1.xml?from=6957583073464&amp;to=8966644236493",
+          "url": "https://slamjam.com/sitemap_collections_1.xml?from=273207132344&to=615161397453",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 976
+        },
+        {
+          "url": "https://slamjam.com/sitemap_products_1.xml?from=6957583073464&to=8966644236493",
           "status": 200,
           "blocked": null,
           "truncated": false,
@@ -1380,12 +1541,16 @@
       "cloudflare"
     ],
     "library_brands_seen": [
+      "auralee",
       "jil_sander",
+      "mfpen",
       "noah",
       "our_legacy",
-      "prada"
+      "prada",
+      "ralph_lauren"
     ],
-    "requests": 9,
+    "requests": 10,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": true,
@@ -1397,7 +1562,7 @@
         "jsonld"
       ],
       "structure_stable": true,
-      "library_brand_hits": 4,
+      "library_brand_hits": 7,
       "crawlability_score": 5
     }
   },
@@ -1419,7 +1584,7 @@
     "home": {
       "status": 200,
       "blocked": null,
-      "bytes": 623331
+      "bytes": 623326
     },
     "sitemap": {
       "fetched": [
@@ -1438,7 +1603,14 @@
           "locs": 1
         },
         {
-          "url": "https://shop.doverstreetmarket.com/sitemap_products_1.xml?from=6216894120092&amp;to=7152473211142",
+          "url": "https://shop.doverstreetmarket.com/sitemap_collections_1.xml?from=239179595932&to=287855051014",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 272
+        },
+        {
+          "url": "https://shop.doverstreetmarket.com/sitemap_products_1.xml?from=6216894120092&to=7152473211142",
           "status": 200,
           "blocked": null,
           "truncated": false,
@@ -1501,7 +1673,8 @@
       "our_legacy",
       "prada"
     ],
-    "requests": 8,
+    "requests": 9,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": true,
@@ -1535,7 +1708,7 @@
     "home": {
       "status": 200,
       "blocked": null,
-      "bytes": 253729
+      "bytes": 253737
     },
     "sitemap": {
       "fetched": [
@@ -1595,13 +1768,16 @@
     ],
     "bot_vendors": [],
     "library_brands_seen": [
+      "drakes",
       "lemaire",
       "prada",
-      "ralph_lauren",
+      "ralph_lauren"
+    ],
+    "requests": 6,
+    "library_brands_unconfirmed": [
       "sunflower",
       "yoke"
     ],
-    "requests": 6,
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": true,
@@ -1613,7 +1789,7 @@
         "meta"
       ],
       "structure_stable": true,
-      "library_brand_hits": 5,
+      "library_brand_hits": 4,
       "crawlability_score": 5
     }
   },
@@ -1635,7 +1811,7 @@
     "home": {
       "status": 200,
       "blocked": null,
-      "bytes": 955460
+      "bytes": 956023
     },
     "sitemap": {
       "fetched": [
@@ -1694,17 +1870,17 @@
         "has_image": true
       },
       {
-        "url": "https://www.selfridges.com/US/en/product/charlotte-chesnais-petit-round-trip-pave-18ct-yellow-gold-and-056ct-diamond-ring_R04748454/",
+        "url": "https://www.selfridges.com/US/en/product/charlotte-chesnais-jaunebralphajoaillerie-letter-l-18ct-yellow-gold-and-0035ct-diamond-necklace_R04748477/",
         "robots_allowed": true,
         "status": 200,
         "blocked": null,
         "jsonld_product": true,
-        "price": "8545.00",
+        "price": "1550.00",
         "currency": "USD",
         "price_source": "jsonld",
         "brand": "CHARLOTTE CHESNAIS",
         "has_next_data": false,
-        "title": "Petit Round Trip Pavé 18ct Yellow-Gold and 0.56ct Diamond Ring",
+        "title": "jaune/<BR/>Alphajoaillerie Letter L 18ct Yellow-Gold and 0.035ct Diamond Necklace",
         "has_image": true
       },
       {
@@ -1730,6 +1906,7 @@
       "ralph_lauren"
     ],
     "requests": 10,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": true,
@@ -1776,6 +1953,7 @@
     ],
     "library_brands_seen": [],
     "requests": 3,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": false,
       "robots_allow_products": false,
@@ -1820,6 +1998,7 @@
     ],
     "library_brands_seen": [],
     "requests": 3,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": false,
       "robots_allow_products": false,
@@ -1864,6 +2043,7 @@
     ],
     "library_brands_seen": [],
     "requests": 3,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": false,
       "robots_allow_products": false,
@@ -1895,7 +2075,7 @@
     "home": {
       "status": 200,
       "blocked": null,
-      "bytes": 255980
+      "bytes": 248837
     },
     "sitemap": {
       "fetched": [
@@ -1976,18 +2156,20 @@
     ],
     "bot_vendors": [],
     "library_brands_seen": [
-      "aton",
       "drakes",
       "jil_sander",
       "lemaire",
       "noah",
       "our_legacy",
       "prada",
-      "ralph_lauren",
+      "ralph_lauren"
+    ],
+    "requests": 9,
+    "library_brands_unconfirmed": [
+      "aton",
       "sunflower",
       "yoke"
     ],
-    "requests": 9,
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": true,
@@ -1997,7 +2179,7 @@
       "price_in_html": "0/3",
       "price_sources": [],
       "structure_stable": false,
-      "library_brand_hits": 10,
+      "library_brand_hits": 7,
       "crawlability_score": 3
     }
   },
@@ -2032,6 +2214,7 @@
     ],
     "library_brands_seen": [],
     "requests": 3,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": false,
       "robots_allow_products": false,
@@ -2074,6 +2257,7 @@
     "bot_vendors": [],
     "library_brands_seen": [],
     "requests": 3,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": false,
       "robots_allow_products": false,
@@ -2094,7 +2278,7 @@
     "base_url": "https://www.yoox.com/us/",
     "probed_on": "2026-12-19",
     "robots": {
-      "status": "error:ConnectError"
+      "status": 403
     },
     "home": {
       "status": 403,
@@ -2118,6 +2302,7 @@
     ],
     "library_brands_seen": [],
     "requests": 3,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": false,
       "robots_allow_products": false,
@@ -2152,7 +2337,7 @@
     "home": {
       "status": 200,
       "blocked": null,
-      "bytes": 590946,
+      "bytes": 591300,
       "final_host": "theoutnet.com"
     },
     "sitemap": {
@@ -2162,14 +2347,21 @@
           "status": 200,
           "blocked": null,
           "truncated": false,
-          "locs": 423
+          "locs": 424
         },
         {
           "url": "https://theoutnet.com/sitemap/products/1.xml",
           "status": 200,
           "blocked": null,
           "truncated": false,
-          "locs": 94
+          "locs": 97
+        },
+        {
+          "url": "https://theoutnet.com/sitemap/collections/1.xml",
+          "status": 200,
+          "blocked": null,
+          "truncated": false,
+          "locs": 135
         },
         {
           "url": "https://theoutnet.com/sitemap/products/2.xml",
@@ -2183,7 +2375,7 @@
           "status": 200,
           "blocked": null,
           "truncated": false,
-          "locs": 124
+          "locs": 125
         }
       ],
       "product_urls_found": 45
@@ -2238,7 +2430,8 @@
     "library_brands_seen": [
       "jil_sander"
     ],
-    "requests": 10,
+    "requests": 11,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": true,
@@ -2272,7 +2465,7 @@
     "home": {
       "status": 200,
       "blocked": null,
-      "bytes": 684193
+      "bytes": 684229
     },
     "sitemap": {
       "fetched": [
@@ -2288,59 +2481,59 @@
           "status": 200,
           "blocked": null,
           "truncated": false,
-          "locs": 40885
+          "locs": 41025
         },
         {
           "url": "https://www.shopbop.com/sitemap-shopbop-mens.xml.gz",
           "status": 200,
           "blocked": null,
           "truncated": false,
-          "locs": 8969
+          "locs": 8980
         }
       ],
       "product_urls_found": 30
     },
     "products": [
       {
-        "url": "https://www.shopbop.com/berlin-illesteva/vp/v=1/1512702685.htm",
+        "url": "https://www.shopbop.com/scott-top-herskind/vp/v=1/1508967860.htm",
         "robots_allowed": true,
         "status": 200,
         "blocked": null,
         "jsonld_product": true,
-        "price": "156",
+        "price": "350",
         "currency": "USD",
         "price_source": "jsonld",
-        "brand": "Illesteva",
+        "brand": "Herskind",
         "has_next_data": false,
-        "title": "Berlin Sunglasses",
+        "title": "Scott Top",
         "has_image": true
       },
       {
-        "url": "https://www.shopbop.com/marissa-dress-eywasouls-malibu/vp/v=1/1504229437.htm",
+        "url": "https://www.shopbop.com/charles-suede-b-low-belt/vp/v=1/1581611082.htm",
         "robots_allowed": true,
         "status": 200,
         "blocked": null,
         "jsonld_product": true,
-        "price": "365",
+        "price": "188",
         "currency": "USD",
         "price_source": "jsonld",
-        "brand": "Eywasouls Malibu",
+        "brand": "B-Low The Belt",
         "has_next_data": false,
-        "title": "Marissa Dress",
+        "title": "Charles Suede Belt",
         "has_image": true
       },
       {
-        "url": "https://www.shopbop.com/1991-loose-garment-dye-jeans/vp/v=1/1565646215.htm",
+        "url": "https://www.shopbop.com/bermuda-tee-malbon-golf/vp/v=1/1576192495.htm",
         "robots_allowed": true,
         "status": 200,
         "blocked": null,
         "jsonld_product": true,
-        "price": "148",
+        "price": "58",
         "currency": "USD",
         "price_source": "jsonld",
-        "brand": "Madewell",
+        "brand": "Malbon",
         "has_next_data": false,
-        "title": "1991 Loose Garment Dye Jeans",
+        "title": "Bermuda Tee",
         "has_image": true
       }
     ],
@@ -2348,14 +2541,16 @@
     "library_brands_seen": [
       "jil_sander",
       "lemaire",
-      "noah",
       "our_legacy",
       "prada",
-      "ralph_lauren",
+      "ralph_lauren"
+    ],
+    "requests": 8,
+    "library_brands_unconfirmed": [
+      "noah",
       "sunflower",
       "yoke"
     ],
-    "requests": 8,
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": true,
@@ -2367,7 +2562,7 @@
         "jsonld"
       ],
       "structure_stable": true,
-      "library_brand_hits": 8,
+      "library_brand_hits": 5,
       "crawlability_score": 5
     }
   },
@@ -2426,6 +2621,7 @@
       "prada"
     ],
     "requests": 6,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": false,
       "robots_allow_products": false,
@@ -2470,6 +2666,7 @@
     "bot_vendors": [],
     "library_brands_seen": [],
     "requests": 3,
+    "library_brands_unconfirmed": [],
     "summary": {
       "robots_reachable": true,
       "robots_allow_products": false,

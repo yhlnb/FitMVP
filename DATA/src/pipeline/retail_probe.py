@@ -8,7 +8,9 @@ product pages. It records objective facts only:
 - bot protection: HTTP status, challenge markers in the body, vendor fingerprints in headers
 - product pages: whether price, currency, title and image are present in the static HTML and
   which extraction path found them (JSON-LD Product, Open Graph meta, microdata)
-- brand overlap: which DATA library brands appear in the fetched sitemap URLs (a lower bound)
+- brand overlap: which DATA library brands appear in same-site URLs or a sampled page's brand field.
+  Names that are also ordinary words (yoke, sunflower...) count only as a whole URL segment; their
+  other hits are kept separately as unconfirmed
 
 It never bypasses robots.txt, WAF challenges, CAPTCHAs or logins, and never downloads images.
 """
@@ -16,9 +18,10 @@ It never bypasses robots.txt, WAF challenges, CAPTCHAs or logins, and never down
 from __future__ import annotations
 
 import argparse
-import gzip
+import html as html_lib
 import json
 import re
+import zlib
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -33,6 +36,7 @@ from src.config import BRAND_SPECS, DATA_DIR, USER_AGENT
 
 RETAIL_PROBE_PATH = DATA_DIR / "retail_probe.json"
 MAX_BODY_BYTES = 6 * 1024 * 1024
+MAX_DECOMPRESSED_BYTES = 64 * 1024 * 1024
 MAX_CHILD_SITEMAPS = 4
 MAX_PRODUCT_SAMPLES = 3
 
@@ -58,6 +62,8 @@ RETAIL_SITES: Tuple[RetailSite, ...] = (
     RetailSite("moda_operandi", "Moda Operandi", "platform", "https://www.modaoperandi.com/"),
     RetailSite("24s", "24S", "platform", "https://www.24s.com/en-us/"),
     RetailSite("hbx", "HBX", "platform", "https://hbx.com/"),
+    # 用户 2026-12-19 追加，不在设计稿第五节的 29 个站里
+    RetailSite("farfetch", "Farfetch", "platform", "https://www.farfetch.com/"),
     # 知名买手店
     RetailSite("end_clothing", "END. Clothing", "boutique", "https://www.endclothing.com/us"),
     RetailSite("antonioli", "Antonioli", "boutique", "https://www.antonioli.eu/en/US"),
@@ -93,7 +99,7 @@ _VENDOR_FINGERPRINTS: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
     ("forter", ("forter",)),
 )
 
-# Path shapes of single-product pages seen across the 29 sites (Shopify /products/<slug>, SFCC .html,
+# Path shapes of single-product pages seen across the probed sites (Shopify /products/<slug>, SFCC .html,
 # /p/<designer>/<slug>/<id>, Nordstrom /s/<slug>/<id>, Shopbop /vp/, Lane Crawford product.lc).
 _PRODUCT_PATH_RE = re.compile(
     r"(/product/[^/]+"
@@ -105,12 +111,13 @@ _PRODUCT_PATH_RE = re.compile(
     r"|/vp/v=1/"
     r"|/pdp/"
     r"|product\.lc$"
+    r"|-item-\d+\.aspx$"
     r"|/[a-z0-9-]*\d[a-z0-9-]*\.html?$)"
 )
 _NON_PRODUCT_PATH_MARKERS = ("/ci/", "/br/", "/category", "/sale", "/designers/", "/editorial", "/help")
 _PRODUCT_SITEMAP_HINTS = ("product", "pdp", "item", "sku")
 _NON_PRODUCT_SITEMAP_HINTS = ("filter", "navigation", "categor", "cat_level", "bio", "image", "static", "store")
-_BRAND_SITEMAP_HINTS = ("designer", "brand")
+_BRAND_SITEMAP_HINTS = ("designer", "brand", "collection")  # Shopify keeps brand pages in collections
 
 
 # ---------------------------------------------------------------------------
@@ -120,10 +127,11 @@ _BRAND_SITEMAP_HINTS = ("designer", "brand")
 
 def maybe_gunzip(raw: bytes) -> bytes:
     if raw[:2] == b"\x1f\x8b":
+        # decompressobj keeps what a truncated stream holds, where gzip.decompress raises EOFError
         try:
-            return gzip.decompress(raw)
-        except OSError:
-            return raw
+            return zlib.decompressobj(wbits=31).decompress(raw, MAX_DECOMPRESSED_BYTES)
+        except zlib.error:
+            return b""
     return raw
 
 
@@ -149,7 +157,11 @@ def detect_bot_vendors(headers: Dict[str, str], body_sample: str = "") -> List[s
 
 
 def extract_sitemap_locs(xml_text: str) -> List[str]:
-    return [m.strip() for m in re.findall(r"<loc>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</loc>", xml_text, flags=re.S)]
+    """Return <loc> URLs with XML entities decoded (Shopify writes ``?from=1&amp;to=2``)."""
+    out: List[str] = []
+    for cdata, plain in re.findall(r"<loc>\s*(?:<!\[CDATA\[(.*?)\]\]>|(.*?))\s*</loc>", xml_text, flags=re.S):
+        out.append(cdata.strip() if cdata else html_lib.unescape(plain.strip()))
+    return out
 
 
 def is_sitemap_index(xml_text: str) -> bool:
@@ -207,11 +219,25 @@ def pick_product_urls(urls: Iterable[str], base_host: str, limit: int = MAX_PROD
     return [picked[i * step] for i in range(limit)]
 
 
+# Retailer spellings of a library brand that the config name does not yield.
+_EXTRA_BRAND_SEGMENTS: Dict[str, Tuple[str, ...]] = {
+    "ralph_lauren": ("polo-ralph-lauren", "ralph-lauren-purple", "ralph-lauren-purple-label"),
+    "noah": ("noah-ny",),
+    "drakes": ("drake-s",),
+}
+
+
+# Brand names that are also garment terms, motifs, first names or other makers' product names
+# ("gathered-yoke", "sunflower-print", "noah-jacket-nili-lotan", "aton-g2-car-seat").
+AMBIGUOUS_BRANDS = frozenset({"yoke", "sunflower", "noah", "aton", "drakes"})
+
+
 def brand_aliases(name: str, slug: str) -> List[str]:
     base = {slug.replace("_", "-"), slug.replace("_", "")}
     simple = re.sub(r"[^a-z0-9 ]", "", name.lower().replace("é", "e"))
     base.add(simple.replace(" ", "-"))
     base.add(simple.replace(" ", ""))
+    base.update(_EXTRA_BRAND_SEGMENTS.get(slug, ()))
     return sorted(a for a in base if len(a) >= 4)
 
 
@@ -226,6 +252,37 @@ def match_brands(text: str, brands: Sequence[Tuple[str, str, List[str]]]) -> Lis
         if any(re.search(rf"(?<![a-z0-9]){re.escape(a)}(?![a-z0-9])", low) for a in aliases):
             hits.append(slug)
     return hits
+
+
+def _normalise_segment(segment: str) -> str:
+    seg = re.sub(r"\.(?:html?|aspx)$", "", segment.lower())
+    seg = re.sub(r"--\d+$", "", seg)  # Nordstrom /brands/noah--12345
+    return seg.removeprefix("designer-")  # Farfetch /men/designer-mfpen/
+
+
+def match_brand_urls(urls: Iterable[str], brands: Sequence[Tuple[str, str, List[str]]]) -> List[str]:
+    """Brands that own a whole path segment. The last segment of a product URL is the product's name, so skip it."""
+    segments: set[str] = set()
+    for u in urls:
+        path = urlparse(u).path
+        parts = [x for x in path.split("/") if x]
+        if is_product_path(path):
+            parts = parts[:-1]
+        segments.update(_normalise_segment(x) for x in parts)
+    return [slug for slug, _name, aliases in brands if segments.intersection(aliases)]
+
+
+def split_brand_hits(segment_hits: Iterable[str], loose_hits: Iterable[str]) -> Tuple[List[str], List[str]]:
+    """(confirmed, unconfirmed): a loose whole-word hit is enough unless the brand name is an ordinary word."""
+    loose = set(loose_hits)
+    confirmed = set(segment_hits) | (loose - AMBIGUOUS_BRANDS)
+    return sorted(confirmed), sorted(loose - confirmed)
+
+
+def match_brand_name(value: Any, brands: Sequence[Tuple[str, str, List[str]]]) -> List[str]:
+    """Match a page's structured brand field ("Our Legacy") as a whole name, not as a substring."""
+    simple = re.sub(r"[^a-z0-9 ]", "", str(value or "").lower().replace("é", "e")).strip().replace(" ", "-")
+    return [slug for slug, _name, aliases in brands if simple in aliases]
 
 
 def _walk_jsonld(node: Any) -> Iterable[Dict[str, Any]]:
@@ -422,7 +479,14 @@ def probe_site(client: PoliteHttpClient, site: RetailSite, brands: Sequence[Tupl
     sitemap_urls = list((robots_info or {}).get("sitemaps") or []) or [f"{origin}/sitemap.xml"]
     queue: List[str] = sitemap_urls[:2]
     product_urls: List[str] = []
-    brand_hits: set[str] = set(match_brands(home_text, brands)) if not res["home"]["blocked"] else set()
+    home_links: List[str] = []
+    if home_text and not res["home"]["blocked"]:
+        home_url = home.get("final_url") or site.base_url
+        soup = BeautifulSoup(home_text, "lxml")
+        home_links = [urljoin(home_url, a["href"]) for a in soup.find_all("a", href=True)]
+    own_links = [u for u in home_links if _bare_host(urlparse(u).netloc) == _bare_host(host)]
+    brand_hits: set[str] = set(match_brand_urls(own_links, brands))
+    loose_hits: set[str] = set(match_brands("\n".join(own_links), brands))
     fetched_count = 0
     while queue and fetched_count < 1 + MAX_CHILD_SITEMAPS:
         sm_url = queue.pop(0)
@@ -437,7 +501,8 @@ def probe_site(client: PoliteHttpClient, site: RetailSite, brands: Sequence[Tupl
         text = _text(sm)
         locs = extract_sitemap_locs(text)
         entry["locs"] = len(locs)
-        brand_hits.update(match_brands("\n".join(locs), brands))
+        brand_hits.update(match_brand_urls(locs, brands))
+        loose_hits.update(match_brands("\n".join(locs), brands))
         if is_sitemap_index(text):
             children = [c for c in rank_child_sitemaps(locs, site.sitemap_hint) if c not in queue]
             queue = children + queue
@@ -446,14 +511,11 @@ def probe_site(client: PoliteHttpClient, site: RetailSite, brands: Sequence[Tupl
         if len(product_urls) >= MAX_PRODUCT_SAMPLES * 5 and len(brand_hits) and fetched_count >= 3:
             break
     res["sitemap"]["product_urls_found"] = len(product_urls)
-    res["library_brands_seen"] = sorted(brand_hits)
 
     # 4. product pages
     samples = pick_product_urls(product_urls, host, limit=MAX_PRODUCT_SAMPLES)
-    if not samples and home_text and not res["home"]["blocked"]:
-        soup = BeautifulSoup(home_text, "lxml")
-        links = [urljoin(home.get("final_url") or site.base_url, a["href"]) for a in soup.find_all("a", href=True)]
-        samples = pick_product_urls(links, host, limit=MAX_PRODUCT_SAMPLES)
+    if not samples and home_links:
+        samples = pick_product_urls(home_links, host, limit=MAX_PRODUCT_SAMPLES)
         res["sitemap"]["product_sample_source"] = "home_links"
     for url in samples:
         allowed = client.is_allowed(url)
@@ -473,8 +535,10 @@ def probe_site(client: PoliteHttpClient, site: RetailSite, brands: Sequence[Tupl
             rec.update({k: facts[k] for k in ("jsonld_product", "price", "currency", "price_source", "brand", "has_next_data")})
             rec["title"] = (facts["title"] or "")[:90]
             rec["has_image"] = bool(facts["image"])
+            brand_hits.update(match_brand_name(facts["brand"], brands))
         res["products"].append(rec)
 
+    res["library_brands_seen"], res["library_brands_unconfirmed"] = split_brand_hits(brand_hits, loose_hits)
     res["bot_vendors"] = sorted(vendors)
     res["summary"] = summarize(res)
     return res
@@ -511,16 +575,26 @@ def summarize(res: Dict[str, Any]) -> Dict[str, Any]:
     return s
 
 
+def _save(results: Dict[str, Dict[str, Any]], out_path: Path) -> List[Dict[str, Any]]:
+    order = {s.slug: i for i, s in enumerate(RETAIL_SITES)}
+    rows = sorted(results.values(), key=lambda r: order.get(r["slug"], 999))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+    return rows
+
+
 def run(slugs: Optional[Sequence[str]] = None, *, out_path: Path = RETAIL_PROBE_PATH, interval: float = 2.0) -> List[Dict[str, Any]]:
     sites = [s for s in RETAIL_SITES if not slugs or s.slug in slugs]
     brands = library_brands()
     existing: Dict[str, Dict[str, Any]] = {}
     if out_path.exists():
         existing = {r["slug"]: r for r in json.loads(out_path.read_text(encoding="utf-8"))}
+    rows = list(existing.values())
     with PoliteHttpClient(min_interval=interval, timeout=20.0, max_retries=0) as client:
         for site in sites:
             r = probe_site(client, site, brands)
             existing[site.slug] = r
+            rows = _save(existing, out_path)  # after every site, so a crash keeps finished probes
             s = r["summary"]
             print(
                 f"[{s['crawlability_score']}/5] {site.name:20s} robots={r['robots'].get('status')} "
@@ -530,16 +604,12 @@ def run(slugs: Optional[Sequence[str]] = None, *, out_path: Path = RETAIL_PROBE_
                 f"brands={s['library_brand_hits']} req={r['requests']}",
                 flush=True,
             )
-    order = {s.slug: i for i, s in enumerate(RETAIL_SITES)}
-    rows = sorted(existing.values(), key=lambda r: order.get(r["slug"], 999))
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
     return rows
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Probe overseas retail sites for crawlability (robots, WAF, price in HTML).")
-    ap.add_argument("--sites", nargs="*", help="Only these site slugs (default: all 29)")
+    ap.add_argument("--sites", nargs="*", help="Only these site slugs (default: all)")
     ap.add_argument("--interval", type=float, default=2.0, help="Seconds between requests to one host")
     ap.add_argument("--list", action="store_true", help="List site slugs and exit")
     args = ap.parse_args()

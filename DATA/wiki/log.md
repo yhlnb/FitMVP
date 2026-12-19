@@ -357,3 +357,8 @@
 - 可采性 5/5：SSENSE、Moda Operandi、HBX、END.、Antonioli、TheDoubleF、LN-CC、Slam Jam、DSM、Lane Crawford、Selfridges、The Outnet、Shopbop
 - 价格要 JS 渲染：Mytheresa、Nordstrom；首页 403 或超时：其余 14 个
 - 推荐首批：SSENSE、LN-CC、Antonioli、HBX、END. Clothing（待用户拍板）
+
+## [2026-12-19] retail-probe | 加入 Farfetch，修正品牌匹配后 30 站重跑（FitMVP #36）
+- Farfetch：robots 与 sitemap 可读，首页和 3 个商品页 403；库内品牌重合 18 个，为 30 站最多
+- 修正：品牌匹配区分普通词与品牌名并读取 Shopify 品牌分类页；sitemap URL 解码 XML 实体；截断的 gzip 不再中断整轮；每站跑完即存盘
+- 推荐首批改为：SSENSE、LN-CC、END. Clothing、TheDoubleF、Antonioli（HBX 转备选，待用户拍板）
