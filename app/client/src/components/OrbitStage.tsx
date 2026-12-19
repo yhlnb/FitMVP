@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { validateImageFile } from '../lib/api';
+import { getDraftLimitState, MAX_DRAFT_LENGTH } from '../lib/format';
 import { pickPlacesForCount } from '../lib/orbitPlaces';
 import type { Entrance, UploadedImage } from '../types';
 import { IconArrowUp, IconClose, IconHelp, IconPlus } from './Icons';
@@ -96,11 +97,13 @@ interface OrbitStageProps {
   draft: string;
   upload: UploadedImage | null;
   hintMessage: string | null;
+  hintIsError?: boolean;
+  submitting?: boolean;
   flashingCardId: string | null;
   ideaInputRef: React.RefObject<HTMLInputElement | null>;
   onDraftChange: (value: string) => void;
   onUploadChange: (image: UploadedImage | null) => void;
-  onShowHint: (message: string) => void;
+  onShowHint: (message: string, isError?: boolean) => void;
   onSelectEntrance: (entrance: Entrance) => void;
   onSubmit: () => void;
   onOpenHelp: () => void;
@@ -120,6 +123,8 @@ export function OrbitStage({
   draft,
   upload,
   hintMessage,
+  hintIsError = false,
+  submitting = false,
   flashingCardId,
   ideaInputRef,
   onDraftChange,
@@ -690,9 +695,16 @@ export function OrbitStage({
     onUploadChange(null);
   };
 
+  const draftLimit = getDraftLimitState(draft);
+
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (phase !== 'idle') return;
+    if (phase !== 'idle' || submitting) return;
+    if (draftLimit.isOver) {
+      ideaInputRef.current?.focus();
+      onShowHint(`需求请控制在 ${MAX_DRAFT_LENGTH} 字以内。`, true);
+      return;
+    }
     if (!draft.trim() && !upload) {
       ideaInputRef.current?.focus();
       onShowHint('写下你的想法，或选一个场景卡片');
@@ -702,7 +714,19 @@ export function OrbitStage({
   };
 
   const isLocked = phase !== 'idle';
+  const cardsLocked = isLocked || submitting;
   const hideField = phase === 'waking' || phase === 'done';
+  const isHomeSending = submitting && !isLocked;
+  const effectiveHint = isHomeSending
+    ? '正在发送…'
+    : hintMessage || DEFAULT_HINT;
+  const effectiveHintRole = isHomeSending
+    ? 'status'
+    : hintIsError
+      ? 'alert'
+      : hintMessage
+        ? 'status'
+        : undefined;
 
   return (
     <main
@@ -734,15 +758,15 @@ export function OrbitStage({
               type="button"
               className={`card sceneOrbitCard${isActive ? ' active' : ''}${isFlashing ? ' flashing' : ''}`}
               aria-label={`${entry.title}，${entry.subtitle}`}
-              disabled={isLocked}
-              tabIndex={isLocked ? -1 : 0}
+              disabled={cardsLocked}
+              tabIndex={cardsLocked ? -1 : 0}
               style={
                 {
                   '--angle': `${128 + (place ? place[3] : 0)}deg`,
                 } as React.CSSProperties
               }
               onPointerEnter={() => {
-                if (phase !== 'idle') return;
+                if (phase !== 'idle' || submitting) return;
                 activeIndexRef.current = idx;
                 setActiveIndex(idx);
               }}
@@ -807,8 +831,8 @@ export function OrbitStage({
               className="mini"
               aria-label="移除图片"
               title="移除图片"
-              disabled={isLocked}
-              tabIndex={isLocked ? -1 : 0}
+              disabled={cardsLocked}
+              tabIndex={cardsLocked ? -1 : 0}
               onClick={handleRemoveUpload}
             >
               <img src={upload.previewUrl} alt="" />
@@ -831,7 +855,7 @@ export function OrbitStage({
             type="button"
             aria-label="添加参考图"
             title="添加参考图"
-            disabled={isLocked}
+            disabled={isLocked || submitting}
             tabIndex={isLocked ? -1 : 0}
             onClick={() => fileInputRef.current?.click()}
           >
@@ -843,10 +867,17 @@ export function OrbitStage({
             id="idea"
             type="text"
             value={draft}
-            disabled={isLocked}
+            disabled={isLocked || submitting}
+            aria-invalid={draftLimit.isOver || undefined}
             tabIndex={isLocked ? -1 : 0}
             placeholder={upload ? '想怎么搭配？' : '今天想怎么穿？'}
             onChange={(e) => onDraftChange(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing && draftLimit.isOver) {
+                e.preventDefault();
+                onShowHint(`需求请控制在 ${MAX_DRAFT_LENGTH} 字以内。`, true);
+              }
+            }}
           />
 
           <button
@@ -854,16 +885,31 @@ export function OrbitStage({
             type="submit"
             aria-label="发送需求"
             title="发送需求"
-            disabled={isLocked}
+            disabled={isLocked || submitting || draftLimit.isOver}
             tabIndex={isLocked ? -1 : 0}
           >
             <IconArrowUp />
           </button>
         </form>
 
-        <p id="hint" role={hintMessage ? 'status' : undefined} aria-live="polite">
-          {hintMessage || DEFAULT_HINT}
-        </p>
+        <div className="dockMeta">
+          <p
+            id="hint"
+            className={!isHomeSending && hintIsError ? 'error' : undefined}
+            role={effectiveHintRole}
+            aria-live="polite"
+          >
+            {effectiveHint}
+          </p>
+          {draftLimit.showCounter && (
+            <span
+              className={`charCount${draftLimit.isOver ? ' over' : ''}`}
+              aria-live="polite"
+            >
+              {draftLimit.label}
+            </span>
+          )}
+        </div>
       </div>
 
       <button
