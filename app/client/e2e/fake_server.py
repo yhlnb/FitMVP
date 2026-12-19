@@ -19,6 +19,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import secrets
 import shutil
 import subprocess
 import sys
@@ -33,6 +34,7 @@ sys.path.insert(0, str(REPO_ROOT))
 import fitcore  # noqa: E402
 from fitcore.tables import load_looks  # noqa: E402
 from app.server.main import create_app  # noqa: E402
+from app.server.session import hash_passphrase  # noqa: E402
 
 
 PALETTES = {
@@ -583,6 +585,9 @@ def main() -> None:
         build_fixture_library(tmp_root)
         db_path = tmp_root / "e2e.sqlite3"
         os.environ.setdefault("CHAT_PER_MINUTE", "30")  # 同一地址连续跑多轮浏览器用例
+        if phrase := os.getenv("E2E_PASSPHRASE"):
+            os.environ["ACCESS_PASSPHRASE_HASH"] = hash_passphrase(phrase)
+            os.environ["SESSION_SECRET"] = secrets.token_hex(32)
         app = create_app(
             root=tmp_root,
             model=FakeGuideModel(),

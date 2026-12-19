@@ -683,16 +683,10 @@ export function OrbitStage({
       onShowHint(result.error);
       return;
     }
-    if (upload) {
-      URL.revokeObjectURL(upload.previewUrl);
-    }
     onUploadChange({ file, previewUrl: result.url });
   };
 
   const handleRemoveUpload = () => {
-    if (upload) {
-      URL.revokeObjectURL(upload.previewUrl);
-    }
     onUploadChange(null);
   };
 

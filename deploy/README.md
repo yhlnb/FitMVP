@@ -1,6 +1,6 @@
 # FitMVP 单机部署沙箱
 
-当前用于本机验收，默认仅发布到回环地址。公网开放前需合入请求保护 #62、图片处理 #63、口令会话 #67，并完成 #34 的 OSS 与上线验收。此阶段镜像没有原图，图像字段可能为空。
+当前用于本机验收，默认仅发布到回环地址。公网开放前还需完成 #34 的 OSS 与上线验收。此阶段镜像没有原图，图像字段可能为空。
 
 ## 本机启动
 
@@ -14,7 +14,7 @@ cp -n .env.example .env
 chmod 600 .env
 ```
 
-在 .env 中给 POSTGRES_PASSWORD 和 APP_DB_PASSWORD 分别填写独立的随机十六进制串（各运行一次 `openssl rand -hex 32`），后者会拼入数据库 URL。填写测试用 MODEL_API_KEY。不要将密钥写进命令行、日志或 Git。保留默认回环绑定。首次启动会在空数据卷创建普通应用角色，修改环境文件不会更新已初始化的数据库密码。
+在 .env 中给 POSTGRES_PASSWORD 和 APP_DB_PASSWORD 分别填写独立的随机十六进制串（各运行一次 `openssl rand -hex 32`），后者会拼入数据库 URL。填写测试用 MODEL_API_KEY。容器固定使用生产模式，请按[访问口令说明](../app/server/README.md#访问口令)生成 ACCESS_PASSPHRASE_HASH 和 SESSION_SECRET。PUBLIC_ORIGIN 填实际访问的 HTTPS 来源，非默认端口也要写入，例如 `https://localhost:8443`。IMAGE_ORIGIN 在启用外部图片域名前留空。不要将密钥写进命令行、日志或 Git。保留默认回环绑定。首次启动会在空数据卷创建普通应用角色，修改环境文件不会更新已初始化的数据库密码。
 
 ```bash
 docker compose config -q
@@ -22,11 +22,18 @@ docker compose up -d --build --wait
 docker compose ps
 docker compose exec -T caddy cat /data/caddy/pki/authorities/local/root.crt > /tmp/fitmvp-local-ca.crt
 curl --cacert /tmp/fitmvp-local-ca.crt https://localhost/api/health
-curl --cacert /tmp/fitmvp-local-ca.crt -N -F 'message=周末 15℃ 逛街怎么穿？' https://localhost/api/chat
+curl --cacert /tmp/fitmvp-local-ca.crt -i https://localhost/api/entrances
+jar=$(mktemp)
+python3 -c 'import getpass,json; print(json.dumps(dict(passphrase=getpass.getpass())))' | \
+  curl --cacert /tmp/fitmvp-local-ca.crt -c "$jar" -H 'Origin: https://localhost' \
+    -H 'Content-Type: application/json' --data-binary @- https://localhost/api/session
+curl --cacert /tmp/fitmvp-local-ca.crt -b "$jar" -H 'Origin: https://localhost' \
+  -N -F 'message=周末 15℃ 逛街怎么穿？' https://localhost/api/chat
+rm -f "$jar"
 docker compose down
 ```
 
-本地用 Caddy 的私有 CA，只在上述测试请求中信任导出的公有证书。自定义端口时使用完整 HTTPS 地址。健康检查应返回 ok，导购应看到 cards 和 done。数据库和证书使用独立具名卷，停服务保留卷。仅在开发环境使用合成对话，测试库和生产库的账号、卷及项目名必须独立。
+本地用 Caddy 的私有 CA，只在上述测试请求中信任导出的公有证书。自定义端口时同步修改 URL 和 Origin。健康检查应返回 ok，未登录时入口返回 401，登录后导购应看到 cards 和 done。数据库和证书使用独立具名卷，停服务保留卷。仅在开发环境使用合成对话，测试库和生产库的账号、卷及项目名必须独立。
 
 ## 网络与运行边界
 

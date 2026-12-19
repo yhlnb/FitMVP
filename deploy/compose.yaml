@@ -16,6 +16,11 @@ services:
     restart: unless-stopped
     networks: [edge, db]
     environment:
+      ENV: production
+      ACCESS_PASSPHRASE_HASH: ${ACCESS_PASSPHRASE_HASH:?set ACCESS_PASSPHRASE_HASH}
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?set PUBLIC_ORIGIN}
+      IMAGE_ORIGIN: ${IMAGE_ORIGIN:-}
       DATABASE_URL: postgresql://fitmvp:${APP_DB_PASSWORD:?set APP_DB_PASSWORD}@postgres/fitmvp
       MODEL_API_KEY: ${MODEL_API_KEY:?set MODEL_API_KEY}
       MODEL_BASE_URL: http://caddy:8080/v1

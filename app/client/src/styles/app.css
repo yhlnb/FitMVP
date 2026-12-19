@@ -1529,3 +1529,49 @@ dialog p {
     animation: none !important;
   }
 }
+
+.login {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  background: radial-gradient(ellipse at center, var(--center), var(--edge) 75%);
+  color-scheme: dark;
+}
+
+.login form {
+  width: min(360px, 86vw);
+}
+
+.login label {
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+.login form > div {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.login input {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  background: var(--rail-bg);
+  border: 1px solid var(--hint);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.login button {
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--selected);
+  color: var(--ink);
+}
+
+.login p {
+  min-height: 1.5em;
+  color: var(--hint);
+}

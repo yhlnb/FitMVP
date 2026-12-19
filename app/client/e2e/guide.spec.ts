@@ -103,7 +103,39 @@ function assertNoProtocolLeaks(text: string): void {
   expect(text).not.toMatch(/ITM-\d+/);
 }
 
+async function enterPassphrase(page: Page, value = '浏览器测试口令') {
+  await page.getByLabel('访问口令').fill(value);
+  await page.getByRole('button', { name: '进入', exact: true }).click();
+}
+
+test('口令错误可重试，刷新保持登录，过期后登录继续发送原提问', async ({ page, context }) => {
+  await page.goto('/');
+  await expect(page.getByLabel('访问口令')).toHaveAttribute('type', 'password');
+  await expect(page.locator('#idea')).toBeHidden();
+  await enterPassphrase(page, '错误口令');
+  await expect(page.getByRole('alert')).toContainText('口令不正确');
+  await enterPassphrase(page);
+  await expect(page.locator('#field .sceneOrbitCard')).toHaveCount(10);
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('浏览器测试口令');
+  await page.reload();
+  await expect(page.locator('#field .sceneOrbitCard')).toHaveCount(10);
+  const logout = await page.evaluate(async () => (await fetch('/api/session', { method: 'DELETE' })).status);
+  expect(logout).toBe(200);
+  expect((await context.cookies()).some((cookie) => cookie.name === '__Host-fitmvp')).toBe(false);
+  await page.locator('#idea').fill('周末 15℃ 怎么穿？');
+  await page.getByRole('button', { name: '发送需求' }).click();
+  await enterPassphrase(page);
+  await expect(page.locator('#thread .request')).toHaveText('周末 15℃ 怎么穿？');
+  await expect(page.locator('#thread .answer')).toContainText('落肩短款牛仔工装夹克');
+});
+
 test.describe('FitMVP v0.1 主流程浏览器端到端回归', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+    await enterPassphrase(page);
+    await expect(page.locator('#field .sceneOrbitCard')).toHaveCount(10);
+  });
+
   test('入口进入对话、翻页查看「价格待补」「链接待补」与赞/踩改票', async ({ page }) => {
     const errors = attachConsoleErrorGuard(page);
 
@@ -288,6 +320,14 @@ test.describe('FitMVP v0.1 主流程浏览器端到端回归', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const errors = attachConsoleErrorGuard(page);
 
+    // Vite 预览不经过后端中间件。对 HTML 应用与生产站点相同的 CSP。
+    const health = await page.request.get('/api/health');
+    const csp = health.headers()['content-security-policy'];
+    expect(csp).toBeTruthy();
+    await page.route('/', async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, headers: { ...response.headers(), 'content-security-policy': csp } });
+    });
     await page.goto('/');
 
     const ideaInput = page.locator('#idea');

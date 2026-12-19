@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { HelpDialog } from './components/HelpDialog';
 import { ImageLightbox, ItemDetailDialog } from './components/ItemDetailDialog';
+import { LoginForm } from './components/LoginForm';
 import { OrbitStage, type StagePhase } from './components/OrbitStage';
 import { ReadingView } from './components/ReadingView';
 import { ScenesDialog } from './components/ScenesDialog';
@@ -22,6 +23,14 @@ function createTurnId(): string {
 }
 
 export function App() {
+  // 同时收到的 401 共用一个登录表单，成功后各自恢复请求。
+  const [resume, setResume] = useState<(() => void) | null>(null);
+  const pendingLogin = useRef<Promise<void> | null>(null);
+  const requestLogin = useCallback(() => {
+    pendingLogin.current ??= new Promise<void>((resolve) => setResume(() => resolve));
+    return pendingLogin.current;
+  }, []);
+
   const [sidebarExpanded, setSidebarExpanded] = useState(false);
   const [viewMode, setViewMode] = useState<StageViewMode>('space');
   const [phase, setPhase] = useState<StagePhase>('idle');
@@ -65,7 +74,6 @@ export function App() {
   const flashTimerRef = useRef<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const sessionTokenRef = useRef(0);
-  const turnImageUrlsRef = useRef<Set<string>>(new Set());
 
   const showHint = useCallback((message: string) => {
     setHintMessage(message);
@@ -82,14 +90,14 @@ export function App() {
     setEntrancesLoading(true);
     setEntrancesError(null);
     try {
-      const list = await fetchEntrances();
+      const list = await fetchEntrances(undefined, requestLogin);
       setEntrances(list);
     } catch {
       setEntrancesError('场景入口加载失败，可以直接在下方输入框写下需求。');
     } finally {
       setEntrancesLoading(false);
     }
-  }, []);
+  }, [requestLogin]);
 
   useEffect(() => {
     void loadEntrances();
@@ -112,13 +120,7 @@ export function App() {
       abortRef.current?.abort();
       if (hintTimerRef.current !== null) window.clearTimeout(hintTimerRef.current);
       if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
-      turnImageUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
     };
-  }, []);
-
-  const releaseTurnImages = useCallback(() => {
-    turnImageUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
-    turnImageUrlsRef.current.clear();
   }, []);
 
   const cancelActiveStream = useCallback(() => {
@@ -142,11 +144,7 @@ export function App() {
 
   const returnToEditImmediately = useCallback(() => {
     cancelActiveStream();
-    releaseTurnImages();
-    if (followImage) {
-      URL.revokeObjectURL(followImage.previewUrl);
-      setFollowImage(null);
-    }
+    setFollowImage(null);
     setFollowDraft('');
     setFollowWarning(null);
     setDetailState(null);
@@ -157,7 +155,7 @@ export function App() {
     window.setTimeout(() => {
       ideaInputRef.current?.focus({ preventScroll: true });
     }, 0);
-  }, [cancelActiveStream, releaseTurnImages, followImage]);
+  }, [cancelActiveStream]);
 
   const handleReturnToEdit = useCallback(() => {
     const reduced =
@@ -166,11 +164,7 @@ export function App() {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     cancelActiveStream();
-    releaseTurnImages();
-    if (followImage) {
-      URL.revokeObjectURL(followImage.previewUrl);
-      setFollowImage(null);
-    }
+    setFollowImage(null);
     setFollowDraft('');
     setFollowWarning(null);
     setDetailState(null);
@@ -188,12 +182,12 @@ export function App() {
 
     setPhaseStartedAt(performance.now());
     setPhase('returning');
-  }, [cancelActiveStream, releaseTurnImages, followImage, phase]);
+  }, [cancelActiveStream, phase]);
 
   // Global Esc handling when no modal dialog is open
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
+      if (pendingLogin.current || e.key !== 'Escape') return;
       if (lightboxState || detailState || scenesOpen || helpOpen) return;
       if (phase !== 'idle') {
         returnToEditImmediately();
@@ -253,7 +247,7 @@ export function App() {
     async (params: {
       message: string;
       imageFile: File | null;
-      existingImageUrl?: string | null;
+      previewUrl: string | null;
       useConversationId: string | null;
       replaceTurnLocalId?: string;
     }) => {
@@ -262,18 +256,12 @@ export function App() {
       const controller = new AbortController();
       abortRef.current = controller;
 
-      let turnImageUrl: string | null = params.existingImageUrl ?? null;
-      if (!turnImageUrl && params.imageFile) {
-        turnImageUrl = URL.createObjectURL(params.imageFile);
-        turnImageUrlsRef.current.add(turnImageUrl);
-      }
-
       const localId = params.replaceTurnLocalId ?? createTurnId();
       const freshTurn: ChatTurn = {
         localId,
         messageId: null,
         userText: params.message,
-        userImageUrl: turnImageUrl,
+        userImageUrl: params.previewUrl,
         userImageFile: params.imageFile,
         answerText: '',
         stage: 'understanding',
@@ -301,6 +289,7 @@ export function App() {
         image: params.imageFile,
         conversationId: params.useConversationId,
         signal: controller.signal,
+        requestLogin,
         onEvent: (ev) => {
           if (sessionTokenRef.current !== token) return;
 
@@ -392,7 +381,7 @@ export function App() {
         },
       });
     },
-    [cancelActiveStream],
+    [cancelActiveStream, requestLogin],
   );
 
   const handleFirstSubmit = useCallback(() => {
@@ -410,6 +399,7 @@ export function App() {
     void runChatTurn({
       message,
       imageFile,
+      previewUrl: upload?.previewUrl ?? null,
       useConversationId: null,
     });
   }, [draft, upload, runChatTurn]);
@@ -419,16 +409,14 @@ export function App() {
     const imageFile = followImage?.file ?? null;
     if (!message && !imageFile) return;
 
-    if (followImage) {
-      URL.revokeObjectURL(followImage.previewUrl);
-      setFollowImage(null);
-    }
+    setFollowImage(null);
     setFollowDraft('');
     setFollowWarning(null);
 
     void runChatTurn({
       message,
       imageFile,
+      previewUrl: followImage?.previewUrl ?? null,
       useConversationId: conversationId,
     });
   }, [followDraft, followImage, conversationId, runChatTurn]);
@@ -441,7 +429,7 @@ export function App() {
       void runChatTurn({
         message: lastTurn.userText,
         imageFile: lastTurn.userImageFile,
-        existingImageUrl: lastTurn.userImageUrl,
+        previewUrl: lastTurn.userImageUrl,
         useConversationId: conversationId,
         replaceTurnLocalId: lastTurn.localId,
       });
@@ -453,29 +441,24 @@ export function App() {
     (turnLocalId: string) => {
       const target = turns.find((t) => t.localId === turnLocalId);
       if (!target) return;
+      const image = target.userImageFile && target.userImageUrl
+        ? { file: target.userImageFile, previewUrl: target.userImageUrl }
+        : null;
       const isFirstTurnOnly = turns.length === 1 && !conversationId;
       if (isFirstTurnOnly) {
         setDraft(target.userText);
-        if (target.userImageFile) {
-          const previewUrl = URL.createObjectURL(target.userImageFile);
-          if (upload) URL.revokeObjectURL(upload.previewUrl);
-          setUpload({ file: target.userImageFile, previewUrl });
-        }
+        setUpload(image);
         returnToEditImmediately();
         return;
       }
 
       setFollowDraft(target.userText);
-      if (target.userImageFile) {
-        const previewUrl = URL.createObjectURL(target.userImageFile);
-        if (followImage) URL.revokeObjectURL(followImage.previewUrl);
-        setFollowImage({ file: target.userImageFile, previewUrl });
-      }
+      setFollowImage(image);
       window.setTimeout(() => {
         followInputRef.current?.focus();
       }, 0);
     },
-    [turns, conversationId, upload, followImage, returnToEditImmediately],
+    [turns, conversationId, returnToEditImmediately],
   );
 
   const handleVote = useCallback(
@@ -493,7 +476,7 @@ export function App() {
       );
 
       try {
-        await sendFeedback(target.messageId, vote);
+        await sendFeedback(target.messageId, vote, requestLogin);
         setTurns((prev) =>
           prev.map((t) =>
             t.localId === turnLocalId
@@ -516,7 +499,7 @@ export function App() {
         );
       }
     },
-    [turns],
+    [turns, requestLogin],
   );
 
   const handleChangeLookIndex = useCallback(
@@ -529,6 +512,14 @@ export function App() {
     },
     [],
   );
+
+  if (resume) {
+    return <LoginForm onSuccess={() => {
+      pendingLogin.current = null;
+      setResume(null);
+      resume();
+    }} />;
+  }
 
   const isStreaming = turns.some((t) => t.status === 'streaming');
   const inReading = phase === 'waking' || phase === 'done';

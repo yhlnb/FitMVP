@@ -16,9 +16,29 @@ python -m uvicorn app.server.main:app --host 127.0.0.1 --port 8000 --no-proxy-he
 
 `UNDERSTAND_MODEL` 只覆盖第一次调用的型号，显式指定 `MODEL_NAME` 且未设置理解型号时两次都用该型号。两阶段共用端点和密钥。`UNDERSTAND_REASONING_EFFORT` 在 Gemini 默认端点默认为 `low`，其他端点默认省略，设为空字符串可显式关闭这个参数。
 
-默认数据库是 PostgreSQL，通过 `DATABASE_URL` 指向已创建的库。支持 `postgresql://` 和 `postgresql+psycopg://`。迁移脚本 [001_initial.sql](migrations/001_initial.sql) 可重复执行，启动时也会执行。单轮成功后同时保存用户文字、助手文字和卡片，续聊读取最近 20 条文字消息。图片只在当前请求内使用，会随请求发往所配置的模型服务。请在本地或受控网络运行，此版本没有账号鉴权。
+默认数据库是 PostgreSQL，通过 `DATABASE_URL` 指向已创建的库。支持 `postgresql://` 和 `postgresql+psycopg://`。迁移脚本 [001_initial.sql](migrations/001_initial.sql) 可重复执行，启动时也会执行。单轮成功后同时保存用户文字、助手文字和卡片，续聊读取最近 20 条文字消息。图片只在当前请求内使用，会随请求发往所配置的模型服务。v0.1 只有一个共享访问口令，限作者本人使用。
 
-## 调用示例
+## 访问口令
+
+在仓库根目录激活后端虚拟环境，运行以下命令，按提示输入口令。把输出填入 `ACCESS_PASSPHRASE_HASH`。另运行一次 `openssl rand -hex 32` 生成独立的 `SESSION_SECRET`。仅在本机或服务器私有环境文件中保存这些值。
+
+```bash
+python -c 'from getpass import getpass; from app.server.session import hash_passphrase; print(hash_passphrase(getpass("访问口令 ")))'
+```
+
+| 环境变量 | 用途 |
+|---|---|
+| `ENV` | 设为 `production` 时必须配置口令，关闭 `/docs`、`/redoc` 和 `/openapi.json`。开发环境未配置口令时放行 |
+| `ACCESS_PASSPHRASE_HASH` | PBKDF2-HMAC-SHA256，随机盐，600000 次。口令使用 UTF-8 编码，长度 1 到 1024 字节 |
+| `SESSION_SECRET` | 启用口令时必填，至少 32 字节。更换密钥或口令哈希后，所有旧会话失效 |
+| `PUBLIC_ORIGIN` | 启用口令时必填。浏览器地址栏里的协议、主机和非默认端口，例如 `https://fit.example.com`，不带路径或尾斜杠。生产要求 HTTPS。配置后所有 API 的 POST、DELETE 必须带完全相同的单个 Origin，否则返回 403 |
+| `IMAGE_ORIGIN` | 可选，在 CSP 中额外允许的单个图片来源，例如 `https://img.example.com`，同源图片留空 |
+
+前端和 API 使用同一站点。向 `POST /api/session` 发送 JSON `{"passphrase":"…"}`，成功返回 `{"ok":true}`，浏览器保存有效期 30 天的签名 Cookie（HttpOnly、Secure、SameSite=Strict、Path=/）。口令错误返回 401。同一客户端 IP 最近 15 分钟已失败 10 次时返回 429，按 `Retry-After` 的秒数等待。客户端 IP 与对话限流共用下文的代理规则。登录失败计数只保存在当前进程内。
+
+除 `/api/health` 与 `/api/session` 外，所有 `/api/*` 请求都需携带有效 Cookie。返回 401 时前端提示输入口令，成功后重试原请求一次。`DELETE /api/session` 清除当前浏览器的 Cookie。会话无服务端记录，若要提前作废所有已签发的 Cookie，请轮换签名密钥并重启。
+
+## 调用示例（本地开发，未配置口令和来源）
 
 ```bash
 curl -N -F 'message=周末 15℃ 怎么穿？' http://127.0.0.1:8000/api/chat

@@ -2,6 +2,7 @@
 import asyncio
 from contextlib import aclosing, asynccontextmanager
 import json
+import os
 from pathlib import Path
 from typing import Literal
 from uuid import uuid4
@@ -19,6 +20,7 @@ from .guards import guarded_chat, ChatGuard
 from .guide import Prompts, guide
 from .model import ChatModel
 from .reply import ReplyFilter
+from .session import install_sessions
 from .timing import Timing
 
 
@@ -51,7 +53,10 @@ def create_app(*, root=ROOT, model=None, db_url=None, image_url=local_url):
             store.engine.dispose()
             fitcore.set_root(ROOT)
 
-    app = FastAPI(lifespan=lifespan)
+    production = os.getenv("ENV") == "production"
+    docs = dict(docs_url=None, redoc_url=None, openapi_url=None) if production else {}
+    app = FastAPI(lifespan=lifespan, **docs)
+    install_sessions(app, production)
 
     @app.get("/api/health")
     def health():
