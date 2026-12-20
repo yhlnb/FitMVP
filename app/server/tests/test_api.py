@@ -550,13 +550,12 @@ class ApiTest(unittest.IsolatedAsyncioTestCase):
         r = await self.client.post("/api/chat", files={"image": ("fake.png", b"invalid", "image/png")})
         self.assertEqual(r.status_code, 415)
 
-    async def test_unavailable_media_and_url_provider(self):
+    async def test_unavailable_media_and_stable_image_path(self):
         catalog = self.app.state.catalog
         row = catalog.front["061"]
         self.assertIsNone(catalog.image({**row, "data_ready": False}))
         self.assertIsNone(catalog.image({**row, "image_exists": False}))
-        catalog.image_url = lambda size, digest: f"https://cdn.test/{digest}/{size}"
-        self.assertEqual(catalog.image(row)["w1200"], f"https://cdn.test/{self.digest}/1200")
+        self.assertEqual(catalog.image(row)["w1200"], f"/api/images/1200/{self.digest}.webp")
 
     async def test_reject_unknown_conversation_and_invalid_vote(self):
         r = await self.client.post("/api/chat", files={"message": (None, QUESTION),

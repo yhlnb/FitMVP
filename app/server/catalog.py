@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 
 import fitcore
+from .images import WIDTHS
 
 
 def load_json(path):
@@ -15,34 +16,48 @@ def local_url(width, digest):
 
 
 class Catalog:
-    def __init__(self, build, image_url=local_url):
+    def __init__(self, build, *, remote_images=False):
         self.library = load_json(build / "library.json")
-        self.image_url = image_url
-        self.hashes = {}
-        for entry in load_json(build / "images.json"):
-            digest = entry["sha256"]
-            if re.fullmatch("[a-f0-9]{64}", digest):
-                self.hashes.setdefault(digest[:12], set()).add(digest)
+        self.remote_images = remote_images
         self.entrances = load_json(Path(__file__).with_name("entrances.json"))
         self.front = {}
+        # 清单可能保留未获准展示的素材。直接请求图片时也要遵守回表结果。
+        ready = set()
+        for group, key in (("looks", "look_ids"), ("items", "item_ids")):
+            ids = list(self.library[group])
+            if not ids:
+                continue
+            result = fitcore.run_check({key: ids}, hydrate=True)
+            if not result["ok"]:
+                raise ValueError(f"{group} 校验失败：{result['reasons']}")
+            for row in result["hydrated"][group]:
+                if row.get("data_ready") and row.get("sha256"):
+                    ready.add(row["sha256"][:12])
+                if group == "looks":
+                    self.front[row["id"]] = row
         for entry in self.entrances:
             lid = entry["look_id"]
-            result = fitcore.run_check({"look_ids": [lid]}, hydrate=True)
-            if lid not in self.library["looks"] or not result["ok"]:
+            if lid not in self.front:
                 raise ValueError(f"入口 Look 无效：{lid}")
-            self.front[lid] = result["hydrated"]["looks"][0]
+
+        hashes = {}
+        for entry in load_json(build / "images.json"):
+            digest = entry["sha256"]
+            if re.fullmatch("[a-f0-9]{64}", digest) and digest[:12] in ready:
+                hashes.setdefault(digest[:12], set()).add(digest)
+        self.hashes = {prefix: next(iter(matches)) for prefix, matches in hashes.items()
+                       if len(matches) == 1}
 
     def image(self, row):
-        if not row.get("data_ready") or not row.get("image_exists"):
+        if not row.get("data_ready"):
+            return None
+        if not self.remote_images and not row.get("image_exists"):
             return None
         prefix = row.get("sha256", "")
-        matches = self.hashes.get(prefix[:12], set())
-        if len(matches) != 1:
+        digest = self.hashes.get(prefix[:12])
+        if not digest or not digest.startswith(prefix):
             return None
-        digest = next(iter(matches))
-        if not digest.startswith(prefix):
-            return None
-        image = {f"w{size}": self.image_url(size, digest) for size in (480, 1200)}
+        image = {f"w{size}": local_url(size, digest) for size in WIDTHS}
         image["alt"] = row.get("display_hint") or f"#{row['id']} 原图"
         if row.get("fallback_look_id"):
             image["from_look"] = row["fallback_look_id"]
