@@ -68,7 +68,7 @@ class SessionTest(unittest.IsolatedAsyncioTestCase):
         for flag in ("HttpOnly", "Secure", "SameSite=strict", "Path=/", f"Max-Age={LIFETIME}"):
             self.assertIn(flag, response.headers["set-cookie"])
         self.assert_headers(response)
-        self.assertEqual((await self.client.get(image)).status_code, 404)
+        self.assertEqual((await self.client.get(image)).status_code, 302)
         self.assertEqual((await self.client.get("/api/entrances")).status_code, 200)
         self.model.steps = [CHAT, ["好的。"]]
         response = await self.client.post("/api/chat", files={"message": (None, "你好")})
@@ -89,6 +89,42 @@ class SessionTest(unittest.IsolatedAsyncioTestCase):
             await client.post(LOGIN, json={"passphrase": self.phrase})
             self.assertEqual((await client.get(path)).status_code, 200)
 
+    async def test_cdn_redirect_on_demand_and_after_expiry(self):
+        await self.login()
+        unknown = self.digest[:12] + ("0" if self.digest[12] != "0" else "1") * 52
+        for path in (f"/api/images/480/{unknown}.webp", f"/api/images/720/{self.digest}.webp"):
+            self.assertEqual((await self.client.get(path)).status_code, 404)
+        for width in (480, 1200):
+            path = f"/images/{width}/{self.digest}.webp"
+            for now in (1800000000, 1800000301):
+                with patch("app.server.images.time", return_value=now):
+                    response = await self.client.get("/api" + path)
+                self.assertEqual(response.status_code, 302)
+                self.assertEqual(response.headers["Cache-Control"], "private, max-age=240")
+                self.assert_headers(response)
+                base, auth = response.headers["Location"].split("?auth_key=")
+                self.assertEqual(base, "https://images.test" + path)
+                fields, signature = auth.rsplit("-", 1)
+                self.assertRegex(fields, rf"^{now}-[a-f0-9]{{32}}-0$")
+                expected = f"{path}-{fields}-{self.env['CDN_SIGNING_KEY']}"
+                self.assertEqual(signature, hashlib.md5(expected.encode()).hexdigest())
+
+    async def test_cdn_rejects_manifest_image_without_data_approval(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            digest = make_library(root, all_images=True)
+            snapshot = root / "DATA/data/snapshot.json"
+            rows = json.loads(snapshot.read_text())
+            rows[0]["curation_status"] = "rejected"
+            snapshot.write_text(json.dumps(rows))
+            app = create_app(root=root, model=self.model, db_url="sqlite://")
+            async with app.router.lifespan_context(app), httpx.AsyncClient(
+                transport=httpx.ASGITransport(app=app), base_url=SITE, headers={"Origin": SITE}
+            ) as client:
+                await client.post(LOGIN, json={"passphrase": self.phrase})
+                self.assertIsNone((await client.get("/api/entrances")).json()[0]["image"])
+                self.assertEqual((await client.get(f"/api/images/480/{digest}.webp")).status_code, 404)
+
     async def test_cdn_images_without_local_original(self):
         await self.login()
         catalog = self.app.state.catalog
@@ -96,19 +132,12 @@ class SessionTest(unittest.IsolatedAsyncioTestCase):
         row["image_exists"] = False
         self.assertIsNone(catalog.image({**row, "data_ready": False}))
         self.assertIsNone(catalog.image({**row, "sha256": "unknown"}))
-        with patch("app.server.images.time", return_value=1800000000):
-            response = await self.client.get("/api/entrances")
+        response = await self.client.get("/api/entrances")
         self.assert_headers(response)
         self.assertIn("no-store", response.headers["Cache-Control"])
         image = next(e["image"] for e in response.json() if e["look_id"] == "061")
         for width in (480, 1200):
-            path = f"/images/{width}/{self.digest}.webp"
-            base, auth = image[f"w{width}"].split("?auth_key=")
-            self.assertEqual(base, "https://images.test" + path)
-            fields, signature = auth.rsplit("-", 1)
-            self.assertRegex(fields, r"^1800000000-[a-f0-9]{32}-0$")
-            expected = f"{path}-{fields}-{self.env['CDN_SIGNING_KEY']}"
-            self.assertEqual(signature, hashlib.md5(expected.encode()).hexdigest())
+            self.assertEqual(image[f"w{width}"], f"/api/images/{width}/{self.digest}.webp")
 
         self.model.steps = [MATCH, [check(item_ids=["ITM-204"]), "\n===ANSWER===\n", "夹克敞开穿。"]]
         response = await self.client.post("/api/chat", files={"message": (None, "周末怎么穿？")})
@@ -118,11 +147,12 @@ class SessionTest(unittest.IsolatedAsyncioTestCase):
             event, data = block.splitlines()
             events[event] = json.loads(data.removeprefix("data: "))
         for group in ("looks", "items"):
-            self.assertIn("?auth_key=", events["event: cards"][group][0]["image"]["w480"])
+            for field in ("w480", "w1200"):
+                self.assertEqual(events["event: cards"][group][0]["image"][field], image[field])
         with self.app.state.store.engine.connect() as conn:
             saved = conn.execute(text("SELECT cards FROM messages WHERE id=:id"),
                                  {"id": events["event: done"]["message_id"]}).scalar_one()
-        self.assertIn(self.digest, saved)
+        self.assertEqual(json.loads(saved), events["event: cards"])
         self.assertNotIn("auth_key", saved)
 
     async def test_cookie_signature_expiry_and_rotation(self):

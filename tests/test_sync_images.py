@@ -35,6 +35,7 @@ class SyncTest(unittest.TestCase):
         self.pages.assert_called_once_with(Record(bucket="test", prefix="images/"))
         self.client.put_object.assert_called_once_with(Record(
             bucket="test", key=SMALL, content_type="image/webp", forbid_overwrite=True,
+            cache_control="public, max-age=31536000, immutable",
             body=(self.build / SMALL).read_bytes()))
 
     def test_failure_can_resume_without_overwriting(self):

@@ -8,13 +8,13 @@ from typing import Literal
 from uuid import uuid4
 
 from fastapi import Depends, FastAPI, HTTPException, Response
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, RedirectResponse, StreamingResponse
 import httpx
 from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 
 import fitcore
-from .catalog import Catalog, local_url
+from .catalog import Catalog
 from .db import Store, database_url
 from .guards import guarded_chat, ChatGuard
 from .guide import Prompts, guide
@@ -43,7 +43,7 @@ def create_app(*, root=ROOT, model=None, db_url=None, image_url=None):
         app.state.guard = ChatGuard()
         fitcore.set_root(root)
         app.state.prompts = Prompts(root)
-        app.state.catalog = Catalog(root / "build", image_url)
+        app.state.catalog = Catalog(root / "build", remote_images=sign_image is not None)
         store = app.state.store = Store(db_url or database_url())
         try:
             await run_in_threadpool(store.migrate)
@@ -58,8 +58,7 @@ def create_app(*, root=ROOT, model=None, db_url=None, image_url=None):
     docs = dict(docs_url=None, redoc_url=None, openapi_url=None) if production else {}
     app = FastAPI(lifespan=lifespan, **docs)
     install_sessions(app, production)
-    if image_url is None:
-        image_url = cdn_signer(origin("IMAGE_ORIGIN")) or local_url
+    sign_image = image_url or cdn_signer(origin("IMAGE_ORIGIN"))
 
     @app.get("/api/health")
     def health():
@@ -73,9 +72,12 @@ def create_app(*, root=ROOT, model=None, db_url=None, image_url=None):
     @app.get("/api/images/{width}/{digest}.webp")
     def image(width: int, digest: str):
         hashes = app.state.catalog.hashes
-        if (image_url is not local_url or width not in WIDTHS
-                or digest not in hashes.get(digest[:12], set())):
+        if width not in WIDTHS or hashes.get(digest[:12]) != digest:
             raise HTTPException(404, "找不到图片。")
+        if sign_image:
+            # 点击大图时才签名。浏览器复用跳转的时间要短于 CDN 的 300 秒有效期。
+            return RedirectResponse(sign_image(width, digest), status_code=302,
+                                    headers={"Cache-Control": "private, max-age=240"})
         path = root / "build/images" / str(width) / f"{digest}.webp"
         if not path.is_file():
             raise HTTPException(404, "找不到图片。")

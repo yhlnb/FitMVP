@@ -48,7 +48,8 @@ def upload(files, client, bucket, sdk):
         if key not in existing:
             client.put_object(sdk.PutObjectRequest(
                 bucket=bucket, key=key, body=path.read_bytes(),
-                content_type="image/webp", forbid_overwrite=True))
+                content_type="image/webp", forbid_overwrite=True,
+                cache_control="public, max-age=31536000, immutable"))
     return len(files) - len(existing)
 
 

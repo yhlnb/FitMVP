@@ -59,7 +59,7 @@ docker compose down
 ```bash
 python3 -m venv build/sync-venv
 source build/sync-venv/bin/activate
-python -m pip install 'Pillow>=13,<14' 'alibabacloud-oss-v2==1.4.2'
+python -m pip install 'Pillow==13.0.0' 'alibabacloud-oss-v2==1.4.2'
 python scripts/build_library.py
 python -m deploy.sync_images
 shasum -a 256 build/images.json
@@ -73,6 +73,10 @@ unset OSS_BUCKET OSS_ACCESS_KEY_ID OSS_ACCESS_KEY_SECRET OSS_SESSION_TOKEN
 ```
 
 脚本只从清单取完整哈希，按 `images/{480|1200}/{sha256}.webp` 分档检查和上传。远端同名同大小跳过，大小冲突停止，缺档只补缺档。中断后可重跑。脚本不删除对象，撤下图片时由管理员单独处理源站和 CDN 缓存。
+
+新上传的 WebP 带 `Cache-Control: public, max-age=31536000, immutable`。这只控制缓存，OSS 仍保持私有。已有对象不会补写该响应头。应用的 302 跳转由浏览器私有缓存 240 秒，CDN 签名有效期需保持 300 秒。
+
+**同名文件大小冲突时**，先停下发布。对象名取原图的 SHA-256，换机器或更换转码器可能使同一原图生成不同的 WebP。请保留并复用首次发布的 `build/images/`，从备份恢复冲突档位后重新同步。若原文件无法恢复，先由管理员核对原图、档位和转码结果，确认需要替换后仅删除对应的 OSS 对象，立即重跑同步并刷新该路径的 CDN 缓存。不要给同步账号增加删除权限。已缓存旧文件的浏览器可能继续使用旧版本。
 
 ### 在新加坡 ECS 发布
 
@@ -99,5 +103,5 @@ pip-compile --generate-hashes --strip-extras --no-emit-index-url --output-file r
 ## 上线验收
 
 - 未登录时入口、图片、导购和反馈 API 均返回 401。电脑与 iPhone Safari 分别登录，检查入口、推荐、追问和赞踩改票。用 iPhone 上传竖拍测试图，确认预览方向正确。
-- 从浏览器网络面板检查两档 WebP 正常加载，CSP 只放行指定图片来源。禁用浏览器缓存重新请求，确认空或外站 Referer、无签名、改签名和超过 300 秒的旧 URL 均被 CDN 拒绝，直接匿名请求 OSS 对象也被拒绝。
+- 在页面停留超过 5 分钟后再打开详情或切换搭配，检查两档 WebP 正常加载。网络面板中应看到同源图片路径跳转到 CDN，Referer 为产品站点来源，CSP 放行该图片域名。禁用浏览器缓存重新请求，确认空或外站 Referer、无签名、改签名和超过 300 秒的旧 URL 均被 CDN 拒绝，直接匿名请求 OSS 对象也被拒绝。
 - 已授权浏览器可以保存已收到的 WebP。短时签名限制再次请求，无法撤回已下载的内容。验收记录中去掉口令、Cookie、图片签名、照片和对话原文。
