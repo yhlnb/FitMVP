@@ -58,6 +58,16 @@ python3 scripts/validate_ids.py gold --write
 
 **意图**：`eval/cases/intent/{轮次}/G01.json`，是模型输出的意图块（格式见 `eval/intent-gold.md`），加同样的 `label`，判定维度只有「期望概念」。
 
+产品线（Web 后端）的轮次由脚本生成，用后端的虚拟环境在仓库根目录跑，参数说明见脚本开头：
+
+```bash
+python scripts/build_library.py --skip-webp
+python scripts/run_eval.py R3-web-dev --dry-run
+python scripts/run_eval.py R3-web-dev
+```
+
+脚本多写两个键：`cards` 是用户看到的卡片（价格、链接、穿法说明、缺口），`run` 是模型、提交号、耗时和失败原因。标注台目前只显示 `answer` 和编号，不显示 `cards`。
+
 `label` 由标注台写，模型跑评测时不要写。某一维不在「判定」里 = 还没判。文字入口的导购题不判「视觉解析准度」，页面上这一维显示为不适用。
 
 **judge（V6）**：`skills/04-judge.md` 会在同一个文件里写 `judge` 键（与 `label` 并列，格式见 `docs/design-v6-eval.md` 4.3），标注台不改它。页面只显示 `_report.json` 里校验通过的 judge 判定（理由里引用的原文核对过），并且**某一维你判完以后才显示 judge 的判定**，免得先看 judge 再判、一致率虚高。和你不一致的会标「与你不同」。顶栏「划分」可以只看 dev 或 test；汇总视图多一列「judge 一致 / 都判过」。judge 是否可信看：
