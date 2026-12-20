@@ -32,7 +32,8 @@ python -c 'from getpass import getpass; from app.server.session import hash_pass
 | `ACCESS_PASSPHRASE_HASH` | PBKDF2-HMAC-SHA256，随机盐，600000 次。口令使用 UTF-8 编码，长度 1 到 1024 字节 |
 | `SESSION_SECRET` | 启用口令时必填，至少 32 字节。更换密钥或口令哈希后，所有旧会话失效 |
 | `PUBLIC_ORIGIN` | 启用口令时必填。浏览器地址栏里的协议、主机和非默认端口，例如 `https://fit.example.com`，不带路径或尾斜杠。生产要求 HTTPS。配置后所有 API 的 POST、DELETE 必须带完全相同的单个 Origin，否则返回 403 |
-| `IMAGE_ORIGIN` | 可选，在 CSP 中额外允许的单个图片来源，例如 `https://img.example.com`，同源图片留空 |
+| `IMAGE_ORIGIN` | CDN 的 HTTPS 来源，例如 `https://img.example.com`，同时用于签名地址和 CSP。与 `CDN_SIGNING_KEY` 一同配置，使用本地图片时两项都留空 |
+| `CDN_SIGNING_KEY` | 阿里云 CDN 鉴权方式 A 的独立密钥，32 位随机字母数字串。启用后必须配置访问口令，签名有效期在 CDN 设为 300 秒 |
 
 前端和 API 使用同一站点。向 `POST /api/session` 发送 JSON `{"passphrase":"…"}`，成功返回 `{"ok":true}`，浏览器保存有效期 30 天的签名 Cookie（HttpOnly、Secure、SameSite=Strict、Path=/）。口令错误返回 401。同一客户端 IP 最近 15 分钟已失败 10 次时返回 429，按 `Retry-After` 的秒数等待。客户端 IP 与对话限流共用下文的代理规则。登录失败计数只保存在当前进程内。
 
@@ -48,7 +49,9 @@ curl http://127.0.0.1:8000/api/health
 
 聊天表单可加 `image`（JPG、PNG、WebP，最大 10 MiB）和 `conversation_id`。SSE 从 `meta` 开始，`status` 报告进度。推荐先发复述 `delta`，校验通过后发一次 `cards`，再追加正文 `delta`。闲聊和澄清在正文后发空卡片。请持续读取到 `done`，仅此时整轮消息已保存。流中出错时以 `error` 结束。用 `meta.message_id` 向 `POST /api/feedback` 发送 JSON，例如 `{"message_id":"…","vote":"up"}`，再次提交 `down` 可改票。
 
-本地图片由 `/api/images/{480|1200}/{sha256}.webp` 提供。仅执行 `--skip-webp` 不会生成图片文件，原图缺失或 DATA 状态不可用时卡片的 `image` 为空。部署时可向 `create_app(image_url=...)` 传入接收宽度档、完整 SHA-256 的签名函数。
+本地图片由 `/api/images/{480|1200}/{sha256}.webp` 提供。仅执行 `--skip-webp` 不会生成图片文件，原图缺失或 DATA 状态不可用时卡片的 `image` 为空。
+
+启用 [CDN 图片](../../deploy/README.md#私有图片发布) 时，入口和推荐卡片按需签发两档 URL。本地图片路由在登录后返回 404。服务只签发 DATA 状态允许且能在编译清单中唯一匹配完整 SHA-256 的图片，无需容器内存在原图。签名不入库，请勿记录响应正文或带签名的地址。
 
 ## 聊天请求保护
 

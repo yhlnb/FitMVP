@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 
 import fitcore
+from .images import WIDTHS
 
 
 def load_json(path):
@@ -33,7 +34,10 @@ class Catalog:
             self.front[lid] = result["hydrated"]["looks"][0]
 
     def image(self, row):
-        if not row.get("data_ready") or not row.get("image_exists"):
+        if not row.get("data_ready"):
+            return None
+        # 镜像没有原图。远端两档图由发布前的清单同步保证。
+        if self.image_url is local_url and not row.get("image_exists"):
             return None
         prefix = row.get("sha256", "")
         matches = self.hashes.get(prefix[:12], set())
@@ -42,7 +46,7 @@ class Catalog:
         digest = next(iter(matches))
         if not digest.startswith(prefix):
             return None
-        image = {f"w{size}": self.image_url(size, digest) for size in (480, 1200)}
+        image = {f"w{size}": self.image_url(size, digest) for size in WIDTHS}
         image["alt"] = row.get("display_hint") or f"#{row['id']} 原图"
         if row.get("fallback_look_id"):
             image["from_look"] = row["fallback_look_id"]

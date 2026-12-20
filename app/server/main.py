@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Literal
 from uuid import uuid4
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Response
 from fastapi.responses import FileResponse, StreamingResponse
 import httpx
 from pydantic import BaseModel
@@ -18,9 +18,10 @@ from .catalog import Catalog, local_url
 from .db import Store, database_url
 from .guards import guarded_chat, ChatGuard
 from .guide import Prompts, guide
+from .images import WIDTHS, cdn_signer
 from .model import ChatModel
 from .reply import ReplyFilter
-from .session import install_sessions
+from .session import install_sessions, origin
 from .timing import Timing
 
 
@@ -36,7 +37,7 @@ def event(name, data):
     return f"event: {name}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
 
 
-def create_app(*, root=ROOT, model=None, db_url=None, image_url=local_url):
+def create_app(*, root=ROOT, model=None, db_url=None, image_url=None):
     @asynccontextmanager
     async def lifespan(app):
         app.state.guard = ChatGuard()
@@ -57,19 +58,23 @@ def create_app(*, root=ROOT, model=None, db_url=None, image_url=local_url):
     docs = dict(docs_url=None, redoc_url=None, openapi_url=None) if production else {}
     app = FastAPI(lifespan=lifespan, **docs)
     install_sessions(app, production)
+    if image_url is None:
+        image_url = cdn_signer(origin("IMAGE_ORIGIN")) or local_url
 
     @app.get("/api/health")
     def health():
         return {"ok": True}
 
     @app.get("/api/entrances")
-    def entrances():
+    def entrances(response: Response):
+        response.headers["Cache-Control"] = "private, no-store"
         return app.state.catalog.home()
 
     @app.get("/api/images/{width}/{digest}.webp")
     def image(width: int, digest: str):
         hashes = app.state.catalog.hashes
-        if width not in (480, 1200) or digest not in hashes.get(digest[:12], set()):
+        if (image_url is not local_url or width not in WIDTHS
+                or digest not in hashes.get(digest[:12], set())):
             raise HTTPException(404, "找不到图片。")
         path = root / "build/images" / str(width) / f"{digest}.webp"
         if not path.is_file():
@@ -127,7 +132,7 @@ def create_app(*, root=ROOT, model=None, db_url=None, image_url=local_url):
                 timing.finish(ok)
 
         return StreamingResponse(stream(), media_type="text/event-stream",
-                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+                                 headers={"Cache-Control": "private, no-store", "X-Accel-Buffering": "no"})
 
     return app
 

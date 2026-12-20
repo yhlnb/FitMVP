@@ -1,4 +1,5 @@
 """短事务存储。生成回答期间不占数据库连接，上传和工具消息不入库。"""
+from copy import deepcopy
 import json
 import os
 from pathlib import Path
@@ -11,6 +12,17 @@ from sqlalchemy.pool import StaticPool
 
 def database_url():
     return os.getenv("DATABASE_URL", "postgresql+psycopg://localhost/fitmvp")
+
+
+def stored_cards(cards):
+    """数据库保留图片路径，短期 CDN 凭据只随当次响应发送。"""
+    saved = deepcopy(cards)
+    for group in ("looks", "items"):
+        for row in saved[group]:
+            if image := row.get("image"):
+                for field in ("w480", "w1200"):
+                    image[field] = image[field].partition("?auth_key=")[0]
+    return json.dumps(saved, ensure_ascii=False)
 
 
 class Store:
@@ -61,7 +73,7 @@ class Store:
             """), [
                 dict(id=str(uuid4()), cid=cid, role="user", content=question, cards=None, created=now),
                 dict(id=mid, cid=cid, role="assistant", content=answer,
-                     cards=json.dumps(cards, ensure_ascii=False), created=now + 1),
+                     cards=stored_cards(cards), created=now + 1),
             ])
 
     def vote(self, mid, vote):
