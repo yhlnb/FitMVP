@@ -108,14 +108,14 @@ jobs:
         run: npm --prefix app/client run test:e2e
       - name: Upload E2E screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-screenshots
           path: app/client/e2e-screenshots
           if-no-files-found: ignore
       - name: Upload Playwright failure traces
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-test-results
           path: app/client/test-results
